@@ -106,6 +106,6 @@ La agencia, el cliente, el proyecto, los números y la dirección de este ejempl
 ## Artículos relacionados
 
 - [Portales de Cliente](/docs/ai/ai-portals)
-- [Encontrar el Mejor Workspace o Portal para Compartir con un Cliente](/docs/ai/use-cases/client-dashboards-and-forms/finding-the-best-client-dashboard-or-portal)
+- [Encontrar el Mejor Workspace para Mostrar a un Cliente](/docs/ai/use-cases/client-dashboards-and-forms/finding-the-best-client-dashboard-or-portal)
 - [Seguir Varios Clientes Desde un Portal](/docs/ai/use-cases/accounts-status/consolidated-portals-across-multiple-clients)
 - [AI Assistant](/docs/ai/ai-assistant)
