@@ -1,7 +1,7 @@
 ---
 id: identifying-project-delays
 title: Ver os Projetos Atrasados que Precisam da Sua Atenção
-description: "Veja como um gestor de projeto pergunta ao AI Assistant quais dos seus projetos estão atrasados, encontra projetos fechados com Jobs ainda em aberto e move esses Jobs para uma etapa final."
+description: "Veja como um gestor de projeto pergunta ao AI Assistant quais dos seus projetos estão atrasados, encontra as tarefas em atraso ainda em aberto e fecha uma que já tinha sido entregue."
 sidebar_label: Ver Projetos Atrasados
 sidebar_position: 3
 ---
@@ -10,40 +10,40 @@ import Walkthrough from '@site/src/components/UseCaseWalkthrough';
 
 ## Visão geral
 
-Pergunte ao AI Assistant, por palavras suas, quais dos seus projetos estão atrasados e o que ainda está pendente. O assistente encontra os projetos em que está na equipa e que estão marcados como atrasados, juntamente com os Jobs que aguardam uma ação sua. As perguntas seguintes refinam a resposta, por exemplo para projetos fechados cujos Jobs ficaram em aberto. O assistente pode depois cancelar esses Jobs ou movê-los para outra etapa, depois de os aprovar.
+Pergunte ao AI Assistant, por palavras suas, quais dos seus projetos estão atrasados e o que ainda está pendente. O assistente encontra os projetos atrasados em que está na equipa, lista as respetivas tarefas com quem está a trabalhar nelas e indica que nada foi alterado. Uma pergunta seguinte foca a resposta nas tarefas em atraso. Quando diz ao assistente que o trabalho já foi entregue e pergunta se as tarefas podem ser fechadas, ele verifica as etapas para onde cada tarefa pode avançar, prepara a mudança que pode fazer e explica a que não pode. Nada avança sem a sua aprovação.
 
-A agência, os clientes, os projetos, os números dos Jobs, as etapas e as transições neste exemplo são ilustrativos. Os projetos e Jobs que vê dependem das equipas de que faz parte, e as transições dependem do workflow de cada Job.
+A agência, o cliente, o projeto, os números das tarefas, as pessoas e as etapas neste exemplo são ilustrativos. Os projetos e tarefas que vê dependem das equipas de que faz parte, e as etapas para onde uma tarefa pode avançar dependem do seu workflow.
 
 <Walkthrough
   subtitle="Exemplo de conversa entre um gestor de projeto e o AI Assistant."
   sidebar={
     <>
       <Walkthrough.CapabilityCard title="Atrasos que precisam de si">
-        O assistente encontra os projetos atrasados das suas equipas e os Jobs que aguardam uma ação sua, refina-os a cada pergunta seguinte e move Jobs em aberto para outra etapa com a sua aprovação.
+        O assistente encontra os projetos atrasados das suas equipas e as respetivas tarefas pendentes, refina-as a cada pergunta seguinte e move uma tarefa para outra etapa depois de a aprovar.
       </Walkthrough.CapabilityCard>
       <Walkthrough.ChecklistCard
         items={[
           'Pergunte quais dos seus projetos estão atrasados e o que ainda está pendente.',
           'Consulte Como interpretei a tua pergunta para ver o que foi incluído e assumido.',
-          'Peça os projetos fechados que ainda têm Jobs em aberto.',
-          'Peça ao assistente para cancelar esses Jobs, ou escolha outra transição disponível.',
+          'Peça mais detalhe sobre as tarefas em atraso.',
+          'Diga que o trabalho foi entregue e pergunte se as tarefas podem ser fechadas.',
           'Reveja a mudança de etapa e selecione Aprovar.',
         ]}
       />
       <Walkthrough.PhrasingCard
         items={[
           'Quais dos meus projetos estão atrasados?',
-          'Há projetos fechados que ainda têm Jobs em aberto?',
-          'Cancela os Jobs em aberto de projetos que já estão fechados.',
-          'Que transições estão disponíveis para este Job?',
+          'Quais destas tarefas estão em atraso?',
+          'Quem é responsável pelas tarefas pendentes?',
+          'Foram entregues há meses. Podemos fechá-las?',
         ]}
       />
       <Walkthrough.NoteCard
         items={[
           'Cada pergunta seguinte parte da resposta anterior.',
-          'Um Job só pode ser cancelado quando o seu workflow tem uma transição de cancelamento disponível. Peça as transições disponíveis para ver as alternativas.',
-          'O assistente pede a sua aprovação antes de mover um Job para outra etapa. Selecione Recusar para deixar o Job inalterado.',
-          'Consultar projetos e Jobs não os altera, por isso não é necessária aprovação.',
+          'Consultar projetos e tarefas não os altera, e o assistente indica-o na resposta.',
+          'Uma tarefa só pode avançar para as etapas que o seu workflow permite a partir da etapa atual. Quando uma tarefa não pode ser fechada diretamente, o assistente indica a próxima etapa disponível.',
+          'O assistente pede a sua aprovação antes de mover uma tarefa para outra etapa. Selecione Descartar para deixar a tarefa inalterada.',
         ]}
       />
     </>
@@ -54,84 +54,60 @@ A agência, os clientes, os projetos, os números dos Jobs, as etapas e as trans
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>Tens <strong>9 projetos</strong> na tua equipa marcados como atrasados. Tens também <strong>4 jobs pendentes para ti</strong>. <strong>Três estão marcados como atrasados</strong>; um não está.</p>
+    <p>Um dos teus projetos está atrasado: <strong>Summer Refresh</strong>, da Brisa Drinks. Tem <strong>2 tarefas em aberto, ambas em atraso</strong>: uma está a aguardar aprovação e a outra ainda está em curso. As restantes sete tarefas já estão em Done.</p>
+    <p>És o executor das duas tarefas em aberto, e o John trabalha contigo na que está em curso. Nenhuma das tarefas tem um responsável atribuído. Não concluí nem alterei nada.</p>
     <p><strong>Como interpretei a tua pergunta</strong></p>
     <ul>
-      <li>Incluído: projetos em que estás na equipa e que estão marcados como atrasados.</li>
-      <li>Incluído: jobs em que estás na equipa e que têm uma ação pendente tua.</li>
-      <li>Assumido: “passou do prazo” significa itens marcados como atrasados, e “meus” significa que és membro da equipa do projeto ou do job.</li>
-      <li>Ambas as listas ordenadas pela data de fim, da mais antiga para a mais recente.</li>
+      <li>Incluído: todos os projetos em que estás na equipa e que estão marcados como atrasados, não só o projeto aberto na tua página.</li>
+      <li>Assumido: “tarefas pendentes” significa jobs por concluir nesses projetos atrasados; revi todos os jobs e considerei Done como concluído.</li>
+      <li>Mostrado: projetos e tarefas ordenados pela data de fim mais próxima, incluindo as tarefas concluídas para contexto.</li>
     </ul>
-    <Walkthrough.JobList
-      title="Entregas"
-      previewLabel="Pré-visualizar"
-      openLabel="Abrir"
-      footer="Entregas · 4 linhas"
+    <Walkthrough.DataTable
+      columns={['N.º do Job', 'Job', 'Etapa', 'Data de fim', 'Executor']}
       rows={[
-        { title: 'GM 2025 Dealer Event – Recap Video', number: 'GMC0036VID001', stage: 'Em curso', due: 'há 383 dias', tone: 'late' },
-        { title: 'Lumen Bank Annual Report – Print Edition', number: 'LUM0024CR003', stage: 'Novo', due: 'há 305 dias', tone: 'late' },
-        { title: 'Orbit Telecom Autumn Promo – Social Assets', number: 'ORB0015CR001', stage: 'Em curso', due: 'há 41 dias', tone: 'late' },
-        { title: 'GM 2026 EV Campaign – Global Website', number: 'GMC0042DIGI001', stage: 'Em curso', due: '9 out' },
+        ['2025 / 00001', 'Client Brief – Summer Refresh', 'To Approve', '04/07/2025', 'Você'],
+        ['2025 / 00002', 'Audience Research – Summer Refresh', 'In Progress', '09/07/2025', 'Você, John'],
+        ['2025 / 00003', 'Creative Concept – Summer Refresh', 'Done', '16/07/2025', 'Hannah'],
+        ['2025 / 00004', 'Copywriting – Summer Refresh', 'Done', '22/07/2025', 'Alicia'],
+        ['2025 / 00005', 'Key Visual – Summer Refresh', 'Done', '23/07/2025', 'Alicia'],
       ]}
     />
-  </Walkthrough.Message>
-
-  <Walkthrough.Message sender="you" name="Você">
-    <p>E há projetos passados, já fechados, que ainda tenham jobs em aberto? Quero fechá-los corretamente.</p>
-  </Walkthrough.Message>
-
-  <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>Há <strong>2 jobs em aberto em projetos fechados</strong>: um num projeto concluído e outro num projeto aprovado. Estão listados abaixo e devem ser revistos, porque o projeto já está fechado.</p>
-    <p><strong>Como interpretei a tua pergunta</strong></p>
-    <ul>
-      <li>Incluído: projetos da tua equipa em etapas aprovadas, concluídas ou canceladas.</li>
-      <li>Incluído: jobs desses projetos que não estão em etapas aprovadas, concluídas ou canceladas.</li>
-      <li>Assumido: “fechado” significa aprovado, concluído ou cancelado; “job em aberto” significa um job fora dessas etapas finais.</li>
-      <li>Ordenados pela data de fim do job, da mais antiga para a mais recente.</li>
-    </ul>
-    <Walkthrough.JobList
-      title="Entregas"
-      previewLabel="Pré-visualizar"
-      openLabel="Abrir"
-      footer="Entregas · 2 linhas"
-      rows={[
-        { title: 'GM 2025 Dealer Event – Recap Video', number: 'GMC0036VID001', stage: 'Em curso', due: 'há 383 dias', tone: 'late' },
-        { title: 'Lumen Bank Annual Report – Print Edition', number: 'LUM0024CR003', stage: 'Novo', due: 'há 305 dias', tone: 'late' },
-      ]}
-    />
-  </Walkthrough.Message>
-
-  <Walkthrough.Message sender="you" name="Você">
-    <p>Cancela-me estes jobs em aberto, por favor.</p>
-  </Walkthrough.Message>
-
-  <Walkthrough.Message sender="assistant" name="Skilio">
-    <Walkthrough.StatusChip status="Atualizado" label='Mover este job para "Cancelado"' />
-    <p>O job GMC0036VID001 – GM 2025 Dealer Event – Recap Video foi cancelado com sucesso. O outro job, LUM0024CR003 – Lumen Bank Annual Report – Print Edition, não tem nenhuma transição de cancelamento disponível, por isso não foi alterado.</p>
-  </Walkthrough.Message>
-
-  <Walkthrough.Message sender="you" name="Você">
-    <p>Que transições tens disponíveis?</p>
-  </Walkthrough.Message>
-
-  <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>Transições disponíveis para LUM0024CR003 – Lumen Bank Annual Report – Print Edition: Send for Review → To Review by Traffic; In Progress → In Progress; Close → Done. O cancelamento não está disponível.</p>
+    <Walkthrough.Source label="Jobs · 9 linhas" />
     <Walkthrough.Choices
-      label="Escolhe uma transição"
-      options={['Send for Review → To Review by Traffic', 'In Progress → In Progress', 'Close → Done']}
+      options={['Quais destas tarefas estão em atraso?', 'Quem é responsável pelas tarefas pendentes?']}
     />
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="Você">
-    <p>Close → Done</p>
+    <p>Dá-me mais detalhe sobre as duas tarefas em atraso.</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
+    <p>Estas são as duas tarefas em atraso do Summer Refresh:</p>
+    <ul>
+      <li><strong>2025 / 00001 – Client Brief – Summer Refresh</strong> está a aguardar aprovação (To Approve) desde o prazo, a 4 de julho de 2025.</li>
+      <li><strong>2025 / 00002 – Audience Research – Summer Refresh</strong> continua em curso (In Progress); o prazo era 9 de julho de 2025.</li>
+    </ul>
+    <p>Não alterei nenhuma delas.</p>
+    <p><strong>Como interpretei a tua pergunta</strong></p>
+    <ul>
+      <li>Incluído: os dois jobs por concluir já identificados como em atraso no teu projeto atrasado, Summer Refresh.</li>
+      <li>Usei os resultados anteriores; não fiz nova pesquisa nem alterações.</li>
+    </ul>
+  </Walkthrough.Message>
+
+  <Walkthrough.Message sender="you" name="Você">
+    <p>As duas foram entregues há meses. Podemos fechá-las?</p>
+  </Walkthrough.Message>
+
+  <Walkthrough.Message sender="assistant" name="Skilio">
+    <p>A <strong>Client Brief – Summer Refresh</strong> pode passar diretamente para <strong>Done</strong>, por isso preparei essa mudança para a tua aprovação.</p>
+    <p>A <strong>Audience Research – Summer Refresh</strong> não pode ser fechada diretamente: a partir de In Progress, a única etapa seguinte disponível é <strong>To Approve</strong>.</p>
     <Walkthrough.ApprovalCard
       title='Mover este job para "Done"'
-      subtitle="LUM0024CR003 · Lumen Bank Annual Report – Print Edition"
+      subtitle="2025 / 00001 · Client Brief – Summer Refresh"
       rows={[['Etapa de destino', 'Done']]}
-      actions={[{ label: 'Recusar' }, { label: 'Aprovar', primary: true }]}
+      actions={[{ label: 'Descartar' }, { label: 'Aprovar', primary: true }]}
     />
   </Walkthrough.Message>
 
@@ -140,8 +116,21 @@ A agência, os clientes, os projetos, os números dos Jobs, as etapas e as trans
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <Walkthrough.StatusChip status="Atualizado" label="LUM0024CR003 · Lumen Bank Annual Report – Print Edition" />
-    <p>LUM0024CR003 – Lumen Bank Annual Report – Print Edition foi movido para Done com sucesso.</p>
+    <Walkthrough.CreatedJobCard
+      label="Job atualizado"
+      title="Client Brief – Summer Refresh"
+      number="2025 / 00001"
+      rows={[
+        ['Etapa', 'Done'],
+        ['Cliente', 'Brisa Drinks'],
+        ['Projeto', 'Summer Refresh'],
+        ['Departamento', 'Client Services'],
+        ['Tipo de job', 'Client Brief'],
+        ['Prioridade', 'Baixa'],
+      ]}
+      actions={['Adicionar pessoas', 'Atualizar o briefing']}
+    />
+    <p>A Client Brief – Summer Refresh está agora em Done.</p>
   </Walkthrough.Message>
 </Walkthrough>
 

@@ -1,7 +1,7 @@
 ---
 id: identifying-project-delays
 title: Check the Delayed Projects That Need Your Attention
-description: "See how a project manager asks the AI Assistant which of their projects are behind schedule, finds closed projects with Jobs still open and moves those Jobs to a final stage."
+description: "See how a project manager asks the AI Assistant which of their projects are running late, finds the overdue tasks still open and closes one that was already delivered."
 sidebar_label: Check Delayed Projects
 sidebar_position: 3
 ---
@@ -10,124 +10,104 @@ import Walkthrough from '@site/src/components/UseCaseWalkthrough';
 
 ## Overview
 
-Ask the AI Assistant, in your own words, which of your projects are behind schedule and what is still pending. It finds the projects where you are on the team and that are marked delayed, together with the Jobs pending your action. Follow-up questions narrow the answer, for example to closed projects whose Jobs were left open. The assistant can then cancel those Jobs or move them to another stage once you approve.
+Ask the AI Assistant, in your own words, which of your projects are running late and what is still open. It finds the delayed projects where you are on the team, lists their tasks with the people working on them, and confirms that it has not changed anything. A follow-up question focuses the answer on the overdue tasks. When you tell the assistant the work was already delivered and ask whether the tasks can be closed, it checks the stages each task can move to, prepares the change it can make and explains the one it cannot. Nothing moves until you approve.
 
-The agency, clients, projects, Job numbers, stages and transitions in this example are illustrative. The projects and Jobs you see depend on the teams you are part of, and the transitions depend on each Job's workflow.
+The agency, client, project, task numbers, people and stages in this example are illustrative. The projects and tasks you see depend on the teams you are part of, and the stages a task can move to depend on its workflow.
 
 <Walkthrough
   subtitle="An example conversation between a project manager and the AI Assistant."
   sidebar={
     <>
       <Walkthrough.CapabilityCard title="Delays that need you">
-        The assistant finds the delayed projects on your teams and the Jobs pending your action, narrows them down with each follow-up question, and moves open Jobs to another stage with your approval.
+        The assistant finds the delayed projects on your teams and the tasks still open in them, narrows the list with each follow-up question, and moves a task to its next stage once you approve.
       </Walkthrough.CapabilityCard>
       <Walkthrough.ChecklistCard
         items={[
-          'Ask which of your projects are behind schedule and what is still pending.',
+          'Ask which of your projects are running late and what is still open.',
           'Check How I read your question to see what was included and assumed.',
-          'Ask for closed projects that still have open Jobs.',
-          'Ask the assistant to cancel those Jobs, or choose another available transition.',
+          'Ask for more detail on the overdue tasks.',
+          'Say the work was delivered and ask whether the tasks can be closed.',
           'Review the stage change and select Approve.',
         ]}
       />
       <Walkthrough.PhrasingCard
         items={[
-          'Which of my projects are behind schedule?',
-          'Are there closed projects that still have open Jobs?',
-          'Cancel the open Jobs from projects that are already closed.',
-          'What transitions are available for this Job?',
+          'Which of my projects are running late?',
+          'Which of these tasks are overdue?',
+          'Who is responsible for the open tasks?',
+          'These were delivered months ago. Can we close them?',
         ]}
       />
       <Walkthrough.NoteCard
         items={[
           'Follow-up questions build on the previous answer.',
-          'A Job can only be cancelled when its workflow has a cancellation transition available. Ask for the available transitions to see the alternatives.',
-          'The assistant asks for your approval before it moves a Job to another stage. Select Deny to leave the Job unchanged.',
-          'Looking up projects and Jobs does not change them, so no approval is needed.',
+          'Looking up projects and tasks does not change them, and the assistant confirms this in its answer.',
+          'A task can only move to the stages its workflow allows from its current stage. When a task cannot be closed directly, the assistant tells you which stage comes next.',
+          'The assistant asks for your approval before it moves a task to another stage. Select Discard to leave the task as it is.',
         ]}
       />
     </>
   }
 >
   <Walkthrough.Message sender="you" name="You">
-    <p>Which of my projects are behind schedule? I need to wrap up everything that’s overdue and see which tasks are still pending.</p>
+    <p>Which of my projects are running late? I want to wrap up anything overdue and see which tasks are still open.</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>You have <strong>9 projects</strong> on your team that are marked behind schedule. You also have <strong>4 jobs currently pending for you</strong>. <strong>Three are marked delayed</strong>; one is not.</p>
+    <p>One of your projects is behind schedule: <strong>Summer Refresh</strong> for Brisa Drinks. It has <strong>2 open tasks, both overdue</strong>: one is waiting for approval and the other is still in progress. The remaining seven tasks are already Done.</p>
+    <p>You are the executor on both open tasks, and John is working with you on the one in progress. Neither task has a responsible person assigned. I haven’t completed or changed anything.</p>
     <p><strong>How I read your question</strong></p>
     <ul>
-      <li>Included: projects where you are on the team and the project is marked delayed.</li>
-      <li>Included: jobs where you are on the team and currently have a pending action.</li>
-      <li>Assumed: “overdue” means items marked behind schedule, and “my” means you are a member of the project or job team.</li>
-      <li>Sorted both lists by end date, earliest first.</li>
+      <li>Included: every project where you are on the team and that is flagged as delayed, not only the project open on your screen.</li>
+      <li>Assumed: “open tasks” means unfinished jobs in those delayed projects. I checked every job and treated Done as finished.</li>
+      <li>Shown: projects and tasks by earliest end date, with the finished tasks included for context.</li>
     </ul>
-    <Walkthrough.JobList
-      title="Jobs"
-      footer="Jobs · 4 rows"
+    <Walkthrough.DataTable
+      columns={['Job Number', 'Job', 'Stage', 'End date', 'Executor']}
       rows={[
-        { title: 'GM 2025 Dealer Event – Recap Video', number: 'GMC0036VID001', stage: 'In Progress', due: '383 days late', tone: 'late' },
-        { title: 'Lumen Bank Annual Report – Print Edition', number: 'LUM0024CR003', stage: 'New', due: '305 days late', tone: 'late' },
-        { title: 'Orbit Telecom Autumn Promo – Social Assets', number: 'ORB0015CR001', stage: 'In Progress', due: '41 days late', tone: 'late' },
-        { title: 'GM 2026 EV Campaign – Global Website', number: 'GMC0042DIGI001', stage: 'In Progress', due: '9 Oct' },
+        ['2025 / 00001', 'Client Brief – Summer Refresh', 'To Approve', '04/07/2025', 'You'],
+        ['2025 / 00002', 'Audience Research – Summer Refresh', 'In Progress', '09/07/2025', 'You, John'],
+        ['2025 / 00003', 'Creative Concept – Summer Refresh', 'Done', '16/07/2025', 'Hannah'],
+        ['2025 / 00004', 'Copywriting – Summer Refresh', 'Done', '22/07/2025', 'Alicia'],
+        ['2025 / 00005', 'Key Visual – Summer Refresh', 'Done', '23/07/2025', 'Alicia'],
       ]}
     />
-  </Walkthrough.Message>
-
-  <Walkthrough.Message sender="you" name="You">
-    <p>And are there past projects, already closed, that still have open jobs? I want to close them properly.</p>
-  </Walkthrough.Message>
-
-  <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>There are <strong>2 open jobs under closed projects</strong>: one in a done project and one in an approved project. They are shown below and should be reviewed, since their project is already closed.</p>
-    <p><strong>How I read your question</strong></p>
-    <ul>
-      <li>Included: projects on your team in approved, done or cancelled stages.</li>
-      <li>Included: jobs under those projects that are not in approved, done or cancelled stages.</li>
-      <li>Assumed: “closed” means approved, done or cancelled; “open job” means a job outside those final stages.</li>
-      <li>Sorted by job end date, earliest first.</li>
-    </ul>
-    <Walkthrough.JobList
-      title="Jobs"
-      footer="Jobs · 2 rows"
-      rows={[
-        { title: 'GM 2025 Dealer Event – Recap Video', number: 'GMC0036VID001', stage: 'In Progress', due: '383 days late', tone: 'late' },
-        { title: 'Lumen Bank Annual Report – Print Edition', number: 'LUM0024CR003', stage: 'New', due: '305 days late', tone: 'late' },
-      ]}
-    />
-  </Walkthrough.Message>
-
-  <Walkthrough.Message sender="you" name="You">
-    <p>Please cancel these open jobs for me.</p>
-  </Walkthrough.Message>
-
-  <Walkthrough.Message sender="assistant" name="Skilio">
-    <Walkthrough.StatusChip status="Updated" label='Move this job to "Cancelled"' />
-    <p>The job GMC0036VID001 – GM 2025 Dealer Event – Recap Video was cancelled successfully. The other job, LUM0024CR003 – Lumen Bank Annual Report – Print Edition, has no available cancellation transition, so it was not changed.</p>
-  </Walkthrough.Message>
-
-  <Walkthrough.Message sender="you" name="You">
-    <p>What transitions do you have available?</p>
-  </Walkthrough.Message>
-
-  <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>Available transitions for LUM0024CR003 – Lumen Bank Annual Report – Print Edition: Send for Review → To Review by Traffic; In Progress → In Progress; Close → Done. Cancellation is not available.</p>
+    <Walkthrough.Source label="Jobs · 9 rows" />
     <Walkthrough.Choices
-      label="Choose a transition"
-      options={['Send for Review → To Review by Traffic', 'In Progress → In Progress', 'Close → Done']}
+      options={['Which of these tasks are overdue?', 'Who is responsible for the open tasks?']}
     />
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="You">
-    <p>Close → Done</p>
+    <p>Tell me more about the two overdue tasks.</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
+    <p>These are the two overdue tasks in Summer Refresh:</p>
+    <ul>
+      <li><strong>2025 / 00001 – Client Brief – Summer Refresh</strong> has been waiting for approval (To Approve) since it was due on 4 July 2025.</li>
+      <li><strong>2025 / 00002 – Audience Research – Summer Refresh</strong> is still in progress (In Progress); it was due on 9 July 2025.</li>
+    </ul>
+    <p>I haven’t changed either of them.</p>
+    <p><strong>How I read your question</strong></p>
+    <ul>
+      <li>Included: the two unfinished jobs I had already found overdue in your delayed project, Summer Refresh.</li>
+      <li>I used the earlier results, so no new search was run and nothing was changed.</li>
+    </ul>
+  </Walkthrough.Message>
+
+  <Walkthrough.Message sender="you" name="You">
+    <p>Both of these were delivered months ago. Can we close them?</p>
+  </Walkthrough.Message>
+
+  <Walkthrough.Message sender="assistant" name="Skilio">
+    <p><strong>Client Brief – Summer Refresh</strong> can go straight to <strong>Done</strong>, so I’ve prepared that change for your approval.</p>
+    <p><strong>Audience Research – Summer Refresh</strong> can’t be closed directly: from In Progress, its only available next stage is <strong>To Approve</strong>.</p>
     <Walkthrough.ApprovalCard
       title='Move this job to "Done"'
-      subtitle="LUM0024CR003 · Lumen Bank Annual Report – Print Edition"
+      subtitle="2025 / 00001 · Client Brief – Summer Refresh"
       rows={[['Target stage', 'Done']]}
-      actions={[{ label: 'Deny' }, { label: 'Approve', primary: true }]}
+      actions={[{ label: 'Discard' }, { label: 'Approve', primary: true }]}
     />
   </Walkthrough.Message>
 
@@ -136,8 +116,21 @@ The agency, clients, projects, Job numbers, stages and transitions in this examp
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <Walkthrough.StatusChip status="Updated" label="LUM0024CR003 · Lumen Bank Annual Report – Print Edition" />
-    <p>LUM0024CR003 – Lumen Bank Annual Report – Print Edition was moved to Done successfully.</p>
+    <Walkthrough.CreatedJobCard
+      label="Updated Job"
+      title="Client Brief – Summer Refresh"
+      number="2025 / 00001"
+      rows={[
+        ['Stage', 'Done'],
+        ['Client', 'Brisa Drinks'],
+        ['Project', 'Summer Refresh'],
+        ['Department', 'Client Services'],
+        ['Job type', 'Client Brief'],
+        ['Priority', 'Low'],
+      ]}
+      actions={['Add people', 'Update the brief']}
+    />
+    <p>Client Brief – Summer Refresh is now Done.</p>
   </Walkthrough.Message>
 </Walkthrough>
 
