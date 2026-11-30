@@ -1,104 +1,92 @@
 ---
 id: finding-the-best-client-dashboard-or-portal
-title: Find the Best Workspace or Portal to Share With a Client
-description: "See how an account manager asks the AI Assistant which workspace or client portal to use to share project status, contract burn and pending requests with a client, and what each one shows."
-sidebar_label: Find the Best Client Workspace or Portal
+title: Find the Best Workspace to Show a Client
+description: "See how an account manager asks the AI Assistant which workspace to use with a client, to show contract burn, check the team’s time and walk through the status of their jobs."
+sidebar_label: Find the Best Client Workspace
 sidebar_position: 3
 ---
 
 import Walkthrough from '@site/src/components/UseCaseWalkthrough';
 
-:::preview
-Recommending client portals is in preview. Today the assistant suggests your agency’s workspaces, and it does not yet point you to the client portals you already have.
-:::
-
 ## Overview
 
-Tell the AI Assistant what you want to share with a client: the status of their projects, the contract burn, the risks or the requests waiting on them. The assistant matches it to the workspaces and client portals your agency has, explains what each one shows and recommends the clearest choice. It also tells you which views are meant for the agency only, such as profitability.
+Tell the AI Assistant what a client wants to follow, such as how their projects are going or how much of the contract they have used. The assistant matches the request to the workspaces in your agency, explains what each one shows and gives you a card to open it. It also warns you when a workspace shows information you may not want a client to see, such as cost and income.
 
-The agency and client in this example are illustrative. The assistant recommends from the workspaces and portals available in your agency, so the names you see may differ. Burn Workspace and Profitability Workspace, used in this example, are client workspaces.
+The agency, client and workspaces in this example are illustrative. The assistant recommends from the workspaces available in your agency, using their names and descriptions, so the workspaces you see will differ.
 
 <Walkthrough
   subtitle="An example conversation between an account manager and the AI Assistant."
   sidebar={
     <>
-      <Walkthrough.CapabilityCard title="From what the client asks to where to show it">
-        The assistant points you to the workspace or portal that answers your client’s question, and warns you about the ones that should stay internal.
+      <Walkthrough.CapabilityCard title="From the client’s question to the right workspace">
+        The assistant points you to the workspace that answers what the client wants to know, and warns you about the ones that should stay internal.
       </Walkthrough.CapabilityCard>
       <Walkthrough.ChecklistCard
         items={[
           'Say what the client wants to follow.',
-          'Read which workspace or portal the assistant recommends and why.',
-          'Ask whether a view is suitable to share with the client.',
-          'Open the recommended workspace, or ask for a portal when none fits.',
+          'Read which workspace the assistant recommends and what it shows.',
+          'Ask whether it is safe to share with the client.',
+          'Ask for the workspace that fits each part of your meeting preparation.',
+          'Open a workspace from its card.',
         ]}
       />
       <Walkthrough.PhrasingCard
         items={[
-          'What can I show Orvella Tea about their contract burn?',
-          'Is there a portal for this client already?',
-          'Which dashboard should I use in the monthly client meeting?',
+          'Which workspace should I use to show Orvella Tea their contract burn?',
+          'Is it safe to share this workspace with the client?',
+          'Where can I see how much of the team’s time goes into their projects?',
+          'Which workspace can I use to walk them through their jobs?',
         ]}
       />
       <Walkthrough.NoteCard
         items={[
-          'Workspaces open inside Skills Workflow. A client portal is a page of its own that you share as an address.',
-          'Views with margins, costs or rates are meant for the agency. Check what a view shows before sharing it.',
-          'When no workspace or portal covers what the client needs, ask the assistant to create a portal.',
-          'Preview: the assistant does not yet recommend existing client portals. Today it suggests workspaces.',
+          'The assistant recommends from the workspaces your agency has and what their descriptions say. Clear workspace descriptions lead to better recommendations.',
+          'Workspaces open inside Skills Workflow. Check what a workspace shows before you present it to a client.',
+          'Views with cost, income or margins are meant for the agency. The assistant tells you when a workspace includes them.',
+          'When no workspace shows only what you need, the assistant says so instead of suggesting one that does not fit.',
         ]}
       />
     </>
   }
 >
   <Walkthrough.Message sender="you" name="You">
-    <p>Orvella Tea wants to see how their projects are going and how much of the contract they have used. What should I share with them?</p>
+    <p>Orvella Tea wants to see how their projects are going and how much of the contract they have used. Which workspace should I use to show them?</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>For <strong>contract burn</strong>, use the <strong>Burn Workspace</strong> on the client. It shows contracted, planned and recorded hours per project, and the burn month by month.</p>
-    <Walkthrough.WorkspaceCard
-      title="Burn Workspace"
-      subtitle="Workspace · Client"
-      description="Contracted, planned and recorded hours per project, with the monthly time and revenue burn."
-    />
+    <p>Use <strong>Client Resourcing</strong> to show Orvella Tea how their projects are progressing against the contracted time, cost and income, including how much has been planned and logged and the burn percentage. You can open it from the card below.</p>
+    <Walkthrough.WorkspaceCard title="Client Resourcing" subtitle="Workspace · Menu" actionLabel="Open" />
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="You">
-    <p>Can I also show them the Profitability Workspace?</p>
+    <p>It shows cost and income too. Is it safe to share with the client, or is there a workspace that shows only the time burn?</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>No, keep it internal. The <strong>Profitability Workspace</strong> shows the planned profit and the margin per project and per typology, worked out from your income and your costs.</p>
-    <p>The Burn Workspace also shows revenue against cost. In the client meeting, stay on the time burn charts.</p>
+    <p>I wouldn’t share <strong>Client Resourcing</strong> as it is: it can show cost and income as well as the contract burn. I didn’t find a workspace described as showing only the time burn. The <strong>Team Allocation</strong> workspace also includes cost and income.</p>
+    <p>For a client presentation, prepare a time-only summary separately, or check which fields are visible and who can access the workspace before you share it.</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="You">
-    <p>Before the meeting, I want to see how much of the team’s time is going into their projects. Where do I see that?</p>
+    <p>OK. Before the meeting, I want to check how much of the team’s time is going into their projects. Which workspace should I use for that?</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>Use the <strong>Project Allocation Workspace</strong> on the client. It shows, per project, the users’ capacity, the actual and billable hours recorded and the allocation %. It is a table, so you can add more fields. Keep this one internal too.</p>
-    <Walkthrough.WorkspaceCard
-      title="Project Allocation Workspace"
-      subtitle="Workspace · Client"
-      description="Per project: users’ capacity, actual hours, billable hours and allocation %."
-    />
+    <p><strong>Team Allocation</strong> is a good fit to review how the team’s time is spread across projects: it compares contracted, planned and actual time, broken down by department, role group and person. You can open it from the card below.</p>
+    <p><strong>Suggested workspaces</strong></p>
+    <Walkthrough.WorkspaceCard title="Team Allocation" subtitle="Workspace · Menu" actionLabel="Open" />
+    <Walkthrough.WorkspaceCard title="Monthly Client Burn" subtitle="Workspace · Menu" actionLabel="Open" />
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="You">
-    <p>Is there a portal I can send them, so they can follow their projects between meetings?</p>
+    <p>And in the meeting itself, which workspace can I use to walk them through the status of their jobs?</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>Yes. There is a client portal for Orvella Tea, <strong>christmas-2026</strong>, with the jobs by stage, the jobs at risk and the jobs waiting for client approval. It shows hours only, so you can share it. Send the client its address.</p>
-    <Walkthrough.WorkspaceCard
-      title="christmas-2026"
-      subtitle="Client portal · orvella-tea"
-      badge="Preview"
-      description="Status, contract burn in hours, jobs at risk and jobs waiting on the client for the Christmas 2026 project."
-      actionLabel="Open portal"
-    />
+    <p>Use the <strong>Kanban</strong> workspace to walk them through their active jobs by workflow stage, with the board filtered to Orvella Tea. Note that it hides draft, cancelled and completed jobs. The card below opens it.</p>
+    <p><strong>Suggested workspaces</strong></p>
+    <Walkthrough.WorkspaceCard title="Kanban" subtitle="Workspace · Menu" actionLabel="Open" />
+    <Walkthrough.WorkspaceCard title="Global Planning" subtitle="Workspace · Menu" actionLabel="Open" />
   </Walkthrough.Message>
 </Walkthrough>
 
@@ -106,5 +94,4 @@ The agency and client in this example are illustrative. The assistant recommends
 
 - [Client Workspace](/docs/product/dashboards-and-reporting/client-dashboard)
 - [Give a Client an Online Project Status Portal](/docs/ai/use-cases/client-dashboards-and-forms/providing-clients-with-an-online-project-status-portal)
-- [Client Portals](/docs/ai/ai-portals)
 - [AI Assistant](/docs/ai/ai-assistant)

@@ -1,104 +1,92 @@
 ---
 id: finding-the-best-client-dashboard-or-portal
-title: Encontrar o Melhor Workspace ou Portal para Compartilhar com um Cliente
-description: "Veja como um gerente de contas pergunta ao Assistente de IA qual workspace ou portal de cliente usar para compartilhar com um cliente o status dos projetos, o burn do contrato e os pedidos pendentes, e o que cada um mostra."
-sidebar_label: Encontrar o Melhor Workspace ou Portal de Cliente
+title: Encontrar o Melhor Workspace para Mostrar a um Cliente
+description: "Veja como um gerente de contas pergunta ao Assistente de IA qual workspace usar com um cliente para mostrar o burn do contrato, verificar o tempo da equipe e revisar o status das atividades."
+sidebar_label: Encontrar o Melhor Workspace de Cliente
 sidebar_position: 3
 ---
 
 import Walkthrough from '@site/src/components/UseCaseWalkthrough';
 
-:::preview
-Recomendar portais de cliente está em preview. Hoje o assistente sugere os workspaces da sua agência, mas ainda não indica os portais de cliente que já existem.
-:::
-
 ## Visão geral
 
-Diga ao Assistente de IA o que você quer compartilhar com um cliente: o status dos projetos dele, o burn do contrato, os riscos ou os pedidos que aguardam por ele. O assistente relaciona isso com os workspaces e os portais de cliente que a sua agência tem, explica o que cada um mostra e recomenda a opção mais clara. Ele também diz quais visões são só para uso interno da agência, como a rentabilidade.
+Diga ao Assistente de IA o que um cliente quer acompanhar, como o andamento dos projetos ou quanto do contrato já foi consumido. O assistente associa o pedido aos workspaces da sua agência, explica o que cada um mostra e oferece um cartão para abri-lo. Ele também avisa quando um workspace mostra informações que você talvez não queira que o cliente veja, como custos e receitas.
 
-A agência e o cliente deste exemplo são ilustrativos. O assistente recomenda entre os workspaces e os portais disponíveis na sua agência, por isso os nomes que você vê podem ser diferentes. Burn Workspace e Profitability Workspace, usados neste exemplo, são workspaces de cliente.
+A agência, o cliente e os workspaces neste exemplo são ilustrativos. O assistente recomenda a partir dos workspaces disponíveis na sua agência, com base nos nomes e nas descrições deles, então os workspaces que você vê serão diferentes.
 
 <Walkthrough
-  subtitle="Exemplo de conversa entre um gerente de contas e o Assistente de IA."
+  subtitle="Um exemplo de conversa entre um gerente de contas e o Assistente de IA."
   sidebar={
     <>
-      <Walkthrough.CapabilityCard title="Do que o cliente pede a onde mostrar">
-        O assistente indica o workspace ou o portal que responde à pergunta do seu cliente e avisa quais devem ficar só para uso interno.
+      <Walkthrough.CapabilityCard title="Da pergunta do cliente ao workspace certo">
+        O assistente indica o workspace que responde ao que o cliente quer saber e avisa sobre os que devem ficar internos.
       </Walkthrough.CapabilityCard>
       <Walkthrough.ChecklistCard
         items={[
           'Diga o que o cliente quer acompanhar.',
-          'Leia qual workspace ou portal o assistente recomenda e por quê.',
-          'Pergunte se uma visão é adequada para compartilhar com o cliente.',
-          'Abra o workspace recomendado ou peça um portal quando nenhum servir.',
+          'Leia qual workspace o assistente recomenda e o que ele mostra.',
+          'Pergunte se é seguro compartilhá-lo com o cliente.',
+          'Peça o workspace adequado para cada parte da preparação da reunião.',
+          'Abra um workspace pelo cartão dele.',
         ]}
       />
       <Walkthrough.PhrasingCard
         items={[
-          'O que posso mostrar à Orvella Tea sobre o burn do contrato deles?',
-          'Já existe um portal para este cliente?',
-          'Qual dashboard devo usar na reunião mensal com o cliente?',
+          'Qual workspace devo usar para mostrar à Orvella Tea o burn do contrato?',
+          'É seguro compartilhar este workspace com o cliente?',
+          'Onde vejo quanto do tempo da equipe vai para os projetos deles?',
+          'Qual workspace posso usar para revisar as atividades com eles?',
         ]}
       />
       <Walkthrough.NoteCard
         items={[
-          'Os workspaces abrem dentro do Skills Workflow. Um portal de cliente é uma página própria que você compartilha como um endereço.',
-          'Visões com margens, custos ou tarifas são para a agência. Confira o que uma visão mostra antes de compartilhá-la.',
-          'Quando nenhum workspace ou portal cobre o que o cliente precisa, peça ao assistente que crie um portal.',
-          'Preview: o assistente ainda não recomenda portais de cliente existentes. Hoje ele sugere workspaces.',
+          'O assistente recomenda a partir dos workspaces da sua agência e do que as descrições deles dizem. Descrições claras geram recomendações melhores.',
+          'Os workspaces abrem dentro do Skills Workflow. Confira o que um workspace mostra antes de apresentá-lo a um cliente.',
+          'Visões com custos, receitas ou margens são para uso da agência. O assistente avisa quando um workspace as inclui.',
+          'Quando nenhum workspace mostra só o que você precisa, o assistente informa isso em vez de sugerir um que não serve.',
         ]}
       />
     </>
   }
 >
   <Walkthrough.Message sender="you" name="Você">
-    <p>A Orvella Tea quer ver como estão os projetos deles e quanto do contrato já usaram. O que devo compartilhar com eles?</p>
+    <p>A Orvella Tea quer ver como estão os projetos dela e quanto do contrato já foi consumido. Qual workspace devo usar para mostrar isso a eles?</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>Para o <strong>burn do contrato</strong>, use o <strong>Burn Workspace</strong> do cliente. Ele mostra as horas contratadas, planejadas e registradas por projeto, e o burn mês a mês.</p>
-    <Walkthrough.WorkspaceCard
-      title="Burn Workspace"
-      subtitle="Workspace · Cliente"
-      description="Horas contratadas, planejadas e registradas por projeto, com o burn mensal de tempo e de receita."
-    />
+    <p>Use o <strong>Client Resourcing</strong> para mostrar à Orvella Tea o andamento dos projetos em relação ao tempo, custo e receita contratados, incluindo quanto foi planejado e registrado e a porcentagem de burn. Você pode abri-lo pelo cartão abaixo.</p>
+    <Walkthrough.WorkspaceCard title="Client Resourcing" subtitle="Workspace · Menu" actionLabel="Abrir" />
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="Você">
-    <p>Também posso mostrar a eles o Profitability Workspace?</p>
+    <p>Ele também mostra custos e receitas. É seguro compartilhar com o cliente, ou existe algum workspace que mostre só o burn de tempo?</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>Não, mantenha-o interno. O <strong>Profitability Workspace</strong> mostra o lucro planejado e a margem por projeto e por cargo, calculados a partir das suas receitas e dos seus custos.</p>
-    <p>O Burn Workspace também mostra a receita em relação ao custo. Na reunião com o cliente, fique nos gráficos de burn de tempo.</p>
+    <p>Eu não compartilharia o <strong>Client Resourcing</strong> do jeito que está: ele pode mostrar custos e receitas além do burn do contrato. Não encontrei nenhum workspace descrito como mostrando só o burn de tempo. O workspace <strong>Team Allocation</strong> também inclui custos e receitas.</p>
+    <p>Para uma apresentação ao cliente, prepare à parte um resumo só com tempo, ou confira quais campos estão visíveis e quem tem acesso ao workspace antes de compartilhá-lo.</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="Você">
-    <p>Antes da reunião, quero ver quanto do tempo da equipe está indo para os projetos deles. Onde vejo isso?</p>
+    <p>Certo. Antes da reunião, quero ver quanto do tempo da equipe está indo para os projetos deles. Qual workspace devo usar?</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>Use o <strong>Project Allocation Workspace</strong> do cliente. Ele mostra, por projeto, a capacidade das pessoas, as horas reais e faturáveis registradas e a porcentagem de alocação. É uma tabela, então você pode adicionar mais campos. Este também é só para uso interno.</p>
-    <Walkthrough.WorkspaceCard
-      title="Project Allocation Workspace"
-      subtitle="Workspace · Cliente"
-      description="Por projeto: capacidade das pessoas, horas reais, horas faturáveis e porcentagem de alocação."
-    />
+    <p>O <strong>Team Allocation</strong> é uma boa opção para revisar como o tempo da equipe está distribuído entre os projetos: ele compara o tempo contratado, planejado e real, com detalhamento por departamento, grupo de funções e pessoa. Você pode abri-lo pelo cartão abaixo.</p>
+    <p><strong>Workspaces sugeridos</strong></p>
+    <Walkthrough.WorkspaceCard title="Team Allocation" subtitle="Workspace · Menu" actionLabel="Abrir" />
+    <Walkthrough.WorkspaceCard title="Monthly Client Burn" subtitle="Workspace · Menu" actionLabel="Abrir" />
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="Você">
-    <p>E existe algum portal que eu possa enviar a eles, para acompanharem os projetos entre as reuniões?</p>
+    <p>E na própria reunião, qual workspace posso usar para revisar com eles o status das atividades?</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>Sim. Existe um portal de cliente para a Orvella Tea, <strong>christmas-2026</strong>, com as Atividades por etapa, as Atividades em risco e as Atividades aguardando aprovação do cliente. Ele mostra só horas, então você pode compartilhá-lo. Envie o endereço ao cliente.</p>
-    <Walkthrough.WorkspaceCard
-      title="christmas-2026"
-      subtitle="Portal de cliente · orvella-tea"
-      badge="Preview"
-      description="Status, burn do contrato em horas, Atividades em risco e Atividades aguardando o cliente no projeto Christmas 2026."
-      actionLabel="Abrir portal"
-    />
+    <p>Use o workspace <strong>Kanban</strong> para revisar com eles as atividades ativas por etapa do workflow, com o quadro filtrado pela Orvella Tea. Observe que ele oculta as atividades em rascunho, canceladas e concluídas. O cartão abaixo abre o workspace.</p>
+    <p><strong>Workspaces sugeridos</strong></p>
+    <Walkthrough.WorkspaceCard title="Kanban" subtitle="Workspace · Menu" actionLabel="Abrir" />
+    <Walkthrough.WorkspaceCard title="Global Planning" subtitle="Workspace · Menu" actionLabel="Abrir" />
   </Walkthrough.Message>
 </Walkthrough>
 
@@ -106,5 +94,4 @@ A agência e o cliente deste exemplo são ilustrativos. O assistente recomenda e
 
 - [Workspace de Cliente](/docs/product/dashboards-and-reporting/client-dashboard)
 - [Oferecer a um Cliente um Portal Online com o Status do Projeto](/docs/ai/use-cases/client-dashboards-and-forms/providing-clients-with-an-online-project-status-portal)
-- [Portais de Clientes](/docs/ai/ai-portals)
 - [Assistente de IA](/docs/ai/ai-assistant)
