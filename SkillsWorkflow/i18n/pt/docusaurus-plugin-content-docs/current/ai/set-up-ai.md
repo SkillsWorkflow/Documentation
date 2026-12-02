@@ -1,126 +1,111 @@
 ---
 id: ai-set-up
 title: Configurar a IA num tenant
-description: "Ative o Assistente de IA num tenant: instale o workspace Agents & Skills a partir do Marketplace, instale os agentes e as skills por omissão, ligue Enable AI e Enable chat em Maintenance → Configuration e confirme que o assistente responde."
+description: "Quatro passos para ativar o Assistente de IA num tenant: instalar o workspace Agents & Skills, instalar os agentes e as skills, ligar Enable AI e Enable chat, e confirmar que o assistente responde."
 sidebar_label: Configurar a IA
 sidebar_position: 2
 ---
 
-Configurar a IA num tenant é instalar os agentes e as skills que eles leem e depois ligar a IA para os utilizadores do tenant. Os passos abaixo são para um administrador do tenant. O que os utilizadores fazem depois com o assistente está em [Assistente de IA](/docs/ai/ai-assistant).
+Siga estes quatro passos, por esta ordem, para ativar o Assistente de IA no seu tenant. Precisa de acesso a **Maintenance**.
 
-## Pré-requisitos
+## 1. Instalar o workspace Agents & Skills
 
-- Acesso a **Maintenance**, incluindo **Configuration**, **Marketplace** e a área **AI**.
-- O tenant consegue aceder ao Marketplace da Skills Workflow.
-
-## Instalar o workspace Agents & Skills
-
-Os agentes e as skills instalam-se e mantêm-se atualizados no workspace **Agents & Skills**.
-
-1. Vá a **Maintenance** e procure **Agents & Skills**. Se aparecer na área **AI**, passe à secção seguinte.
-2. Caso contrário, vá a **Maintenance → Marketplace** e procure **Agents & Skills**. Está na categoria **Maintenance**, módulo **Artificial Intelligence (AI)**.
-3. Instale-o com **⊕** em **Actions**.
-
-O procedimento completo está em [Instalar componentes do Marketplace](/docs/administration/system/install-from-marketplace).
+1. Vá a **Maintenance** e escreva **Agents & Skills** na caixa de pesquisa.
+2. Se aparecer **Agents & Skills**, já está instalado. Passe ao passo 2.
+3. Se não aparecer, vá a **Maintenance → Marketplace**, procure **Agents & Skills** e clique em **⊕** em **Actions** para o instalar.
 
 <figure>
 
 ![img-box-shadow](/img/ai/setup/marketplace-agents-and-skills.png)
-<figcaption>Agents & Skills em Maintenance → Marketplace, categoria Maintenance, módulo Artificial Intelligence (AI)</figcaption>
+<figcaption>Agents & Skills em Maintenance → Marketplace</figcaption>
 </figure>
 
-## Instalar os agentes e as skills
-
-Instale todos os agentes e skills da tabela. São os que a Skills Workflow marca como predefinidos.
-
-| Agentes | Skills |
-|---|---|
-| Skilio-Supervisor | analytics-query-builder |
-| brief-validator | brief-writing |
-| brief-writer | date-time |
-| data-agent | document-batch |
-| document-agent | document-operations |
-| estimate-agent | estimate-contract-operations |
-| user-admin-agent | user-lifecycle |
-| workflow-agent | workflow-operations |
-| writing-agent | workspace-suggestions |
+## 2. Instalar os agentes e as skills
 
 1. Vá a **Maintenance** e abra **Agents & Skills**.
-2. Abra o separador **Marketplace**, à esquerda. Mostra o que o Marketplace oferece a este tenant, com o estado de cada agente e skill por baixo do nome.
+2. À esquerda, clique no separador **Marketplace**.
 
    <figure>
 
    ![img-box-shadow](/img/ai/setup/agents-and-skills-marketplace-tab.png)
-   <figcaption>O separador Marketplace de Agents & Skills, com o estado de cada agente</figcaption>
+   <figcaption>O separador Marketplace, à esquerda de Agents & Skills</figcaption>
    </figure>
 
-3. Clique no botão de importar (a seta de descarga por baixo dos filtros) e escolha **Importar do Marketplace**.
-4. Deixe **Incluir versões pendentes** desligado. Selecione os agentes e as skills da tabela e clique em **Rever importação**.
+3. Clique na seta de descarga por baixo dos filtros e escolha **Importar do Marketplace**.
+4. Marque todos os itens desta lista. Deixe **Incluir versões pendentes** desmarcado.
+
+   | Agentes | Skills |
+   |---|---|
+   | Skilio-Supervisor | analytics-query-builder |
+   | brief-validator | brief-writing |
+   | brief-writer | date-time |
+   | data-agent | document-batch |
+   | document-agent | document-operations |
+   | estimate-agent | estimate-contract-operations |
+   | user-admin-agent | user-lifecycle |
+   | workflow-agent | workflow-operations |
+   | writing-agent | workspace-suggestions |
 
    <figure>
 
    ![img-box-shadow-popup](/img/ai/setup/import-from-marketplace.png)
-   <figcaption>Importar do Marketplace, com a versão do Marketplace e a versão deste tenant</figcaption>
+   <figcaption>Importar do Marketplace: marque os itens da lista</figcaption>
    </figure>
 
-5. Reveja a lista. Ainda nada foi gravado. Cada item mostra o seu estado: um item que já está no tenant mostra **Actualização** ou **Sem alterações**, e os itens sem alterações são ignorados.
-6. Clique em **Importar … item(s)**.
+5. Clique em **Rever importação**.
+6. Clique em **Importar … item(s)** e aguarde o resultado.
 
 <figure>
 
 ![img-box-shadow-popup](/img/ai/setup/review-import-from-marketplace.jpg)
-<figcaption>Rever a importação do Marketplace, antes de gravar o que quer que seja</figcaption>
+<figcaption>A revisão. Clique em Importar … item(s) para instalar.</figcaption>
 </figure>
 
-No fim, um resumo mostra cada item como criado, atualizado, sem alterações, inválido ou com erro. Uma falha não interrompe os restantes: importe de novo os itens com erro.
+## 3. Ligar a IA
 
-Para instalar um só item, selecione-o na lista e clique em **Instalar vN**.
+Têm de estar ligadas duas definições. Só **Enable AI** não chega: sem **Enable chat**, o assistente não aparece.
 
-## Confirmar que não falta nenhuma skill
-
-No separador **Marketplace**, clique em **Necessários**. Lista as skills que um agente instalado usa e que não estão no tenant. Tem de mostrar **0**. Se não mostrar, instale as skills listadas.
-
-## Ligar a IA
-
-1. Vá a **Maintenance → Configuration** e abra o separador **System**.
-2. Expanda **System configuration → Artificial Intelligence (AI)**.
-3. Clique em cada definição da tabela e ligue-a no painel da direita.
-
-   | Definição | Ligue para |
-   |---|---|
-   | Enable AI | Permitir todas as funcionalidades de IA. As outras não têm efeito enquanto estiver desligada. |
-   | Enable chat | Mostrar o painel do Assistente de IA aos utilizadores. |
-   | Enable AI Actions | Mostrar o botão AI Actions nos editores de texto formatado. Veja [Ações de IA](/docs/ai/ai-actions). |
-
-   Deixe **Enable flow logging** desligado. Ligue-o só enquanto o Suporte diagnostica um problema.
-
-4. Abra o separador **Info** e clique no ícone de gravar, à direita da barra de separadores.
+1. Vá a **Maintenance → Configuration** e clique no separador **System**.
+2. Abra **System configuration** e depois **Artificial Intelligence (AI)**.
+3. Clique em **Enable AI** e ligue-a no painel da direita.
+4. Clique em **Enable chat** e ligue-a no painel da direita.
+5. Clique no separador **Info** e depois no ícone de gravar, à direita da barra de separadores.
 
 <figure>
 
 ![img-box-shadow](/img/ai/setup/system-configuration-enable-ai.png)
-<figcaption>Enable AI em Maintenance → Configuration → System → Artificial Intelligence (AI)</figcaption>
+<figcaption>Enable AI ligada, no painel da direita</figcaption>
 </figure>
 
-Os utilizadores que já têm a Skills Workflow aberta veem a alteração depois de recarregarem a página.
+| Definição | Ligar? |
+|---|---|
+| Enable AI | **Sim, obrigatória** |
+| Enable chat | **Sim, obrigatória** |
+| Enable AI Actions | Não. Deixe desligada. Para usar AI Actions, peça ao Suporte. |
+| Enable flow logging | Não. Só quando o Suporte pedir. |
 
-## Confirmar que o assistente responde
+## 4. Confirmar que funciona
 
 1. Recarregue a página.
 2. Clique no botão do Assistente de IA, no canto inferior direito.
-3. Abra **Agente e contexto**, escolha **Skilio Supervisor** e envie uma mensagem.
+3. Escreva uma mensagem e envie-a. O assistente responde.
 
-Se o botão não aparecer, confirme que **Enable AI** e **Enable chat** estão ligados e gravados. Se faltar um agente na lista, confirme que está instalado em **Agents & Skills**.
+Os outros utilizadores veem o assistente depois de recarregarem a página.
+
+## Se algo não funcionar
+
+- **O botão do Assistente de IA não aparece.** Confirme que **Enable AI** e **Enable chat** estão as duas ligadas, que gravou no separador **Info**, e recarregue a página.
+- **O separador Marketplace está vazio.** Recarregue a página. Se continuar vazio, contacte o Suporte.
+- **Falta um agente no assistente.** Repita o passo 2 e marque esse agente.
+- **Um item falhou na importação.** Repita o passo 2 para esse item.
 
 ## Manter os agentes e as skills atualizados
 
-A Skills Workflow publica novas versões dos agentes e das skills no Marketplace. No separador **Marketplace** de **Agents & Skills**, **Atualizações** lista os itens instalados que têm uma versão aprovada mais recente. Instale-os com **Importar do Marketplace**, como acima, ou um a um com **Atualizar para vN**.
+As novas versões são publicadas no Marketplace. Em **Agents & Skills**, no separador **Marketplace**, clique em **Atualizações** para as ver e instale-as como no passo 2.
 
 ## Artigos relacionados
 
 - [Assistente de IA](/docs/ai/ai-assistant)
 - [Agentes de IA](/docs/ai/agents)
 - [Ações de IA](/docs/ai/ai-actions)
-- [Adicionar as Suas Skills, Agents e Tools](/docs/ai/ai-extend)
 - [Instalar componentes do Marketplace](/docs/administration/system/install-from-marketplace)
-- [Maintenance](/docs/administration/maintenance)
