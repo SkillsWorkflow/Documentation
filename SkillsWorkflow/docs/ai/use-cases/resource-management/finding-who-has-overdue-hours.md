@@ -59,8 +59,8 @@ The agency, people and hours in this example are illustrative. The people you se
     <Walkthrough.DataTable
       columns={['Users', 'Department', 'Typology group', 'Expected hours', 'Logged hours', 'Missing hours']}
       rows={[
-        ['Anna Smith', 'Account Management', 'Account Director', '168', '144', '24'],
-        ['David Brown', 'Digital', 'Digital Producer', '168', '152', '16'],
+        [<Walkthrough.User name="Anna Smith" avatar="/img/ai/avatars/anna-smith.svg" />, 'Account Management', 'Account Director', '168', '144', '24'],
+        [<Walkthrough.User name="David Brown" avatar="/img/ai/avatars/david-brown.svg" />, 'Digital', 'Digital Producer', '168', '152', '16'],
       ]}
     />
     <p>These are their <strong>overall timesheet shortfalls</strong>, counting logged hours across all accounts, not hours owed to Northwind Coffee only. Their current blocks may also involve missing time from earlier periods.</p>
@@ -80,11 +80,11 @@ The agency, people and hours in this example are illustrative. The people you se
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p><strong>Mark Evans has 3 days left before being blocked</strong> if the missing time is not recorded. No one else on your Northwind Coffee planning team has a countdown of three days or less.</p>
+    <p><strong><Walkthrough.User name="Mark Evans" avatar="/img/ai/avatars/mark-evans.svg" /> has 3 days left before being blocked</strong> if the missing time is not recorded. No one else on your Northwind Coffee planning team has a countdown of three days or less.</p>
     <Walkthrough.DataTable
       columns={['Users', 'Department', 'Typology group', 'Status']}
       rows={[
-        ['Mark Evans', 'Account Management', 'Account Manager', '3 days left'],
+        [<Walkthrough.User name="Mark Evans" avatar="/img/ai/avatars/mark-evans.svg" />, 'Account Management', 'Account Manager', '3 days left'],
       ]}
     />
     <Walkthrough.Source label="Users · 1 rows" />
@@ -101,12 +101,12 @@ The agency, people and hours in this example are illustrative. The people you se
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>For November, one Northwind Coffee project has jobs with planned hours for the blocked people: <strong>NWC0012 Northwind Christmas 2026</strong>. Anna Smith had 24 hours planned and none recorded on the Campaign Website job.</p>
+    <p>For November, <strong>one Northwind Coffee project has jobs with planned hours for the blocked people</strong>: <Walkthrough.Doc type="project" name="NWC0012 Northwind Christmas 2026" />. <Walkthrough.User name="Anna Smith" avatar="/img/ai/avatars/anna-smith.svg" /> had <strong>24 hours planned and none recorded</strong> on the Campaign Website job.</p>
     <Walkthrough.DataTable
       columns={['Job', 'Blocked person', 'Planned hours', 'Recorded hours']}
       rows={[
-        ['NWC0012DIGI003 Campaign Website', 'Anna Smith', '24', '0'],
-        ['NWC0012CRE005 Social Media Calendar', 'David Brown', '20', '4'],
+        [<Walkthrough.Doc type="job" name="NWC0012DIGI003 Campaign Website" />, <Walkthrough.User name="Anna Smith" avatar="/img/ai/avatars/anna-smith.svg" />, '24', '0'],
+        [<Walkthrough.Doc type="job" name="NWC0012CRE005 Social Media Calendar" />, <Walkthrough.User name="David Brown" avatar="/img/ai/avatars/david-brown.svg" />, '20', '4'],
       ]}
     />
     <p>This identifies work exposed to the blocks. It does not establish that either job is delayed.</p>
