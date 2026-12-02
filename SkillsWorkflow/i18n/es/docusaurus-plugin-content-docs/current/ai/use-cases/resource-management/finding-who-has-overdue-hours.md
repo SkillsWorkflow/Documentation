@@ -59,8 +59,8 @@ La agencia, las personas y las horas de este ejemplo son ilustrativas. Las perso
     <Walkthrough.DataTable
       columns={['Usuarios', 'Departamento', 'Grupo de tipología', 'Horas esperadas', 'Horas registradas', 'Horas pendientes']}
       rows={[
-        ['Anna Smith', 'Account Management', 'Account Director', '168', '144', '24'],
-        ['David Brown', 'Digital', 'Digital Producer', '168', '152', '16'],
+        [<Walkthrough.User name="Anna Smith" avatar="/img/ai/avatars/anna-smith.svg" />, 'Account Management', 'Account Director', '168', '144', '24'],
+        [<Walkthrough.User name="David Brown" avatar="/img/ai/avatars/david-brown.svg" />, 'Digital', 'Digital Producer', '168', '152', '16'],
       ]}
     />
     <p>Son sus <strong>horas pendientes totales en la hoja de tiempo</strong>, contando las horas registradas en todas las cuentas, no solo las horas de Northwind Coffee. Los bloqueos actuales también pueden venir de tiempo pendiente de periodos anteriores.</p>
@@ -80,11 +80,11 @@ La agencia, las personas y las horas de este ejemplo son ilustrativas. Las perso
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p><strong>A Mark Evans le quedan 3 días antes del bloqueo</strong> si no se registra el tiempo pendiente. Nadie más de tu equipo de planificación de Northwind Coffee tiene un recuento de tres días o menos.</p>
+    <p><strong>A <Walkthrough.User name="Mark Evans" avatar="/img/ai/avatars/mark-evans.svg" /> le quedan 3 días antes del bloqueo</strong> si no se registra el tiempo pendiente. Nadie más de tu equipo de planificación de Northwind Coffee tiene un recuento de tres días o menos.</p>
     <Walkthrough.DataTable
       columns={['Usuarios', 'Departamento', 'Grupo de tipología', 'Estado']}
       rows={[
-        ['Mark Evans', 'Account Management', 'Account Manager', 'Quedan 3 días'],
+        [<Walkthrough.User name="Mark Evans" avatar="/img/ai/avatars/mark-evans.svg" />, 'Account Management', 'Account Manager', 'Quedan 3 días'],
       ]}
     />
     <Walkthrough.Source label="Users · 1 fila" />
@@ -101,12 +101,12 @@ La agencia, las personas y las horas de este ejemplo son ilustrativas. Las perso
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>En noviembre, un proyecto de Northwind Coffee tiene jobs con horas planificadas para las personas bloqueadas: <strong>NWC0012 Northwind Christmas 2026</strong>. Anna Smith tenía 24 horas planificadas y ninguna registrada en el job Campaign Website.</p>
+    <p>En noviembre, <strong>un proyecto de Northwind Coffee tiene jobs con horas planificadas para las personas bloqueadas</strong>: <Walkthrough.Doc type="project" name="NWC0012 Northwind Christmas 2026" />. <Walkthrough.User name="Anna Smith" avatar="/img/ai/avatars/anna-smith.svg" /> tenía <strong>24 horas planificadas y ninguna registrada</strong> en el job Campaign Website.</p>
     <Walkthrough.DataTable
       columns={['Job', 'Persona bloqueada', 'Horas planificadas', 'Horas registradas']}
       rows={[
-        ['NWC0012DIGI003 Campaign Website', 'Anna Smith', '24', '0'],
-        ['NWC0012CRE005 Social Media Calendar', 'David Brown', '20', '4'],
+        [<Walkthrough.Doc type="job" name="NWC0012DIGI003 Campaign Website" />, <Walkthrough.User name="Anna Smith" avatar="/img/ai/avatars/anna-smith.svg" />, '24', '0'],
+        [<Walkthrough.Doc type="job" name="NWC0012CRE005 Social Media Calendar" />, <Walkthrough.User name="David Brown" avatar="/img/ai/avatars/david-brown.svg" />, '20', '4'],
       ]}
     />
     <p>Esto identifica el trabajo expuesto a los bloqueos. No demuestra que ninguno de los jobs esté retrasado.</p>

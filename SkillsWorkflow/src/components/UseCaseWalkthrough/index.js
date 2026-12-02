@@ -220,8 +220,8 @@ function DataTable({ columns, rows, note }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => (
-            <tr key={row[0]}>
+          {rows.map((row, rowIndex) => (
+            <tr key={rowIndex}>
               {row.map((cell, index) => <td key={columns[index]}>{cell}</td>)}
             </tr>
           ))}
@@ -229,6 +229,36 @@ function DataTable({ columns, rows, note }) {
       </table>
       {note && <p className={styles.dataTableNote}>{note}</p>}
     </div>
+  );
+}
+
+/* A user as the assistant shows one: avatar and name with a dotted
+ * underline. Works inline in text and in a DataTable cell. `avatar` is the
+ * person's picture under /img/ai/avatars; without one the generic person
+ * picture is used. */
+function User({ name, avatar }) {
+  return (
+    <span className={styles.userChip}>
+      <img className={styles.userChipAvatar} src={avatar || '/img/ai/avatars/person.png'} alt="" loading="lazy" />
+      <span className={styles.userChipName}>{name}</span>
+    </span>
+  );
+}
+
+/* A document as the assistant links one: type icon and name with a dotted
+ * underline. `type` is 'project' or 'job'. */
+const DOC_ICONS = {
+  project: { icon: 'fal fa-clipboard-list', className: 'docChipIconProject' },
+  job: { icon: 'fal fa-tasks', className: 'docChipIconJob' },
+};
+
+function Doc({ name, type = 'job' }) {
+  const { icon, className } = DOC_ICONS[type] || DOC_ICONS.job;
+  return (
+    <span className={[styles.userChip, styles.docChip].join(' ')}>
+      <span className={[styles.docChipIcon, styles[className]].join(' ')} aria-hidden="true"><i className={icon} /></span>
+      <span className={styles.userChipName}>{name}</span>
+    </span>
   );
 }
 
@@ -581,6 +611,8 @@ Walkthrough.Message = Message;
 Walkthrough.DateSeparator = DateSeparator;
 Walkthrough.FieldTable = FieldTable;
 Walkthrough.DataTable = DataTable;
+Walkthrough.User = User;
+Walkthrough.Doc = Doc;
 Walkthrough.Choices = Choices;
 Walkthrough.Actions = Actions;
 Walkthrough.Attachment = Attachment;
