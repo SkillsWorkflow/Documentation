@@ -81,7 +81,7 @@ Two settings must be on. **Enable AI** alone is not enough: without **Enable cha
 |---|---|
 | Enable AI | **Yes, required** |
 | Enable chat | **Yes, required** |
-| Enable AI Actions | Optional. Adds the AI Actions button to text editors. See [AI Actions](/docs/ai/ai-actions). |
+| Enable AI Actions | No. Leave it off. To use AI Actions, ask Support. |
 | Enable flow logging | No. Only when Support asks for it. |
 
 ## 4. Check that it works

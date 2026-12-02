@@ -81,7 +81,7 @@ Tienen que estar activados dos ajustes. **Enable AI** solo no es suficiente: sin
 |---|---|
 | Enable AI | **Sí, obligatorio** |
 | Enable chat | **Sí, obligatorio** |
-| Enable AI Actions | Opcional. Añade el botón AI Actions a los editores de texto. Consulta [Acciones de IA](/docs/ai/ai-actions). |
+| Enable AI Actions | No. Déjalo desactivado. Para usar AI Actions, pide a Soporte. |
 | Enable flow logging | No. Solo cuando Soporte lo pida. |
 
 ## 4. Comprobar que funciona
