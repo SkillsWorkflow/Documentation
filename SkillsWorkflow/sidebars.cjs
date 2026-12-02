@@ -128,6 +128,7 @@ module.exports = {
             items: [
                 'ai/ai-overview',
                 'ai/ai-assistant',
+                'ai/ai-set-up',
                 {
                     type: 'category',
                     label: 'What You Can Ask Skilio',

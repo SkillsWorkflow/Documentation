@@ -29,7 +29,7 @@ Four settings in **Maintenance > Configuration > System > Artificial Intelligenc
 | Enable AI Actions | Shows the AI Actions button in rich text editors. See [AI Actions](/docs/ai/ai-actions). |
 | Enable flow logging | Adds **Download Flow Log** to the panel menu. Turn it on only while diagnosing a problem. |
 
-`Enable AI` must be on for any of the others to take effect.
+`Enable AI` must be on for any of the others to take effect. Installing the agents and turning these settings on is in [Set Up the AI for a Tenant](/docs/ai/ai-set-up).
 
 The panel is also hidden while the platform is in configuration mode.
 

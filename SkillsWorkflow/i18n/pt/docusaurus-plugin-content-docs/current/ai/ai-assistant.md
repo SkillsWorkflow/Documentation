@@ -29,7 +29,7 @@ Quatro definições em **Maintenance > Configuration > System > Artificial Intel
 | Enable AI Actions | Mostra o botão AI Actions nos editores de texto enriquecido. Veja [Ações de IA](/docs/ai/ai-actions). |
 | Enable flow logging | Adiciona **Download Flow Log** ao menu do painel. Ative-o apenas enquanto estiver a diagnosticar um problema. |
 
-`Enable AI` tem de estar ativado para que qualquer uma das outras produza efeito.
+`Enable AI` tem de estar ativado para que qualquer uma das outras produza efeito. A instalação dos agentes e a ativação destas definições estão em [Configurar a IA num tenant](/docs/ai/ai-set-up).
 
 O painel também fica escondido enquanto a plataforma está em modo de configuração.
 
