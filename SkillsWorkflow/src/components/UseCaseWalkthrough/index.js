@@ -248,33 +248,15 @@ function User({ name, avatar }) {
 /* A document as the assistant links one: type icon and name with a dotted
  * underline. `type` is 'project' or 'job'. */
 const DOC_ICONS = {
-  /* clipboard */
-  project: {
-    className: 'docChipIconProject',
-    icon: (
-      <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="2.5" width="10" height="12" rx="1.5" />
-        <rect x="5.5" y="1.2" width="5" height="2.6" rx="0.8" />
-        <path d="M5.8 7.2h4.4M5.8 9.6h4.4M5.8 12h2.6" />
-      </svg>
-    ),
-  },
-  /* checklist */
-  job: {
-    className: 'docChipIconJob',
-    icon: (
-      <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M2 3.5l1 1 1.8-2M2 8l1 1 1.8-2M2.6 12.5h1.4M7 3.6h7M7 8h7M7 12.5h7" />
-      </svg>
-    ),
-  },
+  project: { icon: 'fal fa-clipboard-list', className: 'docChipIconProject' },
+  job: { icon: 'fal fa-tasks', className: 'docChipIconJob' },
 };
 
 function Doc({ name, type = 'job' }) {
   const { icon, className } = DOC_ICONS[type] || DOC_ICONS.job;
   return (
     <span className={[styles.userChip, styles.docChip].join(' ')}>
-      <span className={[styles.docChipIcon, styles[className]].join(' ')} aria-hidden="true">{icon}</span>
+      <span className={[styles.docChipIcon, styles[className]].join(' ')} aria-hidden="true"><i className={icon} /></span>
       <span className={styles.userChipName}>{name}</span>
     </span>
   );
