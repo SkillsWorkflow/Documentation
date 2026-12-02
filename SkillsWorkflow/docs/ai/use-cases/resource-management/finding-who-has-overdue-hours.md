@@ -1,7 +1,7 @@
 ---
 id: finding-who-has-overdue-hours
 title: Find Who Is Blocked for Missing Hours
-description: "See how a project manager asks the AI Assistant who on the team is blocked for missing hours, who will be blocked in the next few days, which jobs are affected, and where to follow it every week."
+description: "See how a project manager asks the AI Assistant who on the team is blocked for missing hours and how many hours each person is missing, who will be blocked in the next few days, which projects and jobs are affected, and where to follow it every week."
 sidebar_label: Find Who Has Overdue Hours
 sidebar_position: 10
 ---
@@ -10,7 +10,7 @@ import Walkthrough from '@site/src/components/UseCaseWalkthrough';
 
 ## Overview
 
-Ask the AI Assistant, in your own words, who on your team has overdue hours. It lists the people who are blocked because their timesheets are missing hours, with how many hours each one still has to record. You can then ask who will be blocked in the next few days if they do not record their time, which jobs they were planned on and recorded less time than planned, and where to follow the situation every week.
+Ask the AI Assistant, in your own words, who on your team is blocked for missing hours. Ask for their missing hours in the same question, and it answers with a table. You can then ask who will be blocked in the next few days if they do not record their time, which projects and jobs the blocked people were planned on, and where to follow the situation every week.
 
 The agency, people and hours in this example are illustrative. The people you see depend on your access and on the data your agency makes available to the assistant.
 
@@ -23,26 +23,25 @@ The agency, people and hours in this example are illustrative. The people you se
       </Walkthrough.CapabilityCard>
       <Walkthrough.ChecklistCard
         items={[
-          'Ask who on your team is blocked for missing hours.',
-          'Read the missing hours for each person to see how far behind they are.',
-          'Check How I read your question to see who was included and what was assumed.',
+          'Ask who on your team is blocked, with their missing hours.',
+          'Check How I read your question to see who was included and which period was used.',
           'Ask who will be blocked in the next few days and follow up with them.',
-          'Ask which jobs they were planned on to see where recorded time is behind.',
-          'Use the Missing Time Hours and Approvals workspace to follow it every week.',
+          'Ask which projects and jobs the blocked people were planned on, with planned and recorded hours.',
+          'Use the Missing Time Sheet and Approvals workspace to follow it every week.',
         ]}
       />
       <Walkthrough.PhrasingCard
         items={[
-          'Who on my team is blocked for missing hours?',
+          'Who on my team is blocked because of missing hours? Can you tell me their missing hours in a table?',
           'Who will be blocked in the next few days?',
-          'Which of my projects are affected?',
+          'Which of my projects and jobs are affected? Show the jobs the blocked people were planned on in November, with planned and recorded hours.',
         ]}
       />
       <Walkthrough.NoteCard
         items={[
           'A person blocked for missing hours cannot work in the platform until they record the missing hours.',
-          'The days until block are updated once a day. Someone blocked since the last update, for example right after their user was activated, shows as blocked without a count.',
-          'Once someone is blocked, the count no longer shows how long they have been blocked. Use the missing hours to see how far behind they are.',
+          'The days until block are updated once a day.',
+          'Missing hours are each person’s total shortfall across all clients, not only the account you asked about. A block can also come from missing hours in earlier months.',
           'Missing hours are not linked to any job until they are recorded. The assistant compares planned and recorded time to show which jobs are likely affected.',
           'Until the missing hours are recorded, those jobs show less time than was worked, and their contract burn reads low.',
           'Only people who are required to fill in timesheets are included.',
@@ -52,27 +51,28 @@ The agency, people and hours in this example are illustrative. The people you se
   }
 >
   <Walkthrough.Message sender="you" name="You">
-    <p>I am closing the month on the Northwind Coffee account. Who on my team is blocked because of missing hours?</p>
+    <p>I am closing the month on the Northwind Coffee account. Who on my team is blocked because of missing hours? Can you tell me their missing hours in a table?</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p><strong>Three people on your team are currently blocked for missing hours:</strong></p>
+    <p><strong>Two people on your planning team who work on Northwind Coffee are currently blocked.</strong> Their missing hours for <strong>1–30 November 2026</strong> are:</p>
     <Walkthrough.DataTable
-      columns={['Person', 'Missing hours', 'Days until block']}
+      columns={['Users', 'Department', 'Typology group', 'Expected hours', 'Logged hours', 'Missing hours']}
       rows={[
-        ['Anna Smith', '24h', 'Blocked'],
-        ['David Brown', '16h', 'Blocked'],
-        ['Sarah Lee', '40h', 'Not yet updated'],
+        ['Anna Smith', 'Account Management', 'Account Director', '168', '144', '24'],
+        ['David Brown', 'Digital', 'Digital Producer', '168', '152', '16'],
       ]}
-      note="Sarah Lee was blocked today, after her user was activated with no hours recorded. Her days until block will appear after the next daily update."
     />
+    <p>These are their <strong>overall timesheet shortfalls</strong>, counting logged hours across all accounts, not hours owed to Northwind Coffee only. Their current blocks may also involve missing time from earlier periods.</p>
+    <p>You can follow missing hours and blocks, including earlier periods, in the workspace below.</p>
+    <Walkthrough.Source label="Time sheets · 2 rows" />
+    <Walkthrough.WorkspaceCard title="Missing Time Sheet and Approvals" subtitle="Workspace · Menu" actionLabel="Open" />
     <p><strong>How I read your question</strong></p>
     <ul>
-      <li>Included: active people on your team who are required to fill in timesheets and are currently blocked for missing hours.</li>
-      <li>Assumed: “missing hours” means the hours still to record up to today.</li>
-      <li>Not included: people blocked for another reason, such as an expired user account.</li>
+      <li>Included: active, plannable members of your planning team assigned to Northwind Coffee, required to submit timesheets and blocked as of 2 December 2026.</li>
+      <li>Assumed: “closing the month” means November 2026. “My team” means the people you are planning responsible for.</li>
+      <li>Calculation: expected hours account for working schedules, holidays and approved leave. Logged hours include every approval status from 1 to 30 November.</li>
     </ul>
-    <Walkthrough.Source label="Missing hours · 3 rows" />
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="You">
@@ -80,43 +80,43 @@ The agency, people and hours in this example are illustrative. The people you se
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p><strong>Two people will be blocked soon if they don’t record their missing hours:</strong></p>
+    <p><strong>Mark Evans has 3 days left before being blocked</strong> if the missing time is not recorded. No one else on your Northwind Coffee planning team has a countdown of three days or less.</p>
     <Walkthrough.DataTable
-      columns={['Person', 'Missing hours', 'Days until block']}
+      columns={['Users', 'Department', 'Typology group', 'Status']}
       rows={[
-        ['Mark Evans', '16h', '1'],
-        ['Julia Green', '8h', '2'],
+        ['Mark Evans', 'Account Management', 'Account Manager', '3 days left'],
       ]}
     />
+    <Walkthrough.Source label="Users · 1 rows" />
     <p><strong>How I read your question</strong></p>
     <ul>
-      <li>Included: people on your team who are not blocked yet and have a count of days until block.</li>
-      <li>Assumed: “the next few days” means anyone with a count, which is set from today’s daily update.</li>
+      <li>Included: the same active, plannable Northwind Coffee members of your planning team who must submit timesheets and are not blocked yet.</li>
+      <li>Assumed: “the next few days” means a countdown of three days or less, including anyone already due.</li>
+      <li>Used each person’s current blocking countdown. It can reflect missing time from earlier periods, not only November.</li>
     </ul>
-    <Walkthrough.Source label="Missing hours · 2 rows" />
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="You">
-    <p>Which of my projects are affected?</p>
+    <p>Which of my projects and jobs are affected? Show the jobs the blocked people were planned on in November, with planned and recorded hours.</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p><strong>The three blocked people were planned on these jobs this month and have recorded less time than planned:</strong></p>
+    <p>For November, one Northwind Coffee project has jobs with planned hours for the blocked people: <strong>NWC0012 Northwind Christmas 2026</strong>. Anna Smith had 24 hours planned and none recorded on the Campaign Website job.</p>
     <Walkthrough.DataTable
-      columns={['Person', 'Job', 'Planned', 'Recorded']}
+      columns={['Job', 'Blocked person', 'Planned hours', 'Recorded hours']}
       rows={[
-        ['Anna Smith', 'Campaign Website', '24h', '0h'],
-        ['David Brown', 'Social Media Calendar', '20h', '4h'],
-        ['Sarah Lee', 'Christmas Launch Event', '40h', '0h'],
+        ['NWC0012DIGI003 Campaign Website', 'Anna Smith', '24', '0'],
+        ['NWC0012CRE005 Social Media Calendar', 'David Brown', '20', '4'],
       ]}
-      note="All three jobs belong to the Northwind Christmas 2026 project. Its contract burn will read low until these hours are recorded."
     />
+    <p>This identifies work exposed to the blocks. It does not establish that either job is delayed.</p>
+    <Walkthrough.Source label="Time sheets · 2 rows" />
     <p><strong>How I read your question</strong></p>
     <ul>
-      <li>Included: the jobs the blocked people were planned on from 1 October to today, compared with the time they recorded on each one.</li>
-      <li>Assumed: planned time that was not recorded points to work done but not registered yet. The missing hours are not linked to any job until they are recorded.</li>
+      <li>Included: Northwind Coffee job bookings from 1 to 30 November 2026 for Anna Smith and David Brown, the two blocked people on your planning team.</li>
+      <li>Compared: each person’s planned hours with their recorded hours on the same jobs and dates, counting every approval status. No matching recorded entries means zero hours.</li>
+      <li>Assumed: “my projects and jobs” means the Northwind Coffee work booked to those blocked people, not only documents where you hold a team role. Mark Evans was excluded because they are not blocked yet.</li>
     </ul>
-    <Walkthrough.Source label="Workloads · 3 rows" />
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="You">
@@ -124,7 +124,19 @@ The agency, people and hours in this example are illustrative. The people you se
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>Use the <strong>Missing Time Hours and Approvals</strong> workspace. Open it from the <strong>Timesheet</strong> menu. It shows the blocked users and missing hours by department, and a list of the blocked users with their missing hours and the days left.</p>
+    <p>Use the workspace card below for your weekly timesheet check. Choose the week’s date range and your company or division to review:</p>
+    <ul>
+      <li>Missing hours and days per person, accounting for leave and public holidays.</li>
+      <li>Who is currently blocked, plus the history of blocks and unblocks.</li>
+      <li>Managers and approvers for follow-up.</li>
+    </ul>
+    <p>It covers timesheet compliance across accounts, not the job-by-job comparison of planned and recorded hours for Northwind Coffee.</p>
+    <Walkthrough.WorkspaceCard title="Missing Time Sheet and Approvals" subtitle="Workspace · Menu" actionLabel="Open" />
+    <p><strong>How I read your question</strong></p>
+    <ul>
+      <li>Assumed: you want a reusable weekly view of the missing hours and blocks from this conversation.</li>
+      <li>Selected an existing workspace for timesheet compliance. It does not show the blocking countdown or a planned-versus-recorded comparison by client.</li>
+    </ul>
   </Walkthrough.Message>
 </Walkthrough>
 

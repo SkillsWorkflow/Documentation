@@ -1,7 +1,7 @@
 ---
 id: finding-who-has-overdue-hours
 title: Encontrar Quem Está Bloqueado por Horas em Falta
-description: "Veja como um gestor de projetos pergunta ao AI Assistant quem na equipa está bloqueado por horas em falta, quem vai ficar bloqueado nos próximos dias, que jobs são afetados e onde acompanhar a situação todas as semanas."
+description: "Veja como um gestor de projetos pergunta ao AI Assistant quem na equipa está bloqueado por horas em falta e quantas horas faltam a cada pessoa, quem vai ficar bloqueado nos próximos dias, que projetos e jobs são afetados e onde acompanhar a situação todas as semanas."
 sidebar_label: Encontrar Quem Tem Horas em Atraso
 sidebar_position: 10
 ---
@@ -10,7 +10,7 @@ import Walkthrough from '@site/src/components/UseCaseWalkthrough';
 
 ## Visão geral
 
-Pergunte ao AI Assistant, por palavras suas, quem na sua equipa tem horas em atraso. O assistente lista as pessoas que estão bloqueadas porque as suas time sheets têm horas em falta, com as horas que cada uma ainda tem de registar. Depois pode perguntar quem vai ficar bloqueado nos próximos dias se não registar o tempo, em que jobs essas pessoas estavam planeadas e registaram menos tempo do que o planeado, e onde acompanhar a situação todas as semanas.
+Pergunte ao AI Assistant, por palavras suas, quem na sua equipa está bloqueado por horas em falta. Peça as horas em falta na mesma pergunta e o assistente responde com uma tabela. Depois pode perguntar quem vai ficar bloqueado nos próximos dias se não registar o tempo, em que projetos e jobs as pessoas bloqueadas estavam planeadas, e onde acompanhar a situação todas as semanas.
 
 A agência, as pessoas e as horas neste exemplo são ilustrativas. As pessoas que vê dependem dos seus acessos e dos dados que a sua agência disponibiliza ao assistente.
 
@@ -23,26 +23,25 @@ A agência, as pessoas e as horas neste exemplo são ilustrativas. As pessoas qu
       </Walkthrough.CapabilityCard>
       <Walkthrough.ChecklistCard
         items={[
-          'Pergunte quem na sua equipa está bloqueado por horas em falta.',
-          'Leia as horas em falta de cada pessoa para ver o atraso de cada uma.',
-          'Consulte Como interpretei a tua pergunta para ver quem foi incluído e o que foi assumido.',
+          'Pergunte quem na sua equipa está bloqueado, com as horas em falta de cada pessoa.',
+          'Consulte Como interpretei a tua pergunta para ver quem foi incluído e que período foi usado.',
           'Pergunte quem vai ficar bloqueado nos próximos dias e fale com essas pessoas.',
-          'Pergunte em que jobs estavam planeadas para ver onde o tempo registado está atrasado.',
-          'Use o workspace Missing Time Hours and Approvals para acompanhar todas as semanas.',
+          'Pergunte em que projetos e jobs as pessoas bloqueadas estavam planeadas, com as horas planeadas e registadas.',
+          'Use o workspace Missing Time Sheet and Approvals para acompanhar todas as semanas.',
         ]}
       />
       <Walkthrough.PhrasingCard
         items={[
-          'Quem na minha equipa está bloqueado por horas em falta?',
+          'Quem na minha equipa está bloqueado por horas em falta? Mostra-me as horas em falta numa tabela.',
           'Quem vai ficar bloqueado nos próximos dias?',
-          'Que projetos meus são afetados?',
+          'Que projetos e jobs meus são afetados? Mostra os jobs em que as pessoas bloqueadas estavam planeadas em novembro, com as horas planeadas e registadas.',
         ]}
       />
       <Walkthrough.NoteCard
         items={[
           'Uma pessoa bloqueada por horas em falta não pode trabalhar na plataforma até registar as horas em falta.',
-          'Os dias até ao bloqueio são atualizados uma vez por dia. Quem foi bloqueado depois da última atualização, por exemplo logo após o utilizador ter sido ativado, aparece como bloqueado sem contagem.',
-          'Depois de uma pessoa ficar bloqueada, a contagem deixa de mostrar há quanto tempo está bloqueada. Use as horas em falta para ver o atraso.',
+          'Os dias até ao bloqueio são atualizados uma vez por dia.',
+          'As horas em falta são o total em falta de cada pessoa em todos os clientes, não só na conta sobre a qual perguntou. Um bloqueio também pode vir de horas em falta de meses anteriores.',
           'As horas em falta não estão associadas a nenhum job até serem registadas. O assistente compara o tempo planeado com o registado para mostrar que jobs são provavelmente afetados.',
           'Enquanto as horas em falta não forem registadas, esses jobs mostram menos tempo do que o trabalhado e o burn do contrato fica abaixo do real.',
           'Só são incluídas as pessoas obrigadas a preencher time sheets.',
@@ -52,27 +51,28 @@ A agência, as pessoas e as horas neste exemplo são ilustrativas. As pessoas qu
   }
 >
   <Walkthrough.Message sender="you" name="Você">
-    <p>Estou a fechar o mês na conta da Northwind Coffee. Quem na minha equipa está bloqueado por horas em falta?</p>
+    <p>Estou a fechar o mês na conta da Northwind Coffee. Quem na minha equipa está bloqueado por horas em falta? Mostra-me as horas em falta numa tabela.</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p><strong>Três pessoas da sua equipa estão neste momento bloqueadas por horas em falta:</strong></p>
+    <p><strong>Duas pessoas da sua equipa de planeamento que trabalham na Northwind Coffee estão neste momento bloqueadas.</strong> As horas em falta de <strong>1 a 30 de novembro de 2026</strong> são:</p>
     <Walkthrough.DataTable
-      columns={['Pessoa', 'Horas em falta', 'Dias até ao bloqueio']}
+      columns={['Utilizadores', 'Departamento', 'Grupo de tipologia', 'Horas esperadas', 'Horas registadas', 'Horas em falta']}
       rows={[
-        ['Anna Smith', '24h', 'Bloqueada'],
-        ['David Brown', '16h', 'Bloqueado'],
-        ['Sarah Lee', '40h', 'Ainda não atualizado'],
+        ['Anna Smith', 'Account Management', 'Account Director', '168', '144', '24'],
+        ['David Brown', 'Digital', 'Digital Producer', '168', '152', '16'],
       ]}
-      note="A Sarah Lee foi bloqueada hoje, depois de o utilizador dela ter sido ativado sem horas registadas. Os dias até ao bloqueio aparecem após a próxima atualização diária."
     />
+    <p>São as <strong>horas em falta no total da time sheet</strong>, contando as horas registadas em todas as contas, não só as horas da Northwind Coffee. Os bloqueios atuais também podem vir de tempo em falta de períodos anteriores.</p>
+    <p>Pode acompanhar as horas em falta e os bloqueios, incluindo os de períodos anteriores, no workspace abaixo.</p>
+    <Walkthrough.Source label="Time sheets · 2 linhas" />
+    <Walkthrough.WorkspaceCard title="Missing Time Sheet and Approvals" subtitle="Workspace · Menu" actionLabel="Abrir" />
     <p><strong>Como interpretei a tua pergunta</strong></p>
     <ul>
-      <li>Incluído: pessoas ativas da sua equipa, obrigadas a preencher time sheets e atualmente bloqueadas por horas em falta.</li>
-      <li>Assumido: “horas em falta” são as horas ainda por registar até hoje.</li>
-      <li>Não incluído: pessoas bloqueadas por outro motivo, como uma conta de utilizador expirada.</li>
+      <li>Incluído: membros ativos e planeáveis da sua equipa de planeamento, associados à Northwind Coffee, obrigados a preencher time sheets e bloqueados a 2 de dezembro de 2026.</li>
+      <li>Assumido: “fechar o mês” refere-se a novembro de 2026. “A minha equipa” são as pessoas de cujo planeamento é responsável.</li>
+      <li>Cálculo: as horas esperadas têm em conta os horários de trabalho, os feriados e as férias aprovadas. As horas registadas incluem todos os estados de aprovação, de 1 a 30 de novembro.</li>
     </ul>
-    <Walkthrough.Source label="Horas em falta · 3 linhas" />
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="Você">
@@ -80,43 +80,43 @@ A agência, as pessoas e as horas neste exemplo são ilustrativas. As pessoas qu
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p><strong>Duas pessoas vão ficar bloqueadas em breve se não registarem as horas em falta:</strong></p>
+    <p><strong>Faltam 3 dias para Mark Evans ficar bloqueado</strong> se o tempo em falta não for registado. Mais ninguém na sua equipa de planeamento da Northwind Coffee tem uma contagem de três dias ou menos.</p>
     <Walkthrough.DataTable
-      columns={['Pessoa', 'Horas em falta', 'Dias até ao bloqueio']}
+      columns={['Utilizadores', 'Departamento', 'Grupo de tipologia', 'Estado']}
       rows={[
-        ['Mark Evans', '16h', '1'],
-        ['Julia Green', '8h', '2'],
+        ['Mark Evans', 'Account Management', 'Account Manager', 'Faltam 3 dias'],
       ]}
     />
+    <Walkthrough.Source label="Users · 1 linha" />
     <p><strong>Como interpretei a tua pergunta</strong></p>
     <ul>
-      <li>Incluído: pessoas da sua equipa que ainda não estão bloqueadas e têm uma contagem de dias até ao bloqueio.</li>
-      <li>Assumido: “os próximos dias” abrange todas as pessoas com contagem, definida na atualização diária de hoje.</li>
+      <li>Incluído: os mesmos membros ativos e planeáveis da sua equipa de planeamento da Northwind Coffee, obrigados a preencher time sheets e ainda não bloqueados.</li>
+      <li>Assumido: “os próximos dias” significa uma contagem de três dias ou menos, incluindo quem já está no limite.</li>
+      <li>Usei a contagem atual até ao bloqueio de cada pessoa. Pode refletir tempo em falta de períodos anteriores, não só de novembro.</li>
     </ul>
-    <Walkthrough.Source label="Horas em falta · 2 linhas" />
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="Você">
-    <p>Que projetos meus são afetados?</p>
+    <p>Que projetos e jobs meus são afetados? Mostra os jobs em que as pessoas bloqueadas estavam planeadas em novembro, com as horas planeadas e registadas.</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p><strong>As três pessoas bloqueadas estavam planeadas nestes jobs este mês e registaram menos tempo do que o planeado:</strong></p>
+    <p>Em novembro, um projeto da Northwind Coffee tem jobs com horas planeadas para as pessoas bloqueadas: <strong>NWC0012 Northwind Christmas 2026</strong>. A Anna Smith tinha 24 horas planeadas e nenhuma registada no job Campaign Website.</p>
     <Walkthrough.DataTable
-      columns={['Pessoa', 'Job', 'Planeado', 'Registado']}
+      columns={['Job', 'Pessoa bloqueada', 'Horas planeadas', 'Horas registadas']}
       rows={[
-        ['Anna Smith', 'Campaign Website', '24h', '0h'],
-        ['David Brown', 'Social Media Calendar', '20h', '4h'],
-        ['Sarah Lee', 'Christmas Launch Event', '40h', '0h'],
+        ['NWC0012DIGI003 Campaign Website', 'Anna Smith', '24', '0'],
+        ['NWC0012CRE005 Social Media Calendar', 'David Brown', '20', '4'],
       ]}
-      note="Os três jobs pertencem ao projeto Northwind Christmas 2026. O burn do contrato vai ficar abaixo do real até estas horas serem registadas."
     />
+    <p>Isto identifica o trabalho exposto aos bloqueios. Não mostra que algum dos jobs esteja atrasado.</p>
+    <Walkthrough.Source label="Time sheets · 2 linhas" />
     <p><strong>Como interpretei a tua pergunta</strong></p>
     <ul>
-      <li>Incluído: os jobs em que as pessoas bloqueadas estavam planeadas de 1 de outubro até hoje, comparados com o tempo que registaram em cada um.</li>
-      <li>Assumido: tempo planeado que não foi registado indica trabalho feito mas ainda não registado. As horas em falta não estão associadas a nenhum job até serem registadas.</li>
+      <li>Incluído: as marcações em jobs da Northwind Coffee de 1 a 30 de novembro de 2026 para a Anna Smith e o David Brown, as duas pessoas bloqueadas da sua equipa de planeamento.</li>
+      <li>Comparado: as horas planeadas de cada pessoa com as horas que registou nos mesmos jobs e datas, em todos os estados de aprovação. Sem registos correspondentes, as horas registadas são zero.</li>
+      <li>Assumido: “os meus projetos e jobs” é o trabalho da Northwind Coffee marcado para essas pessoas bloqueadas, não só os documentos em que tem um papel na equipa. Mark Evans ficou de fora por ainda não estar bloqueado.</li>
     </ul>
-    <Walkthrough.Source label="Cargas de trabalho · 3 linhas" />
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="Você">
@@ -124,7 +124,19 @@ A agência, as pessoas e as horas neste exemplo são ilustrativas. As pessoas qu
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>Use o workspace <strong>Missing Time Hours and Approvals</strong>. Abra-o a partir do menu <strong>Timesheet</strong>. Mostra os utilizadores bloqueados e as horas em falta por departamento, e uma lista dos utilizadores bloqueados com as horas em falta e os dias restantes.</p>
+    <p>Use o cartão do workspace abaixo para a verificação semanal das time sheets. Escolha o intervalo de datas da semana e a sua empresa ou divisão para ver:</p>
+    <ul>
+      <li>As horas e os dias em falta por pessoa, tendo em conta as férias e os feriados.</li>
+      <li>Quem está bloqueado neste momento e o histórico de bloqueios e desbloqueios.</li>
+      <li>Os gestores e aprovadores a contactar.</li>
+    </ul>
+    <p>Cobre o cumprimento das time sheets em todas as contas, não a comparação job a job entre horas planeadas e registadas da Northwind Coffee.</p>
+    <Walkthrough.WorkspaceCard title="Missing Time Sheet and Approvals" subtitle="Workspace · Menu" actionLabel="Abrir" />
+    <p><strong>Como interpretei a tua pergunta</strong></p>
+    <ul>
+      <li>Assumido: quer uma vista semanal, para usar sempre, das horas em falta e dos bloqueios desta conversa.</li>
+      <li>Escolhi um workspace existente para o cumprimento das time sheets. Não mostra a contagem até ao bloqueio nem a comparação entre horas planeadas e registadas por cliente.</li>
+    </ul>
   </Walkthrough.Message>
 </Walkthrough>
 

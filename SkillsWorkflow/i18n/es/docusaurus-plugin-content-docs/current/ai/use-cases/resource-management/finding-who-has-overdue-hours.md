@@ -1,7 +1,7 @@
 ---
 id: finding-who-has-overdue-hours
 title: Encontrar Quién Está Bloqueado por Horas Pendientes
-description: "Mira cómo un gestor de proyectos pregunta al AI Assistant quién del equipo está bloqueado por horas pendientes, quién quedará bloqueado en los próximos días, qué jobs se ven afectados y dónde seguir la situación cada semana."
+description: "Mira cómo un gestor de proyectos pregunta al AI Assistant quién del equipo está bloqueado por horas pendientes y cuántas horas le faltan a cada persona, quién quedará bloqueado en los próximos días, qué proyectos y jobs se ven afectados y dónde seguir la situación cada semana."
 sidebar_label: Encontrar Quién Tiene Horas Atrasadas
 sidebar_position: 10
 ---
@@ -10,7 +10,7 @@ import Walkthrough from '@site/src/components/UseCaseWalkthrough';
 
 ## Descripción general
 
-Pregunta al AI Assistant, con tus propias palabras, quién de tu equipo tiene horas atrasadas. El asistente lista las personas que están bloqueadas porque a sus hojas de tiempo les faltan horas, con las horas que cada una aún tiene que registrar. Después puedes preguntar quién quedará bloqueado en los próximos días si no registra su tiempo, en qué jobs estaban planificadas esas personas y registraron menos tiempo del planificado, y dónde seguir la situación cada semana.
+Pregunta al AI Assistant, con tus propias palabras, quién de tu equipo está bloqueado por horas pendientes. Pide las horas pendientes en la misma pregunta y el asistente responde con una tabla. Después puedes preguntar quién quedará bloqueado en los próximos días si no registra su tiempo, en qué proyectos y jobs estaban planificadas las personas bloqueadas, y dónde seguir la situación cada semana.
 
 La agencia, las personas y las horas de este ejemplo son ilustrativas. Las personas que ves dependen de tus accesos y de los datos que tu agencia pone a disposición del asistente.
 
@@ -23,26 +23,25 @@ La agencia, las personas y las horas de este ejemplo son ilustrativas. Las perso
       </Walkthrough.CapabilityCard>
       <Walkthrough.ChecklistCard
         items={[
-          'Pregunta quién de tu equipo está bloqueado por horas pendientes.',
-          'Lee las horas pendientes de cada persona para ver cuánto retraso tiene.',
-          'Consulta Cómo he interpretado tu pregunta para ver a quién se incluyó y qué se asumió.',
+          'Pregunta quién de tu equipo está bloqueado, con las horas pendientes de cada persona.',
+          'Consulta Cómo he interpretado tu pregunta para ver a quién se incluyó y qué periodo se usó.',
           'Pregunta quién quedará bloqueado en los próximos días y habla con esas personas.',
-          'Pregunta en qué jobs estaban planificadas para ver dónde va atrasado el tiempo registrado.',
-          'Usa el workspace Missing Time Hours and Approvals para seguirlo cada semana.',
+          'Pregunta en qué proyectos y jobs estaban planificadas las personas bloqueadas, con las horas planificadas y registradas.',
+          'Usa el workspace Missing Time Sheet and Approvals para seguirlo cada semana.',
         ]}
       />
       <Walkthrough.PhrasingCard
         items={[
-          '¿Quién de mi equipo está bloqueado por horas pendientes?',
+          '¿Quién de mi equipo está bloqueado por horas pendientes? Muéstrame sus horas pendientes en una tabla.',
           '¿Quién quedará bloqueado en los próximos días?',
-          '¿Qué proyectos míos se ven afectados?',
+          '¿Qué proyectos y jobs míos se ven afectados? Muestra los jobs en los que estaban planificadas las personas bloqueadas en noviembre, con las horas planificadas y registradas.',
         ]}
       />
       <Walkthrough.NoteCard
         items={[
           'Una persona bloqueada por horas pendientes no puede trabajar en la plataforma hasta que registre las horas que le faltan.',
-          'Los días hasta el bloqueo se actualizan una vez al día. Quien fue bloqueado después de la última actualización, por ejemplo justo después de activar su usuario, aparece como bloqueado sin recuento.',
-          'Una vez que alguien está bloqueado, el recuento ya no muestra cuánto tiempo lleva bloqueado. Usa las horas pendientes para ver cuánto retraso tiene.',
+          'Los días hasta el bloqueo se actualizan una vez al día.',
+          'Las horas pendientes son el total que le falta a cada persona en todos los clientes, no solo en la cuenta por la que preguntaste. Un bloqueo también puede venir de horas pendientes de meses anteriores.',
           'Las horas pendientes no están vinculadas a ningún job hasta que se registran. El asistente compara el tiempo planificado con el registrado para mostrar qué jobs se ven probablemente afectados.',
           'Mientras no se registren las horas pendientes, esos jobs muestran menos tiempo del trabajado y el burn del contrato queda por debajo del real.',
           'Solo se incluyen las personas obligadas a rellenar hojas de tiempo.',
@@ -52,27 +51,28 @@ La agencia, las personas y las horas de este ejemplo son ilustrativas. Las perso
   }
 >
   <Walkthrough.Message sender="you" name="Tú">
-    <p>Estoy cerrando el mes en la cuenta de Northwind Coffee. ¿Quién de mi equipo está bloqueado por horas pendientes?</p>
+    <p>Estoy cerrando el mes en la cuenta de Northwind Coffee. ¿Quién de mi equipo está bloqueado por horas pendientes? Muéstrame sus horas pendientes en una tabla.</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p><strong>Tres personas de tu equipo están bloqueadas ahora mismo por horas pendientes:</strong></p>
+    <p><strong>Dos personas de tu equipo de planificación que trabajan en Northwind Coffee están bloqueadas ahora mismo.</strong> Sus horas pendientes del <strong>1 al 30 de noviembre de 2026</strong> son:</p>
     <Walkthrough.DataTable
-      columns={['Persona', 'Horas pendientes', 'Días hasta el bloqueo']}
+      columns={['Usuarios', 'Departamento', 'Grupo de tipología', 'Horas esperadas', 'Horas registradas', 'Horas pendientes']}
       rows={[
-        ['Anna Smith', '24h', 'Bloqueada'],
-        ['David Brown', '16h', 'Bloqueado'],
-        ['Sarah Lee', '40h', 'Aún no actualizado'],
+        ['Anna Smith', 'Account Management', 'Account Director', '168', '144', '24'],
+        ['David Brown', 'Digital', 'Digital Producer', '168', '152', '16'],
       ]}
-      note="Sarah Lee fue bloqueada hoy, después de que su usuario se activara sin horas registradas. Sus días hasta el bloqueo aparecerán tras la próxima actualización diaria."
     />
+    <p>Son sus <strong>horas pendientes totales en la hoja de tiempo</strong>, contando las horas registradas en todas las cuentas, no solo las horas de Northwind Coffee. Los bloqueos actuales también pueden venir de tiempo pendiente de periodos anteriores.</p>
+    <p>Puedes seguir las horas pendientes y los bloqueos, incluidos los de periodos anteriores, en el workspace de abajo.</p>
+    <Walkthrough.Source label="Time sheets · 2 filas" />
+    <Walkthrough.WorkspaceCard title="Missing Time Sheet and Approvals" subtitle="Workspace · Menu" actionLabel="Abrir" />
     <p><strong>Cómo he interpretado tu pregunta</strong></p>
     <ul>
-      <li>Incluido: personas activas de tu equipo, obligadas a rellenar hojas de tiempo y bloqueadas ahora mismo por horas pendientes.</li>
-      <li>Asumido: “horas pendientes” son las horas aún por registrar hasta hoy.</li>
-      <li>No incluido: personas bloqueadas por otro motivo, como una cuenta de usuario caducada.</li>
+      <li>Incluido: miembros activos y planificables de tu equipo de planificación, asociados a Northwind Coffee, obligados a rellenar hojas de tiempo y bloqueados a 2 de diciembre de 2026.</li>
+      <li>Asumido: “cerrar el mes” se refiere a noviembre de 2026. “Mi equipo” son las personas de cuya planificación eres responsable.</li>
+      <li>Cálculo: las horas esperadas tienen en cuenta los horarios de trabajo, los festivos y las vacaciones aprobadas. Las horas registradas incluyen todos los estados de aprobación, del 1 al 30 de noviembre.</li>
     </ul>
-    <Walkthrough.Source label="Horas pendientes · 3 filas" />
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="Tú">
@@ -80,43 +80,43 @@ La agencia, las personas y las horas de este ejemplo son ilustrativas. Las perso
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p><strong>Dos personas quedarán bloqueadas pronto si no registran sus horas pendientes:</strong></p>
+    <p><strong>A Mark Evans le quedan 3 días antes del bloqueo</strong> si no se registra el tiempo pendiente. Nadie más de tu equipo de planificación de Northwind Coffee tiene un recuento de tres días o menos.</p>
     <Walkthrough.DataTable
-      columns={['Persona', 'Horas pendientes', 'Días hasta el bloqueo']}
+      columns={['Usuarios', 'Departamento', 'Grupo de tipología', 'Estado']}
       rows={[
-        ['Mark Evans', '16h', '1'],
-        ['Julia Green', '8h', '2'],
+        ['Mark Evans', 'Account Management', 'Account Manager', 'Quedan 3 días'],
       ]}
     />
+    <Walkthrough.Source label="Users · 1 fila" />
     <p><strong>Cómo he interpretado tu pregunta</strong></p>
     <ul>
-      <li>Incluido: personas de tu equipo que aún no están bloqueadas y tienen un recuento de días hasta el bloqueo.</li>
-      <li>Asumido: “los próximos días” abarca a todas las personas con recuento, fijado en la actualización diaria de hoy.</li>
+      <li>Incluido: los mismos miembros activos y planificables de tu equipo de planificación de Northwind Coffee, obligados a rellenar hojas de tiempo y aún no bloqueados.</li>
+      <li>Asumido: “los próximos días” significa un recuento de tres días o menos, incluido quien ya está en el límite.</li>
+      <li>He usado el recuento actual hasta el bloqueo de cada persona. Puede reflejar tiempo pendiente de periodos anteriores, no solo de noviembre.</li>
     </ul>
-    <Walkthrough.Source label="Horas pendientes · 2 filas" />
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="Tú">
-    <p>¿Qué proyectos míos se ven afectados?</p>
+    <p>¿Qué proyectos y jobs míos se ven afectados? Muestra los jobs en los que estaban planificadas las personas bloqueadas en noviembre, con las horas planificadas y registradas.</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p><strong>Las tres personas bloqueadas estaban planificadas en estos jobs este mes y registraron menos tiempo del planificado:</strong></p>
+    <p>En noviembre, un proyecto de Northwind Coffee tiene jobs con horas planificadas para las personas bloqueadas: <strong>NWC0012 Northwind Christmas 2026</strong>. Anna Smith tenía 24 horas planificadas y ninguna registrada en el job Campaign Website.</p>
     <Walkthrough.DataTable
-      columns={['Persona', 'Job', 'Planificado', 'Registrado']}
+      columns={['Job', 'Persona bloqueada', 'Horas planificadas', 'Horas registradas']}
       rows={[
-        ['Anna Smith', 'Campaign Website', '24h', '0h'],
-        ['David Brown', 'Social Media Calendar', '20h', '4h'],
-        ['Sarah Lee', 'Christmas Launch Event', '40h', '0h'],
+        ['NWC0012DIGI003 Campaign Website', 'Anna Smith', '24', '0'],
+        ['NWC0012CRE005 Social Media Calendar', 'David Brown', '20', '4'],
       ]}
-      note="Los tres jobs pertenecen al proyecto Northwind Christmas 2026. El burn del contrato quedará por debajo del real hasta que se registren estas horas."
     />
+    <p>Esto identifica el trabajo expuesto a los bloqueos. No demuestra que ninguno de los jobs esté retrasado.</p>
+    <Walkthrough.Source label="Time sheets · 2 filas" />
     <p><strong>Cómo he interpretado tu pregunta</strong></p>
     <ul>
-      <li>Incluido: los jobs en los que las personas bloqueadas estaban planificadas desde el 1 de octubre hasta hoy, comparados con el tiempo que registraron en cada uno.</li>
-      <li>Asumido: el tiempo planificado que no se registró indica trabajo hecho pero aún no registrado. Las horas pendientes no están vinculadas a ningún job hasta que se registran.</li>
+      <li>Incluido: las reservas en jobs de Northwind Coffee del 1 al 30 de noviembre de 2026 para Anna Smith y David Brown, las dos personas bloqueadas de tu equipo de planificación.</li>
+      <li>Comparado: las horas planificadas de cada persona con las horas que registró en los mismos jobs y fechas, en todos los estados de aprobación. Sin registros coincidentes, las horas registradas son cero.</li>
+      <li>Asumido: “mis proyectos y jobs” es el trabajo de Northwind Coffee reservado a esas personas bloqueadas, no solo los documentos en los que tienes un papel en el equipo. Mark Evans quedó fuera porque aún no está bloqueado.</li>
     </ul>
-    <Walkthrough.Source label="Cargas de trabajo · 3 filas" />
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="Tú">
@@ -124,7 +124,19 @@ La agencia, las personas y las horas de este ejemplo son ilustrativas. Las perso
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>Usa el workspace <strong>Missing Time Hours and Approvals</strong>. Ábrelo desde el menú <strong>Timesheet</strong>. Muestra los usuarios bloqueados y las horas pendientes por departamento, y una lista de los usuarios bloqueados con sus horas pendientes y los días restantes.</p>
+    <p>Usa la tarjeta del workspace de abajo para tu revisión semanal de las hojas de tiempo. Elige el rango de fechas de la semana y tu empresa o división para ver:</p>
+    <ul>
+      <li>Las horas y los días pendientes por persona, teniendo en cuenta las vacaciones y los festivos.</li>
+      <li>Quién está bloqueado ahora mismo y el historial de bloqueos y desbloqueos.</li>
+      <li>Los responsables y aprobadores a los que hacer seguimiento.</li>
+    </ul>
+    <p>Cubre el cumplimiento de las hojas de tiempo en todas las cuentas, no la comparación job a job entre horas planificadas y registradas de Northwind Coffee.</p>
+    <Walkthrough.WorkspaceCard title="Missing Time Sheet and Approvals" subtitle="Workspace · Menu" actionLabel="Abrir" />
+    <p><strong>Cómo he interpretado tu pregunta</strong></p>
+    <ul>
+      <li>Asumido: quieres una vista semanal, para usar siempre, de las horas pendientes y los bloqueos de esta conversación.</li>
+      <li>He elegido un workspace existente para el cumplimiento de las hojas de tiempo. No muestra el recuento hasta el bloqueo ni la comparación entre horas planificadas y registradas por cliente.</li>
+    </ul>
   </Walkthrough.Message>
 </Walkthrough>
 
