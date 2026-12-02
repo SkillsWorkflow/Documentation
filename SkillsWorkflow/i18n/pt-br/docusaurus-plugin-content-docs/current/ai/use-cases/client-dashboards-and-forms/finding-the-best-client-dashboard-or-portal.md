@@ -34,7 +34,7 @@ A agência, o cliente e os workspaces neste exemplo são ilustrativos. O assiste
         items={[
           'Qual workspace devo usar para mostrar à Orvella Tea o burn do contrato?',
           'É seguro compartilhar este workspace com o cliente?',
-          'Onde vejo quanto do tempo da equipe vai para os projetos deles?',
+          'Onde vejo o tempo da equipe por departamento e por pessoa?',
           'Qual workspace posso usar para revisar as atividades com eles?',
         ]}
       />
@@ -68,14 +68,12 @@ A agência, o cliente e os workspaces neste exemplo são ilustrativos. O assiste
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="Você">
-    <p>Certo. Antes da reunião, quero ver quanto do tempo da equipe está indo para os projetos deles. Qual workspace devo usar?</p>
+    <p>Antes da reunião, quero ver como o tempo da equipe se divide por departamento e por pessoa: contratado, planejado e real. Qual workspace devo usar?</p>
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>O <strong>Team Allocation</strong> é uma boa opção para revisar como o tempo da equipe está distribuído entre os projetos: ele compara o tempo contratado, planejado e real, com detalhamento por departamento, grupo de funções e pessoa. Você pode abri-lo pelo cartão abaixo.</p>
-    <p><strong>Workspaces sugeridos</strong></p>
+    <p>Use o <strong>Team Allocation</strong>: ele divide o tempo contratado, planejado e real por departamento e por pessoa. Abra-o pelo cartão abaixo.</p>
     <Walkthrough.WorkspaceCard title="Team Allocation" subtitle="Workspace · Menu" actionLabel="Abrir" />
-    <Walkthrough.WorkspaceCard title="Monthly Client Burn" subtitle="Workspace · Menu" actionLabel="Abrir" />
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="you" name="Você">
@@ -83,7 +81,7 @@ A agência, o cliente e os workspaces neste exemplo são ilustrativos. O assiste
   </Walkthrough.Message>
 
   <Walkthrough.Message sender="assistant" name="Skilio">
-    <p>Use o workspace <strong>Kanban</strong> para revisar com eles as atividades ativas por etapa do workflow, com o quadro filtrado pela Orvella Tea. Observe que ele oculta as atividades em rascunho, canceladas e concluídas. O cartão abaixo abre o workspace.</p>
+    <p>Use o workspace <strong>Kanban</strong> para revisar com eles as atividades ativas por etapa do workflow. Pesquise Orvella Tea no quadro para ver só as atividades deles. Observe que ele oculta as atividades em rascunho, canceladas e concluídas. O cartão abaixo abre o workspace.</p>
     <p><strong>Workspaces sugeridos</strong></p>
     <Walkthrough.WorkspaceCard title="Kanban" subtitle="Workspace · Menu" actionLabel="Abrir" />
     <Walkthrough.WorkspaceCard title="Global Planning" subtitle="Workspace · Menu" actionLabel="Abrir" />
