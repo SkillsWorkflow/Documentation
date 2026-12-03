@@ -12,12 +12,7 @@ import Walkthrough from '@site/src/components/UseCaseWalkthrough';
 
 When a client renews its retainer, there is no need to rebuild the Fee and its estimate from scratch. Ask the AI Assistant for this year's Fee and its estimate, then ask it to copy both into a new Fee for next year. The assistant asks what the copy should include and shows the new Fee's name, dates and estimates on a card. Nothing is created until you select Copy.
 
-## What happens
-
-- The new Fee and its estimate are created as **drafts**, dated for the new year, and the estimate gets the new year in its name.
-- The copied estimate has **no number yet**. Its value stays the same as this year's.
-- This year's Fee and estimate are not changed.
-- The assistant tells you what was not copied and gives you a button to open the new retainer.
+The new Fee and its estimate are created as drafts, dated for the new year, and the estimate gets the new year in its name. The estimate has no number yet and keeps this year's value. This year's Fee and estimate are not changed. The assistant tells you what was not copied and gives you a button to open the new retainer.
 
 The agency, client, Fees, estimates, numbers, values and stages in this example are illustrative. The documents you see depend on your access.
 

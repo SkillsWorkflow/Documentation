@@ -12,12 +12,7 @@ import Walkthrough from '@site/src/components/UseCaseWalkthrough';
 
 Quando um cliente renova o retainer, não precisa de refazer o Fee e o seu estimate do zero. Peça ao AI Assistant o Fee deste ano e o seu estimate, e depois peça-lhe para copiar ambos para um novo Fee do próximo ano. O assistente pergunta o que a cópia deve incluir e mostra o nome, as datas e os estimates do novo Fee num cartão. Nada é criado até selecionar Copiar.
 
-## O que acontece
-
-- O novo Fee e o seu estimate são criados como **rascunhos**, com datas do novo ano, e o estimate recebe o novo ano no nome.
-- O estimate copiado ainda **não tem número**. O valor mantém-se igual ao deste ano.
-- O Fee e o estimate deste ano não são alterados.
-- O assistente indica o que não foi copiado e dá-lhe um botão para abrir o novo retainer.
+O novo Fee e o seu estimate são criados como rascunhos, com datas do novo ano, e o estimate recebe o novo ano no nome. O estimate ainda não tem número e mantém o valor deste ano. O Fee e o estimate deste ano não são alterados. O assistente indica o que não foi copiado e dá-lhe um botão para abrir o novo retainer.
 
 A agência, o cliente, os Fees, os estimates, os números, os valores e as etapas neste exemplo são ilustrativos. Os documentos que vê dependem dos seus acessos.
 

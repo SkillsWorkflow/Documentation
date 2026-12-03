@@ -12,12 +12,7 @@ import Walkthrough from '@site/src/components/UseCaseWalkthrough';
 
 Quando um cliente renova o retainer, você não precisa refazer o Contrato e a sua proposta do zero. Peça ao Assistente de IA o Contrato deste ano e a sua proposta, e depois peça que ele copie os dois para um novo Contrato do próximo ano. O assistente pergunta o que a cópia deve incluir e mostra o nome, as datas e as propostas do novo Contrato em um cartão. Nada é criado até você selecionar Copiar.
 
-## O que acontece
-
-- O novo Contrato e a sua proposta são criados como **rascunhos**, com datas do novo ano, e a proposta recebe o novo ano no nome.
-- A proposta copiada ainda **não tem número**. O valor continua igual ao deste ano.
-- O Contrato e a proposta deste ano não são alterados.
-- O assistente informa o que não foi copiado e oferece um botão para abrir o novo retainer.
+O novo Contrato e a sua proposta são criados como rascunhos, com datas do novo ano, e a proposta recebe o novo ano no nome. A proposta ainda não tem número e mantém o valor deste ano. O Contrato e a proposta deste ano não são alterados. O assistente informa o que não foi copiado e oferece um botão para abrir o novo retainer.
 
 A agência, o cliente, os Contratos, as propostas, os números, os valores e as etapas deste exemplo são ilustrativos. Os documentos que você vê dependem dos seus acessos.
 
