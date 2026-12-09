@@ -2,7 +2,7 @@
 id: ai-connector-portals-home
 title: Open Every Internal Report From One Address
 description: "The Portals portal is one address where your team opens the Project Gantt, Hours & Activities, Production & Contracted Time, Production & Estimated Time, Capacity & Staffing, Activities and Estimates portals."
-sidebar_label: "Portals"
+sidebar_label: "Portal Hub"
 sidebar_position: 10
 ---
 

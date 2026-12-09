@@ -2,7 +2,7 @@
 id: ai-connector-portals-home
 title: Abrir Todos os Relatórios Internos a Partir de Um Endereço
 description: "O portal Portais é um só endereço onde a sua equipa abre os portais Gantt de Projetos, Horas e Atividades, Produção e Tempo Contratado, Produção e Tempo Orçado, Capacidade e Alocação, Atividades e Orçamentos."
-sidebar_label: "Portais"
+sidebar_label: "Central de Portais"
 sidebar_position: 10
 ---
 

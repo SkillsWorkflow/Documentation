@@ -2,7 +2,7 @@
 id: ai-connector-portals-home
 title: Abrir Todos los Informes Internos desde una Sola Dirección
 description: "El portal Portales es una sola dirección desde la que tu equipo abre los portales Gantt de Proyectos, Horas y Actividades, Producción y Tiempo Contratado, Producción y Tiempo Presupuestado, Capacidad y Asignación, Actividades y Presupuestos."
-sidebar_label: "Portales"
+sidebar_label: "Central de Portales"
 sidebar_position: 10
 ---
 
