@@ -177,12 +177,21 @@ module.exports = {
                         {
                             type: 'category',
                             label: 'For Management',
-                            items: ['ai/connector/ai-connector-wall-displays', 'ai/connector/ai-connector-reports']
+                            items: [
+                                'ai/connector/ai-connector-wall-displays',
+                                'ai/connector/ai-connector-reports',
+                                'ai/portals/for-management/ai-connector-portals-home',
+                                'ai/portals/for-management/ai-connector-production-contracted-time',
+                                'ai/portals/for-management/ai-connector-production-estimated-time',
+                                'ai/portals/for-management/ai-connector-hours-activities',
+                                'ai/portals/for-management/ai-connector-activities',
+                                'ai/portals/for-management/ai-connector-estimates'
+                            ]
                         },
                         {
                             type: 'category',
                             label: 'For Department Leads',
-                            items: ['ai/connector/ai-connector-team-screens']
+                            items: ['ai/connector/ai-connector-team-screens', 'ai/portals/for-department-leads/ai-connector-project-gantt', 'ai/portals/for-department-leads/ai-connector-capacity-staffing']
                         }
                     ]
                 },
