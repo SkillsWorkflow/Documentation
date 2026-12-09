@@ -2,7 +2,7 @@
 id: ai-connector-activities
 title: Track Jobs by Month, Client and Type
 description: "See how many jobs started in a period, for which clients, of which type, how long they take and how many needed rework, with the Activities portal."
-sidebar_label: "Activities"
+sidebar_label: "Job Volume & Rework"
 sidebar_position: 15
 ---
 

@@ -2,7 +2,7 @@
 id: ai-connector-estimates
 title: Seguir el Valor de los Presupuestos por Mes, Cliente y Etapa
 description: "Ve el valor de venta, el coste, el margen y la facturación de los presupuestos de un período, por mes, cliente, etapa, tipo y departamento, con el portal Presupuestos."
-sidebar_label: "Presupuestos"
+sidebar_label: "Pipeline de Presupuestos"
 sidebar_position: 16
 ---
 

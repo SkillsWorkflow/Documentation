@@ -2,7 +2,7 @@
 id: ai-connector-estimates
 title: Acompanhar o Valor dos Orçamentos por Mês, Cliente e Etapa
 description: "Veja o valor de venda, o custo, a margem e o faturamento dos orçamentos de um período, por mês, cliente, etapa, tipo e departamento, com o portal Orçamentos."
-sidebar_label: "Orçamentos"
+sidebar_label: "Pipeline de Orçamentos"
 sidebar_position: 16
 ---
 

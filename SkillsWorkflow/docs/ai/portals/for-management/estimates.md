@@ -2,7 +2,7 @@
 id: ai-connector-estimates
 title: Track Estimate Value by Month, Client and Stage
 description: "See the sell value, cost, margin and billing of the estimates of a period, by month, client, stage, type and department, with the Estimates portal."
-sidebar_label: "Estimates"
+sidebar_label: "Estimate Pipeline"
 sidebar_position: 16
 ---
 

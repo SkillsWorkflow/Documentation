@@ -2,7 +2,7 @@
 id: ai-connector-activities
 title: Seguir los Jobs por Mes, Cliente y Tipo
 description: "Ve cuántos jobs empezaron en un período, para qué clientes, de qué tipo, cuánto tardan y cuántos necesitaron retrabajo, con el portal Actividades."
-sidebar_label: "Actividades"
+sidebar_label: "Volumen de Jobs y Retrabajo"
 sidebar_position: 15
 ---
 
