@@ -2,7 +2,7 @@
 id: ai-connector-project-gantt
 title: Follow a Project's Jobs on a Timeline
 description: "See a project's jobs on a timeline, coloured by stage, with the hours already spent on each one, with the Project Gantt portal."
-sidebar_label: "Project Gantt"
+sidebar_label: "Project Timeline"
 sidebar_position: 11
 ---
 

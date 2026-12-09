@@ -2,7 +2,7 @@
 id: ai-connector-project-gantt
 title: Acompanhar os Jobs de um Projeto em uma Linha do Tempo
 description: "Veja os jobs de um projeto em uma linha do tempo, coloridos por etapa, com as horas já gastas em cada um, com o portal Gantt de Projetos."
-sidebar_label: "Gantt de Projetos"
+sidebar_label: "Linha do Tempo do Projeto"
 sidebar_position: 11
 ---
 
