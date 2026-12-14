@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
-  <title id="title">Leaves integration flow</title>
+  <title id="title">Leave management flow</title>
   <desc id="desc">Four calls in order. 1: get the leave types. 2: check whether the user has the leave type assigned for the year. 3: if not, assign it. 4: book the leave days with the assignment ID. Optional, before step 1: create a leave type that does not exist yet.</desc>
   <defs>
     <style>

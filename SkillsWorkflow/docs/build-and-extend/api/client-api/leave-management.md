@@ -1,12 +1,12 @@
 ---
-id: leaves-integration
-title: Leaves integration
-description: Use the Client API to insert employees' leaves from an HR or absence system into Skills Workflow, in the right order, with the errors you can get and how to fix them.
-sidebar_label: Leaves integration
+id: leave-management
+title: Leave management
+description: Use the Client API to book, approve and cancel employees' leaves sent by an HR or absence system, in the right order, with the errors you can get and how to fix them.
+sidebar_label: Leave management
 sidebar_position: 2
 ---
 
-An HR or absence system can send employees' leaves (vacation, sick leave, training and so on) to Skills Workflow through the Client API. A leave can only be booked against a leave type that is **assigned to the user for that year**. Most failed integrations skip that assignment, so check it for every user, leave type and year before you book.
+An HR or absence system can send employees' leaves (vacation, sick leave, training and so on) to Skills Workflow through the Client API. A leave can only be booked against a leave type that is **assigned to the user for that year**. Most refused bookings come from a missing assignment, so check it for every user, leave type and year before you book.
 
 Three records are involved:
 
@@ -36,11 +36,11 @@ The users and their data are available in the [Data Extraction API](/docs/build-
 | `Email`, `UserName`, `ExternalId` | Columns to match your employees on. Two users can have the same `Email`: match on a column that is unique among your users. |
 | `IsActive` | The query also returns inactive users, with `IsActive` set to `false` and the date in `InactivatedOnUtc`. |
 
-## The integration in four calls
+## Booking leaves in four calls
 
 <figure>
 
-![img-box-shadow](/img/api/leaves-integration-flow.svg)
+![img-box-shadow](/img/api/leave-management-flow.svg)
 <figcaption>Check the assignment for every user, leave type and year before booking. Creating a leave type is rarely needed.</figcaption>
 
 </figure>
@@ -648,9 +648,9 @@ To cancel a leave period, delete the leaves in its `LeaveIds`.
 
 ## Optional: create a leave type
 
-Leave types are normally created by the tenant's administrators, and an integration only reads them. If your mapping needs a type that does not exist, ask the administrators first. See [Leave Types](/docs/administration/calendars/create-leave-type).
+Leave types are normally created by the tenant's administrators, and your system only reads them. If your mapping needs a type that does not exist, ask the administrators first. See [Leave Types](/docs/administration/calendars/create-leave-type).
 
-When the integration must create it, call `POST /api/v3/leave-types` with `"OperationType": "Create"` and a `CreateModel` that takes the properties listed in [step 1](#1-get-the-leave-types), with `Name` required. Set `ExternalId` to your absence code. A new type is assigned to nobody: continue with step 3.
+When your system must create it, call `POST /api/v3/leave-types` with `"OperationType": "Create"` and a `CreateModel` that takes the properties listed in [step 1](#1-get-the-leave-types), with `Name` required. Set `ExternalId` to your absence code. A new type is assigned to nobody: continue with step 3.
 
 <details>
 <summary>Request and response</summary>
@@ -728,15 +728,15 @@ Delete the leave in Skills Workflow and, if it changed, create it again. Approve
 
 Skills Workflow does not refuse a second leave on the same day while the day's total stays within the user's leave day: two half days on the same date are accepted. A second full day on the same date is refused with *Cannot insert more than 08:00*. Read the user's leaves before booking and skip the days that already exist.
 
-### Re-running the integration
+### Sending the same leaves again
 
-Re-runs are safe when you:
+Sending the same leaves again is safe when you:
 
 1. Read the assignments (step 2) and create only the missing ones, or use `UpsertMany`, which never duplicates.
 2. Send an `ExternalId` with every leave, unique per day, such as your request ID plus the date.
 3. Read the user's leaves for the year with `GET /api/users/{userId}/leaves/lookup` and compare: create the days your system has and Skills Workflow does not, delete the days Skills Workflow has and your system no longer has.
 
-Integrations that do not keep an `ExternalId` compare on user, date and leave type instead, and delete and recreate the days that differ.
+If your system does not keep an `ExternalId`, compare on user, date and leave type instead, and delete and recreate the days that differ.
 
 ### Leave types per company
 
@@ -806,13 +806,13 @@ Validation errors come back as `400 Bad Request` with the message under `ModelSt
 
 ## Checklist
 
-- [ ] The credentials work and the integration user has the roles in [Permissions](#permissions), or calls run without `X-AppUser`.
+- [ ] The credentials work and the `X-AppUser` user has the roles in [Permissions](#permissions), or calls run without `X-AppUser`.
 - [ ] Every absence code in your system maps to an active leave type, by `ExternalId` or by name.
 - [ ] Every user in your system maps to a `UserId` from the Data Extraction [Users query](#before-you-start-get-the-users).
-- [ ] Before booking, the integration checks the assignment for each user, leave type and year, and creates the missing ones.
+- [ ] Before booking, your system checks the assignment for each user, leave type and year, and creates the missing ones.
 - [ ] Dates are sent as `yyyy-MM-dd`, one item per day, without weekends and holidays.
 - [ ] Every leave carries a unique `ExternalId`.
-- [ ] You decided which system approves leaves, and the integration sets `Status` or requests approval accordingly.
+- [ ] You decided which system approves leaves, and your system sets `Status` or requests approval accordingly.
 - [ ] Re-runs read the user's leaves first, and cancellations delete leaves in Skills Workflow.
 - [ ] Every `400` response is logged with its `ModelState`, user, date and leave type.
 
