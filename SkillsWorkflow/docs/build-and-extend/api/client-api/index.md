@@ -25,6 +25,7 @@ Integrate Skills Workflow into tools such as:
 - Collaboration platforms: AirTable, Notion
 - Business systems: ERP systems, attendance tracking, and other external document workflows
 - Identity systems that [block or restore access according to timesheet status](/docs/build-and-extend/api/client-api/timesheet-access-blocking)
+- HR and absence systems that [insert employees' leaves](/docs/build-and-extend/api/client-api/leaves-integration)
 
 ### Key Limitations
 
@@ -95,6 +96,8 @@ After downloading, make sure to configure the variables `{{ApiUrl}}`, `{{TenantI
 [Swagger](https://apiv2-demo-prod-we.skillsworkflow.com/swagger/index.html)
 
 For timesheet-based account blocking, see [Timesheet access blocking](/docs/build-and-extend/api/client-api/timesheet-access-blocking).
+
+To insert employees' leaves from an HR or absence system, see [Leaves integration](/docs/build-and-extend/api/client-api/leaves-integration).
 
 ---
 
