@@ -26,6 +26,16 @@ Without `X-AppUser`, requests run as the tenant's administrator user, who holds 
 
 Send dates as `yyyy-MM-dd`. A date such as `11/01/2027` is read month first and books 1 November.
 
+## Before you start: get the users
+
+The users and their data are available in the [Data Extraction API](/docs/build-and-extend/api/data-extraction-api). Read them with its [Users query](/docs/build-and-extend/api/data-extraction/de-users) and use the data that comes from there: match your employees to its rows, and send the row's `UserId` as `{userId}` and `UserId` in every call on this page.
+
+| Column | Use |
+| --- | --- |
+| `UserId` | The user ID the leave calls take. |
+| `Email`, `UserName`, `ExternalId` | Columns to match your employees on. Two users can have the same `Email`: match on a column that is unique among your users. |
+| `IsActive` | The query also returns inactive users, with `IsActive` set to `false` and the date in `InactivatedOnUtc`. |
+
 ## The integration in four calls
 
 <figure>
@@ -124,7 +134,7 @@ To map your absence codes, match on `ExternalId` (or on `Name`) in this list. Do
 
 `GET /api/v3/leave-infos/{userId}/{year}/{leaveTypeId}`
 
-`year` is the year of the leave you want to book. A user has at most one assignment per leave type and year.
+`userId` is the `UserId` from the [Users query](#before-you-start-get-the-users). `year` is the year of the leave you want to book. A user has at most one assignment per leave type and year.
 
 | Response | Meaning |
 | --- | --- |
@@ -784,7 +794,7 @@ Validation errors come back as `400 Bad Request` with the message under `ModelSt
 | `400` `Error converting value "Pending" to type 'SkillsWorkflow.Api.Models.VacationStatus'` | `Status` has a value Skills Workflow does not know. | Use `New`, `Approved`, `Rejected`, `ApprovedHR` or `RejectedHR`. |
 | `400` `Only one Leave Type combination allowed.` | The user already has this leave type for that year. | Read it with step 2 and use its `Id`, or use `UpsertMany`. |
 | `404` `'leave info' not found.` on step 2 | The leave type is not assigned for that year. | Assign it with step 3. |
-| `400` `'user' not found.` | The user ID does not exist. | Check the user mapping. |
+| `400` `'user' not found.` | The user ID does not exist. | Take the `UserId` from the [Users query](#before-you-start-get-the-users) and check the user mapping. |
 | `400` `Approved Leaves cannot be deleted. Please ask your approver to disapprove them.` | The leave is approved and the company does not allow deleting approved leaves. | Use `forceDelete=true` if your HR system cancelled it. |
 | `400` `No leave selected to change the status.` | `Ids` is empty, or none of the leaves can be changed. | Send the leave IDs. |
 | `415 Unsupported Media Type` on `DELETE /api/leaves` | The request has no `Content-Type: application/json`. | Add the header and send the IDs as a JSON array. |
@@ -798,7 +808,7 @@ Validation errors come back as `400 Bad Request` with the message under `ModelSt
 
 - [ ] The credentials work and the integration user has the roles in [Permissions](#permissions), or calls run without `X-AppUser`.
 - [ ] Every absence code in your system maps to an active leave type, by `ExternalId` or by name.
-- [ ] Every user in your system maps to a Skills Workflow user ID.
+- [ ] Every user in your system maps to a `UserId` from the Data Extraction [Users query](#before-you-start-get-the-users).
 - [ ] Before booking, the integration checks the assignment for each user, leave type and year, and creates the missing ones.
 - [ ] Dates are sent as `yyyy-MM-dd`, one item per day, without weekends and holidays.
 - [ ] Every leave carries a unique `ExternalId`.
