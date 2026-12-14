@@ -306,6 +306,8 @@ module.exports = {
           { from: '/docs/ai/claude/ai-claude-printable-reports', to: '/docs/ai/connector/ai-connector-printable-reports' },
           { from: '/docs/ai/claude/ai-claude-forms', to: '/docs/ai/connector/ai-connector-forms' },
           { from: '/docs/ai/claude/ai-claude-wall-displays', to: '/docs/ai/connector/ai-connector-wall-displays' },
+          // The Client API's leaves page was renamed from "Leaves integration" to "Leave management".
+          { from: '/docs/build-and-extend/api/client-api/leaves-integration', to: '/docs/build-and-extend/api/client-api/leave-management' },
           ...require('./redirects/restructured-docs.cjs')
         ]
       }
