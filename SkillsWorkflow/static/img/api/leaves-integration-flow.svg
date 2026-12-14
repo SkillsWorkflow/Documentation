@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+  <title id="title">Leaves integration flow</title>
+  <desc id="desc">Four calls in order. 1: get the leave types. 2: check whether the user has the leave type assigned for the year. 3: if not, assign it. 4: book the leave days with the assignment ID. Optional, before step 1: create a leave type that does not exist yet.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, Arial, sans-serif; fill: #172b4d; }
+      .heading { font-size: 22px; font-weight: 700; }
+      .step { font-size: 17px; font-weight: 700; }
+      .detail { font-size: 14px; fill: #344563; }
+      .endpoint { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; fill: #344563; }
+      .arrow { stroke: #65758b; stroke-width: 2.5; fill: none; }
+    </style>
+  </defs>
+  <rect width="1120" height="420" rx="16" fill="#ffffff"/>
+  <text x="30" y="41" class="heading">For each user, leave type and year</text>
+
+  <rect x="26" y="61" width="246" height="150" rx="12" fill="#e8f3ff" stroke="#81b6ec"/>
+  <text x="44" y="91" class="step">1. Get leave types</text>
+  <text x="44" y="118" class="detail">Once per run</text>
+  <text x="44" y="148" class="endpoint">GET /api/v3/</text>
+  <text x="44" y="168" class="endpoint">leave-types</text>
+  <path d="M 274 136 H 294" class="arrow"/>
+  <path d="M 294 130 L 302 136 L 294 142 Z" fill="#65758b"/>
+
+  <rect x="306" y="61" width="246" height="150" rx="12" fill="#e8f3ff" stroke="#81b6ec"/>
+  <text x="324" y="91" class="step">2. Check assignment</text>
+  <text x="324" y="118" class="detail">200: use its Id. 404: go to 3</text>
+  <text x="324" y="148" class="endpoint">GET /api/v3/leave-infos/</text>
+  <text x="324" y="168" class="endpoint">{userId}/{year}/</text>
+  <text x="324" y="188" class="endpoint">{leaveTypeId}</text>
+  <path d="M 554 136 H 574" class="arrow"/>
+  <path d="M 574 130 L 582 136 L 574 142 Z" fill="#65758b"/>
+
+  <rect x="586" y="61" width="246" height="150" rx="12" fill="#fff4db" stroke="#e6bf64"/>
+  <text x="604" y="91" class="step">3. Assign leave type</text>
+  <text x="604" y="118" class="detail">Only when step 2 gave 404</text>
+  <text x="604" y="148" class="endpoint">POST /api/v3/</text>
+  <text x="604" y="168" class="endpoint">leave-infos</text>
+  <path d="M 834 136 H 854" class="arrow"/>
+  <path d="M 854 130 L 862 136 L 854 142 Z" fill="#65758b"/>
+
+  <rect x="866" y="61" width="226" height="150" rx="12" fill="#e8f3ff" stroke="#81b6ec"/>
+  <text x="884" y="91" class="step">4. Book the days</text>
+  <text x="884" y="118" class="detail">With the assignment Id</text>
+  <text x="884" y="148" class="endpoint">POST /api/leaves</text>
+
+  <path d="M 26 239 H 1092" stroke="#dfe5ec" stroke-width="2"/>
+  <text x="30" y="281" class="heading">Optional, rarely needed</text>
+  <rect x="26" y="301" width="526" height="96" rx="12" fill="#f4f5f7" stroke="#a5adba" stroke-dasharray="6 5"/>
+  <text x="44" y="331" class="step">0. Create a missing leave type</text>
+  <text x="44" y="358" class="detail">Leave types normally exist already</text>
+  <text x="44" y="382" class="endpoint">POST /api/v3/leave-types</text>
+  <rect x="566" y="301" width="526" height="96" rx="12" fill="#f4f5f7" stroke="#a5adba" stroke-dasharray="6 5"/>
+  <text x="584" y="331" class="step">5. Approve, read back, cancel</text>
+  <text x="584" y="358" class="endpoint">PUT /api/leaves/status</text>
+  <text x="584" y="382" class="endpoint">GET /api/users/{userId}/leaves/lookup · DELETE /api/leaves</text>
+</svg>
