@@ -167,6 +167,18 @@ The number next to Roles, Actions, Motives and Custom actions is how many the tr
 
 See [Transitions](/docs/administration/workflows/transitions) and [Workflow Actions](/docs/administration/workflows/workflow-actions) for what each setting and action does.
 
+#### Additional fields on a transition {#additional-fields-on-a-transition}
+
+The **RequestUserFields** and **RequestClientUserFields** actions open the document's additional fields when a user moves the document through the transition. The action and the field each decide something different.
+
+| What | Where | What it controls |
+|---|---|---|
+| The action | The transition's **Actions** tab | The move shows **Required**, with the tooltip "User field is required", only when a field in the popup is required, and the post cannot be sent until the popup is opened and its required fields filled in. Otherwise the move shows **Suggested** and the post can be sent without opening the popup. The action's value, `ColumnName1;ColumnName2`, chooses which fields the popup shows. Empty, it shows them all. |
+| The field, with **RequestUserFields** | Maintenance > Additional Information | A field with **Required** selected has to be filled in before the popup closes with **OK**. |
+| The field, with **RequestClientUserFields** | The document's client | A field is required when the client has a yes/no additional field with the same column name set to yes. The popup then shows only those fields. When the client has none, every field in the popup is optional, even with **Required** selected. |
+
+Listing a field in the action's value does not make it required.
+
 ## Check the problems
 
 The **Problems** list checks the flow while you edit it. Select a problem to go to the stage or transition it names, on the tab where it is fixed. The count next to **Save as model** in the top bar shows how many problems there are.
