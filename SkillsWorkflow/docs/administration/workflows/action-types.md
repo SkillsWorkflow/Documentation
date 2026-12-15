@@ -137,10 +137,6 @@ sidebar_position: 8
         <tr className="selected">
             <td>RequestUserFields</td>
             <td>text</td>
-        </tr> 
-        <tr className="selected">
-            <td>RequestUserFields</td>
-            <td>text</td>
         </tr>
         <tr className="selected">
             <td>ChangeDeliverableOrEstimateExternalStatusTo</td>

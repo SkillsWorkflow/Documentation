@@ -167,6 +167,18 @@ O número ao lado de Papéis, Ações, Motivos e Ações personalizadas é quant
 
 Veja [Transitions](/docs/administration/workflows/transitions) e [Workflow Actions](/docs/administration/workflows/workflow-actions) para o que faz cada definição e cada ação.
 
+#### Campos adicionais em uma transição {#additional-fields-on-a-transition}
+
+As ações **RequestUserFields** e **RequestClientUserFields** abrem os campos adicionais do documento quando um usuário move o documento pela transição. A ação e o campo decidem coisas diferentes.
+
+| O quê | Onde | O que controla |
+|---|---|---|
+| A ação | Aba **Ações** da transição | A mudança de etapa só mostra **Obrigatório**, com a dica "Campo adicional obrigatório", quando algum campo do popup é obrigatório, e o post só pode ser enviado depois de abrir o popup e preencher esses campos. Caso contrário mostra **Sugerido** e o post pode ser enviado sem abrir o popup. O valor da ação, `ColumnName1;ColumnName2`, escolhe que campos o popup mostra. Vazio, mostra todos. |
+| O campo, com **RequestUserFields** | Maintenance > Additional Information | Um campo com **Required** marcado tem de ser preenchido antes de o popup fechar com **OK**. |
+| O campo, com **RequestClientUserFields** | O cliente do documento | Um campo é obrigatório quando o cliente tem um campo adicional sim/não com o mesmo nome de coluna marcado como sim. O popup mostra então só esses campos. Quando o cliente não tem nenhum, todos os campos do popup são opcionais, mesmo com **Required** marcado. |
+
+Listar um campo no valor da ação não o torna obrigatório.
+
 ## Rever os problemas
 
 A lista de **Problemas** verifica o fluxo enquanto você o edita. Selecione um problema para ir à etapa ou transição que ele refere, na aba onde ele é corrigido. O número ao lado de **Salvar como modelo**, na barra superior, mostra quantos problemas há.

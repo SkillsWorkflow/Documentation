@@ -309,8 +309,8 @@ Below is the complete list of action types available for transitions, organized 
 | `RequestComment` | Prompts the user to enter a comment. | — |
 | `RequestFlaggedAssignment` | Prompts for a flagged assignment selection. | `AssignmentType1;AssignmentType2;...` — (optional) restricts selectable assignment types. |
 | `RemoveFlaggedAssignments` | Removes existing flagged assignments. | — |
-| `RequestClientUserFields` | Shows a popup with client-specific user fields. | `FieldName1;FieldName2;...` — list user field names to make them **required** in the popup. If empty, all user fields are optional. |
-| `RequestUserFields` | Shows a popup with user-defined fields. | `FieldName1;FieldName2;...` — list user field names to make them **required** in the popup. If empty, all user fields are optional. |
+| `RequestClientUserFields` | Shows a popup with the document's user fields, with the required ones set by the document's client. | `ColumnName1;ColumnName2;...` — (optional) limits the popup to the listed fields. If empty, all fields are shown. This value does not make a field required: a field is required when the client has a yes/no additional field with the same column name set to yes. See [Additional fields on a transition](/docs/administration/workflows/workflow-management#additional-fields-on-a-transition). |
+| `RequestUserFields` | Shows a popup with the document's user fields. The move is marked **Required** only when a field in the popup is required; otherwise it is **Suggested**. | `ColumnName1;ColumnName2;...` — (optional) limits the popup to the listed fields. If empty, all fields are shown. This value does not make a field required: that is the field's own **Required** option in Maintenance > Additional Information. See [Additional fields on a transition](/docs/administration/workflows/workflow-management#additional-fields-on-a-transition). |
 
 #### Document & Field Management
 
