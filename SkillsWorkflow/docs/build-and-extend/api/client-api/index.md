@@ -26,6 +26,7 @@ Integrate Skills Workflow into tools such as:
 - Business systems: ERP systems, attendance tracking, and other external document workflows
 - Identity systems that [block or restore access according to timesheet status](/docs/build-and-extend/api/client-api/timesheet-access-blocking)
 - HR and absence systems that [book and manage employees' leaves](/docs/build-and-extend/api/client-api/leave-management)
+- Time-tracking and payroll systems that [log employees' hours](/docs/build-and-extend/api/client-api/timesheets)
 
 ### Key Limitations
 
@@ -39,7 +40,9 @@ Integrate Skills Workflow into tools such as:
 
 ### Authentication
 
-Before calling any endpoint, you must obtain the following credentials from our Support team:
+Use a personal access token of a dedicated integration user, sent as `Authorization: Bearer <token>`. See [API authentication](/docs/build-and-extend/api/api-authentication) for the token, the app credentials below, and which user each call runs as.
+
+To use app credentials, obtain the following from our Support team:
 
 - **App Key** (`X-AppId`)  
 - **App Secret** (`X-AppSecret`)  
@@ -66,11 +69,7 @@ The API is available in four environments, depending on your subscription plan:
 - **UAT**  
 - **Production**  
 
-Each environment has its own base URL:
-
-```
-{{ApiUrl}}/api/v3/analytics
-```
+Each environment has its own base URL, such as `https://apiv2-{tenantName}.skillsworkflow.com`. See [Your API address](/docs/build-and-extend/api/api-getting-started#your-api-address).
 
 ### Postman Collection
 
@@ -98,6 +97,8 @@ After downloading, make sure to configure the variables `{{ApiUrl}}`, `{{TenantI
 For timesheet-based account blocking, see [Timesheet access blocking](/docs/build-and-extend/api/client-api/timesheet-access-blocking).
 
 To book and manage employees' leaves from an HR or absence system, see [Leave management](/docs/build-and-extend/api/client-api/leave-management).
+
+To log employees' hours from a time-tracking or payroll system, see [Timesheets](/docs/build-and-extend/api/client-api/timesheets).
 
 ---
 

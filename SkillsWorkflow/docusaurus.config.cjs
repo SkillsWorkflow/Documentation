@@ -267,6 +267,7 @@ module.exports = {
         // deleting the page it points at. The Roadmap is currently `draft: true`, so the
         // five entries that pointed at it land on the AI overview until it is published.
         redirects: [
+          { from: '/docs/category/api', to: '/docs/build-and-extend/api/api-getting-started' },
           { from: '/docs/ai/writing-tools', to: '/docs/ai/ai-actions' },
           { from: '/docs/ai/agents/workspace-studio', to: '/docs/ai/agents/workspace-agent' },
           { from: '/ai/ai-use-cases', to: '/docs/ai/ai-overview' },

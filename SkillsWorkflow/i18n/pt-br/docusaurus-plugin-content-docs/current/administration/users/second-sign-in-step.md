@@ -72,7 +72,7 @@ Quando o tenant permite, a página do código oferece **Lembrar deste navegador 
 
 - Com **Entre como delegado**, a etapa segue a pessoa que faz o login. Um delegado sem a etapa não recebe pedido de código, mesmo quando atua por um usuário que a tem.
 - Redefinir a senha não remove a etapa. O código é pedido ao usuário no próximo login.
-- Uma aplicação que faz login com nome de usuário e senha também recebe o pedido de código. Use um token de acesso pessoal nas integrações que rodam sem intervenção.
+- Uma aplicação que faz login com nome de usuário e senha também recebe o pedido de código. Use um [token de acesso pessoal](/docs/administration/users/personal-access-tokens) nas integrações que rodam sem intervenção.
 
 ## Configuração
 
@@ -88,5 +88,6 @@ São aceitos valores de 0 a 90. Com 0, **Lembrar deste navegador** não é ofere
 
 - [Política de senhas](/docs/administration/users/password-policy)
 - [Recuperação de senha pela opção "Forgot your password"](/docs/administration/users/forgot-your-password)
+- [Tokens de acesso pessoal](/docs/administration/users/personal-access-tokens)
 - [Criar usuário](/docs/administration/users/create-user)
 - [Instalar componentes do Marketplace](/docs/administration/system/install-from-marketplace)
