@@ -72,7 +72,7 @@ Cuando el tenant lo permite, la página del código ofrece **Recordar este naveg
 
 - Con **Ingresa como delegado**, el paso sigue a la persona que inicia sesión. A un delegado sin el paso no se le pide código, aunque actúe por un usuario que lo tiene.
 - Restablecer la contraseña no quita el paso. El código se pide al usuario en el siguiente inicio de sesión.
-- A una aplicación que inicia sesión con nombre de usuario y contraseña también se le pide el código. Use un token de acceso personal en las integraciones que se ejecutan sin intervención.
+- A una aplicación que inicia sesión con nombre de usuario y contraseña también se le pide el código. Use un [token de acceso personal](/docs/administration/users/personal-access-tokens) en las integraciones que se ejecutan sin intervención.
 
 ## Configuración
 
@@ -88,5 +88,6 @@ Se aceptan valores de 0 a 90. Con 0, **Recordar este navegador** no se ofrece y 
 
 - [Política de contraseñas](/docs/administration/users/password-policy)
 - [Recuperación de la contraseña con la opción "Forgot your password"](/docs/administration/users/forgot-your-password)
+- [Tokens de acceso personal](/docs/administration/users/personal-access-tokens)
 - [Crear usuario](/docs/administration/users/create-user)
 - [Instalar componentes del Marketplace](/docs/administration/system/install-from-marketplace)

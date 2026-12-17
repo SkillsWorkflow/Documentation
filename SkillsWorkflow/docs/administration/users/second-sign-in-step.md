@@ -72,7 +72,7 @@ When the tenant allows it, the code page offers **Remember this browser for N da
 
 - With **Login as delegate**, the step follows the person who signs in. A delegate without the step is not asked for a code, even when acting for a user who has it.
 - A password reset does not remove the step. The user is asked for a code at the next sign-in.
-- An application that signs in with a user name and password is asked for the code too. Use a personal access token for integrations that run unattended.
+- An application that signs in with a user name and password is asked for the code too. Use a [personal access token](/docs/administration/users/personal-access-tokens) for integrations that run unattended.
 
 ## Configuration
 
@@ -88,5 +88,6 @@ Accepted values are 0 to 90. With 0, **Remember this browser** is not offered an
 
 - [Password Policy](/docs/administration/users/password-policy)
 - [Password recovery via "Forgot your password" option](/docs/administration/users/forgot-your-password)
+- [Personal access tokens](/docs/administration/users/personal-access-tokens)
 - [Create User](/docs/administration/users/create-user)
 - [Install components from the Marketplace](/docs/administration/system/install-from-marketplace)

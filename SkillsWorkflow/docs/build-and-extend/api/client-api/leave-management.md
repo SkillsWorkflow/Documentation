@@ -20,7 +20,7 @@ Three records are involved:
 
 For standard hosted API v2 URLs, use `https://apiv2-{tenantName}.skillsworkflow.com`. Replace `{tenantName}` with the **full assigned hostname segment** between `apiv2-` and `.skillsworkflow.com`; it may include an environment or region suffix. Use the API v2 hostname supplied for your environment if it differs from this pattern.
 
-Send `X-AppTenant`, `X-AppId` and `X-AppSecret` with every request, and `Content-Type: application/json` with every request that has a body, `DELETE` included. See [Client API authentication](/docs/build-and-extend/api/client-api#authentication).
+Send `X-AppTenant`, `X-AppId` and `X-AppSecret` with every request, and `Content-Type: application/json` with every request that has a body, `DELETE` included. See [Client API authentication](/docs/build-and-extend/api/client-api#authentication). To find user IDs through the API instead, see [Find IDs with the API](/docs/build-and-extend/api/api-finding-ids#users).
 
 Without `X-AppUser`, requests run as the tenant's administrator user, who holds every role. With `X-AppUser: <user ID>`, they run as that user and need the roles listed in [Permissions](#permissions).
 
@@ -820,6 +820,8 @@ Validation errors come back as `400 Bad Request` with the message under `ModelSt
 
 - [Client API](/docs/build-and-extend/api/client-api)
 - [Timesheet access blocking](/docs/build-and-extend/api/client-api/timesheet-access-blocking)
+- [Timesheets](/docs/build-and-extend/api/client-api/timesheets)
+- [API authentication](/docs/build-and-extend/api/api-authentication)
 - [Leave Types](/docs/administration/calendars/create-leave-type)
 - [Assigning Absence Types](/docs/administration/calendars/create-assign-type)
 - [Scheduling leaves](/docs/product/people/leaves/scheduling-leaves)

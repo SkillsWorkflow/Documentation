@@ -72,7 +72,7 @@ Quando o tenant o permite, a página do código oferece **Memorizar este browser
 
 - Com **Entre como delegado**, o passo segue a pessoa que inicia sessão. A um delegado sem o passo não é pedido código, mesmo quando atua por um utilizador que o tem.
 - Repor a palavra-passe não retira o passo. O código é pedido ao utilizador no início de sessão seguinte.
-- A uma aplicação que inicia sessão com nome de utilizador e palavra-passe também é pedido o código. Use um token de acesso pessoal nas integrações que correm sem intervenção.
+- A uma aplicação que inicia sessão com nome de utilizador e palavra-passe também é pedido o código. Use um [token de acesso pessoal](/docs/administration/users/personal-access-tokens) nas integrações que correm sem intervenção.
 
 ## Configuração
 
@@ -88,5 +88,6 @@ São aceites valores de 0 a 90. Com 0, **Memorizar este browser** não é oferec
 
 - [Política de palavras-passe](/docs/administration/users/password-policy)
 - [Recuperação da palavra-passe pela opção "Forgot your password"](/docs/administration/users/forgot-your-password)
+- [Tokens de acesso pessoal](/docs/administration/users/personal-access-tokens)
 - [Criar utilizador](/docs/administration/users/create-user)
 - [Instalar componentes do Marketplace](/docs/administration/system/install-from-marketplace)
