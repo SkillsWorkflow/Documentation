@@ -52,8 +52,9 @@ it is worth following the sequence the first time through.
 ## System
 
 17. [Menu](/docs/administration/system/menu) — what each profile sees.
-18. [Custom style](/docs/administration/system/customstyle) — branding.
-19. [Query mentions](/docs/administration/system/queryMentions)
+18. [Branding](/docs/administration/system/branding) — your colors, logos and wording on the login page and in the app.
+19. [Custom style](/docs/administration/system/customstyle) — the color and icon of each document type.
+20. [Query mentions](/docs/administration/system/queryMentions)
 
 ## Where to go next
 

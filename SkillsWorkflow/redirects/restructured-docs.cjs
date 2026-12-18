@@ -635,7 +635,7 @@ module.exports = [
   },
   {
     "from": "/docs/university/dashboards/environment-dashboard",
-    "to": "/docs/product/dashboards-and-reporting/environment-dashboard"
+    "to": "/docs/administration/system/branding"
   },
   {
     "from": "/docs/university/dashboards/fte-dashboard",
