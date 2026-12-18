@@ -47,7 +47,7 @@ The workspace has the **Domain** field and two panels: **Branding**, with the **
 <figure>
 
 ![img-box-shadow](/img/administration/branding/environment-workspace.png)
-<figcaption>The Environment workspace for the afonso-dev.skillsworkflow.com domain, still with the Skills Workflow theme.</figcaption>
+<figcaption>The Environment workspace for the demo-agency.skillsworkflow.com domain, still with the Skills Workflow theme.</figcaption>
 
 </figure>
 

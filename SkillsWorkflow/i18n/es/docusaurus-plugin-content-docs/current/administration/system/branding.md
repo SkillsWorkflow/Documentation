@@ -47,7 +47,7 @@ El workspace tiene el campo **Dominio** y dos paneles: **Marca**, con las pesta�
 <figure>
 
 ![img-box-shadow](/img/administration/branding/environment-workspace.png)
-<figcaption>El workspace Ambiente para el dominio afonso-dev.skillsworkflow.com, todavía con el tema Skills Workflow.</figcaption>
+<figcaption>El workspace Ambiente para el dominio demo-agency.skillsworkflow.com, todavía con el tema Skills Workflow.</figcaption>
 
 </figure>
 
