@@ -53,8 +53,9 @@ dependen los pasos siguientes, así que merece la pena seguir la secuencia la pr
 ## Sistema
 
 17. [Menú](/docs/administration/system/menu) — lo que ve cada perfil.
-18. [Estilo personalizado](/docs/administration/system/customstyle) — imagen de marca.
-19. [Menciones en queries](/docs/administration/system/queryMentions)
+18. [Marca](/docs/administration/system/branding) — tus colores, logotipos y textos en la página de inicio de sesión y en la aplicación.
+19. [Estilo personalizado](/docs/administration/system/customstyle) — el color y el icono de cada tipo de documento.
+20. [Menciones en queries](/docs/administration/system/queryMentions)
 
 ## A dónde ir después
 

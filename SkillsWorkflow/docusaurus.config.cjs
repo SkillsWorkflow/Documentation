@@ -309,6 +309,8 @@ module.exports = {
           { from: '/docs/ai/claude/ai-claude-wall-displays', to: '/docs/ai/connector/ai-connector-wall-displays' },
           // The Client API's leaves page was renamed from "Leaves integration" to "Leave management".
           { from: '/docs/build-and-extend/api/client-api/leaves-integration', to: '/docs/build-and-extend/api/client-api/leave-management' },
+          // The Environment workspace article became the Branding article in Administration.
+          { from: '/docs/product/dashboards-and-reporting/environment-dashboard', to: '/docs/administration/system/branding' },
           ...require('./redirects/restructured-docs.cjs')
         ]
       }
