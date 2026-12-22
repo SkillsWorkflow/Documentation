@@ -1,7 +1,7 @@
 ---
 id: de-currencies
 title: DE-Currencies
-description: "Extracts the list of currencies."
+description: "Extracts the list of currencies with their ISO code, symbol and modification date."
 sidebar_label: Currencies
 sidebar_position: 1
 ---

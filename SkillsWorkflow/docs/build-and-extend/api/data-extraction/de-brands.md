@@ -1,6 +1,7 @@
 ---
 id: de-brands
 title: DE-Brands
+description: "Extracts the list of brands with their client and modification date. Filter with the ModifiedFrom parameter."
 sidebar_label: Brands
 sidebar_position: 1
 ---

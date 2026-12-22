@@ -1,6 +1,7 @@
 ---
 id: what-is-a-team
 title: O que é uma Equipa e o que cada Grupo representa?
+description: "O que é a equipa de um Projeto ou Job, o que cada grupo da equipa representa e como atribuir um executor a um job."
 sidebar_label: O que é uma Equipa e o que cada Grupo representa?
 ---
 
@@ -9,7 +10,7 @@ sidebar_label: O que é uma Equipa e o que cada Grupo representa?
 <figure>
 
 ![img-box-shadow](/img/university/project-management/what-is-a-team1.png)
-<figcaption></figcaption>
+<figcaption>Atividade com o painel TEAM, que mostra os grupos da equipa</figcaption>
 </figure>
 
 - Quem estiver na equipe terá acesso às informações compartilhadas no Projeto e/ou Atividades.
@@ -56,7 +57,7 @@ Na Lista de Tarefas, selecione e clique em Tarefa que deseja atribuir a um Execu
 <figure>
 
 ![img-box-shadow](/img/university/project-management/assign-executor1.png)
-<figcaption></figcaption>
+<figcaption>Atividade aberta a partir da lista</figcaption>
 </figure>
 
 
@@ -66,7 +67,7 @@ Clique no ícone "Adicionar Atribuição" (Pessoas) e coloque o cursor ao lado d
 <figure>
 
 ![img-box-shadow](/img/university/project-management/assign-executor2.png)
-<figcaption></figcaption>
+<figcaption>Painel de atribuição com os grupos da equipa, incluindo "Executor"</figcaption>
 </figure>
 
 - Uma lista de recursos será exibida para seleção:
@@ -75,7 +76,7 @@ Clique no ícone "Adicionar Atribuição" (Pessoas) e coloque o cursor ao lado d
 <figure>
 
 ![img-box-shadow](/img/university/project-management/assign-executor3.png)
-<figcaption></figcaption>
+<figcaption>Lista de recursos para seleção</figcaption>
 </figure>
 
 Escolha um recurso específico e clique no ícone "Enviar postagem" (seta para a direita) para salvar.
@@ -83,7 +84,7 @@ Escolha um recurso específico e clique no ícone "Enviar postagem" (seta para a
 <figure>
 
 ![img-box-shadow](/img/university/project-management/assign-executor4.png)
-<figcaption></figcaption>
+<figcaption>Executor escolhido, com a mensagem "added Fred to Executors" pronta a enviar</figcaption>
 </figure>
 
 ## Artigos relacionados

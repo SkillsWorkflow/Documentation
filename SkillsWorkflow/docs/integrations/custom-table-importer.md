@@ -1,13 +1,11 @@
 ---
 id: custom-table-importer
 title: 'Custom Table Importer'
-description: "Agencies regularly need data inside Skills Workflow that does not come from any connected system — a rate card, a media plan, a budget breakdown, a list from…"
+description: "The Custom Table Importer watches a folder and turns every Excel file dropped there into a Custom Table in Skills Workflow."
 sidebar_label: Custom Table Importer
 ---
 
 ### Description
-
-This article describes the **Custom Table Importer**.
 
 Agencies regularly need data inside Skills Workflow that does not come from any connected system — a rate card, a media plan, a budget breakdown, a list from a client, a report exported from another tool. Building a dedicated integration for each of those is rarely worth it, but retyping them is worse.
 

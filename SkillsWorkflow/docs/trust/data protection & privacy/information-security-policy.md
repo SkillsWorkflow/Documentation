@@ -1,6 +1,7 @@
 ---
 id: information-security-policy
 title: Information Security Policy
+description: "Summary and PDF of the Information Security Policy: scope, responsibilities and controls for access, encryption, secure development, monitoring and training."
 sidebar_label: Information Security Policy
 ---
 

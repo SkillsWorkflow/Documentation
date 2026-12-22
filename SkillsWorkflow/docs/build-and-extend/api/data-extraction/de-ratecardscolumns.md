@@ -1,7 +1,7 @@
 ---
 id: de-ratecardscolumns
 title: DE-RateCardsColumns
-description: "Extraction of rate cards' columns."
+description: "Extracts rate card columns with their rate card, dates, type, currency, company, item department, typology group, user and cost."
 sidebar_label: RateCardsColumns
 sidebar_position: 1
 ---

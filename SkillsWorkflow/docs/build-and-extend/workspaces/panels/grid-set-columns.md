@@ -149,12 +149,14 @@ If the data source does not mapping to the defaults fields name, it can be mappe
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/entity-team-mapping-example.png)
+<figcaption>Set columns function with the Requesters column using entity team and a mapping</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/entity-team-example.png)
+<figcaption>Requesters column showing the team images in the grid</figcaption>
 
 </figure>
 
@@ -177,6 +179,7 @@ Accept entities: "jobtype" | "leavetype"
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/configuration-color-for-jobtype-example.png)
+<figcaption>Background Color and Title Color of a type in Maintenance</figcaption>
 
 </figure>
 
@@ -219,18 +222,21 @@ Accept entities: "jobtype" | "leavetype"
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/style-query.png)
+<figcaption>Query returning jt.StyleJson as style</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/format-column-style-example.png)
+<figcaption>Set columns function with the Job Type column using entity jobtype and format style</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/grid-colorType-example.png)
+<figcaption>Job Type column with colored labels in the grid</figcaption>
 
 </figure>
 
@@ -241,6 +247,7 @@ To use the entity without the format, the dataSource expects the "name of the en
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/queryColorType.png)
+<figcaption>Query returning jt.StyleJson as jobtypestyle</figcaption>
 
 </figure>
 
@@ -322,11 +329,13 @@ Properties withing format property customize the behavior and appearance of a de
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/client_image_normal.png)
+<figcaption>Client column with the client image and name</figcaption>
 
 </figure>
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/client_image_grouped.png)
+<figcaption>Grid grouped by Client, with the client image on each group</figcaption>
 
 </figure>
 
@@ -372,6 +381,7 @@ The follow examples shows how to display the name and the image of the document 
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/document-image-with-entity-property.png)
+<figcaption>Set Columns function with format type document on the Name column</figcaption>
 
 </figure>
 
@@ -410,12 +420,14 @@ Define the name that appears in the UI. Could be different of the name of the da
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/document-image-without-entity-property.png)
+<figcaption>Set Columns function with format type document and a mapping on the Document column</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/document-image-example.png)
+<figcaption>Document column showing the document image and name</figcaption>
 
 </figure>
 
@@ -524,6 +536,7 @@ The following examples shows how to customize de appearance of the default behav
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/convertUtcDateToLocal-example.png)
+<figcaption>Created On column in local time next to Created On Utc</figcaption>
 
 </figure>
 
@@ -552,6 +565,7 @@ The following examples shows how to customize de appearance of the default behav
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/enableColoring-example.png)
+<figcaption>End Date column with red, orange and green backgrounds</figcaption>
 
 </figure>
 
@@ -582,6 +596,7 @@ The follow examples shows how to display the currency symbol in a currency colum
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/currency-symbol.png)
+<figcaption>Set columns function with format type currency on the Cost column</figcaption>
 
 </figure>
 
@@ -600,6 +615,7 @@ The data field name that has the currency symbols.
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/currency-symbol-example.png)
+<figcaption>Cost column showing each value with its currency symbol</figcaption>
 
 </figure>
 
@@ -622,12 +638,14 @@ The follow examples shows how to display the read/unread symbol in a boolean col
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/read-symbol-config.png)
+<figcaption>Set columns function with format type read on the AlreadyRead column</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/read-symbol-example.png)
+<figcaption>Read column with a dot on some rows</figcaption>
 
 </figure>
 
@@ -651,12 +669,14 @@ The follow example shows how to display the priority type.
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/priority-column.png)
+<figcaption>Set columns function with format type priority on the Priority column</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/priority-example.png)
+<figcaption>Priority column showing the priority icon</figcaption>
 
 </figure>
 
@@ -683,6 +703,7 @@ The follow examples shows how to display the stage type.
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/query-stage.png)
+<figcaption>Query returning the Name and Color of each stage type</figcaption>
 
 </figure>
 
@@ -699,12 +720,14 @@ A property to map the color of the stage.
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/query-column.png)
+<figcaption>Set columns function with entity stage and the color and stage mapping</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/type-stage-example.png)
+<figcaption>Stage names shown with their color in the grid</figcaption>
 
 </figure>
 
@@ -765,6 +788,7 @@ Type: Boolean
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/document-image-required.png)
+<figcaption>Required columns marked with an asterisk, with empty cells highlighted</figcaption>
 
 </figure>
 
@@ -791,12 +815,14 @@ Type: Boolean
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/showZeros-property-example.png)
+<figcaption>Set columns function with showZeroes set to false on the From0To60 column</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/showZeros-column-example.png)
+<figcaption>Client Ageing grid with zero values left empty</figcaption>
 
 </figure>
 
@@ -828,12 +854,14 @@ Type: object
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/headerColor-column-customize-example.png)
+<figcaption>Set columns function with the header property on the People column</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/headerColor-customize-example.png)
+<figcaption>People header with a green background and white Times New Roman label</figcaption>
 
 </figure>
 
@@ -887,5 +915,6 @@ By representing the cursor with a | , please check the example below:
 <figure>
 
 ![img-box-shadow](/img/craft/grid/setcolumns/caretPosition-example.png)
+<figcaption>Cell in edit mode with the cursor at position 1 of 00:00</figcaption>
 
 </figure>

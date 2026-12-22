@@ -1,6 +1,7 @@
 ---
 id: create-commercial-client
 title: Crear un nuevo cliente comercial
+description: "Para crear un nuevo cliente comercial debe ir al módulo “Mantenimiento” ya la sublista “Clientes”."
 sidebar_label: Crear un nuevo cliente comercial
 sidebar_position: 1
 ---

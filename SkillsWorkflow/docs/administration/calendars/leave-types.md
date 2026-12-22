@@ -1,7 +1,7 @@
 ---
 id:  create-leave-type
 title: Create Leave Types
-description: "Several leave types can be created in a company, such as: Follow the steps below to create a new leave type: <!"
+description: "Create a leave type, such as medical leave or vacations, in the Leave Types module in Maintenance, and set its options."
 sidebar_label: Create Leave Types
 sidebar_position: 6
 ---
@@ -23,6 +23,7 @@ Follow the steps below to create a new leave type:
     <figure>
 
     ![img-with-border](/img/university/maintenance/create_leaves1.png)
+    <figcaption>Leave Types found with the Maintenance search</figcaption>
     </figure>
 
 2. Click on the "+" icon, in the right top corner.
@@ -36,6 +37,7 @@ Follow the steps below to create a new leave type:
     <figure>
 
     ![img-with-border](/img/university/maintenance/create_leaves2.png)
+    <figcaption>The Leave Type form</figcaption>
     </figure>
 
 4. After filling in all the information, click “OK” to save.

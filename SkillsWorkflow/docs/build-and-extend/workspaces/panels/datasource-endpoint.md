@@ -1,7 +1,7 @@
 ---
 id: endpoint
 title: Endpoint
-description: "On this page you will find how to create a workspace using an Endpoint as DataSource Basic Usage Example"
+description: "Use an Endpoint as the data source of a workspace panel: a function that calls the API with SW.executeAPI and maps the result."
 sidebar_label: Endpoint
 ---
 
@@ -26,11 +26,13 @@ function returnEndpoint(mapper) {
 <figure>
 
 ![img-box-shadow](/img/craft/panels/datasource/endpoint-datasource.png)
+<figcaption>Panel Data Source tab with Type set to Endpoint and the returnEndpoint function</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/craft/panels/datasource/endpoint-datasource-example.png)
+<figcaption>Brief form with the Client field filled in</figcaption>
 
 </figure>

@@ -1,6 +1,7 @@
 ---
 id: maintenance
 title: Maintenance
+description: "Maintenance é o módulo de configuração de back-office do Skills Workflow. Seu catálogo agrupa as entradas de configuração em áreas para navegar ou pesquisar."
 sidebar_label: Maintenance
 sidebar_position: 0
 ---

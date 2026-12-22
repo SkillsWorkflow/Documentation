@@ -46,7 +46,9 @@
 
   --sw-heading: var(--system-base-color);
   --sw-body: var(--system-dark-gray-color-1);
-  --sw-muted: var(--system-dark-gray-color-2);
+  /* The product's #999 is 2.8:1 on white. Small secondary text needs 4.5:1
+     (WCAG AA), so the docs use a darker grey that still sits below --sw-body. */
+  --sw-muted: #707070;
   --sw-line: var(--system-gray-color-1);
   --sw-line-strong: var(--system-gray-color-3);
   --sw-surface: #ffffff;
@@ -103,7 +105,7 @@ html[data-theme="dark"] {
   --sw-surface-2: #1e2836;
   --sw-heading: #eef2f7;
   --sw-body: #b6c0cd;
-  --sw-muted: #808c9c;
+  --sw-muted: #8f9bab;
   --sw-line: #26313f;
   --sw-line-strong: #384556;
   --sw-primary-soft: color-mix(in srgb, var(--system-main-color-1) 22%, #131a24);
@@ -186,6 +188,11 @@ div[class^="codeBlockContainer"] {
   border-radius: var(--sw-radius);
   border: 1px solid var(--sw-line);
   box-shadow: none;
+}
+
+/* An image and its caption, wrapped by src/remark/image-style-alt.cjs. */
+figure.sw-figure {
+  margin: 0 0 var(--ifm-paragraph-margin-bottom);
 }
 
 figcaption {
@@ -314,6 +321,9 @@ figcaption {
 
 .breadcrumbs__item:not(:last-child) .breadcrumbs__link { color: var(--sw-muted); background: none; }
 .breadcrumbs__link { font-size: 0.82rem; }
+/* Infima puts the current page on a grey pill, where the brand blue falls short
+   of 4.5:1 in both themes. The -dark step is tuned per theme and passes. */
+.breadcrumbs__item--active .breadcrumbs__link { color: var(--ifm-color-primary-dark); }
 
 .pagination-nav__link {
   border: 1px solid var(--sw-line);
@@ -398,7 +408,7 @@ video {
   border-radius: 5px;
 }
 
-img[alt="small"] {
+img:is(.small, [alt="small"]) {
   width: 30%;
 }
 
@@ -408,11 +418,11 @@ img[alt="crafted-love"] {
   width: 250px;
 }
 
-img[alt="img-box-shadow"],
-img[alt="img-box-shadow-feed"],
-img[alt="img-box-shadow-200"],
-img[alt="img-box-shadow-sm"],
-img[alt="img-box-shadow-popup"] {
+img:is(.img-box-shadow, [alt="img-box-shadow"]),
+img:is(.img-box-shadow-feed, [alt="img-box-shadow-feed"]),
+img:is(.img-box-shadow-200, [alt="img-box-shadow-200"]),
+img:is(.img-box-shadow-sm, [alt="img-box-shadow-sm"]),
+img:is(.img-box-shadow-popup, [alt="img-box-shadow-popup"]) {
   display: block;
   max-width: 100%;
   height: auto;
@@ -422,38 +432,43 @@ img[alt="img-box-shadow-popup"] {
   border-radius: var(--sw-screenshot-radius);
 }
 
-img[alt="img-box-shadow-feed"] {
+img:is(.img-box-shadow-feed, [alt="img-box-shadow-feed"]) {
   width: 780px;
 }
 
-img[alt="img-box-shadow-200"] {
+img:is(.img-box-shadow-200, [alt="img-box-shadow-200"]) {
   width: 200px;
 }
 
-img[alt="img-symbol-box-shadow"] {
+img:is(.img-symbol-box-shadow, [alt="img-symbol-box-shadow"]) {
   box-shadow: 0px 1px 5px 0px rgb(0, 0, 0, 20%);
   border: 2px solid lightgrey;
   border-radius: 5px;
   width: 30px;
 }
 
-img[alt="img-box-shadow-sm"] {
+img:is(.img-box-shadow-sm, [alt="img-box-shadow-sm"]) {
   width: 250px;
 }
 
-img[alt="img-box-shadow-popup"] {
+img:is(.img-box-shadow-popup, [alt="img-box-shadow-popup"]) {
   width: 780px;
 }
 
-img[alt="img-box-shadow"] + figcaption,
-img[alt="img-box-shadow-feed"] + figcaption,
-img[alt="img-box-shadow-200"] + figcaption,
-img[alt="img-box-shadow-sm"] + figcaption,
-img[alt="img-box-shadow-popup"] + figcaption {
+img:is(.img-box-shadow, [alt="img-box-shadow"]) + figcaption,
+img:is(.img-box-shadow-feed, [alt="img-box-shadow-feed"]) + figcaption,
+img:is(.img-box-shadow-200, [alt="img-box-shadow-200"]) + figcaption,
+img:is(.img-box-shadow-sm, [alt="img-box-shadow-sm"]) + figcaption,
+img:is(.img-box-shadow-popup, [alt="img-box-shadow-popup"]) + /* An image and its caption, wrapped by src/remark/image-style-alt.cjs. */
+figure.sw-figure {
+  margin: 0 0 var(--ifm-paragraph-margin-bottom);
+}
+
+figcaption {
   text-align: center;
 }
 
-img[alt="img-with-border"] {
+img:is(.img-with-border, [alt="img-with-border"]) {
   border: 1px solid lightgray;
   border-radius: 6px;
   margin-bottom: 10px !important;

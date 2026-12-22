@@ -1,6 +1,7 @@
 ---
 id:  utilization-dashboard
 title: Utilización Workspace
+description: "Los gerentes de proyecto ponen mucho esfuerzo en la asignación de recursos."
 sidebar_label: Utilización Workspace
 sidebar_position: 4
 ---
@@ -14,7 +15,7 @@ la utilización Workspace se puede acceder seleccionando Espacios de trabajo en 
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/utilization-dashboard/university-utilization-dashboard-1.png)
-<figcaption></figcaption>
+<figcaption>Workspace Utilization con los filtros, el Period Selector y los gráficos de utilización por cliente, departamento y tipo de proyecto</figcaption>
 </figure>
 
 1. Sección Criterios de selección: defina el período, la unidad organizativa y la clasificación de usuarios seleccionando en el menú desplegable valores para los siguientes campos:
@@ -33,7 +34,7 @@ establecer criterios de selección
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/utilization-dashboard/university-utilization-dashboard-2.png)
-<figcaption></figcaption>
+<figcaption>Tabla Utilization per User agrupada por departamento</figcaption>
 </figure>
 
 6. Utilización por Usuario – Proporciona un listado de Usuarios por Departamento indicando Puesto (Tipología), Imagen, Nombre, Tipo de Usuario y las siguientes cifras:
@@ -48,7 +49,7 @@ establecer criterios de selección
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/utilization-dashboard/university-utilization-dashboard-3.png)
-<figcaption></figcaption>
+<figcaption>Tabla User Projects agrupada por tipo</figcaption>
 </figure>
 
 7. Proyectos de usuario: al hacer clic en una línea de Usuario en la Lista de utilización por usuario, el sistema mostrará un desglose del Proyecto/Trabajo/Cliente cobrado por el Usuario para el año clasificado según el Tipo de proyecto.

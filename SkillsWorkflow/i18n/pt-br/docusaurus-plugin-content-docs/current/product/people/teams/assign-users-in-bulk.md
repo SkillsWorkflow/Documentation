@@ -1,6 +1,7 @@
 ---
 id:  assign-users
 title: Atribuir ou cancelar a atribuição de usuários
+description: "Atribua ou cancele a atribuição de usuários nas equipes de vários Jobs de uma vez: selecione os Jobs, escolha o tipo de atribuição e os usuários."
 sidebar_label: Atribuir ou cancelar a atribuição massivamente de usuários
 sidebar_position: 9
 ---
@@ -20,7 +21,7 @@ Siga as próximas etapas para atribuir ou cancelar a atribuição massiva de usu
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson9-1.png)
-<figcaption></figcaption>
+<figcaption>Lista de Jobs com vários Jobs selecionados e o botão "Allocate users"</figcaption>
 </figure>
 
  
@@ -30,7 +31,7 @@ Siga as próximas etapas para atribuir ou cancelar a atribuição massiva de usu
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson9-2.png)
-<figcaption></figcaption>
+<figcaption>Janela "Allocate Users" com a lista de tipos de atribuição aberta</figcaption>
 </figure>
 
 - Escolha o usuário pretendido (você pode digitar o nome para facilitar a localização) e clique em **OK**
@@ -38,7 +39,7 @@ Siga as próximas etapas para atribuir ou cancelar a atribuição massiva de usu
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson9-3.png)
-<figcaption></figcaption>
+<figcaption>Janela "Allocate Users" com a lista de usuários aberta</figcaption>
 </figure>
 
 - Repita esta ação se mais usuários precisarem ser atribuídos
@@ -48,7 +49,7 @@ Se a intenção for desatribuir usuários das equipes de trabalhos, o processo �
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson9-4.png)
-<figcaption></figcaption>
+<figcaption>Janela "Remove Allocated Users" com o tipo de atribuição e o usuário selecionados</figcaption>
 </figure>
 
 ## Artigos relacionados

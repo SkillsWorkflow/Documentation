@@ -11,6 +11,7 @@ To create a new commercial product you must go to the "Maintenance" module and t
 <figure>
 
 ![img-box-shadow](/img/university/crm/crm-commercialproduct-V1.png)
+<figcaption>A client opened from the Clients list in the Maintenance module</figcaption>
 
 </figure>
 
@@ -25,7 +26,7 @@ To create a new product, you will have to:
 
 ![img-box-shadow](/img/university/crm/crm-commercialproduct-V2.png)
 
-<figcaption></figcaption>
+<figcaption>Products tab of a client with the "+" button above the list</figcaption>
 </figure>
 
 - Type the product's name, and check the box "Active"
@@ -35,7 +36,7 @@ To create a new product, you will have to:
 
 ![img-box-shadow](/img/university/crm/crm-commercialproduct-v3.png)
 
-<figcaption></figcaption>
+<figcaption>New product line on the Products tab, with the Save changes button</figcaption>
 </figure>
 
 > Associating product to a specific company
@@ -50,7 +51,7 @@ To create a new product, you will have to:
 
 ![img-box-shadow](/img/university/crm/crm-commercialproduct-V4.png)
 
-<figcaption></figcaption>
+<figcaption>Companies tab of a product</figcaption>
 </figure>
 
 ## Related articles

@@ -1,6 +1,7 @@
 ---
 id:  list-view
 title: Administre su vista de lista
+description: "Por defecto tienes las siguientes sub-listas: Necesita expandir su vista para poder ver todos los campos disponibles."
 sidebar_label: Administre su vista de lista
 sidebar_position: 5
 ---
@@ -14,7 +15,7 @@ sidebar_position: 5
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson5-1.png)
-<figcaption></figcaption>
+<figcaption>Menú lateral con el módulo Projects y sus sublistas</figcaption>
 </figure>
 
 ### Siempre que esté buscando un trabajo específico o simplemente quiera buscar un trabajo que esté agrupado en una categoría, siempre puede usar las sublistas disponibles.
@@ -42,7 +43,7 @@ sidebar_position: 5
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson5-2.png)
-<figcaption></figcaption>
+<figcaption>Módulo Jobs con las sublistas All, ClientRequests, Closed, Delayed, Mine, MyTeam y Pending</figcaption>
 </figure>
 
 
@@ -53,7 +54,7 @@ Necesita expandir su vista para poder ver todos los campos disponibles. Para eso
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson5-3.png)
-<figcaption></figcaption>
+<figcaption>Lista de Jobs con el botón "Expand"</figcaption>
 </figure>
 
 
@@ -66,7 +67,7 @@ Necesita expandir su vista para poder ver todos los campos disponibles. Para eso
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson5-4.png)
-<figcaption></figcaption>
+<figcaption>Lista de Jobs con el cuadro "Column Chooser" abierto</figcaption>
 </figure>
 
 
@@ -79,7 +80,7 @@ Necesita expandir su vista para poder ver todos los campos disponibles. Para eso
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson5-5.png)
-<figcaption></figcaption>
+<figcaption>Filtro de columna con las opciones para seleccionar y el botón OK</figcaption>
 </figure>
 
 ## Artículos relacionados

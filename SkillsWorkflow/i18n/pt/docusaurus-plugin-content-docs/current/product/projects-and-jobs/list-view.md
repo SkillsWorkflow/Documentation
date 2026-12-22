@@ -1,6 +1,7 @@
 ---
 id:  list-view
 title: Gerenciar a sua visualização de lista
+description: "Por padrão, você já tem as seguintes listas no sistema: Primeiro, você precisa expandir sua visualização para poder ver todos os campos disponíveis."
 sidebar_label: Gerenciar a sua visualização de lista
 sidebar_position: 5
 ---
@@ -14,7 +15,7 @@ sidebar_position: 5
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson5-1.png)
-<figcaption></figcaption>
+<figcaption>Menu lateral com o módulo Projects e as suas sub-listas</figcaption>
 </figure>
 
 ### Sempre que você estiver procurando por uma atividade específica ou simplesmente quiser procurar uma atividade que esteja agrupada em uma categoria, você sempre poderá usar as sub-listas disponíveis.
@@ -37,7 +38,7 @@ sidebar_position: 5
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson5-2.png)
-<figcaption></figcaption>
+<figcaption>Módulo Jobs com as sub-listas All, ClientRequests, Closed, Delayed, Mine, MyTeam e Pending</figcaption>
 </figure>
 
 
@@ -48,7 +49,7 @@ Primeiro, você precisa expandir sua visualização para poder ver todos os camp
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson5-3.png)
-<figcaption></figcaption>
+<figcaption>Lista de atividades com o botão "Expand"</figcaption>
 </figure>
 
 
@@ -61,7 +62,7 @@ Primeiro, você precisa expandir sua visualização para poder ver todos os camp
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson5-4.png)
-<figcaption></figcaption>
+<figcaption>Lista de atividades com a caixa "Column Chooser" aberta</figcaption>
 </figure>
 
 
@@ -74,7 +75,7 @@ Primeiro, você precisa expandir sua visualização para poder ver todos os camp
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson5-5.png)
-<figcaption></figcaption>
+<figcaption>Filtro de coluna com as opções a selecionar e o botão OK</figcaption>
 </figure>
 
 ## Artigos relacionados

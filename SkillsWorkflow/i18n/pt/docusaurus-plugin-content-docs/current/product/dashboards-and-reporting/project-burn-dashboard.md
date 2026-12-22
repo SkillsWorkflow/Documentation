@@ -1,6 +1,7 @@
 ---
 id:  project-burn-dashboard
 title: Workspace Projeto Burn
+description: "Workspaces são um recurso poderoso usado para apoiar rapidamente as decisões relacionadas a um cliente ou projeto específico."
 sidebar_label: Workspace Projeto Burn
 sidebar_position: 2
 ---
@@ -27,7 +28,7 @@ Essa representação mostra o número de horas previstas versus o número de hor
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/project-burn-dashboard/university-project-burn-dashboard-1.png)
-<figcaption></figcaption>
+<figcaption>Aba Burn Dashboard de um projeto, com os gráficos Time Burn e Revenue Burn</figcaption>
 </figure>
 
 #### Receita Burn
@@ -40,7 +41,7 @@ Os valores de receita são baseados nas horas planejadas/contratadas e no valor 
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/project-burn-dashboard/university-project-burn-dashboard-2.png)
-<figcaption></figcaption>
+<figcaption>Gráficos Typology Group Burn, Department Burn e User Burn</figcaption>
 </figure>
 
  

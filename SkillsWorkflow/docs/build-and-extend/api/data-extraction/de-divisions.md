@@ -1,7 +1,7 @@
 ---
 id: de-divisions
 title: DE-Divisions
-description: "Extracts the list of divisions."
+description: "Extracts the list of divisions with their company, external ID and code."
 sidebar_label: Divisions
 sidebar_position: 1
 ---

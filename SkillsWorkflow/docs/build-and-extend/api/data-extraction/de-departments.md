@@ -1,7 +1,7 @@
 ---
 id: de-departments
 title: DE-Departments
-description: "Extracts the list of departments."
+description: "Extracts the list of departments with their company, division, department type and modification date."
 sidebar_label: Departments
 sidebar_position: 1
 ---

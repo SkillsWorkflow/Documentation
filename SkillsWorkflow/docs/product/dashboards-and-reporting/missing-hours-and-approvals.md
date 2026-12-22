@@ -8,12 +8,12 @@ sidebar_position: 8
 
 This workspace provides real-time information on users blocked due to missing hours and/or missing timesheet approvals from their subordinates.
 
-Para acceder, seleccione "Horas de Tiempo en Falta y Aprobaciones" en el menú del  Timesheet.
+To access, select "Missing Timesheet Hours and Approvals" in the Timesheet menu.
 
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/missing-timesheets-dashboard/university-missing-timesheets-1.png)
-<figcaption></figcaption>
+<figcaption>Missing Timesheet Hours and Approvals workspace with the charts and the Blocked and Delinquent Users list</figcaption>
 </figure>
 
 The workspace has 2 sections that show the following:
@@ -41,7 +41,7 @@ A list showing blocked users in each department with the following columns:
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/missing-timesheets-dashboard/university-missing-timesheets-2.png)
-<figcaption></figcaption>
+<figcaption>Blocked and Delinquent Users list and the Log of Blocking and Unblocking</figcaption>
 </figure>
 
 ## Related articles

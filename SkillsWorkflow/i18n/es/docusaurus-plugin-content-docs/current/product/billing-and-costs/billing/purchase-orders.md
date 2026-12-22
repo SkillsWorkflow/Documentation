@@ -1,6 +1,7 @@
 ---
 id:  purchase-orders
 title: Ordenes de Compra
+description: "Emita órdenes de compra a proveedores desde las líneas aprobadas de un presupuesto y vea qué ocurre si cambia el presupuesto después de comprar."
 sidebar_label: Cómo crear órdenes de compra para proveedores
 sidebar_position: 3
 ---
@@ -30,7 +31,7 @@ Para validar la emisión correcta de documentos, simplemente navegue al área de
 <figure>
 
 ![img-box-shadow](/img/university/bills/bills-lesson1-5.png)
-<figcaption></figcaption>
+<figcaption>Lista de facturas agrupada por etapa y empresa</figcaption>
 </figure>
 
 ## Cambios en el presupuesto después de comprar {#changes-after-buying}

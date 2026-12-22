@@ -1,13 +1,11 @@
 ---
 id: gsp-dynamic-timesheet-importer
 title: 'GSP Dynamics Timesheet Importer'
-description: "Where timesheets are recorded in Dynamics rather than in Skills Workflow, the agency still needs that time visible inside the platform — next to the projects,…"
+description: "The GSP Dynamics Timesheet Importer loads the Dynamics timesheet report into a Custom Table in Skills Workflow for views, reports and dashboards."
 sidebar_label: GSP Timesheet Importer
 ---
 
 ### Description
-
-This article describes the **GSP Dynamics Timesheet Importer**.
 
 Where timesheets are recorded in Dynamics rather than in Skills Workflow, the agency still needs that time visible inside the platform — next to the projects, the clients and the financials — in order to report on utilisation, billability and delivered hours.
 

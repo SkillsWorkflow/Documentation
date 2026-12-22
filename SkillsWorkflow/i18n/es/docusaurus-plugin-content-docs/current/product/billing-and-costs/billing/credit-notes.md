@@ -1,6 +1,7 @@
 ---
 id:  credit-notes
 title: Notas de credito
+description: "Siempre que cambie el valores de ventas del presupuesto facturado a un valor inferior, el sistema le sugerirá que se emita una nota de crédito."
 sidebar_label: Notas de credito
 sidebar_position: 2
 ---

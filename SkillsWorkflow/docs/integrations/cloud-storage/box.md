@@ -7,8 +7,6 @@ sidebar_label: Box
 
 ### Description
 
-This article describes the integration between **Box** and `Skills Workflow`.
-
 Box is where the organisation's files live, with its own sharing, permissions, versioning and compliance controls. Skills Workflow is where the work those files belong to is run.
 
 The integration means neither has to be given up. Files stay in Box — governed by Box's security, and reachable by everyone who already works there — while the people delivering the work upload, preview and find them from inside the job in Skills Workflow, without switching tools or hunting for the right folder.

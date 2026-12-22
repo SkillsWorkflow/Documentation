@@ -1,6 +1,7 @@
 ---
 id: description-templates
 title: Descrição de Templates
+description: "Os Templates são estruturas de texto criadas na plataforma, como um gabarito, que podem ser utilizadas em todos os trabalhos."
 sidebar_label: Descrição de Templates
 sidebar_position: 3
 ---

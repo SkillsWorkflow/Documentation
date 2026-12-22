@@ -1,7 +1,7 @@
 ---
 id: holiday
 title: Holiday
-description: "A sub namespace of Document, exclusive for holiday operations ---"
+description: "Holiday sub namespace of Document. Use the get method to get the holidays of a company between two dates."
 sidebar_label: Holiday
 
 ---

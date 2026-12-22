@@ -1,6 +1,7 @@
 ---
 id: description-templates
 title: Descrição de Templates
+description: "Os Templates são estruturas de texto criadas na plataforma, como um gabarito, que podem ser utilizadas em todos os trabalhos."
 sidebar_label: Descrição de Templates
 sidebar_position: 3
 ---
@@ -69,5 +70,6 @@ Após a criação do Template, é necessário vinculá-lo ao Departamento que o 
 <figure>
 
 ![img-box-shadow](/img/university/maintenance/types.png)
+<figcaption>O formulário Type, com o campo Description Template</figcaption>
 
 </figure>

@@ -11,13 +11,13 @@ sidebar_position: 4
 Para quienes configuran y extienden Skills Workflow para un cliente.
 
 Este recorrido asume que ya entiendes qué hacen los usuarios del cliente. Si no es así, empieza
-por [Usar la plataforma](./end-user.md) — las mismas páginas que leen sus usuarios.
+por [Usar la plataforma](/docs/learning-paths/end-user) — las mismas páginas que leen sus usuarios.
 
 ## Sitúate primero
 
 1. [Glosario](/docs/start-here/glossary) — incluidos los casos en los que la interfaz y la API
    usan nombres distintos para lo mismo.
-2. [Administrar un cliente](./administrator.md) — la configuración sobre la que se apoya todo
+2. [Administrar un cliente](/docs/learning-paths/administrator) — la configuración sobre la que se apoya todo
    lo demás.
 
 ## Workspaces

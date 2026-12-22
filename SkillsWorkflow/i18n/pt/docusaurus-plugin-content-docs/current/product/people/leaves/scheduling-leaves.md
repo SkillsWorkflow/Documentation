@@ -1,6 +1,7 @@
 ---
 id:  scheduling-leaves
 title: Agendamento de Ausências 
+description: "Para planejar ou marcar Ausências, navegue para o módulo de ausências e selecione a lista “Alocação”, que se encontra no lado esquerdo da página."
 sidebar_label: Agendamento de Ausências 
 sidebar_position: 1
 ---
@@ -15,7 +16,7 @@ Navegue para o módulo **ausências**.
 <figure>
 
 ![img-with-border](/img/university/leaves/scheduling-leaves_1.png)
-<figcaption></figcaption>
+<figcaption>Menu de ausências com a opção "Leave Scheduler" selecionada</figcaption>
 </figure>
 
 
@@ -27,7 +28,7 @@ Navegue para o módulo **ausências**.
 <figure>
 
 ![img-with-border](/img/university/leaves/scheduling-leaves_2.png)
-<figcaption></figcaption>
+<figcaption>Lista de tipos de ausência aberta</figcaption>
 </figure>
 
 
@@ -38,7 +39,7 @@ Clique para selecionar. Não há necessidade de salvar, pois o sistema salva aut
 <figure>
 
 ![img-with-border](/img/university/leaves/scheduling-leaves_3.png)
-<figcaption></figcaption>
+<figcaption>Calendário com os dias selecionados destacados</figcaption>
 </figure>
 
 
@@ -57,7 +58,7 @@ Para associar um formulário de ausência a um dia ou a um grupo de dias, clique
 <figure>
 
 ![img-with-border](/img/university/leaves/scheduling-leaves_4.png)
-<figcaption></figcaption>
+<figcaption>Formulário de ausência com o tipo de ausência, as datas de início e de fim e a descrição</figcaption>
 </figure>
 
   
@@ -70,7 +71,7 @@ Para associar um formulário de ausência a um dia ou a um grupo de dias, clique
 <figure>
 
 ![img-with-border](/img/university/leaves/scheduling-leaves_5.png)
-<figcaption> </figcaption>
+<figcaption>Calendário depois do envio para aprovação, com os dias na cor "To Approve"</figcaption>
 </figure>
 
 ## Artigos relacionados

@@ -29,7 +29,7 @@ Planned, actual, revenue and cost
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-dashboard/university-client-dashboard-1.png)
-<figcaption></figcaption>
+<figcaption>Burn Dashboard tab of a client, with the Projects list</figcaption>
 </figure>
 
 Select the project you wish to analyze
@@ -64,7 +64,7 @@ You will be able to analyze the planned profit per project, and per typology.
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-dashboard/university-client-dashboard-2.png)
-<figcaption></figcaption>
+<figcaption>Profitability Dashboard tab with the Profit per Project and Typology Profitability charts</figcaption>
 </figure>
 
 Additionally, you will be able to check the profit margin per project by percentage and value, and the profit per project (based on planned hours income, and actual hours cost) with the Pareto representation
@@ -72,7 +72,7 @@ Additionally, you will be able to check the profit margin per project by percent
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-dashboard/university-client-dashboard-3.png)
-<figcaption></figcaption>
+<figcaption>Profit Margin per Project and Profit per Project Pareto charts</figcaption>
 </figure>
 
 ### Project Allocation Workspace
@@ -90,7 +90,7 @@ Users Capacity;
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-dashboard/university-client-dashboard-4.png)
-<figcaption></figcaption>
+<figcaption>Projects Allocation Dashboard tab with the Allocation per User table</figcaption>
 </figure>
 
 Please note that this workspace is a table and allows you to add more fields if needed.
@@ -100,7 +100,7 @@ To do so you should press on the icon at your right (marked in orange), and the 
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-dashboard/university-client-dashboard-5.png)
-<figcaption></figcaption>
+<figcaption>Field Chooser window of the Allocation per User table</figcaption>
 </figure>
 
 Please note that you can either export to excel or print out this workspace by pressing outside the grid with the right function of your mouse.

@@ -15,6 +15,7 @@ On this page you will find how to use mentions based on queries.
 <figure>
 
 ![img-box-shadow](/img/craft/configuration/system/querymentions/query.png)
+<figcaption>The Query Mentions query in SQL Playground</figcaption>
 
 </figure>
 
@@ -23,6 +24,7 @@ On this page you will find how to use mentions based on queries.
 <figure>
 
 ![img-box-shadow](/img/craft/configuration/system/querymentions/query-mentions-configuration.png)
+<figcaption>The query selected under Mentions &gt; Query, on the System tab of Maintenance &gt; Configuration</figcaption>
 
 </figure>
 
@@ -31,6 +33,7 @@ On this page you will find how to use mentions based on queries.
 <figure>
 
 ![img-box-shadow](/img/craft/configuration/system/querymentions/query-mentions-example.png)
+<figcaption>Typing @joa in a comment lists the users the query returns</figcaption>
 
 </figure>
 

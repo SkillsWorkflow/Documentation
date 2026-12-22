@@ -1,6 +1,7 @@
 ---
 id:  description-templates
 title: Descripción de Templates
+description: "Los templos son estructuras de texto creadas en la plataforma, como una plantilla, que se pueden utilizar en todos los trabajos."
 sidebar_label: Descripción de Templates
 sidebar_position: 4 
 ---
@@ -74,6 +75,7 @@ Puede crear un tipo o puede asociarlo con un tipo ya creado eligiendo en el camp
 <figure>
 
 ![img-box-shadow](/img/university/maintenance/types.png)
+<figcaption>El formulario Type, con el campo Description Template</figcaption>
 
 </figure>
 

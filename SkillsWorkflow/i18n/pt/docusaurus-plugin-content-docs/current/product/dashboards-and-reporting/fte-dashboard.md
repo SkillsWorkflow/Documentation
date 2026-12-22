@@ -1,6 +1,7 @@
 ---
 id:  fte-dashboard
 title: FTE
+description: "O FTE que significa Full-Time Equivalent é uma unidade que mede a carga de trabalho de um funcionário."
 sidebar_label: FTE
 sidebar_position: 10
 ---
@@ -12,7 +13,7 @@ Para acessar, selecione FTE no menu Workspaces.
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/fte-dashboard/university-fte-1.png)
-<figcaption></figcaption>
+<figcaption>Workspace FTE com os filtros, o seletor Time Period e a tabela Users per Typology Group, Department and Division</figcaption>
 </figure> 
 
 A primeira seção é o critério de seleção onde você define os seguintes:
@@ -67,7 +68,7 @@ Expandir o nível do Grupo de Tipologia exibirá os Funcionários com esse Grupo
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/fte-dashboard/university-fte-2.png)
-<figcaption></figcaption>
+<figcaption>Tabela Users per Typology Group, Department and Division expandida até um usuário</figcaption>
 </figure>
 
 ## Artigos relacionados

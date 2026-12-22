@@ -26,7 +26,7 @@ Com ambas ativas, o botão aparece em:
 
 <figure>
 
-![img](/img/ai/ai-actions-toolbar-button.png)
+![img-box-shadow](/img/ai/ai-actions-toolbar-button.png)
 <figcaption>O botão de Ações de IA na barra de ferramentas do editor, com o menu aberto</figcaption>
 </figure>
 
@@ -48,7 +48,7 @@ Uma ação pode receber também o **template de briefing** do job type, além do
 
 <figure>
 
-![img](/img/university/ai/writing-tools-description-template.png)
+![img-box-shadow](/img/university/ai/writing-tools-description-template.png)
 <figcaption>Um description template, em Maintenance &gt; Configuration &gt; Description Templates. Uma ação preenche estas secções a partir do que escreveu.</figcaption>
 </figure>
 

@@ -1,6 +1,7 @@
 ---
 id: edit-profile
 title: Editar Perfil
+description: "Na página inicial do Skill Workflow, na parte superior da página, você verá seu nome."
 sidebar_label: Editar Perfil
 sidebar_position: 3
 ---
@@ -11,6 +12,7 @@ Ao clicar no seu nome, você terá a opção de editar seu perfil
 <figure>
 
 ![img-box-shadow](/img/maintenance/Profile.png)
+<figcaption>A página Profile, com os dados pessoais e My Notifications</figcaption>
 </figure>
 
 Uma janela será aberta com seu perfil registrado anteriormente.

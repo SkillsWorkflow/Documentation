@@ -1,7 +1,7 @@
 ---
 id: what-is-a-team
 title: What is a Team and what does each Group represent?
-description: "The team is typically comprised by the following groups:"
+description: "What a Project or Job team is, what each group on the team represents, and how to assign an executor to a job."
 sidebar_label: What is a Team and what does each Group represent?
 sidebar_position: 11
 ---
@@ -13,7 +13,7 @@ sidebar_position: 11
 
 ![img-box-shadow](/img/university/project-management/what-is-a-team1.png)
 
-<figcaption></figcaption>
+<figcaption>Job with the TEAM panel showing the Requester, Responsible, Executor and Associated groups</figcaption>
 </figure>
 
 - Whoever is on the team will have access to the information shared on the Project and/or Job
@@ -55,7 +55,7 @@ From the Job List, select and click Job you want to assign an Executor.
 <figure>
 
 ![img-box-shadow](/img/university/project-management/assign-executor1.png)
-<figcaption></figcaption>
+<figcaption>Job opened from the Jobs list</figcaption>
 </figure>
 
 
@@ -65,7 +65,7 @@ Click "Add Assignment" icon (People) then place the cursor beside "Executor". Th
 <figure>
 
 ![img-box-shadow](/img/university/project-management/assign-executor2.png)
-<figcaption></figcaption>
+<figcaption>Assignment panel listing the Requester, Responsible, Traffic, Executor and Associated groups</figcaption>
 </figure>
 
 - A List of Resources will be displayed for selection:
@@ -74,7 +74,7 @@ Click "Add Assignment" icon (People) then place the cursor beside "Executor". Th
 <figure>
 
 ![img-box-shadow](/img/university/project-management/assign-executor3.png)
-<figcaption></figcaption>
+<figcaption>List of resources to choose from</figcaption>
 </figure>
 
 Choose a particular Resource then click "Submit Post" icon (Right Arrow Head) to Save.
@@ -82,7 +82,7 @@ Choose a particular Resource then click "Submit Post" icon (Right Arrow Head) to
 <figure>
 
 ![img-box-shadow](/img/university/project-management/assign-executor4.png)
-<figcaption></figcaption>
+<figcaption>Executor chosen, with the post "added Fred to Executors" ready to submit</figcaption>
 </figure>
 
 ## Related articles

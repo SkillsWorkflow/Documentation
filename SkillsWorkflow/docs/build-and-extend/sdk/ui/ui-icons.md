@@ -1,7 +1,7 @@
 ---
 id:  ui-icons
 title: Icons
-description: "A sub namespace of UI, exclusive for getting icons and files icon classes ---"
+description: "SW.UI.Icons returns the icon classes of documents such as job, project and contract. SW.UI.Icons.Files returns the icon classes of file types."
 sidebar_label: Icons
 ---
 

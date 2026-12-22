@@ -70,6 +70,7 @@ To activate one or more properties of the the Custom Style, the Use Custom butto
 <figure>
 
 ![img-box-shadow](/img/craft/configuration/document/properties-example.png)
+<figcaption>The Custom Style properties on the Configuration tab of the Deliverable document</figcaption>
 
 </figure>
 
@@ -78,5 +79,6 @@ To activate one or more properties of the the Custom Style, the Use Custom butto
 <figure>
 
 ![img-box-shadow](/img/craft/configuration/document/customStyle-example.png)
+<figcaption>The document shown as Reminders in the menu and in its tooltip, with the custom icon and colors</figcaption>
 
 </figure>

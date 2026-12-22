@@ -9,7 +9,8 @@ sidebar_label: Workspaces
 
 All settings directly regarding workspaces configuration properties (advanced)
 
-![img](/img/responses/workspaces_info_usage.png)
+![img-box-shadow](/img/responses/workspaces_info_usage.png)
+<figcaption>Properties of a Grid panel</figcaption>
 
 
 ## contextParameter
@@ -62,7 +63,8 @@ Set, Get and Subscribe. It allows you set a context variable in workspace and ac
 ### Basic Usage
 
 
-![img](/img/responses/context_set_usage.png)
+![img-box-shadow](/img/responses/context_set_usage.png)
+<figcaption>workspaceContext.set called in the Set Items property of a form</figcaption>
 
 :::note
 
@@ -99,7 +101,8 @@ Variable ExecutorName set on workspace A
 ### Basic Usage
 
 
-![img](/img/responses/context_get_usage.png)
+![img-box-shadow](/img/responses/context_get_usage.png)
+<figcaption>workspaceContext.get called in the Set Items property of a form</figcaption>
 
 :::note
 
@@ -147,7 +150,8 @@ Subscribe context's variable you want to listen
 ### Basic Usage
 
 
-![img](/img/responses/context_subscribe_usage.png)
+![img-box-shadow](/img/responses/context_subscribe_usage.png)
+<figcaption>workspaceContext.subscribe called in the On initialized property of a form</figcaption>
 
 :::note
 

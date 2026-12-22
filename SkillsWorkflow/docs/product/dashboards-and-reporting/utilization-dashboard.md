@@ -15,7 +15,7 @@ The Utilization Workspace can be accessed by selecting Workspaces from the menu 
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/utilization-dashboard/university-utilization-dashboard-1.png)
-<figcaption></figcaption>
+<figcaption>Utilization workspace with the filters, the Period Selector and the utilization charts per client, department and project type</figcaption>
 </figure>
 
 1. Selection Criteria Section – Define Period, Organization Unit and User Classification by selecting from the dropdown, values for the following fields:
@@ -35,7 +35,7 @@ set selection criteria
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/utilization-dashboard/university-utilization-dashboard-2.png)
-<figcaption></figcaption>
+<figcaption>Utilization per User table grouped by department</figcaption>
 </figure>
 
 6.   Utilization per User – Provides a listing of Users per Department indicating Position (Typology), Picture, Name, User Type and the following figures:
@@ -51,7 +51,7 @@ set selection criteria
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/utilization-dashboard/university-utilization-dashboard-3.png)
-<figcaption></figcaption>
+<figcaption>User Projects table grouped by type</figcaption>
 </figure>
 
 7. User Projects – By clicking a User line in the Utilization per User Listing, the system will display a     breakdown of the Project/Job/Client charged by the User for the year classified according to Project Type.

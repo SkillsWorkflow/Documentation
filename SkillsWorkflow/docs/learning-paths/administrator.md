@@ -58,5 +58,5 @@ it is worth following the sequence the first time through.
 
 ## Where to go next
 
-- [Using the platform](./end-user.md), to understand what the people you configured for actually do.
-- [Implementing the platform](./consultant.md), for workspaces, automations and the API.
+- [Using the platform](/docs/learning-paths/end-user), to understand what the people you configured for actually do.
+- [Implementing the platform](/docs/learning-paths/consultant), for workspaces, automations and the API.

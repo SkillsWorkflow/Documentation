@@ -1,6 +1,6 @@
 ---
 title: "Primavera — Technical Reference"
-description: "This is the Documentation of how the Integration between the ERP Primavera and Skills Workflow work."
+description: "Interface specification for the Primavera ERP integration: the views that exchange master data and financial documents with Skills Workflow."
 sidebar_label: Technical Reference
 sidebar_position: 2
 ---
@@ -56,7 +56,6 @@ Financial Documents
 
 ### Data Exchange (To Skills Workflow)
 
-This section describes the Data exchanged between systems. Please see the data exchanged.
 The data is exchanged with Views available in the system.
 
 Financial Documents
@@ -69,7 +68,6 @@ Financial Documents
 
 ### Data Exchange (inbound)
 
-This section describes the Data exchanged between systems. Please see the data exchanged.
 The data is exchanged with Views available in the system.
 
 <Tabs
@@ -290,8 +288,6 @@ The fields that will be populated into Skills Workflow:
 ---
 
 ### Data Exchange (To Skills Workflow)
-
-This section describes the Data exchanged between systems. Please see the data exchanged.
 
 The data is exchanged with Views available in the system.
 

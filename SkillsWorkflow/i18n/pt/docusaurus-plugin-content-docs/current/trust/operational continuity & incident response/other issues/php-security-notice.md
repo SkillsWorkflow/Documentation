@@ -5,7 +5,7 @@ description: "Impacto das vulnerabilidades CVE-2026-109618 e CVE-2026-109619 no 
 sidebar_label: Vulnerabilidades no PHP
 ---
 
-Este artigo esclarece o impacto das vulnerabilidades no PHP CVE-2026-109618 e CVE-2026-109619 no Skills Workflow.
+O Skills Workflow não é afetado pelas vulnerabilidades no PHP CVE-2026-109618 e CVE-2026-109619.
 
 ## Resumo do impacto
 

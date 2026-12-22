@@ -1,6 +1,6 @@
 ---
 title: "CETA — Technical Reference"
-description: "There was a need to exchange data between CETA and Skills Workflow --- Service REST."
+description: "Interface specification for the CETA integration: the REST exchange of clients, products, projects, jobs and timesheets, with field mappings."
 sidebar_label: Technical Reference
 sidebar_position: 2
 ---
@@ -43,8 +43,6 @@ The scope of data exchanged on this integration includes:
 ---
 
 ### Data Exchange
-
-This section describes the Data exchanged between systems. Please see below the data exchanged.
 
 <Tabs
 groupId="actions"

@@ -1,6 +1,7 @@
 ---
 id: de-jobs
 title: DE-Jobs
+description: "Extracts the list of jobs with their number, client, project, product, stage, type, company, division, department, dates and parent."
 sidebar_label: Jobs
 sidebar_position: 1
 ---

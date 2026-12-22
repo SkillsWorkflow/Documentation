@@ -12,7 +12,7 @@ Inside the panel you choose an **agent**. Each agent is built for one kind of wo
 
 <figure>
 
-![img](/img/ai/ai-assistant-panel.png)
+![img-box-shadow](/img/ai/ai-assistant-panel.png)
 <figcaption>The AI Assistant panel</figcaption>
 </figure>
 

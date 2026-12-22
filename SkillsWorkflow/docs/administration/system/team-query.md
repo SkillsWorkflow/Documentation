@@ -84,5 +84,6 @@ order bY u.[Name]
 <figure>
 
 ![img-box-shadow](/img/craft/configuration/action/documentAssignmentType_example.png)
+<figcaption>The Query field of the Requester team in Document Teams</figcaption>
 
 </figure>

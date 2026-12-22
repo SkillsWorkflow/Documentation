@@ -1,13 +1,12 @@
 ---
 id: projects
 title: Proyectos
+description: "Importe proyectos desde un archivo. La importación crea cada proyecto asociado a su cliente y le asocia el estado definido en el archivo."
 sidebar_label: Proyectos
 sidebar_position: 5
 ---
 
 import ReactPlayer from 'react-player';
-
-En este artículo, le guiaremos a través de los simples pasos necesarios para importar proyectos de manera eficiente, asegurando un proceso de integración sin problemas.
 
 El proceso de importación de proyectos realizará lo siguiente:
 

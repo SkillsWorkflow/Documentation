@@ -1,15 +1,13 @@
 ---
 title: 'Reach'
-description: "Reach is the agency's HR system."
+description: "Reach (SAP SuccessFactors) integration: user provisioning in Skills Workflow from CSV files delivered over SFTP."
 sidebar_label: Reach
 sidebar_position: 1
 ---
 
 ### Description
 
-This article describes the integration between **Reach (SAP SuccessFactors)** and `Skills Workflow`.
-
-Reach is the agency's HR system. This integration takes care of user provisioning: the people who exist in HR are the people who exist in Skills Workflow, kept current as they join, move and leave — without HR or IT maintaining a second list.
+Reach (SAP SuccessFactors) is the agency's HR system. This integration takes care of user provisioning: the people who exist in HR are the people who exist in Skills Workflow, kept current as they join, move and leave — without HR or IT maintaining a second list.
 
 ---
 

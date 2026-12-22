@@ -54,7 +54,7 @@ We use modern cloud infrastructure and robust operational practices to maintain 
 - High availability with auto-scaling, load balancing and data redundancy
 - Daily backups and disaster recovery plan
 - 24/7 monitoring and alerting  
-  [Check live uptime status](index.md)
+  [Check live uptime status](/docs/trust/)
 
 ---
 

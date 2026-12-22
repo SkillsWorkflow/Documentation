@@ -1,6 +1,7 @@
 ---
 id: de-servicesgroups
 title: DE-ServicesGroups
+description: "Extracts the services groups. Each row returns the service group and its company."
 sidebar_label: ServicesGroups
 sidebar_position: 1
 ---

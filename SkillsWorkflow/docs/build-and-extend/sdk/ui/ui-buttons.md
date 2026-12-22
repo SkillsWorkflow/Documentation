@@ -1,7 +1,7 @@
 ---
 id:  ui-buttons
 title: Buttons
-description: "A sub namespace of UI, exclusive for buttons operations ---"
+description: "SW.UI.Buttons methods: add create, save and custom buttons to the sub-header of a workspace, and enable or disable buttons."
 sidebar_label: Buttons
 ---
 
@@ -221,7 +221,8 @@ SW.UI.Buttons.addCreateToSubHeader("project", e.component,
 
 #### Response
 
-![img](/img/responses/addCreateButtonToSubHeader_response.png)
+![img-box-shadow](/img/responses/addCreateButtonToSubHeader_response.png)
+<figcaption>Project creation form on the New tab</figcaption>
 
 ---
 
@@ -321,7 +322,8 @@ SW.UI.Buttons.addSaveButtonToSubHeader("commercialclient", e.component, {postCha
 
 #### Response
 
-![img](/img/responses/addSaveButtonToSubHeader_response.png)
+![img-box-shadow](/img/responses/addSaveButtonToSubHeader_response.png)
+<figcaption>Save button in the sub-header</figcaption>
 
 ---
 
@@ -374,11 +376,13 @@ SW.UI.Buttons.addToSubHeader(e.component, buttons);
 Buttons have the following structure
 
 :::
-![img](/img/responses/addButtonsStructure.png)
+![img-box-shadow](/img/responses/addButtonsStructure.png)
+<figcaption>Buttons array defined in the On content ready property</figcaption>
 
 #### Response
 
-![img](/img/responses/addToSubHeaderButtons_response.png)
+![img-box-shadow](/img/responses/addToSubHeaderButtons_response.png)
+<figcaption>Time sheet popup with the added buttons in its header</figcaption>
 
 ---
 

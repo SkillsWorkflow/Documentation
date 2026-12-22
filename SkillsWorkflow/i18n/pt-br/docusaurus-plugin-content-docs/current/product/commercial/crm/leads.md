@@ -1,6 +1,7 @@
 ---
 id:  create-lead
 title: Criar um Lead
+description: "Vá para o módulo “Clientes”.  Selecione um cliente e clique no símbolo “+” para abrir uma janela pop-up para criar uma nova iniciativa."
 sidebar_label: Criar um Lead
 sidebar_position: 4
 ---
@@ -22,7 +23,7 @@ Para criar um novo cliente em potencial, siga estas etapas
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-3.png)
-<figcaption></figcaption>
+<figcaption>Janela pop-up de criação com os campos de título, tipo, data de início, data de fim e produto</figcaption>
 </figure>
 
 ### Add a description and files
@@ -35,7 +36,7 @@ Para criar um novo cliente em potencial, siga estas etapas
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-4.png)
-<figcaption></figcaption>
+<figcaption>Feed com a descrição e o arquivo anexado no Brief</figcaption>
 </figure>
 
 
@@ -50,7 +51,7 @@ Para criar um novo cliente em potencial, siga estas etapas
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-5.png)
-<figcaption></figcaption>
+<figcaption>Grupos da equipe no feed, com o lápis ao lado de Requester</figcaption>
 </figure>
 
 ### Guias de Documentos

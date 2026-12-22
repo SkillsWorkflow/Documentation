@@ -1,6 +1,7 @@
 ---
 id: de-bills
 title: DE-Bills
+description: "Extracts bills with their number, dates, company, client, project, contract, estimate, currency, values with and without VAT, paid value and stage."
 sidebar_label: Bills
 sidebar_position: 0
 ---

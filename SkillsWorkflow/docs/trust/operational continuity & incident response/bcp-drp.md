@@ -1,6 +1,7 @@
 ---
 id: bcp-drp
 title: BCP and DRP
+description: "Summary and PDF of the business continuity and disaster recovery plans: critical systems, disaster declaration, recovery steps and communication."
 sidebar_label: BCP and DRP
 ---
 

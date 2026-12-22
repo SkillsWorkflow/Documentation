@@ -1,6 +1,7 @@
 ---
 id: create-commercial-product
 title: Crear Producto Comercial
+description: "Para crear un nuevo producto comercial debe ir al módulo “Mantenimiento” ya la sublista “Clientes”."
 sidebar_label: Crear Producto Comercial
 sidebar_position: 3
 ---
@@ -10,6 +11,7 @@ Para crear un nuevo producto comercial debe ir al módulo "Mantenimiento" ya la 
 <figure>
 
 ![img-box-shadow](/img/university/crm/crm-commercialproduct-V1.png)
+<figcaption>Un cliente abierto desde la lista Clientes del módulo Mantenimiento</figcaption>
 
 </figure>
 
@@ -24,7 +26,7 @@ Para crear un nuevo producto, tendrás que:
 
 ![img-box-shadow](/img/university/crm/crm-commercialproduct-V2.png)
 
-<figcaption></figcaption>
+<figcaption>Pestaña de productos de un cliente con el botón "+" sobre la lista</figcaption>
 </figure>
 
 - Escriba el nombre del producto y marque la casilla "Activo"
@@ -34,7 +36,7 @@ Para crear un nuevo producto, tendrás que:
 
 ![img-box-shadow](/img/university/crm/crm-commercialproduct-v3.png)
 
-<figcaption></figcaption>
+<figcaption>Nueva línea de producto en la pestaña de productos, con el botón Save changes</figcaption>
 </figure>
 
 > Asociación de producto a una empresa específica
@@ -49,7 +51,7 @@ Para crear un nuevo producto, tendrás que:
 
 ![img-box-shadow](/img/university/crm/crm-commercialproduct-V4.png)
 
-<figcaption></figcaption>
+<figcaption>Pestaña de empresas de un producto</figcaption>
 </figure>
 
 ## Artículos relacionados

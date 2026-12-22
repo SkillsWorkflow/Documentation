@@ -1,6 +1,7 @@
 ---
 id: approve-expenses
 title: Aprovar Despesas
+description: "Como o responsável do utilizador e o responsável do projeto aprovam ou reprovam despesas, e onde cada um o faz."
 sidebar_label: Aprovar Despesas
 sidebar_position: 3
 ---

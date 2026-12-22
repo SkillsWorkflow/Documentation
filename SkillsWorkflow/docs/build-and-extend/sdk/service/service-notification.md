@@ -1,7 +1,7 @@
 ---
 id:  service-notification
 title: Notification
-description: "A sub namespace of Service, exclusive for notification operations ---"
+description: "SW.Service.Notification methods: get notifications and the unread counter, mark notifications as read, and send notifications to users or to the browser."
 sidebar_label: Notification
 ---
 

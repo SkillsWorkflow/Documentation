@@ -1,14 +1,12 @@
 ---
 id: typologies
 title: Typologies
-description: "In this article, we will guide you through the simple steps required to efficiently import typology data, ensuring a seamless onboarding process."
+description: "Import typologies from a file into the Typologies list in Maintenance, and check for duplicate entries before importing."
 sidebar_label: Typologies
 sidebar_position: 6
 ---
 
 import ReactPlayer from 'react-player';
-
-In this article, we will guide you through the simple steps required to efficiently import typology data, ensuring a seamless onboarding process.
 
 The process of importing the typologies:
 

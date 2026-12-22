@@ -6,8 +6,6 @@ sidebar_label: iSAP
 
 ### Description
 
-This article describes the integration between **iSAP** and `Skills Workflow`.
-
 iSAP is the agency's SAP-based back office. This integration keeps the two systems working from the same book of record: the people, clients and products that finance and administration maintain in iSAP appear in Skills Workflow automatically, and the jobs the teams open in Skills Workflow flow back into iSAP for costing and billing.
 
 The job flow works in **both directions**, which is what makes this integration different from a simple master-data feed. A job can start life in either system and still end up correctly represented in the other, with the two staying in step through its whole life — including when it is closed.

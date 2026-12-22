@@ -1,6 +1,7 @@
 ---
 id:  approving-leaves
 title: Aprobación de Permisos/Vacaciones
+description: "Para aprobar/rechazar permisos, entre en el menú de “Aprobación”."
 sidebar_label: Aprobación de Permisos/Vacaciones
 sidebar_position: 2
 ---
@@ -17,7 +18,7 @@ Navegue para el **Módulo Permisos**.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_1.png)
-<figcaption></figcaption>
+<figcaption>Menú de permisos con la opción "Aprobación" seleccionada</figcaption>
 </figure>
 
 
@@ -31,7 +32,7 @@ Navegue para el **Módulo Permisos**.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_2.png)
-<figcaption></figcaption>
+<figcaption>Pantalla de aprobación con los permisos por aprobar de cada usuario junto al calendario</figcaption>
 </figure>
 
 
@@ -46,7 +47,7 @@ Navegue para el **Módulo Permisos**.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_3.png)
-<figcaption></figcaption>
+<figcaption>Botón "Approve" en una entrada de permiso</figcaption>
 </figure>
 
 ## Rechazar Permisos/Vacaciones
@@ -59,7 +60,7 @@ Navegue para el **Módulo Permisos**.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_4.png)
-<figcaption></figcaption>
+<figcaption>Botón "Reject" en una entrada de permiso</figcaption>
 </figure>
 
   
@@ -71,7 +72,7 @@ Navegue para el **Módulo Permisos**.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_5.png)
-<figcaption> </figcaption>
+<figcaption>Ventana "Rejection Reason" con el motivo de rechazo escrito</figcaption>
 </figure>
 
 
@@ -83,7 +84,7 @@ Navegue para el **Módulo Permisos**.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_6.png)
-<figcaption> </figcaption>
+<figcaption>Calendario de permisos con el motivo de rechazo sobre un día rechazado</figcaption>
 </figure>
 
 ## Artículos relacionados

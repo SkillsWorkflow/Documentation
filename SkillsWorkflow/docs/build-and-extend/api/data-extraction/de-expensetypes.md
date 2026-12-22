@@ -1,6 +1,7 @@
 ---
 id: de-expensetypes
 title: DE-ExpenseTypes
+description: "Extracts expense item types with their company, VAT, VAT deductible percentage, value, external ID and the Active column."
 sidebar_label: ExpenseTypes
 sidebar_position: 1
 ---

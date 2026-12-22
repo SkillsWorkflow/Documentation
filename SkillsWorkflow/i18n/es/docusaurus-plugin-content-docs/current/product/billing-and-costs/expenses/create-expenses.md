@@ -1,6 +1,7 @@
 ---
 id: create-expenses
 title: Crear Gastos 
+description: "Para crear gastos, vaya al módulo Proyectos y selecione un proyecto para agregar recibos."
 sidebar_label: Crear Gastos 
 ---
 

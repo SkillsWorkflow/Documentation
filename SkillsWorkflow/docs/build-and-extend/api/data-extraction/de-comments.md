@@ -1,7 +1,7 @@
 ---
 id: de-comments
 title: DE-Comments
-description: "Extracts comments from the feed."
+description: "Extracts comments from the feed with their document, author, dates, text, client visibility, actions and reactions."
 sidebar_label: Comments
 sidebar_position: 1
 ---

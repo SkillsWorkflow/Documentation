@@ -1,6 +1,7 @@
 ---
 id: create-assign-type
 title: Atribuir Tipos de Ausência
+description: "Atribua tipos de ausência a até 25 utilizadores de cada vez no módulo Utilizadores da Manutenção e elimine uma atribuição."
 sidebar_label: Tipos de Ausência
 sidebar_position: 7
 ---
@@ -18,6 +19,7 @@ Siga os passos abaixo para assignar massivamente os tipos de ausência criados a
  <figure>
 
    ![img-with-border](/img/university/maintenance/Assign_Leave_Types.png)
+   <figcaption>Assign Leave Types no menu dos três pontos da lista de utilizadores</figcaption>
    </figure>
 
 Feito o procedimento anterior, abrirá um popup de atribuição de ausências. 
@@ -31,6 +33,7 @@ Feito o procedimento anterior, abrirá um popup de atribuição de ausências.
  <figure>
 
    ![img-with-border](/img/university/maintenance/Leave_Type.png)
+   <figcaption>O popup Leave Type, no separador Assign Leave Types</figcaption>
    </figure>
 
  :::note

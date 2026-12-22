@@ -50,4 +50,4 @@ Clique no ícone de confirmação para enviar.
 
 ## Artigos relacionados
 
-- [Contrato](fees.md)
+- [Contrato](/docs/product/commercial/fees/)

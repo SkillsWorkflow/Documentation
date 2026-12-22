@@ -12,11 +12,13 @@ To create workspace, navigate to the **Workspaces** in the Configuration.
 
 ## Creating workspaces in Configuration
 
-![img](/img/responses/craft_configuration_workspaces_menu_evidence.png)
+![img-box-shadow](/img/responses/craft_configuration_workspaces_menu_evidence.png)
+<figcaption>Workspaces list in Configuration</figcaption>
 
 1. Click on the add icon to open the creation pop-up.
 
-![img](/img/responses/craft_configuration_workspaces_evidence.png)
+![img-box-shadow](/img/responses/craft_configuration_workspaces_evidence.png)
+<figcaption>Workspace creation pop-up</figcaption>
 
 2. Fill the fields. Name, Location and Platform fields are required.
 

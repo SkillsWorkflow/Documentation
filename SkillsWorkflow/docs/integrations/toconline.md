@@ -10,8 +10,6 @@ This page previously described a single bill-to-invoice flow. The exported packa
 
 ### Description
 
-This article describes the integration between **TOConline** and `Skills Workflow`.
-
 TOConline is the certified online accounting and invoicing platform used by many agencies in Portugal. This integration closes the last manual step in the billing cycle: once a bill has been approved in Skills Workflow, it is issued as an invoice in TOConline automatically, and the invoice number comes straight back onto the bill.
 
 Without it, somebody re-keys every approved bill into the accounting platform — which is slow, error-prone, and leaves the two systems disagreeing about what has actually been invoiced. With it, approval *is* invoicing, and each bill in Skills Workflow carries the TOConline document number that corresponds to it.

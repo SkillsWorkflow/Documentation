@@ -1,7 +1,7 @@
 ---
 id: currentUser
 title: Current User
-description: "A sub namespace of Document, exclusive for the current logged user operations ---"
+description: "Current User sub namespace of Document: get the logged user's clients, companies, divisions and information, and check the roles the user has."
 sidebar_label: Current User
 
 ---

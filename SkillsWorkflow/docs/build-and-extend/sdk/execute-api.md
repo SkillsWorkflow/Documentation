@@ -129,5 +129,5 @@ SW.executeAPI("GET", "documentBriefs", {
 
 ![img-box-shadow](/img/sdk/execute-api/execute_api_method.png)
 
-<figcaption></figcaption>
+<figcaption>"On initialized" function of an Html editor panel that calls SW.executeAPI</figcaption>
 </figure>

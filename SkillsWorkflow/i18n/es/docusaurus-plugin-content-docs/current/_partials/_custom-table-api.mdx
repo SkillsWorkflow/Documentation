@@ -1,3 +1,5 @@
+{/* Shared partial: Custom Table API reference. Imported by API page and university guide. */}
+
 Todos los endpoints requieren autenticación mediante la cabecera `X-AccessToken`.
 
 **Ruta base:** `api/v3`
@@ -14,17 +16,17 @@ Todos los endpoints requieren autenticación mediante la cabecera `X-AccessToken
     </thead>
     <tbody>
         <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables</code></td><td>Lista todas las tablas personalizadas</td></tr>
-        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;</code></td><td>Obtiene el esquema de la tabla</td></tr>
-        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;/rows/values</code></td><td>Obtiene todas las filas</td></tr>
-        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;/row</code></td><td>Obtiene una fila por clave</td></tr>
-        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;/rows/columnValue</code></td><td>Obtiene un valor de columna</td></tr>
-        <tr className="selected"><td><strong>POST</strong></td><td><code>/custom-tables/&#123;tableName&#125;</code></td><td>Crea la tabla o agrega columnas</td></tr>
+        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;</code></td><td>Obtiene el esquema y las columnas de la tabla</td></tr>
+        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;/rows/values</code></td><td>Obtiene todas las filas con los valores de sus columnas</td></tr>
+        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;/row</code></td><td>Obtiene una sola fila por clave</td></tr>
+        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;/rows/columnValue</code></td><td>Obtiene el valor de una columna concreta de una fila</td></tr>
+        <tr className="selected"><td><strong>POST</strong></td><td><code>/custom-tables/&#123;tableName&#125;</code></td><td>Crea la tabla / agrega columnas</td></tr>
         <tr className="selected"><td><strong>PUT</strong></td><td><code>/custom-tables/&#123;tableName&#125;/rows</code></td><td>Inserta o actualiza filas</td></tr>
-        <tr className="selected"><td><strong>PUT</strong></td><td><code>/custom-table-definitions/&#123;id&#125;</code></td><td>Actualiza permisos</td></tr>
+        <tr className="selected"><td><strong>PUT</strong></td><td><code>/custom-table-definitions/&#123;id&#125;</code></td><td>Actualiza los permisos de la tabla (roles Read/Save)</td></tr>
         <tr className="selected"><td><strong>DELETE</strong></td><td><code>/custom-tables/&#123;tableName&#125;/rows</code></td><td>Elimina filas</td></tr>
-        <tr className="selected"><td><strong>DELETE</strong></td><td><code>/custom-tables/&#123;tableName&#125;</code></td><td>Elimina la tabla</td></tr>
-        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;/export</code></td><td>Exporta a JSON</td></tr>
-        <tr className="selected"><td><strong>PUT</strong></td><td><code>/custom-tables/&#123;tableName&#125;/import</code></td><td>Importa desde JSON</td></tr>
+        <tr className="selected"><td><strong>DELETE</strong></td><td><code>/custom-tables/&#123;tableName&#125;</code></td><td>Elimina la tabla completa</td></tr>
+        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;/export</code></td><td>Exporta la tabla a un archivo JSON</td></tr>
+        <tr className="selected"><td><strong>PUT</strong></td><td><code>/custom-tables/&#123;tableName&#125;/import</code></td><td>Importa la tabla desde un archivo JSON</td></tr>
     </tbody>
 </table>
 
@@ -33,6 +35,8 @@ Todos los endpoints requieren autenticación mediante la cabecera `X-AccessToken
 ### Insertar / Actualizar filas
 
 **PUT** `/api/v3/custom-tables/{tableName}/rows`
+
+El cuerpo de la solicitud usa `OperationType` para controlar el comportamiento:
 
 <table className="custom-table">
     <thead>
@@ -43,26 +47,54 @@ Todos los endpoints requieren autenticación mediante la cabecera `X-AccessToken
         </tr>
     </thead>
     <tbody>
-        <tr className="selected"><td><code>Update</code></td><td>0</td><td>Actualiza una fila</td></tr>
-        <tr className="selected"><td><code>UpdateMany</code></td><td>1</td><td>Inserta o actualiza múltiples filas</td></tr>
-        <tr className="selected"><td><code>UpsertMany</code></td><td>2</td><td>Inserta si no existe y actualiza si existe</td></tr>
+        <tr className="selected"><td><code>Update</code></td><td>0</td><td>Actualiza una sola fila</td></tr>
+        <tr className="selected"><td><code>UpdateMany</code></td><td>1</td><td>Inserta o actualiza varias filas (por lotes)</td></tr>
+        <tr className="selected"><td><code>UpsertMany</code></td><td>2</td><td>Inserta si no existe, actualiza si existe (por lotes)</td></tr>
     </tbody>
 </table>
 
+#### Una sola fila (Update)
+
 ```json
 {
-  "OperationType": "UpdateMany",
-  "UpdateManyModel": [
-    {
-      "KeyColumnName": "Oid",
-      "KeyValue": "a1b2c3d4-0000-0000-0000-000000000001",
-      "KeyDataTypeId": 9,
-      "Columns": [
-        { "ColumnName": "Name", "Value": "Product A" },
-        { "ColumnName": "Category", "Value": "Electronics" }
-      ]
+    "OperationType": "Update",
+    "UpdateModel": {
+        "KeyColumnName": "Oid",
+        "KeyValue": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        "KeyDataTypeId": 9,
+        "Columns": [
+            { "ColumnName": "Name", "Value": "Updated Product" },
+            { "ColumnName": "Price", "Value": 39.99 }
+        ]
     }
-  ]
+}
+```
+
+#### Varias filas (UpdateMany)
+
+```json
+{
+    "OperationType": "UpdateMany",
+    "UpdateManyModel": [
+        {
+            "KeyColumnName": "Oid",
+            "KeyValue": "a1b2c3d4-0000-0000-0000-000000000001",
+            "KeyDataTypeId": 9,
+            "Columns": [
+                { "ColumnName": "Name", "Value": "Product A" },
+                { "ColumnName": "Category", "Value": "Electronics" }
+            ]
+        },
+        {
+            "KeyColumnName": "Oid",
+            "KeyValue": "a1b2c3d4-0000-0000-0000-000000000002",
+            "KeyDataTypeId": 9,
+            "Columns": [
+                { "ColumnName": "Name", "Value": "Product B" },
+                { "ColumnName": "Category", "Value": "Furniture" }
+            ]
+        }
+    ]
 }
 ```
 
@@ -72,22 +104,140 @@ Todos los endpoints requieren autenticación mediante la cabecera `X-AccessToken
 
 **DELETE** `/api/v3/custom-tables/{tableName}/rows`
 
+<table className="custom-table">
+    <thead>
+        <tr>
+            <th>OperationType</th>
+            <th>Valor</th>
+            <th>Descripción</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr className="selected"><td><code>Delete</code></td><td>0</td><td>Elimina una sola fila por clave</td></tr>
+        <tr className="selected"><td><code>DeleteAll</code></td><td>1</td><td>Elimina todas las filas de la tabla</td></tr>
+        <tr className="selected"><td><code>DeleteMany</code></td><td>2</td><td>Elimina varias filas por valores de clave</td></tr>
+    </tbody>
+</table>
+
+#### Una sola fila (Delete)
+
 ```json
 {
-  "OperationType": "Delete",
-  "DeleteModel": {
-    "KeyColumnName": "Oid",
-    "KeyValue": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
-  }
+    "OperationType": "Delete",
+    "DeleteModel": {
+        "KeyColumnName": "Oid",
+        "KeyValue": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+    }
 }
+```
+
+#### Varias filas (DeleteMany)
+
+```json
+{
+    "OperationType": "DeleteMany",
+    "DeleteManyModel": {
+        "KeyColumnName": "Oid",
+        "KeyValues": [
+            "a1b2c3d4-0000-0000-0000-000000000001",
+            "a1b2c3d4-0000-0000-0000-000000000002"
+        ]
+    }
+}
+```
+
+#### Todas las filas (DeleteAll)
+
+```json
+{
+    "OperationType": "DeleteAll"
+}
+```
+
+---
+
+### Tipos de datos de columna
+
+Al crear una tabla o definir un `KeyDataTypeId` / `ColumnDataTypeId`, use uno de los siguientes valores del enum `ColumnDataType`:
+
+<table className="custom-table">
+    <thead>
+        <tr>
+            <th>Valor</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr className="selected"><td><code>0</code></td><td><code>Boolean</code></td><td>Valor verdadero/falso</td></tr>
+        <tr className="selected"><td><code>1</code></td><td><code>Date</code></td><td>Valor de fecha</td></tr>
+        <tr className="selected"><td><code>2</code></td><td><code>Float</code></td><td>Número de coma flotante</td></tr>
+        <tr className="selected"><td><code>3</code></td><td><code>Integer</code></td><td>Número entero</td></tr>
+        <tr className="selected"><td><code>4</code></td><td><code>Money</code></td><td>Valor monetario decimal</td></tr>
+        <tr className="selected"><td><code>5</code></td><td><code>Varchar50</code></td><td>Texto, hasta 50 caracteres</td></tr>
+        <tr className="selected"><td><code>6</code></td><td><code>Varchar100</code></td><td>Texto, hasta 100 caracteres</td></tr>
+        <tr className="selected"><td><code>7</code></td><td><code>VarcharMax</code></td><td>Texto, longitud ilimitada</td></tr>
+        <tr className="selected"><td><code>8</code></td><td><code>Text</code></td><td>Valor de texto largo</td></tr>
+        <tr className="selected"><td><code>9</code></td><td><code>UniqueIdentifier</code></td><td>Valor GUID/UUID</td></tr>
+        <tr className="selected"><td><code>10</code></td><td><code>Varchar200</code></td><td>Texto, hasta 200 caracteres</td></tr>
+        <tr className="selected"><td><code>11</code></td><td><code>VarcharOther</code></td><td>Texto con una longitud personalizada u otra</td></tr>
+        <tr className="selected"><td><code>12</code></td><td><code>VarBinary</code></td><td>Datos binarios</td></tr>
+    </tbody>
+</table>
+
+---
+
+### Crear tabla
+
+**POST** `/api/v3/custom-tables/{tableName}`
+
+Crea una nueva tabla personalizada con el esquema especificado. Si la tabla ya existe, agrega las columnas nuevas.
+
+```json
+{
+    "KeyColumnName": "Oid",
+    "KeyDataTypeId": 9,
+    "Columns": [
+        { "ColumnName": "Name", "ColumnDataTypeId": 6 },
+        { "ColumnName": "Price", "ColumnDataTypeId": 4 },
+        { "ColumnName": "IsActive", "ColumnDataTypeId": 0 }
+    ]
+}
+```
+
+---
+
+### Obtener valores de las filas
+
+**GET** `/api/v3/custom-tables/{tableName}/rows/values`
+
+Devuelve todas las filas de la tabla. Cada fila incluye el `KeyColumnName`, el `KeyValue` y un array `Columns`:
+
+```json
+[
+    {
+        "TableName": "ProductCatalog",
+        "KeyValue": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        "KeyColumnName": "Oid",
+        "KeyDataTypeId": 9,
+        "Columns": [
+            { "ColumnName": "Name", "ColumnDataTypeId": 6, "Value": "Product A" },
+            { "ColumnName": "Price", "ColumnDataTypeId": 4, "Value": 29.99 }
+        ]
+    }
+]
 ```
 
 ---
 
 ### Leer datos mediante consultas
 
-Al crear consultas SQL en Mantenimiento → Consultas, use `CustomTable` como **namespace**.
-El esquema físico de base de datos es `[customtables]`.
+También puede leer los datos de las tablas personalizadas mediante **Queries** (creadas en Mantenimiento → Queries).
+Al escribir consultas SQL que hacen referencia a tablas personalizadas, use `CustomTable` como **namespace** (contexto de esquema).
+
+El esquema real de la base de datos es `[customtables]`, por lo que la tabla es accesible como `[customtables].[YourTableName]` en SQL.
+
+**Consulta de ejemplo:**
 
 ```sql
 SELECT Oid, Name, Price, IsActive
@@ -95,3 +245,7 @@ FROM [customtables].[ProductCatalog]
 WHERE IsActive = 1
 ORDER BY Name
 ```
+
+:::note
+Las consultas deben crearse con el namespace definido como **CustomTable** en la configuración de la consulta para resolver el contexto de esquema correcto en tiempo de ejecución.
+:::

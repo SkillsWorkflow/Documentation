@@ -7,8 +7,6 @@ sidebar_label: WK Radar
 
 ### Description
 
-This article describes the integration between **WK Radar** and `Skills Workflow`.
-
 WK Radar is the agency's ERP — where the client and supplier ledgers live and where sales and purchase orders are processed. Skills Workflow is where the work is run and the documents originate.
 
 The integration keeps the two aligned so that the commercial teams work in Skills Workflow and finance keeps working in WK Radar, without either side maintaining the other's lists.

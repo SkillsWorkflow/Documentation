@@ -1,7 +1,7 @@
 ---
 id: application-popup
 title: Popup
-description: "A sub namespace of Application, exclusive for popup operations ---"
+description: "SW.Application.Popup methods that open popups from a workspace: entity popups, bulk editing, creation, confirmation, prompt and document previews."
 sidebar_label: Popup
 ---
 
@@ -255,7 +255,8 @@ SW.Application.Popup.showBulk(SW.DocumentName.Employee, dataGrid);
 
 #### Response
 
-![img](/img/responses/showBulk_response.png)
+![img-box-shadow](/img/responses/showBulk_response.png)
+<figcaption>Edit Employees in bulk popup with the Field and Value boxes</figcaption>
 
 ---
 
@@ -431,7 +432,8 @@ SW.Application.Popup.showConfirmation(
 
 #### Response
 
-![img](/img/responses/showConfirmation.png)
+![img-box-shadow](/img/responses/showConfirmation.png)
+<figcaption>Confirmation popup with a title, a text and two buttons</figcaption>
 
 ---
 
@@ -638,7 +640,8 @@ SW.Application.Popup.showPromptPopup(
 
 #### Response
 
-![img](/img/responses/showPromptPopup.png)
+![img-box-shadow](/img/responses/showPromptPopup.png)
+<figcaption>Prompt popup with a text box and two buttons</figcaption>
 
 ---
 

@@ -7,8 +7,6 @@ sidebar_label: AdnNet
 
 ### Description
 
-This article describes the integration between **AdnNet** and `Skills Workflow`.
-
 AdnNet is the agency's administrative and financial back office. The integration keeps the two systems aligned so that the commercial teams work in Skills Workflow and the finance teams keep working in AdnNet, without anyone having to retype the same client, supplier, job or invoice twice.
 
 In practice, the integration takes care of two jobs:

@@ -1,7 +1,7 @@
 ---
 id: workspace-context
 title: "Workspace Context"
-description: "All of the workspaces have the possibility to access the context, where it is possible to find the info of the components, the workspace and perform…"
+description: "Use the workspace context in panel functions to read component and workspace info and to set, get and subscribe to context variables."
 sidebar_label: Workspace Context
 ---
 
@@ -60,7 +60,8 @@ Used to set the the value in a variable to use posteriorly
 workspaceContext.set("name", value);
 ```
 
-![img](/img/responses/context_set_usage.png)
+![img-box-shadow](/img/responses/context_set_usage.png)
+<figcaption>Set Items function calling workspaceContext.set in onInitialized</figcaption>
 
 :::tip
 Variable updateClient set at function onInitialized, to save the component
@@ -95,7 +96,8 @@ Used to get the value saved previously
 workspaceContext.get("name");
 ```
 
-![img](/img/responses/context_get_usage.png)
+![img-box-shadow](/img/responses/context_get_usage.png)
+<figcaption>Set Items function calling workspaceContext.get for updateClient</figcaption>
 
 :::tip
 Getting the value saved at variable updateClient
@@ -140,8 +142,11 @@ Subscribe the context's variable you want to listen
  workspaceContext.get('name', callBack function(){});
 ```
 
-![img](/img/responses/context_subscribe_usage.png)
-![img](/img/responses/show-pop-up-confirmation.png)
+![img-box-shadow](/img/responses/context_subscribe_usage.png)
+<figcaption>On initialized function subscribing to updateClient</figcaption>
+
+![img-box-shadow](/img/responses/show-pop-up-confirmation.png)
+<figcaption>Info pop-up with the text New Client shown by the subscription</figcaption>
 
 :::tip
 

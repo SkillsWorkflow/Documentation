@@ -11,8 +11,6 @@ This page previously described VBD as a read-only endpoint that **Skills Workflo
 
 ### Description
 
-This article describes the integration between **VBD** and `Skills Workflow`.
-
 VBD is where the agency's jobs are opened commercially — a client is registered, a job is numbered, and a campaign is attached to it. Skills Workflow is where that job is then planned, staffed and delivered.
 
 This integration removes the set-up step in between. Rather than someone reading the day's new jobs in VBD and creating the matching client and project by hand, the client and the project appear on their own, carrying the job number, campaign, category, owner and cost centre that VBD already holds.

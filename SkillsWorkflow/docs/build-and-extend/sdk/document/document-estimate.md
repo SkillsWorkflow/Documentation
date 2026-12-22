@@ -1,7 +1,7 @@
 ---
 id: estimate
 title: Estimate
-description: "A sub namespace of Document, exclusive for estimate operations --- Get Custom Fields Get Lookup Set Custom Fields Update"
+description: "Estimate sub namespace of Document: the Document methods, called without the documentName parameter inside an Estimate document."
 sidebar_label: Estimate
 
 ---

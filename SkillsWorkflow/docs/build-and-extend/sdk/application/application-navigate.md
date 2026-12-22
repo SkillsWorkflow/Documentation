@@ -1,7 +1,7 @@
 ---
 id: application-navigate
 title: Navigate
-description: "A sub namespace of Application, exclusive for navigate operations ---"
+description: "SW.Application.Navigate methods: go to a document's feed with toDocument, open a page in a new tab with toNewTab, or go to a workspace with toWorkspace."
 sidebar_label: Navigate
 ---
 

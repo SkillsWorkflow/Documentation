@@ -1,13 +1,11 @@
 ---
 id: granatum
 title: 'Granatum'
-description: "Granatum is the agency's financial management platform — where cash flow is planned and where money in and money out is recorded against cost and profit…"
+description: "Granatum integration: clients, suppliers and cost/profit centres come in, and approved bills and purchase orders are posted out as financial entries."
 sidebar_label: Granatum
 ---
 
 ### Description
-
-This article describes the integration between **Granatum** and `Skills Workflow`.
 
 Granatum is the agency's financial management platform — where cash flow is planned and where money in and money out is recorded against cost and profit centres. Skills Workflow is where the work that generates that money is run.
 

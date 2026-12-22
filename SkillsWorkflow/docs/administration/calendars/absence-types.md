@@ -1,7 +1,7 @@
 ---
 id: create-assign-type
 title: Assigning Absence Types
-description: "Follow the steps below to massively assign absence types."
+description: "Assign absence types to up to 25 users at a time from the Users module in Maintenance, and delete an assignment."
 sidebar_label: Absence Types
 sidebar_position: 7
 ---
@@ -19,6 +19,7 @@ Follow the steps below to massively assign absence types.
  <figure>
 
    ![img-with-border](/img/university/maintenance/Assign_Leave_Types.png)
+   <figcaption>Assign Leave Types in the three-dot menu of the Users list</figcaption>
    </figure>
 
 After completing the previous procedure, a pop-up for assigning absences will open.
@@ -32,6 +33,7 @@ After completing the previous procedure, a pop-up for assigning absences will op
  <figure>
 
    ![img-with-border](/img/university/maintenance/Leave_Type.png)
+   <figcaption>The Leave Type pop-up, on the Assign Leave Types tab</figcaption>
    </figure>
 
  :::note

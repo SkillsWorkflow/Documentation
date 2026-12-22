@@ -1,7 +1,7 @@
 ---
 id:  invoice-authorizations
 title: Invoice Authorizations
-description: "You can create invoice orders in the system, and in this way inform the financial team to proceed with the creation / synchronization of the document to the…"
+description: "Create invoice authorizations from an approved budget: define the billing conditions, generate the requests, then print them or consult the list."
 sidebar_label: Invoice Authorizations
 sidebar_position: 1
 ---
@@ -21,7 +21,7 @@ To issue a billing request, within the budget approved by the customer, you must
 <figure>
 
 ![img-box-shadow](/img/university/bills/bills-lesson1-1.png)
-<figcaption></figcaption>
+<figcaption>Billing Conditions tab of an estimate with two billing clients at 50% each</figcaption>
 </figure>
 
 ### Conditions for delivery
@@ -41,7 +41,7 @@ You can define conditions on the lines either by percentage or by value.
 <figure>
 
 ![img-box-shadow](/img/university/bills/bills-lesson1-2.png)
-<figcaption></figcaption>
+<figcaption>Billing Conditions of a deliverable, opened from the Quotes tab</figcaption>
 </figure>
 
 
@@ -55,7 +55,7 @@ When navigating to the feed and changing the status of the workflow to "bill" th
 <figure>
 
 ![img-box-shadow](/img/university/bills/bills-lesson1-3.png)
-<figcaption></figcaption>
+<figcaption>Bills tab of the estimate with the generated bill</figcaption>
 </figure>
 
 Note that the invoice authorization will be sent to the external financial system by issuing the final documents.

@@ -7,8 +7,6 @@ sidebar_label: Visto
 
 ### Description
 
-This article describes the integration between **Visto** and `Skills Workflow`.
-
 Visto is the external print-production system where artwork is sent for output, corrected and signed off. Skills Workflow is where the job it belongs to is managed.
 
 This integration keeps the job's stage honest. Once a piece has gone to production, the truth about where it stands lives in Visto — it is at output, it came back for adjustment, it was approved. Without the integration, that truth has to be relayed: someone in production tells someone in account management, who moves the job. Status in Skills Workflow becomes a lagging, second-hand account of what production already knows.

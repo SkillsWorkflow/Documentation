@@ -1,7 +1,7 @@
 ---
 id: de-businessobjecttypes
 title: DE-BusinessObjectTypes
-description: "Extracts business object types."
+description: "Extracts business object types with their document and the Default and HasConfiguration columns."
 sidebar_label: BusinessObjectTypes
 sidebar_position: 1
 ---

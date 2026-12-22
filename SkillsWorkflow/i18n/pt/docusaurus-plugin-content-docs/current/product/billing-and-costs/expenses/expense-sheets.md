@@ -1,6 +1,7 @@
 ---
 id: expense-sheets
 title: Folhas de Despesas
+description: "É possível criar e gerir despesas relativas a projetos e outras atividades."
 sidebar_label: Folhas de Despesas
 sidebar_position: 1
 ---

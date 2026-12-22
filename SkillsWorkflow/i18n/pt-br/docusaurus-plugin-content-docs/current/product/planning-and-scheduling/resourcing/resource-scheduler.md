@@ -8,7 +8,7 @@ sidebar_position: 3
 
 O Planejamento de Equipes coloca sua equipe em uma linha do tempo. Cada linha é uma pessoa, cada barra é o trabalho reservado para ela, e o painel à direita reúne as tarefas que ainda esperam por alguém. Você atribui trabalho arrastando-o para uma linha, ajusta-o arrastando ou redimensionando a barra, e lê a carga de cada pessoa pelos indicadores de capacidade ao lado do nome.
 
-![img](/img/product/planning-and-scheduling/resource-scheduler/board.png)
+![img-box-shadow](/img/product/planning-and-scheduling/resource-scheduler/board.png)
 <figcaption>O Planejamento de Equipes, com a coluna de recursos, a linha do tempo e o painel de tarefas</figcaption>
 
 ## Lendo o quadro
@@ -110,7 +110,7 @@ Uma célula marcada com um ícone de camadas já tem mais de uma marcação naqu
 
 Arraste sobre um espaço vazio na linha de uma pessoa. Quando há mais de um tipo disponível, o sistema pergunta qual criar:
 
-![img](/img/product/planning-and-scheduling/resource-scheduler/new-event.png)
+![img-box-shadow](/img/product/planning-and-scheduling/resource-scheduler/new-event.png)
 <figcaption>Escolher o que criar</figcaption>
 
 **Workload** abre o editor Add Workload no dia arrastado, já com aquela pessoa. Escolha uma tarefa para reservar tempo contra trabalho de cliente. Deixe a tarefa vazia e escolha um work type para reservar tempo administrativo, que é o que desenha as barras com ícone de maleta.
@@ -125,7 +125,7 @@ Com apenas um tipo disponível, o gesto vai direto para ele e nada é perguntado
 
 Todos os caminhos que reservam tempo abrem o mesmo editor: o arraste vindo do painel de tarefas, o clique numa célula de dia e o drag-create **Workload**.
 
-![img](/img/product/planning-and-scheduling/resource-scheduler/add-workload.png)
+![img-box-shadow](/img/product/planning-and-scheduling/resource-scheduler/add-workload.png)
 <figcaption>Atribuir cargas de trabalho</figcaption>
 
 Ele faz mais do que receber um número de horas:
@@ -211,7 +211,7 @@ Heatmap e Hours acrescentam uma linha de resumo acima das barras de cada pessoa.
 
 Ao passar o mouse sobre uma célula de capacidade, o sistema informa as horas reservadas e livres naquele dia e as horas ainda livres naquela semana.
 
-![img](/img/product/planning-and-scheduling/resource-scheduler/capacity.png)
+![img-box-shadow](/img/product/planning-and-scheduling/resource-scheduler/capacity.png)
 <figcaption>A sobreposição de heatmap, com um tooltip de capacidade aberto</figcaption>
 
 ## Férias e feriados

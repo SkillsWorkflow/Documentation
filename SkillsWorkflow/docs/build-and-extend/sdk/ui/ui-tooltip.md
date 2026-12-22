@@ -1,7 +1,7 @@
 ---
 id:  ui-tooltip
-title: ' '
-description: "A sub namespace of UI, exclusive for tooltip operations ---"
+title: Tooltip
+description: "SW.UI.Tooltip methods: set a tooltip on an HTML element, show a tooltip on an element and hide it again."
 sidebar_label: Tooltip
 ---
 

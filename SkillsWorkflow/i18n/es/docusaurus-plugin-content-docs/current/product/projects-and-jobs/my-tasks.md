@@ -1,6 +1,7 @@
 ---
 id:  my-tasks
 title: Mis tareas
+description: "Una vez que complete todos los campos, haga clic en la opción 'verificar'."
 sidebar_label: Mis tareas
 sidebar_position: 8
 ---
@@ -37,7 +38,7 @@ Una vez que complete todos los campos, haga clic en la opción 'verificar'.
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-1.png)
-<figcaption></figcaption>
+<figcaption>Ventana emergente de creación de tareas con los campos Título, Departamento, Tipo y fechas de inicio y de fin</figcaption>
 </figure>
 
 ### Agregar una descripción y cargar archivos
@@ -51,7 +52,7 @@ Una vez que complete todos los campos, haga clic en la opción 'verificar'.
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-2.png)
-<figcaption></figcaption>
+<figcaption>Ventana emergente de creación de tareas con el título y la descripción rellenados</figcaption>
 </figure>
 
 Después de completar toda la información, deberá activar la Tarea.
@@ -65,7 +66,7 @@ Después de completar toda la información, deberá activar la Tarea.
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-3.png)
-<figcaption></figcaption>
+<figcaption>Ventana emergente de creación de tareas con la flecha de la parte inferior derecha que activa la tarea</figcaption>
 </figure>
 
 ### Agregue una lista de verificación a su tarea
@@ -85,13 +86,13 @@ Puede agregar una lista de elementos más pequeños dentro de su tarea en forma 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-4.png)
-<figcaption></figcaption>
+<figcaption>Formulario de nuevo elemento de la lista de verificación con los campos Name, Type y Date</figcaption>
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-5.png)
-<figcaption></figcaption>
+<figcaption>Elementos de la lista de verificación en la descripción de la tarea, con uno marcado como completado</figcaption>
 </figure>
 
 ### Cerrar la tarea
@@ -107,7 +108,7 @@ Puede agregar una lista de elementos más pequeños dentro de su tarea en forma 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-6.png)
-<figcaption></figcaption>
+<figcaption>Cambio de estado a "Completed" listo para publicar en el feed de la tarea</figcaption>
 </figure>
 
 ### Consulte la lista "Mis tareas"
@@ -121,7 +122,7 @@ Puede agregar una lista de elementos más pequeños dentro de su tarea en forma 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-7.png)
-<figcaption></figcaption>
+<figcaption>Menú Jobs con la lista "My Tasks" seleccionada</figcaption>
 </figure>
 
 ## Artículos relacionados

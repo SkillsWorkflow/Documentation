@@ -1,7 +1,7 @@
 ---
 id:  adp
 title: 'ADP'
-description: "This is the Documentation of how the Integration between the ADP and Skills Workflow."
+description: "ADP integration: ADP places encrypted employee files on an FTP server, and new employees are created in Skills Workflow as users and employees."
 sidebar_label: ADP
 ---
 
@@ -20,7 +20,6 @@ The files are encrypted using a PGP certificate.
 
 ### Data Exchange (To Skills Workflow)
 
-This section describes the Data exchanged between systems. Please see the data exchanged.
 The data is exchanged with Views available in the system.
 
 

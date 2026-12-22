@@ -1,6 +1,7 @@
 ---
 id: asset-inventory-program
 title: Asset Inventory Program
+description: "Summary and PDF of the Skills Workflow Asset Inventory Program: device enrollment via Intune, asset tracking, and securing and documenting company equipment."
 sidebar_label: Asset Inventory Program
 ---
 

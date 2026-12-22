@@ -7,9 +7,7 @@ sidebar_position: 1
 
 ### Description
 
-This article describes the integration between the **Primavera** ERP and `Skills Workflow`.
-
-Primavera is where the agency's finance team works. This integration removes the double entry between the two systems: the master data finance already maintains in Primavera — clients, suppliers, VAT, currencies, payment conditions — flows into Skills Workflow so the operational teams book work against the correct records, and the financial documents produced by those teams flow back into Primavera for invoicing and payment.
+The Primavera ERP is where the agency's finance team works. This integration removes the double entry between the two systems: the master data finance already maintains in Primavera — clients, suppliers, VAT, currencies, payment conditions — flows into Skills Workflow so the operational teams book work against the correct records, and the financial documents produced by those teams flow back into Primavera for invoicing and payment.
 
 ---
 

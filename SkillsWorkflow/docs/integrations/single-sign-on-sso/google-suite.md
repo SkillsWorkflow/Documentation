@@ -1,11 +1,11 @@
 ---
 id: google-suite
 title: Google Suite
-description: "In this article, you'll learn how to integrate with Google Suite SSO."
+description: "Set up single sign-on (SSO) between Google Suite and Skills Workflow with a custom SAML application."
 sidebar_label: Google Suite
 ---
 
-In this article, you'll learn how to integrate with Google Suite SSO. When you integrate Skills Workflow with Google Suite, you can:
+When you integrate Skills Workflow with Google Suite, you can:
 
 * Control in Google Suite who has access to Skills Workflow.
 * Enable your users to be automatically signed-in to Skills Workflow with their Google Suite accounts.

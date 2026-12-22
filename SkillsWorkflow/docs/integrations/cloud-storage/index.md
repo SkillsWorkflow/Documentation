@@ -1,7 +1,7 @@
 ---
 id: cloud-storage
 title: Cloud Storage
-description: "Skills Workflow supports integrations with several cloud-based file storage platforms, allowing users to access, preview, and attach documents directly within…"
+description: "Skills Workflow integrates with Box, Google Drive and Microsoft SharePoint so users can access, preview and attach documents inside the platform."
 sidebar_label: Cloud Storage
 ---
 
@@ -26,7 +26,7 @@ Currently supported providers include:
 
 <figure>
 
-![img](/img/integrations/cloudstorage.png)
+![img-box-shadow](/img/integrations/cloudstorage.png)
 <figcaption>External file picker embedded in Skills Workflow</figcaption>
 </figure>
 

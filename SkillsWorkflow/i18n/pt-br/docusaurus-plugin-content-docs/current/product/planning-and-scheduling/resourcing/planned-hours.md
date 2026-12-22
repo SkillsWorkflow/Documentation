@@ -1,6 +1,7 @@
 ---
 id:  planned-hours
 title: Tempo Planejado
+description: "Após criar seu projeto, você pode começar planejando as horas que cada usuário irá precisar para completar a realização do projeto."
 sidebar_label: Tempo Planejado
 sidebar_position: 7
 ---
@@ -14,7 +15,7 @@ Após criar seu projeto, você pode começar planejando as horas que cada usuár
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson7-1.png)
-<figcaption></figcaption>
+<figcaption>Aba "Planned Hours" de um projeto com o botão "Add a row"</figcaption>
 </figure>
 
 3. Na coluna de usuário, selecione o usuário que você pretende mapear horas.
@@ -22,7 +23,7 @@ Após criar seu projeto, você pode começar planejando as horas que cada usuár
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson7-2.png)
-<figcaption></figcaption>
+<figcaption>Lista de usuários aberta em uma nova linha da planilha de horas planejadas</figcaption>
 </figure>
 
 4. A tipologia do usuário (exemplo: cargo) irá aparecer de forma automática na coluna de Tipologia.
@@ -34,7 +35,7 @@ Após criar seu projeto, você pode começar planejando as horas que cada usuár
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson7-3.png)
-<figcaption></figcaption>
+<figcaption>Planilha de horas planejadas com as colunas "Planejadas", "Reais", "Previstas" e mensais preenchidas</figcaption>
 </figure>
 
 Você também poderá planejar as horas para uma determinada tipologia e não para um usuário em específico:
@@ -66,7 +67,7 @@ Você irá conseguir revisar as horas que você planejou para cada usuário/tipo
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson7-4.png)
-<figcaption></figcaption>
+<figcaption>Timesheets Scheduler com a coluna "Remaining Time"</figcaption>
 </figure>
 
 Esta coluna irá mostrar o tempo restante planejado que não foi utilizado, e será atribuído a você especificamente, ou à tipologia a que você pertence.

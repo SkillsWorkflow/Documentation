@@ -18,7 +18,7 @@ From the client perspective, you can now create and control your own requests us
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-1.png)
 
-<figcaption></figcaption>
+<figcaption>The "+" menu on a Project with the "Job" option</figcaption>
 </figure>
 
 ### Filling in the job creation popup form.
@@ -35,7 +35,7 @@ From the client perspective, you can now create and control your own requests us
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-2.png)
 
-<figcaption></figcaption>
+<figcaption>Job creation form with the Title, Department, Type, Start Date and End Date fields</figcaption>
 </figure>
 
 ### After completing all the details, make sure you submit the post in order to create the Job.
@@ -50,7 +50,7 @@ From the client perspective, you can now create and control your own requests us
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-3.png)
 
-<figcaption></figcaption>
+<figcaption>New Job post with the description and an attached file, ready to submit</figcaption>
 </figure>
 
 ### Move the Job status
@@ -67,7 +67,7 @@ From the client perspective, you can now create and control your own requests us
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-4.png)
 
-<figcaption></figcaption>
+<figcaption>Stage options on the Job, showing "Send to PM"</figcaption>
 </figure>
 
 ### Throughout the process, you can always check the stage of your requests by clicking on the Job sub-list "Mine".
@@ -80,7 +80,7 @@ From the client perspective, you can now create and control your own requests us
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-5.png)
 
-<figcaption></figcaption>
+<figcaption>Jobs menu with the "Mine" sub-list selected</figcaption>
 </figure>
 
 Also it is possible to create Sub-Jobs under a main Job.
@@ -97,7 +97,7 @@ Also it is possible to create Sub-Jobs under a main Job.
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-6.png)
 
-<figcaption></figcaption>
+<figcaption>The "+" menu on a Job with the "Sub-Job" option</figcaption>
 </figure>
 
 ## Related articles

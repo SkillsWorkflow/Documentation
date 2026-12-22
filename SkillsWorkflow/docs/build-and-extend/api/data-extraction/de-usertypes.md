@@ -1,6 +1,7 @@
 ---
 id: de-usertypes
 title: DE-UserTypes
+description: "Extracts the user types. Each row returns the UserTypeId and UserType columns."
 sidebar_label: UserTypes
 sidebar_position: 1
 ---

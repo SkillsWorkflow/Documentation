@@ -23,7 +23,7 @@ A Lead is an umbrella that groups a bundle of related activities and deals.
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-3.png)
 
-<figcaption></figcaption>
+<figcaption>Creation popup with the Title, Type, Begin Date, End Date and Product fields</figcaption>
 </figure>
 
 ### Add a description and files
@@ -37,7 +37,7 @@ A Lead is an umbrella that groups a bundle of related activities and deals.
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-4.png)
 
-<figcaption></figcaption>
+<figcaption>Feed with the description and the attached file in the Brief</figcaption>
 </figure>
 
 ### Add people to the team
@@ -51,7 +51,7 @@ A Lead is an umbrella that groups a bundle of related activities and deals.
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-5.png)
 
-<figcaption></figcaption>
+<figcaption>Team groups in the feed, with the pencil next to Requester</figcaption>
 </figure>
 
 ### Document tabs

@@ -1,7 +1,7 @@
 ---
 id: assignment
 title: Assignment
-description: "A sub namespace of Document, exclusive for assignment operations ---"
+description: "Assignment sub namespace of Document. Use the update method to change one or more fields of an assignment."
 sidebar_label: Assignment
 ---
 

@@ -1,6 +1,7 @@
 ---
 id:  client-dashboard
 title: Workspaces de Clientes
+description: "Os painéis são um recurso poderoso usado para apoiar rapidamente as decisões relacionadas a um cliente ou projeto específico."
 sidebar_label: Workspaces de Clientes
 sidebar_position: 1
 ---
@@ -27,7 +28,7 @@ Você encontrará um resumo com indicadores totais:
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-dashboard/university-client-dashboard-1.png)
-<figcaption></figcaption>
+<figcaption>Aba Burn Dashboard de um cliente, com a lista Projects</figcaption>
 </figure>
 
 Selecione o projeto que deseja analisar
@@ -60,7 +61,7 @@ Você poderá analisar o lucro planejado por projeto e por tipologia.
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-dashboard/university-client-dashboard-2.png)
-<figcaption></figcaption>
+<figcaption>Aba Profitability Dashboard com os gráficos Profit per Project e Typology Profitability</figcaption>
 </figure>
 
 Além disso, você poderá verificar a margem de lucro por projeto por porcentagem e valor, e o lucro por projeto (com base na receita de horas planejadas e custo de horas reais) com a representação de Pareto
@@ -68,7 +69,7 @@ Além disso, você poderá verificar a margem de lucro por projeto por porcentag
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-dashboard/university-client-dashboard-3.png)
-<figcaption></figcaption>
+<figcaption>Gráficos Profit Margin per Project e Profit per Project Pareto</figcaption>
 </figure>
 
  
@@ -86,7 +87,7 @@ Além disso, você poderá verificar a margem de lucro por projeto por porcentag
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-dashboard/university-client-dashboard-4.png)
-<figcaption></figcaption>
+<figcaption>Aba Projects Allocation Dashboard com a tabela Allocation per User</figcaption>
 </figure>
 
 Observe que este painel é uma tabela e permite adicionar mais campos, se necessário.
@@ -96,7 +97,7 @@ Para isso você deve pressionar o ícone à sua direita (marcado em laranja), e 
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-dashboard/university-client-dashboard-5.png)
-<figcaption></figcaption>
+<figcaption>Janela Field Chooser da tabela Allocation per User</figcaption>
 </figure>
 
 Observe que você pode exportar para o Excel ou imprimir este painel pressionando fora da grade com a função direita do mouse.

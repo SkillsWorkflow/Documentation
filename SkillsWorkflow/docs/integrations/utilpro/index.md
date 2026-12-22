@@ -7,8 +7,6 @@ sidebar_position: 1
 
 ### Description
 
-This article describes the integration between **UtilPro** and `Skills Workflow`.
-
 UtilPro is the agency's HR and payroll system. This integration takes care of user provisioning: the people who exist in HR are the people who exist in Skills Workflow, with the department, typology and reporting line HR already maintains — so nobody has to keep a second list current.
 
 It also carries the working-time rules — required daily and weekly hours, maximum hours, overtime thresholds — which is what allows timesheets, capacity and resourcing in Skills Workflow to be measured against each person's real contract rather than an assumed standard.

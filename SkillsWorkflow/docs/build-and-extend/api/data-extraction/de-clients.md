@@ -1,6 +1,7 @@
 ---
 id: de-clients
 title: DE-Clients
+description: "Extracts the list of clients with their code, email, phone, address, client group, margins, stage, manager and owner."
 sidebar_label: Clients
 sidebar_position: 1
 ---

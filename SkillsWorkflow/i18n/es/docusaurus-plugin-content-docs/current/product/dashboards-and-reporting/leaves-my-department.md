@@ -1,6 +1,7 @@
 ---
 id:  leave-department-dashboard
 title: Leaves Mi Departmento Workspace
+description: "Calendario mensual que muestra qué usuarios de su departamento están de baja, útil al programar o aprobar licencias."
 sidebar_label: Leaves Mi Departmento Workspace
 sidebar_position: 7
 ---
@@ -15,7 +16,7 @@ Para acceder, seleccione "Leaves - Mi departamento" en el Workspaces y se mostra
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/leaves-department-dashboard/university-leaves-department-1.png)
-<figcaption></figcaption>
+<figcaption>Workspace Leaves - My Department con el calendario mensual</figcaption>
 </figure>
 
 Para seleccionar el mes deseado, simplemente haga clic en los botones de avance o retroceso al lado del campo de visualización del mes.

@@ -1,6 +1,7 @@
 ---
 id: support-model-sla
 title: Support Model & SLA
+description: "Summary and PDF of the support model: ticketing system, P1–P5 priority levels with response and resolution times, ticket workflows and escalation paths."
 sidebar_label: Support Model & SLA
 ---
 

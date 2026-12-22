@@ -1,14 +1,12 @@
 ---
 id: employees
 title: Employees
-description: "In this article, we walk you through the simple steps required to efficiently import your employee data, ensuring a smooth onboarding process."
+description: "Import employees from a file. The import creates each employee and links it to the user and the company."
 sidebar_label: Employees
 sidebar_position: 3
 ---
 
 import ReactPlayer from 'react-player';
-
-In this article, we walk you through the simple steps required to efficiently import your employee data, ensuring a smooth onboarding process.
 
 The employee importation process will:
 

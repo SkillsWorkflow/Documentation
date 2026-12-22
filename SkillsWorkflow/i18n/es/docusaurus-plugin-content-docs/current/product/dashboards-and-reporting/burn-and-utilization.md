@@ -1,9 +1,11 @@
 ---
 id:  utilization-burn-dashboard
 title: Burn y Utilización Workspaces
+description: "Workspaces son una característica poderosa que se utiliza para respaldar rápidamente las decisiones relacionadas con un contrato específico."
 sidebar_label: Burn y Utilización Workspaces
 sidebar_position: 5
---- 
+---
+ 
 
 Workspaces son una característica poderosa que se utiliza para respaldar rápidamente las decisiones relacionadas con un contrato específico.
 
@@ -21,7 +23,7 @@ Hay varios workspaces a nivel de contrato disponibles en el sistema que mostrar�
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/burn-utilization-dashboard/university-burn-utilization-1.png)
-<figcaption></figcaption>
+<figcaption>Pestaña Burn and Utilization - Fee de un contrato, con los proyectos agrupados por etapa</figcaption>
 </figure>
 
 La primera parte proporciona un resumen total de todos los proyectos asignados a la tarifa de lo siguiente:
@@ -41,7 +43,7 @@ Haga clic en la pestaña "Burn y utilizar por rol - Fee";
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/burn-utilization-dashboard/university-burn-utilization-2.png)
-<figcaption></figcaption>
+<figcaption>Pestaña Burn and Utilization per Role - Fee, con las horas por departamento y grupo de tipología</figcaption>
 </figure> 
 
 La primera parte proporciona un resumen total para todos los grupos de tipología cotizados en la tarifa y/o las horas reales registradas en los proyectos asignados a la tarifa de lo siguiente:
@@ -59,7 +61,7 @@ La segunda parte muestra el listado desglosado por Grupo Tipológico por Departa
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/burn-utilization-dashboard/university-burn-utilization-3.png)
-<figcaption></figcaption>
+<figcaption>Gráficos Monthly Distribution y Contribution by Typology Group</figcaption>
 </figure>
 
 #### Distribución Mensual
@@ -75,7 +77,7 @@ Un gráfico circular que muestra el desglose de las horas reales por grupo de ti
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/burn-utilization-dashboard/university-burn-utilization-4.png)
-<figcaption></figcaption>
+<figcaption>Gráficos Utilization by Typology Group y Utilization by User</figcaption>
 </figure> 
 
 #### Grupo de Utilización por Tipología

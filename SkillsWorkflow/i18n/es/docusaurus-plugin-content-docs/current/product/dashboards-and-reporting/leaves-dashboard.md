@@ -1,6 +1,7 @@
 ---
 id: leave-dashboard
 title: Permisos Workspace
+description: "Calendario que muestra qué usuarios de su empresa están de baja cada día laborable del mes, con una tabla de permisos pendientes de aprobación."
 sidebar_label: Permisos Workspace
 sidebar_position: 6
 ---
@@ -14,7 +15,7 @@ En el lado derecho del workspace hay una tabla que muestra a los usuarios cuyas 
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/leaves-dashboard/university-leaves-1.png)
-<figcaption></figcaption>
+<figcaption>Workspace Leaves con el calendario Team leaves y la lista Pending Approval</figcaption>
 </figure>
 
 Para seleccionar el mes deseado, simplemente haga clic en los botones de avance o retroceso al lado del campo de visualización del mes.

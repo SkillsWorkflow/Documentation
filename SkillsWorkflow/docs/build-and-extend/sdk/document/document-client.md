@@ -1,7 +1,7 @@
 ---
 id: client
 title: Client
-description: "A sub namespace of Document, exclusive for client operations --- Get Custom Fields Get Lookup Set Custom Fields Update ---"
+description: "Client sub namespace of Document: the Document methods without the documentName parameter, plus getImages to get the image URLs of clients."
 sidebar_label: Client
 
 ---

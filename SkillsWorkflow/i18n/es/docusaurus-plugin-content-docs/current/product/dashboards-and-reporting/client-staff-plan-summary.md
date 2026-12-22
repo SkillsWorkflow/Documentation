@@ -1,6 +1,7 @@
 ---
 id:  client-staff-dashboard
 title: Resumen del plan de personal del cliente Workspace
+description: "Workspace con un informe resumido de todas las tarifas y estimaciones de una empresa, un grupo de clientes y un período seleccionados."
 sidebar_label: Resumen del plan de personal del cliente Workspace
 sidebar_position: 11
 ---
@@ -13,7 +14,7 @@ Se puede acceder a esto seleccionando "Resumen del plan de personal del cliente"
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-staff-summary-dashboard/university-client-staff-summary-1.png)
-<figcaption></figcaption>
+<figcaption>Workspace Client Staff Plan Summary con los filtros Company and Client Group y la tabla Deliverables Staffing</figcaption>
 </figure>
 
 
@@ -57,7 +58,7 @@ En el formato de informe predeterminado anterior, se muestran los siguientes cam
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-staff-summary-dashboard/university-client-staff-summary-2.png)
-<figcaption></figcaption>
+<figcaption>Tabla Deliverables Staffing con Hours y TableRate por entregable</figcaption>
 </figure>
 
 ## Artículos relacionados

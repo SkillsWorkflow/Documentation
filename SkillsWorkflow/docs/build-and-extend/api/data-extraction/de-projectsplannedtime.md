@@ -1,6 +1,7 @@
 ---
 id: de-projectsplannedtime
 title: DE-ProjectsPlannedTime
+description: "Extracts projects with their planned time, contracted time and planned income by estimate, department, typology group, user and month, plus sell rates."
 sidebar_label: ProjectsPlannedTime
 sidebar_position: 1
 ---

@@ -17,7 +17,7 @@ To generate a retainer estimate please navigate onto the estimate general info t
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson2-1.png)
-<figcaption></figcaption>
+<figcaption>Info tab of the estimate with the Recurrence option checked</figcaption>
 </figure>
 
 The system will display a new field named "Rep. Number" at the deliverable/client level. 
@@ -25,7 +25,7 @@ The system will display a new field named "Rep. Number" at the deliverable/clien
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson2-2.png)
-<figcaption></figcaption>
+<figcaption>Rep. Number column in the Deliverables section</figcaption>
 </figure>
 
 You can adjust the Rep.Number to the number of times the values need to be repeated.
@@ -35,7 +35,7 @@ On the example below, the Rep Number field is marked as 6 (it's a 6 month retain
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson2-3.png)
-<figcaption></figcaption>
+<figcaption>Deliverable with Rep. Number set to 6</figcaption>
 </figure>
 
 :::note
@@ -51,7 +51,7 @@ At the project level third-Party and expenses will be available under "Planned C
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson2-4.png)
-<figcaption></figcaption>
+<figcaption>Planned Costs tab of the project</figcaption>
 </figure>
 
 Resources will be available under "Planned Time"
@@ -59,7 +59,7 @@ Resources will be available under "Planned Time"
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson2-5.png)
-<figcaption></figcaption>
+<figcaption>Planned Time tab of the project</figcaption>
 </figure>
 
 ## Approve deliverables before invoicing {#approve-deliverables}

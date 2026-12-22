@@ -14,7 +14,7 @@ sidebar_position: 1
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-1.png)
-<figcaption></figcaption>
+<figcaption>Clients module with a client selected and its Projects</figcaption>
 </figure>
 
 3. After selecting a client click on the "+" to open a new Project creation popup.
@@ -28,7 +28,7 @@ sidebar_position: 1
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-2.png)
-<figcaption></figcaption>
+<figcaption>Project creation popup with the Title, Type, Begin Date, End Date and Product fields</figcaption>
 </figure>
 
 ### Add a Brief to the Project
@@ -39,7 +39,7 @@ sidebar_position: 1
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-3.png)
-<figcaption></figcaption>
+<figcaption>Project creation popup with the brief typed in the description</figcaption>
 </figure>
 
 ### Attach a file
@@ -55,7 +55,7 @@ sidebar_position: 1
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-4.png)
-<figcaption></figcaption>
+<figcaption>Activated Project with its code, stage and team</figcaption>
 </figure>
 
 ### Add people to the Project's team
@@ -68,7 +68,7 @@ sidebar_position: 1
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-5.png)
-<figcaption></figcaption>
+<figcaption>Add Assignment panel with the pencil next to a team group</figcaption>
 </figure>
 
 ### At the top of the page you will be able to find various tabs with information about this Project

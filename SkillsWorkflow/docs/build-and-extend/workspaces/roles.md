@@ -21,6 +21,7 @@ To have access to the this option, you need to click in the roles section.
 <figure>
 
 ![img-box-shadow](/img/craft/workspace/ChooseRole.png)
+<figcaption>Associate pop-up with the list of roles to add</figcaption>
 
 </figure>
 
@@ -29,5 +30,6 @@ To have access to the this option, you need to click in the roles section.
 <figure>
 
 ![img-box-shadow](/img/craft/workspace/roles-example.png)
+<figcaption>Workspace with the Administrator and MarketNavigate roles associated</figcaption>
 
 </figure>

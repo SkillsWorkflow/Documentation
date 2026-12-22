@@ -1,6 +1,7 @@
 ---
 id: approving-time-sheets
 title: Aprovar Time Sheets
+description: "Pode aprovar todas as folhas de horas solicitadas clicando no ícone de verificação no lado superior direito."
 sidebar_label: Aprovar Time Sheets
 sidebar_position: 2
 ---

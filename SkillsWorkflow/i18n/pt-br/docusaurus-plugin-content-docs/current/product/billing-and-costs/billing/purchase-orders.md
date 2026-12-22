@@ -1,6 +1,7 @@
 ---
 id: purchase-orders
 title: Ordem de Compra
+description: "Emita ordens de compra a fornecedores a partir das linhas aprovadas de um orçamento, imprima em PDF e veja o que acontece se alterar o orçamento depois."
 sidebar_label: Como criar notas de encomenda a fornecedores
 sidebar_position: 3
 ---

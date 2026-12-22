@@ -37,5 +37,5 @@ To fix a mistake in a service, correct it in the estimate and in the purchase or
 
 ## Related articles
 
-- [Create an estimate](../../commercial/estimates/create-an-estimate.md)
+- [Create an estimate](/docs/product/commercial/estimates/create-estimate)
 - [Errors and common questions](/docs/product/troubleshooting)

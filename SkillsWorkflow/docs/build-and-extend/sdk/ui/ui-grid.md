@@ -1,7 +1,7 @@
 ---
 id:  ui-grid
-title: ' '
-description: "A sub namespace of UI, exclusive for grid operations ---"
+title: Grid
+description: "SW.UI.Grid methods: add toolbar buttons, calculate percentage summaries, delete rows, expand or collapse rows, export to PDF and import an xlsx file."
 sidebar_label: Grid
 ---
 
@@ -367,11 +367,13 @@ This method allows the grid to be exported as PDF.
 <figure>
 
 ![img-box-shadow](/img/sdk/exporttopdf/exportToPdf-method.png)
+<figcaption>Toolbar button that calls SW.UI.Grid.exportToPdf, defined in the grid properties</figcaption>
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/sdk/exporttopdf/exportToPdf-example.png)
+<figcaption>Export to PDF button in the grid toolbar and the downloaded PDF file</figcaption>
 </figure>
 
 ---

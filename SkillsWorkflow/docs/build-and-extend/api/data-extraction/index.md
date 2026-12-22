@@ -2,7 +2,7 @@
 id: index
 slug: /build-and-extend/api/data-extraction-api
 title: Data Extraction API
-description: "The Data Extraction API enables you to export data from Skills Workflow into external tools and systems—such as Excel, Power BI, or custom applications—by…"
+description: "Export data from Skills Workflow to Excel, Power BI or custom applications by querying named data sets: authentication, filtering, endpoints and schedules."
 sidebar_label: Data Extraction API
 sidebar_position: 1
 ---
@@ -194,84 +194,84 @@ Below is a list of available Named Queries and their parameters (if any).
 
 | NamedQuery | Description | Parameters | Columns | Details |
 |-----------|-------------|---------|---------|---------|
-| DE-AdditionalInformation | Extracts the Additional Information (to be filtered by docu… | — | 0 | [View](./de-additionalinformation.md) |
-| DE-Bills | Extracts data for bills. | — | 54 | [View](./de-bills.md) |
-| DE-Assignments | Extracts the teams of users associated with each document. | — | 13 | [View](./de-assignments.md) |
-| DE-Attendances | Extracts data on attendances. | From, To | 16 | [View](./de-attendances.md) |
-| DE-BillingClients | Extracts billing clients with their company, payment condit… | — | 33 | [View](./de-billingclients.md) |
-| DE-BillsItems | Extracts Bill Items information. | — | 21 | [View](./de-billsitems.md) |
-| DE-Brands | Extracts the list of brands. | ModifiedFrom | 5 | [View](./de-brands.md) |
-| DE-BusinessObjectTypes | Extracts business object types. | — | 6 | [View](./de-businessobjecttypes.md) |
-| DE-Capacity | Extracts capacity of the users considering their working da… | — | 30 | [View](./de-capacity.md) |
-| DE-Cities | Extracts all cities. | — | 4 | [View](./de-cities.md) |
-| DE-Clients | Extracts the list of clients. | — | 30 | [View](./de-clients.md) |
-| DE-ClientsCompanies | Extracts the information about what companies have access t… | — | 4 | [View](./de-clientscompanies.md) |
-| DE-Comments | Extracts comments from the feed. | — | 13 | [View](./de-comments.md) |
-| DE-CommentsReplies | Extracts replies of comments. | — | 12 | [View](./de-commentsreplies.md) |
-| DE-Companies | Extracts the list of companies. | — | 25 | [View](./de-companies.md) |
-| DE-CompaniesAdditionalInformation | Extracts the custom fields associated with the companies. | ModifiedFrom | 3 | [View](./de-companiesadditionalinformation.md) |
-| DE-Contracts | Extracts contracts information. | ModifiedFrom, ContractId, ContractNumber | 0 | [View](./de-contracts.md) |
-| DE-Countries | Extracts the list of countries. | — | 2 | [View](./de-countries.md) |
-| DE-CreditNotes | Extracts information on credit notes. | — | 50 | [View](./de-creditnotes.md) |
-| DE-CreditNotesItems | Extracts information about client credit notes items. | — | 18 | [View](./de-creditnotesitems.md) |
-| DE-Currencies | Extracts the list of currencies. | — | 5 | [View](./de-currencies.md) |
-| DE-Departments | Extracts the list of departments. | — | 9 | [View](./de-departments.md) |
-| DE-Descriptions | Extracts the different versions of the descriptions of docu… | — | 12 | [View](./de-descriptions.md) |
-| DE-Divisions | Extracts the list of divisions. | — | 8 | [View](./de-divisions.md) |
-| DE-Employees | Extracts employees. | — | 9 | [View](./de-employees.md) |
-| EstimatedPlannedActualMonthly | System generic extraction of estimated, planned and actual,… | — | 45 | [View](./estimatedplannedactualmonthly.md) |
-| DE-Estimates | Extracts the list of estimates. | — | 46 | [View](./de-estimates.md) |
-| DE-EstimatesBillingConditions | — | — | 21 | [View](./de-estimatesbillingconditions.md) |
-| DE-EstimatesCount | Gets the count of estimates for the given filters. | ModifiedFrom, EstimateId, EstimateNumber | 1 | [View](./de-estimatescount.md) |
-| DE-EstimatesQuotes | Extracts the estimate details. | — | 74 | [View](./de-estimatesquotes.md) |
-| DE-EstimatesQuotesCount | Counts the occurrences of quotes. | — | 1 | [View](./de-estimatesquotescount.md) |
-| DE-EstimatesQuotesMonthCount | Gets the count of estimate quotes for the given filters. | EstimateId, EstimateNumber | 0 | [View](./de-estimatesquotesmonthcount.md) |
-| DE-ExpenseSheets | Extracts expense sheets for integration purposes. | — | 22 | [View](./de-expensesheets.md) |
-| DE-ExpenseTypes | Extracts expense items types. | — | 15 | [View](./de-expensetypes.md) |
-| DE-Expenses | Extracts expenses for integration purposes. | — | 20 | [View](./de-expenses.md) |
-| DE-History | Extract history of documents. | — | 18 | [View](./de-history.md) |
-| DE-Holidays | Extracts the list of holidays. | ModifiedFrom | 6 | [View](./de-holidays.md) |
-| DE-Jobs | Extracts the list of jobs. | — | 48 | [View](./de-jobs.md) |
-| DE-JobsCount | Gets the count of jobs for the given filters. | ModifiedFrom, JobId, JobNumber | 1 | [View](./de-jobscount.md) |
-| DE-Leaves | Extracts employee leaves (such as vacation, sick leave or c… | — | 18 | [View](./de-leaves.md) |
-| DE-LeavesCount | — | From, To, ModifiedFrom | 1 | [View](./de-leavescount.md) |
-| DE-LeavesDeleted | Extracts deleted leaves using the parameter ModifiedFrom to… | ModifiedFrom | 2 | [View](./de-leavesdeleted.md) |
-| DE-LeavesDeletedCount | Gets the count of deleted leaves for the filters provided. | ModifiedFrom | 1 | [View](./de-leavesdeletedcount.md) |
-| DE-PaymentConditions | Extracts payment conditions per company, including days, di… | — | 12 | [View](./de-paymentconditions.md) |
-| DE-Products | Extracts the list of products. | — | 7 | [View](./de-products.md) |
-| DE-Projects | Extracts a list of projects. | — | 59 | [View](./de-projects.md) |
-| DE-ProjectsClassifications | Extract project classifications. | — | 9 | [View](./de-projectsclassifications.md) |
-| DE-ProjectsCount | Gets the count of projects for the provided filters. | ModifiedFrom, ProjectId, ProjectNumber | 0 | [View](./de-projectscount.md) |
-| DE-ProjectsAdditionalInformation | Extracts additional information from projects. | — | 4 | [View](./de-projectsadditionalinformation.md) |
-| DE-ProjectsPlannedTime | Extract projects. | — | 30 | [View](./de-projectsplannedtime.md) |
-| DE-ProjectsPlannedTimeCount | Gets the count of projects planned time for the provided fi… | ProjectId, ProjectNumber | 0 | [View](./de-projectsplannedtimecount.md) |
-| DE-ProjectsTypes | Extract projects types. | — | 11 | [View](./de-projectstypes.md) |
-| DE-PurchaseOrders | Extracts purchase orders data from the system. | — | 45 | [View](./de-purchaseorders.md) |
-| DE-RateCardsColumns | Extraction of rate cards' columns. | — | 23 | [View](./de-ratecardscolumns.md) |
-| DE-Requests | Extracts requests data. | — | 51 | [View](./de-requests.md) |
-| DE-Services | Extracts the existing services. | — | 16 | [View](./de-services.md) |
-| DE-ServicesGroups | Extracts the services groups. | — | 6 | [View](./de-servicesgroups.md) |
-| DE-Stages | Extracts the list of stages of the workflows. | — | 4 | [View](./de-stages.md) |
-| DE-Suppliers | Extracts suppliers for integration purposes. | — | 37 | [View](./de-suppliers.md) |
-| DE-Taxes | Extracts information about taxes. | — | 9 | [View](./de-taxes.md) |
-| DE-TimeSheets | Extracts the time entered in time sheets. | — | 41 | [View](./de-timesheets.md) |
-| DE-TimeSheetsCount | Gets the count of time sheets for the filters provided. | From, To, ModifiedFrom, ProjectId, ProjectNumber | 0 | [View](./de-timesheetscount.md) |
-| DE-TimeSheetsDeleted | Extracts time sheets that have been deleted. | ModifiedFrom | 2 | [View](./de-timesheetsdeleted.md) |
-| DE-TimeSheetsDeletedCount | Gets the count of deleted time sheet for the provided filte… | ModifiedFrom | 1 | [View](./de-timesheetsdeletedcount.md) |
-| DE-Transitions | Extracts the list of existing transitions. | — | 27 | [View](./de-transitions.md) |
-| DE-Types | Extracts job types. | — | 39 | [View](./de-types.md) |
-| DE-Typologies | Extracts the list of typologies of users. | — | 16 | [View](./de-typologies.md) |
-| DE-TypologyGroups | Extracts user typology groups of user typologies. | — | 4 | [View](./de-typologygroups.md) |
-| DE-TypologyGroupsCompanies | Extracts typology grous associated to companies | — | 5 | [View](./de-typologygroupscompanies.md) |
-| DE-TypologyGroupsDepartments | Extracts typology groups associated to departments. | — | 5 | [View](./de-typologygroupsdepartments.md) |
-| DE-UserCosts | Extracts cost of users. | — | 12 | [View](./de-usercosts.md) |
-| DE-UserTypes | Extracts the user types. | — | 2 | [View](./de-usertypes.md) |
-| DE-UserTypologiesHistory | Extracts the historical data of the typologies where the us… | — | 20 | [View](./de-usertypologieshistory.md) |
-| DE-Users | Extracts the list of users. | — | 53 | [View](./de-users.md) |
-| DE-UsersAdditionalInformation | — | — | 3 | [View](./de-usersadditionalinformation.md) |
-| DE-WorkTypes | Extracts the work types list. | — | 4 | [View](./de-worktypes.md) |
-| DE-Workloads | Extracts data from Workloads. | — | 12 | [View](./de-workloads.md) |
-| DE-EstimatesQuotesMonth | Extracts all data from estimates. | — | 33 | [View](./de-estimatesquotesmonth.md) |
+| DE-AdditionalInformation | Extracts the Additional Information (to be filtered by docu… | — | 0 | [View](/docs/build-and-extend/api/data-extraction/de-additionalinformation) |
+| DE-Bills | Extracts data for bills. | — | 54 | [View](/docs/build-and-extend/api/data-extraction/de-bills) |
+| DE-Assignments | Extracts the teams of users associated with each document. | — | 13 | [View](/docs/build-and-extend/api/data-extraction/de-assignments) |
+| DE-Attendances | Extracts data on attendances. | From, To | 16 | [View](/docs/build-and-extend/api/data-extraction/de-attendances) |
+| DE-BillingClients | Extracts billing clients with their company, payment condit… | — | 33 | [View](/docs/build-and-extend/api/data-extraction/de-billingclients) |
+| DE-BillsItems | Extracts Bill Items information. | — | 21 | [View](/docs/build-and-extend/api/data-extraction/de-billsitems) |
+| DE-Brands | Extracts the list of brands. | ModifiedFrom | 5 | [View](/docs/build-and-extend/api/data-extraction/de-brands) |
+| DE-BusinessObjectTypes | Extracts business object types. | — | 6 | [View](/docs/build-and-extend/api/data-extraction/de-businessobjecttypes) |
+| DE-Capacity | Extracts capacity of the users considering their working da… | — | 30 | [View](/docs/build-and-extend/api/data-extraction/de-capacity) |
+| DE-Cities | Extracts all cities. | — | 4 | [View](/docs/build-and-extend/api/data-extraction/de-cities) |
+| DE-Clients | Extracts the list of clients. | — | 30 | [View](/docs/build-and-extend/api/data-extraction/de-clients) |
+| DE-ClientsCompanies | Extracts the information about what companies have access t… | — | 4 | [View](/docs/build-and-extend/api/data-extraction/de-clientscompanies) |
+| DE-Comments | Extracts comments from the feed. | — | 13 | [View](/docs/build-and-extend/api/data-extraction/de-comments) |
+| DE-CommentsReplies | Extracts replies of comments. | — | 12 | [View](/docs/build-and-extend/api/data-extraction/de-commentsreplies) |
+| DE-Companies | Extracts the list of companies. | — | 25 | [View](/docs/build-and-extend/api/data-extraction/de-companies) |
+| DE-CompaniesAdditionalInformation | Extracts the custom fields associated with the companies. | ModifiedFrom | 3 | [View](/docs/build-and-extend/api/data-extraction/de-companiesadditionalinformation) |
+| DE-Contracts | Extracts contracts information. | ModifiedFrom, ContractId, ContractNumber | 0 | [View](/docs/build-and-extend/api/data-extraction/de-contracts) |
+| DE-Countries | Extracts the list of countries. | — | 2 | [View](/docs/build-and-extend/api/data-extraction/de-countries) |
+| DE-CreditNotes | Extracts information on credit notes. | — | 50 | [View](/docs/build-and-extend/api/data-extraction/de-creditnotes) |
+| DE-CreditNotesItems | Extracts information about client credit notes items. | — | 18 | [View](/docs/build-and-extend/api/data-extraction/de-creditnotesitems) |
+| DE-Currencies | Extracts the list of currencies. | — | 5 | [View](/docs/build-and-extend/api/data-extraction/de-currencies) |
+| DE-Departments | Extracts the list of departments. | — | 9 | [View](/docs/build-and-extend/api/data-extraction/de-departments) |
+| DE-Descriptions | Extracts the different versions of the descriptions of docu… | — | 12 | [View](/docs/build-and-extend/api/data-extraction/de-descriptions) |
+| DE-Divisions | Extracts the list of divisions. | — | 8 | [View](/docs/build-and-extend/api/data-extraction/de-divisions) |
+| DE-Employees | Extracts employees. | — | 9 | [View](/docs/build-and-extend/api/data-extraction/de-employees) |
+| EstimatedPlannedActualMonthly | System generic extraction of estimated, planned and actual,… | — | 45 | [View](/docs/build-and-extend/api/data-extraction/estimatedplannedactualmonthly) |
+| DE-Estimates | Extracts the list of estimates. | — | 46 | [View](/docs/build-and-extend/api/data-extraction/de-estimates) |
+| DE-EstimatesBillingConditions | — | — | 21 | [View](/docs/build-and-extend/api/data-extraction/de-estimatesbillingconditions) |
+| DE-EstimatesCount | Gets the count of estimates for the given filters. | ModifiedFrom, EstimateId, EstimateNumber | 1 | [View](/docs/build-and-extend/api/data-extraction/de-estimatescount) |
+| DE-EstimatesQuotes | Extracts the estimate details. | — | 74 | [View](/docs/build-and-extend/api/data-extraction/de-estimatesquotes) |
+| DE-EstimatesQuotesCount | Counts the occurrences of quotes. | — | 1 | [View](/docs/build-and-extend/api/data-extraction/de-estimatesquotescount) |
+| DE-EstimatesQuotesMonthCount | Gets the count of estimate quotes for the given filters. | EstimateId, EstimateNumber | 0 | [View](/docs/build-and-extend/api/data-extraction/de-estimatesquotesmonthcount) |
+| DE-ExpenseSheets | Extracts expense sheets for integration purposes. | — | 22 | [View](/docs/build-and-extend/api/data-extraction/de-expensesheets) |
+| DE-ExpenseTypes | Extracts expense items types. | — | 15 | [View](/docs/build-and-extend/api/data-extraction/de-expensetypes) |
+| DE-Expenses | Extracts expenses for integration purposes. | — | 20 | [View](/docs/build-and-extend/api/data-extraction/de-expenses) |
+| DE-History | Extract history of documents. | — | 18 | [View](/docs/build-and-extend/api/data-extraction/de-history) |
+| DE-Holidays | Extracts the list of holidays. | ModifiedFrom | 6 | [View](/docs/build-and-extend/api/data-extraction/de-holidays) |
+| DE-Jobs | Extracts the list of jobs. | — | 48 | [View](/docs/build-and-extend/api/data-extraction/de-jobs) |
+| DE-JobsCount | Gets the count of jobs for the given filters. | ModifiedFrom, JobId, JobNumber | 1 | [View](/docs/build-and-extend/api/data-extraction/de-jobscount) |
+| DE-Leaves | Extracts employee leaves (such as vacation, sick leave or c… | — | 18 | [View](/docs/build-and-extend/api/data-extraction/de-leaves) |
+| DE-LeavesCount | — | From, To, ModifiedFrom | 1 | [View](/docs/build-and-extend/api/data-extraction/de-leavescount) |
+| DE-LeavesDeleted | Extracts deleted leaves using the parameter ModifiedFrom to… | ModifiedFrom | 2 | [View](/docs/build-and-extend/api/data-extraction/de-leavesdeleted) |
+| DE-LeavesDeletedCount | Gets the count of deleted leaves for the filters provided. | ModifiedFrom | 1 | [View](/docs/build-and-extend/api/data-extraction/de-leavesdeletedcount) |
+| DE-PaymentConditions | Extracts payment conditions per company, including days, di… | — | 12 | [View](/docs/build-and-extend/api/data-extraction/de-paymentconditions) |
+| DE-Products | Extracts the list of products. | — | 7 | [View](/docs/build-and-extend/api/data-extraction/de-products) |
+| DE-Projects | Extracts a list of projects. | — | 59 | [View](/docs/build-and-extend/api/data-extraction/de-projects) |
+| DE-ProjectsClassifications | Extract project classifications. | — | 9 | [View](/docs/build-and-extend/api/data-extraction/de-projectsclassifications) |
+| DE-ProjectsCount | Gets the count of projects for the provided filters. | ModifiedFrom, ProjectId, ProjectNumber | 0 | [View](/docs/build-and-extend/api/data-extraction/de-projectscount) |
+| DE-ProjectsAdditionalInformation | Extracts additional information from projects. | — | 4 | [View](/docs/build-and-extend/api/data-extraction/de-projectsadditionalinformation) |
+| DE-ProjectsPlannedTime | Extract projects. | — | 30 | [View](/docs/build-and-extend/api/data-extraction/de-projectsplannedtime) |
+| DE-ProjectsPlannedTimeCount | Gets the count of projects planned time for the provided fi… | ProjectId, ProjectNumber | 0 | [View](/docs/build-and-extend/api/data-extraction/de-projectsplannedtimecount) |
+| DE-ProjectsTypes | Extract projects types. | — | 11 | [View](/docs/build-and-extend/api/data-extraction/de-projectstypes) |
+| DE-PurchaseOrders | Extracts purchase orders data from the system. | — | 45 | [View](/docs/build-and-extend/api/data-extraction/de-purchaseorders) |
+| DE-RateCardsColumns | Extraction of rate cards' columns. | — | 23 | [View](/docs/build-and-extend/api/data-extraction/de-ratecardscolumns) |
+| DE-Requests | Extracts requests data. | — | 51 | [View](/docs/build-and-extend/api/data-extraction/de-requests) |
+| DE-Services | Extracts the existing services. | — | 16 | [View](/docs/build-and-extend/api/data-extraction/de-services) |
+| DE-ServicesGroups | Extracts the services groups. | — | 6 | [View](/docs/build-and-extend/api/data-extraction/de-servicesgroups) |
+| DE-Stages | Extracts the list of stages of the workflows. | — | 4 | [View](/docs/build-and-extend/api/data-extraction/de-stages) |
+| DE-Suppliers | Extracts suppliers for integration purposes. | — | 37 | [View](/docs/build-and-extend/api/data-extraction/de-suppliers) |
+| DE-Taxes | Extracts information about taxes. | — | 9 | [View](/docs/build-and-extend/api/data-extraction/de-taxes) |
+| DE-TimeSheets | Extracts the time entered in time sheets. | — | 41 | [View](/docs/build-and-extend/api/data-extraction/de-timesheets) |
+| DE-TimeSheetsCount | Gets the count of time sheets for the filters provided. | From, To, ModifiedFrom, ProjectId, ProjectNumber | 0 | [View](/docs/build-and-extend/api/data-extraction/de-timesheetscount) |
+| DE-TimeSheetsDeleted | Extracts time sheets that have been deleted. | ModifiedFrom | 2 | [View](/docs/build-and-extend/api/data-extraction/de-timesheetsdeleted) |
+| DE-TimeSheetsDeletedCount | Gets the count of deleted time sheet for the provided filte… | ModifiedFrom | 1 | [View](/docs/build-and-extend/api/data-extraction/de-timesheetsdeletedcount) |
+| DE-Transitions | Extracts the list of existing transitions. | — | 27 | [View](/docs/build-and-extend/api/data-extraction/de-transitions) |
+| DE-Types | Extracts job types. | — | 39 | [View](/docs/build-and-extend/api/data-extraction/de-types) |
+| DE-Typologies | Extracts the list of typologies of users. | — | 16 | [View](/docs/build-and-extend/api/data-extraction/de-typologies) |
+| DE-TypologyGroups | Extracts user typology groups of user typologies. | — | 4 | [View](/docs/build-and-extend/api/data-extraction/de-typologygroups) |
+| DE-TypologyGroupsCompanies | Extracts typology grous associated to companies | — | 5 | [View](/docs/build-and-extend/api/data-extraction/de-typologygroupscompanies) |
+| DE-TypologyGroupsDepartments | Extracts typology groups associated to departments. | — | 5 | [View](/docs/build-and-extend/api/data-extraction/de-typologygroupsdepartments) |
+| DE-UserCosts | Extracts cost of users. | — | 12 | [View](/docs/build-and-extend/api/data-extraction/de-usercosts) |
+| DE-UserTypes | Extracts the user types. | — | 2 | [View](/docs/build-and-extend/api/data-extraction/de-usertypes) |
+| DE-UserTypologiesHistory | Extracts the historical data of the typologies where the us… | — | 20 | [View](/docs/build-and-extend/api/data-extraction/de-usertypologieshistory) |
+| DE-Users | Extracts the list of users. | — | 53 | [View](/docs/build-and-extend/api/data-extraction/de-users) |
+| DE-UsersAdditionalInformation | — | — | 3 | [View](/docs/build-and-extend/api/data-extraction/de-usersadditionalinformation) |
+| DE-WorkTypes | Extracts the work types list. | — | 4 | [View](/docs/build-and-extend/api/data-extraction/de-worktypes) |
+| DE-Workloads | Extracts data from Workloads. | — | 12 | [View](/docs/build-and-extend/api/data-extraction/de-workloads) |
+| DE-EstimatesQuotesMonth | Extracts all data from estimates. | — | 33 | [View](/docs/build-and-extend/api/data-extraction/de-estimatesquotesmonth) |
 <!-- DE-TABLE-END -->
 
 ---
@@ -339,7 +339,7 @@ Once scheduled, the system will run the query at the specified time and generate
 Here’s a configuration example of a schedule set up to export timesheet data every day at 5:00 AM UTC:
 <figure>
 
-![img](/img/api/data-extraction-api/schedule-timesheet.png)
+![img-box-shadow](/img/api/data-extraction-api/schedule-timesheet.png)
 <figcaption>Schedule Configuration Screenshot</figcaption>
 </figure>
 

@@ -23,7 +23,7 @@ Burn and Utilization - Fee
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/burn-utilization-dashboard/university-burn-utilization-1.png)
-<figcaption></figcaption>
+<figcaption>Burn and Utilization - Fee tab of a contract, with the projects grouped by stage</figcaption>
 </figure>
 
  
@@ -46,7 +46,7 @@ Click on the "Burn and Utilization Per Role - Fee" tab;
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/burn-utilization-dashboard/university-burn-utilization-2.png)
-<figcaption></figcaption>
+<figcaption>Burn and Utilization per Role - Fee tab, with hours by department and typology group</figcaption>
 </figure> 
 
 The first part provides a summary total for all typology groups quoted in the fee and/or logged actual hours to the projects mapped to the fee of the following:
@@ -64,7 +64,7 @@ The second part shows the breakdown listing per Typology Group per Department. H
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/burn-utilization-dashboard/university-burn-utilization-3.png)
-<figcaption></figcaption>
+<figcaption>Monthly Distribution and Contribution by Typology Group charts</figcaption>
 </figure>
 
 #### Monthly Distribution
@@ -80,7 +80,7 @@ A pie chart showing the breakdown of actual hours by Typology Group
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/burn-utilization-dashboard/university-burn-utilization-4.png)
-<figcaption></figcaption>
+<figcaption>Utilization by Typology Group and Utilization by User charts</figcaption>
 </figure> 
 
 #### Utilization by Typology Group

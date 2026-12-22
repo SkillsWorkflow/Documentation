@@ -1,13 +1,12 @@
 ---
 id: employees
 title: Funcionários
+description: "Importe funcionários a partir de um arquivo. A importação cria cada funcionário e o associa ao usuário e à empresa."
 sidebar_label: Funcionários
 sidebar_position: 3
 ---
 
 import ReactPlayer from 'react-player';
-
-Neste artigo, iremos guiá-lo através dos passos simples necessários para importar eficientemente os dados dos seus funcionários, garantindo um processo de integração sem problemas.
 
 O processo de importação de funcionários irá:
 

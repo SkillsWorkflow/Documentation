@@ -1,6 +1,7 @@
 ---
 id: de-projectstypes
 title: DE-ProjectsTypes
+description: "Extracts project types with their company, document type and template file name, plus the AllowsTimesheet, IsDeliverable and Active columns."
 sidebar_label: ProjectsTypes
 sidebar_position: 1
 ---

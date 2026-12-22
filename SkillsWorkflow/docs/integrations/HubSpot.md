@@ -7,8 +7,6 @@ sidebar_label: HubSpot
 
 ### Description
 
-This article describes the integration between **HubSpot** and `Skills Workflow`.
-
 HubSpot is where the agency's new business lives — the pipeline of deals, the companies behind them, the value and the expected close date. Skills Workflow is where a deal becomes actual work once it is real.
 
 This integration carries the deal across the moment it changes, so the commercial team never has to re-create in production what they already built in the CRM.

@@ -436,6 +436,7 @@ It will add the value text to the element with the background color correspondin
 <figure>
 
 ![img-box-shadow](/img/responses/rag_example.png)
+<figcaption>Margin Percentage column coloured red, amber and green</figcaption>
 
 </figure>
 
@@ -1075,6 +1076,7 @@ This method will add the user images to the given element..
 <figure>
 
 ![img-box-shadow](/img/responses/showTeam_example.png)
+<figcaption>Grid with a user image in the Assignee column</figcaption>
 
 </figure>
 

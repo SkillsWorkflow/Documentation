@@ -16,7 +16,7 @@ An automation that fires on *project created*, calls an external endpoint with t
 
 <AutomationGraph preset="notify" height={420} />
 
-If you haven't yet, skim the [Overview](./index.md) to see how **Trigger → Condition → Actions** fit together. Every automation is built between a mandatory **Start** and **Result** action.
+If you haven't yet, skim the [Overview](/docs/build-and-extend/automations/) to see how **Trigger → Condition → Actions** fit together. Every automation is built between a mandatory **Start** and **Result** action.
 
 ## Step 1: Open the Automation Workflows builder
 
@@ -52,7 +52,7 @@ This is the core pattern: **each action names the next one via `next`**, forming
 }
 ```
 
-Notice `{{['#HttpRequest'].Body.Name}}` inside the body — that pulls the project's name straight from the trigger. Any earlier action's result can be referenced the same way, using `{{['ActionName']}}`. See [Writing expressions](./expressions/index.md) for the full syntax.
+Notice `{{['#HttpRequest'].Body.Name}}` inside the body — that pulls the project's name straight from the trigger. Any earlier action's result can be referenced the same way, using `{{['ActionName']}}`. See [Writing expressions](/docs/build-and-extend/automations/expressions/) for the full syntax.
 
 ## Step 4: Confirm the Result
 
@@ -112,12 +112,12 @@ Put together, the three actions form one complete automation. This is exactly wh
 Run the automation once to check each action's result inline, then save. From now on it fires automatically every time a project is created.
 
 :::tip Add a condition
-Want it to run only for some projects? Add a **Condition** so the automation proceeds only when your filter is met — for example, only for projects above a certain budget. See the [Overview](./index.md) for where conditions sit in the flow.
+Want it to run only for some projects? Add a **Condition** so the automation proceeds only when your filter is met — for example, only for projects above a certain budget. See the [Overview](/docs/build-and-extend/automations/) for where conditions sit in the flow.
 :::
 
 ## Where to go next
 
-- **[Actions](./actions-reference.md)** — every action type you can add to the chain, with templates and examples.
-- **[Expressions](./expressions/index.md)** — how actions share data, plus functions, pipe functions and JSONPath.
-- **[Workflow structure](./workflow-structure.md)** — the rules a workflow must satisfy before it saves, sub-workflows and error routing.
-- **[Recipes](./recipes/export-to-csv.md)** — complete, copy-paste automations for common scenarios.
+- **[Actions](/docs/build-and-extend/automations/actions)** — every action type you can add to the chain, with templates and examples.
+- **[Expressions](/docs/build-and-extend/automations/expressions/)** — how actions share data, plus functions, pipe functions and JSONPath.
+- **[Workflow structure](/docs/build-and-extend/automations/workflow-structure)** — the rules a workflow must satisfy before it saves, sub-workflows and error routing.
+- **[Recipes](/docs/build-and-extend/automations/recipes/recipe-export-to-csv)** — complete, copy-paste automations for common scenarios.

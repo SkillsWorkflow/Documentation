@@ -1,6 +1,7 @@
 ---
 id:  approving-leaves
 title: Aprovar Ausências
+description: "Para aprovar/reprovar ausências, navegue até ao módulo “Ausências”, e selecione a lista “Aprovação”, que se encontra do lado direito."
 sidebar_label: Aprovar ausências
 sidebar_position: 2
 ---
@@ -16,7 +17,7 @@ Navegue para o **Módulo Ausências**.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_1.png)
-<figcaption></figcaption>
+<figcaption>Menu de ausências com a opção "Aprovação" selecionada</figcaption>
 </figure>
 
 
@@ -30,7 +31,7 @@ Navegue para o **Módulo Ausências**.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_2.png)
-<figcaption></figcaption>
+<figcaption>Lista detalhada de ausências para aprovar por usuário, ao lado do calendário</figcaption>
 </figure>
 
 
@@ -45,7 +46,7 @@ Navegue para o **Módulo Ausências**.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_3.png)
-<figcaption></figcaption>
+<figcaption>Botão "Approve" em uma entrada de ausência</figcaption>
 </figure>
 
 ## Reprovar ausências.
@@ -59,7 +60,7 @@ Navegue para o **Módulo Ausências**.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_4.png)
-<figcaption></figcaption>
+<figcaption>Botão "Reject" em uma entrada de ausência</figcaption>
 </figure>
 
   
@@ -72,7 +73,7 @@ Navegue para o **Módulo Ausências**.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_5.png)
-<figcaption> </figcaption>
+<figcaption>Janela "Rejection Reason" com o motivo de rejeição preenchido</figcaption>
 </figure>
 
 
@@ -84,7 +85,7 @@ Navegue para o **Módulo Ausências**.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_6.png)
-<figcaption> </figcaption>
+<figcaption>Calendário de ausências com o motivo de rejeição sobre um dia reprovado</figcaption>
 </figure>
 
 ## Artigos relacionados

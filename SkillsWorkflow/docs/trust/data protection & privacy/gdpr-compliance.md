@@ -1,6 +1,7 @@
 ---
 id: gdpr-compliance
 title: GDPR Compliance
+description: "Summary and PDF of how Skills Workflow approaches GDPR: user rights, consent, data processing, encryption, breach notification, DPO roles and staff training."
 sidebar_label: GDPR Compliance
 ticket: SKILLS0018OP035
 

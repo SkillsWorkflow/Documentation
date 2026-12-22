@@ -59,6 +59,6 @@ dependen los pasos siguientes, así que merece la pena seguir la secuencia la pr
 
 ## A dónde ir después
 
-- [Usar la plataforma](./end-user.md), para entender qué hacen realmente las personas que has
+- [Usar la plataforma](/docs/learning-paths/end-user), para entender qué hacen realmente las personas que has
   configurado.
-- [Implementar la plataforma](./consultant.md), para workspaces, automatizaciones y la API.
+- [Implementar la plataforma](/docs/learning-paths/consultant), para workspaces, automatizaciones y la API.

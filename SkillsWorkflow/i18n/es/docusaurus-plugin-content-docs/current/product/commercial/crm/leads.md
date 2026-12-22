@@ -1,6 +1,7 @@
 ---
 id:  create-lead
 title: Crear un Lead
+description: "Para crear un nuevo cliente potencial, vaya al módulo “Clientes”."
 sidebar_label: Crear un Lead
 sidebar_position: 4
 ---
@@ -21,7 +22,7 @@ Un Lead es un paraguas que agrupa un conjunto de actividades y negocios relacion
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-3.png)
-<figcaption></figcaption>
+<figcaption>Ventana emergente de creación con los campos de título, tipo, fecha de inicio, fecha de fin y producto</figcaption>
 </figure>
 
 ### Añadir una descripción y archivos
@@ -34,7 +35,7 @@ Un Lead es un paraguas que agrupa un conjunto de actividades y negocios relacion
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-4.png)
-<figcaption></figcaption>
+<figcaption>Feed con la descripción y el archivo adjunto en el Brief</figcaption>
 </figure>
 
 
@@ -49,7 +50,7 @@ Un Lead es un paraguas que agrupa un conjunto de actividades y negocios relacion
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-5.png)
-<figcaption></figcaption>
+<figcaption>Grupos del equipo en el feed, con el lápiz junto a Requester</figcaption>
 </figure>
 
 ### Document tabs

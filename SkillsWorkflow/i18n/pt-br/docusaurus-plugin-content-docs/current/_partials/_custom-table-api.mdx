@@ -1,6 +1,8 @@
+{/* Shared partial: Custom Table API reference. Imported by API page and university guide. */}
+
 Todos os endpoints exigem autenticação pelo cabeçalho `X-AccessToken`.
 
-**Base path:** `api/v3`
+**Caminho base:** `api/v3`
 
 ### Endpoints
 
@@ -13,18 +15,237 @@ Todos os endpoints exigem autenticação pelo cabeçalho `X-AccessToken`.
         </tr>
     </thead>
     <tbody>
-        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables</code></td><td>Lista as tabelas personalizadas</td></tr>
-        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;/rows/values</code></td><td>Retorna todas as linhas</td></tr>
-        <tr className="selected"><td><strong>POST</strong></td><td><code>/custom-tables/&#123;tableName&#125;</code></td><td>Cria a tabela ou adiciona colunas</td></tr>
+        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables</code></td><td>Lista todas as tabelas personalizadas</td></tr>
+        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;</code></td><td>Obtém o schema e as colunas da tabela</td></tr>
+        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;/rows/values</code></td><td>Obtém todas as linhas com os valores das colunas</td></tr>
+        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;/row</code></td><td>Obtém uma única linha pela chave</td></tr>
+        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;/rows/columnValue</code></td><td>Obtém o valor de uma coluna específica de uma linha</td></tr>
+        <tr className="selected"><td><strong>POST</strong></td><td><code>/custom-tables/&#123;tableName&#125;</code></td><td>Cria a tabela / adiciona colunas</td></tr>
         <tr className="selected"><td><strong>PUT</strong></td><td><code>/custom-tables/&#123;tableName&#125;/rows</code></td><td>Insere ou atualiza linhas</td></tr>
-        <tr className="selected"><td><strong>DELETE</strong></td><td><code>/custom-tables/&#123;tableName&#125;/rows</code></td><td>Remove linhas</td></tr>
-        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;/export</code></td><td>Exporta para JSON</td></tr>
-        <tr className="selected"><td><strong>PUT</strong></td><td><code>/custom-tables/&#123;tableName&#125;/import</code></td><td>Importa de JSON</td></tr>
+        <tr className="selected"><td><strong>PUT</strong></td><td><code>/custom-table-definitions/&#123;id&#125;</code></td><td>Atualiza as permissões da tabela (roles Read/Save)</td></tr>
+        <tr className="selected"><td><strong>DELETE</strong></td><td><code>/custom-tables/&#123;tableName&#125;/rows</code></td><td>Exclui linhas</td></tr>
+        <tr className="selected"><td><strong>DELETE</strong></td><td><code>/custom-tables/&#123;tableName&#125;</code></td><td>Exclui a tabela inteira</td></tr>
+        <tr className="selected"><td><strong>GET</strong></td><td><code>/custom-tables/&#123;tableName&#125;/export</code></td><td>Exporta a tabela para um arquivo JSON</td></tr>
+        <tr className="selected"><td><strong>PUT</strong></td><td><code>/custom-tables/&#123;tableName&#125;/import</code></td><td>Importa a tabela a partir de um arquivo JSON</td></tr>
     </tbody>
 </table>
 
 ---
 
-### Leitura por query
+### Inserir / Atualizar linhas
 
-Use `CustomTable` como namespace nas queries e consulte `[customtables]`.
+**PUT** `/api/v3/custom-tables/{tableName}/rows`
+
+O corpo da requisição usa `OperationType` para controlar o comportamento:
+
+<table className="custom-table">
+    <thead>
+        <tr>
+            <th>OperationType</th>
+            <th>Valor</th>
+            <th>Descrição</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr className="selected"><td><code>Update</code></td><td>0</td><td>Atualiza uma única linha</td></tr>
+        <tr className="selected"><td><code>UpdateMany</code></td><td>1</td><td>Insere ou atualiza várias linhas (em lote)</td></tr>
+        <tr className="selected"><td><code>UpsertMany</code></td><td>2</td><td>Insere se não existir, atualiza se existir (em lote)</td></tr>
+    </tbody>
+</table>
+
+#### Uma única linha (Update)
+
+```json
+{
+    "OperationType": "Update",
+    "UpdateModel": {
+        "KeyColumnName": "Oid",
+        "KeyValue": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        "KeyDataTypeId": 9,
+        "Columns": [
+            { "ColumnName": "Name", "Value": "Updated Product" },
+            { "ColumnName": "Price", "Value": 39.99 }
+        ]
+    }
+}
+```
+
+#### Várias linhas (UpdateMany)
+
+```json
+{
+    "OperationType": "UpdateMany",
+    "UpdateManyModel": [
+        {
+            "KeyColumnName": "Oid",
+            "KeyValue": "a1b2c3d4-0000-0000-0000-000000000001",
+            "KeyDataTypeId": 9,
+            "Columns": [
+                { "ColumnName": "Name", "Value": "Product A" },
+                { "ColumnName": "Category", "Value": "Electronics" }
+            ]
+        },
+        {
+            "KeyColumnName": "Oid",
+            "KeyValue": "a1b2c3d4-0000-0000-0000-000000000002",
+            "KeyDataTypeId": 9,
+            "Columns": [
+                { "ColumnName": "Name", "Value": "Product B" },
+                { "ColumnName": "Category", "Value": "Furniture" }
+            ]
+        }
+    ]
+}
+```
+
+---
+
+### Excluir linhas
+
+**DELETE** `/api/v3/custom-tables/{tableName}/rows`
+
+<table className="custom-table">
+    <thead>
+        <tr>
+            <th>OperationType</th>
+            <th>Valor</th>
+            <th>Descrição</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr className="selected"><td><code>Delete</code></td><td>0</td><td>Exclui uma única linha pela chave</td></tr>
+        <tr className="selected"><td><code>DeleteAll</code></td><td>1</td><td>Exclui todas as linhas da tabela</td></tr>
+        <tr className="selected"><td><code>DeleteMany</code></td><td>2</td><td>Exclui várias linhas por valores de chave</td></tr>
+    </tbody>
+</table>
+
+#### Uma única linha (Delete)
+
+```json
+{
+    "OperationType": "Delete",
+    "DeleteModel": {
+        "KeyColumnName": "Oid",
+        "KeyValue": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+    }
+}
+```
+
+#### Várias linhas (DeleteMany)
+
+```json
+{
+    "OperationType": "DeleteMany",
+    "DeleteManyModel": {
+        "KeyColumnName": "Oid",
+        "KeyValues": [
+            "a1b2c3d4-0000-0000-0000-000000000001",
+            "a1b2c3d4-0000-0000-0000-000000000002"
+        ]
+    }
+}
+```
+
+#### Todas as linhas (DeleteAll)
+
+```json
+{
+    "OperationType": "DeleteAll"
+}
+```
+
+---
+
+### Tipos de dados de coluna
+
+Ao criar uma tabela ou definir um `KeyDataTypeId` / `ColumnDataTypeId`, use um dos seguintes valores do enum `ColumnDataType`:
+
+<table className="custom-table">
+    <thead>
+        <tr>
+            <th>Valor</th>
+            <th>Nome</th>
+            <th>Descrição</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr className="selected"><td><code>0</code></td><td><code>Boolean</code></td><td>Valor verdadeiro/falso</td></tr>
+        <tr className="selected"><td><code>1</code></td><td><code>Date</code></td><td>Valor de data</td></tr>
+        <tr className="selected"><td><code>2</code></td><td><code>Float</code></td><td>Número de ponto flutuante</td></tr>
+        <tr className="selected"><td><code>3</code></td><td><code>Integer</code></td><td>Número inteiro</td></tr>
+        <tr className="selected"><td><code>4</code></td><td><code>Money</code></td><td>Valor monetário decimal</td></tr>
+        <tr className="selected"><td><code>5</code></td><td><code>Varchar50</code></td><td>Texto, até 50 caracteres</td></tr>
+        <tr className="selected"><td><code>6</code></td><td><code>Varchar100</code></td><td>Texto, até 100 caracteres</td></tr>
+        <tr className="selected"><td><code>7</code></td><td><code>VarcharMax</code></td><td>Texto, comprimento ilimitado</td></tr>
+        <tr className="selected"><td><code>8</code></td><td><code>Text</code></td><td>Valor de texto longo</td></tr>
+        <tr className="selected"><td><code>9</code></td><td><code>UniqueIdentifier</code></td><td>Valor GUID/UUID</td></tr>
+        <tr className="selected"><td><code>10</code></td><td><code>Varchar200</code></td><td>Texto, até 200 caracteres</td></tr>
+        <tr className="selected"><td><code>11</code></td><td><code>VarcharOther</code></td><td>Texto com um comprimento personalizado ou outro</td></tr>
+        <tr className="selected"><td><code>12</code></td><td><code>VarBinary</code></td><td>Dados binários</td></tr>
+    </tbody>
+</table>
+
+---
+
+### Criar tabela
+
+**POST** `/api/v3/custom-tables/{tableName}`
+
+Cria uma nova tabela personalizada com o schema especificado. Se a tabela já existir, adiciona as novas colunas.
+
+```json
+{
+    "KeyColumnName": "Oid",
+    "KeyDataTypeId": 9,
+    "Columns": [
+        { "ColumnName": "Name", "ColumnDataTypeId": 6 },
+        { "ColumnName": "Price", "ColumnDataTypeId": 4 },
+        { "ColumnName": "IsActive", "ColumnDataTypeId": 0 }
+    ]
+}
+```
+
+---
+
+### Obter valores das linhas
+
+**GET** `/api/v3/custom-tables/{tableName}/rows/values`
+
+Retorna todas as linhas da tabela. Cada linha inclui o `KeyColumnName`, o `KeyValue` e um array `Columns`:
+
+```json
+[
+    {
+        "TableName": "ProductCatalog",
+        "KeyValue": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        "KeyColumnName": "Oid",
+        "KeyDataTypeId": 9,
+        "Columns": [
+            { "ColumnName": "Name", "ColumnDataTypeId": 6, "Value": "Product A" },
+            { "ColumnName": "Price", "ColumnDataTypeId": 4, "Value": 29.99 }
+        ]
+    }
+]
+```
+
+---
+
+### Ler dados com queries
+
+Você também pode ler os dados das tabelas personalizadas com **Queries** (criadas em Manutenção → Queries).
+Ao escrever queries SQL que referenciam tabelas personalizadas, use `CustomTable` como **namespace** (contexto de schema).
+
+O schema real do banco de dados é `[customtables]`, então a tabela fica acessível como `[customtables].[YourTableName]` em SQL.
+
+**Query de exemplo:**
+
+```sql
+SELECT Oid, Name, Price, IsActive
+FROM [customtables].[ProductCatalog]
+WHERE IsActive = 1
+ORDER BY Name
+```
+
+:::note
+As queries precisam ser criadas com o namespace definido como **CustomTable** na configuração da query para resolver o contexto de schema correto em tempo de execução.
+:::

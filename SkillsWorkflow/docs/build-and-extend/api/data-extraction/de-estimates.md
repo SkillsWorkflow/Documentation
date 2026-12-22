@@ -1,7 +1,7 @@
 ---
 id: de-estimates
 title: DE-Estimates
-description: "Extracts the list of estimates."
+description: "Extracts the list of estimates with their number, department, stage, type, client, contract, project, job, currency, dates, rate card and cost and sell values."
 sidebar_label: Estimates
 sidebar_position: 1
 ---

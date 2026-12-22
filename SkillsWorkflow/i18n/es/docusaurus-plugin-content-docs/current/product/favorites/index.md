@@ -1,6 +1,7 @@
 ---
 id: favorites
 title: Favoritos
+description: "Los Favoritos le permiten marcar los documentos y dashboards a los que accede con mayor frecuencia."
 sidebar_label: Favorites
 sidebar_position: 0
 ---
@@ -19,7 +20,7 @@ Hay varias formas de marcar un documento como favorito:
 
 <figure>
 
-![img](/img/university/favorites/add-favorite-header.png)
+![img-box-shadow](/img/university/favorites/add-favorite-header.png)
 <figcaption>Añadir un favorito desde el menú contextual del encabezado del documento</figcaption>
 </figure>
 
@@ -31,7 +32,7 @@ Hay varias formas de marcar un documento como favorito:
 
 <figure>
 
-![img](/img/university/favorites/add-favorite-grid.png)
+![img-box-shadow](/img/university/favorites/add-favorite-grid.png)
 <figcaption>Icono de marcador en una fila de la cuadrícula</figcaption>
 </figure>
 
@@ -58,7 +59,7 @@ Para eliminar un documento de sus favoritos:
 
 <figure>
 
-![img](/img/university/favorites/search-popup-favorites-tab.png)
+![img-box-shadow](/img/university/favorites/search-popup-favorites-tab.png)
 <figcaption>Pestaña de Favoritos en el popup de búsqueda</figcaption>
 </figure>
 
@@ -78,7 +79,7 @@ Cuando está habilitado, sus favoritos también aparecen como una sección dedic
 
 <figure>
 
-![img](/img/university/favorites/side-menu-favorites.png)
+![img-box-shadow](/img/university/favorites/side-menu-favorites.png)
 <figcaption>Sección de Favoritos en el menú lateral</figcaption>
 </figure>
 
@@ -86,7 +87,7 @@ Cuando está habilitado, sus favoritos también aparecen como una sección dedic
 La sección de Favoritos en el menú lateral debe ser habilitada por su administrador en **System Settings > Favorites > Enable Favorites in Menu**.
 <figure>
 
-![img](/img/university/favorites/enable-favorites.png)
+![img-box-shadow](/img/university/favorites/enable-favorites.png)
 <figcaption>Habilitar Favoritos en el Menú</figcaption>
 </figure>
 :::

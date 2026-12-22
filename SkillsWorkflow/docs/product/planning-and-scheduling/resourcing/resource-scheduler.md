@@ -8,7 +8,7 @@ sidebar_position: 3
 
 The Resource Scheduler puts your team on a timeline. Each row is a person, each bar is work booked against them, and the panel on the right holds the tasks still waiting for someone. You assign work by dragging it onto a row, adjust it by dragging or resizing the bar, and read each person's load from the capacity figures beside their name.
 
-![img](/img/product/planning-and-scheduling/resource-scheduler/board.png)
+![img-box-shadow](/img/product/planning-and-scheduling/resource-scheduler/board.png)
 <figcaption>The Resource Scheduler, with the resource column, the timeline and the tasks panel</figcaption>
 
 ## Reading the board
@@ -110,7 +110,7 @@ A cell marked with a layers icon already holds more than one booking that day. T
 
 Drag across empty space on a person's row. Where more than one kind is available, you are asked which to create:
 
-![img](/img/product/planning-and-scheduling/resource-scheduler/new-event.png)
+![img-box-shadow](/img/product/planning-and-scheduling/resource-scheduler/new-event.png)
 <figcaption>Choosing what to create</figcaption>
 
 **Workload** opens the Add Workload editor on the dragged day, with that person already on it. Pick a task to book time against client work. Leave the task empty and pick a work type instead to book administrative time, which is what draws the briefcase bars.
@@ -125,7 +125,7 @@ With only one kind available the drag goes straight to it and nothing is asked. 
 
 Every path that books time opens the same editor: the drop from the tasks panel, a click on a day cell, and the **Workload** drag-create.
 
-![img](/img/product/planning-and-scheduling/resource-scheduler/add-workload.png)
+![img-box-shadow](/img/product/planning-and-scheduling/resource-scheduler/add-workload.png)
 <figcaption>Assign workloads</figcaption>
 
 It does more than take a number of hours:
@@ -211,7 +211,7 @@ Heatmap and Hours add a summary row above each person's bars. While either is on
 
 Hovering a capacity cell reports the hours booked and free on that day, and the hours still free that week.
 
-![img](/img/product/planning-and-scheduling/resource-scheduler/capacity.png)
+![img-box-shadow](/img/product/planning-and-scheduling/resource-scheduler/capacity.png)
 <figcaption>The heatmap overlay, with a capacity tooltip open</figcaption>
 
 ## Leaves and holidays

@@ -1,7 +1,7 @@
 ---
 id: de-creditnotes
 title: DE-CreditNotes
-description: "Extracts information on credit notes."
+description: "Extracts credit notes with their number, dates, company, client, bill, project, contract, estimate, currency, values with and without VAT and stage."
 sidebar_label: CreditNotes
 sidebar_position: 1
 ---

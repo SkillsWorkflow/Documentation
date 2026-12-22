@@ -1,6 +1,7 @@
 ---
 id: de-employees
 title: DE-Employees
+description: "Extracts employees with their company, user and external ID, plus the MaxValue and Active columns."
 sidebar_label: Employees
 sidebar_position: 1
 ---

@@ -50,4 +50,4 @@ Haga clic en el icono de check para enviar.
 
 ## Artículos relacionados
 
-- [Fees](fees.md)
+- [Fees](/docs/product/commercial/fees/)

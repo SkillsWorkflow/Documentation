@@ -11,6 +11,7 @@ On this page you will find TagBoxs examples as well as how to setup a TagBox.
 ## Multiple Selection
 
 ![img-box-shadow](/img/craft/panels/form/tagbox/tagbox-selection.png)
+<figcaption>CMS TagBox with two values selected</figcaption>
 
 ### Description
 
@@ -58,5 +59,6 @@ This example shows how to configure a TagBox inside a Form that:
 <figure>
 
 ![img-box-shadow](/img/craft/panels/form/tagbox/query-data.png)
+<figcaption>DeliverableUserfields query in the workspace Data Source tab</figcaption>
 
 </figure>

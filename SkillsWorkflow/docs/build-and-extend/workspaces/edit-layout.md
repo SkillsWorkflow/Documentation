@@ -18,6 +18,7 @@ To have access to the this option, you need to click in the Edit Layout.
 <figure>
 
 ![img-box-shadow](/img/craft/workspace/EditLayout.png)
+<figcaption>Edit Layout in the workspace options menu</figcaption>
 
 </figure>
 
@@ -28,6 +29,7 @@ To have access to the this option, you need to click in the Edit Layout.
 <figure>
 
 ![img-box-shadow](/img/craft/workspace/EditLayout-example-before.png)
+<figcaption>Layout in edit mode, with the Pending Approval panel on the right</figcaption>
 
 </figure>
 
@@ -36,5 +38,6 @@ To have access to the this option, you need to click in the Edit Layout.
 <figure>
 
 ![img-box-shadow](/img/craft/workspace/EditLayout-example-After.png)
+<figcaption>Same workspace with the Pending Approval panel moved to the left</figcaption>
 
 </figure>

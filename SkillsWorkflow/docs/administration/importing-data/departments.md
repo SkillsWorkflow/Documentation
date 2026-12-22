@@ -1,14 +1,12 @@
 ---
 id: departments
 title: Departments
-description: "In this article, we will guide you through the simple steps necessary to efficiently import departments, ensuring a smooth integration process."
+description: "Import departments from a file. The import creates each department and associates it with the company and division set in the file."
 sidebar_label: Departments
 sidebar_position: 2
 ---
 
 import ReactPlayer from 'react-player';
-
-In this article, we will guide you through the simple steps necessary to efficiently import departments, ensuring a smooth integration process.
 
 The department import process will:
 

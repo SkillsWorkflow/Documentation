@@ -1,6 +1,7 @@
 ---
-id: create-typologies 
+id: create-typologies
 title: Criar Tipologias
+description: "Cada usuário cadastrado no Skills tem seu cargo vinculado a uma tipologia. Crie tipologias na Manutenção, na opção Tipologias."
 sidebar_label: Criar Tipologias
 sidebar_position: 2
 ---
@@ -10,6 +11,7 @@ Os usuários possuem um cargo na empresa em que trabalham e todos os usuários c
 <figure>
 
 ![img-box-shadow](/img/university/maintenance/typologies.png)
+<figcaption>A opção Typologies na Manutenção</figcaption>
 </figure>
 
 Para criar a tipologia navegue até Manutenção e localize a opção "Tipologias"

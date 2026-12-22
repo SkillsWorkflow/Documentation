@@ -13,7 +13,7 @@ To access, select FTE under the Workspaces menu.
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/fte-dashboard/university-fte-1.png)
-<figcaption></figcaption>
+<figcaption>FTE workspace with the filters, the Time Period selector and the Users per Typology Group, Department and Division table</figcaption>
 </figure> 
 
 The first section is the selection criteria where the following are defined:
@@ -68,7 +68,7 @@ Expanding the Type Group level will display the Employees with that Type Group i
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/fte-dashboard/university-fte-2.png)
-<figcaption></figcaption>
+<figcaption>Users per Typology Group, Department and Division table expanded down to a user</figcaption>
 </figure>
 
 ## Related articles

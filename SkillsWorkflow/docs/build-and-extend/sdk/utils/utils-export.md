@@ -1,7 +1,7 @@
 ---
 id: utils-export
 title: Export
-description: "A sub namespace of Utils, exclusive for export operations ---"
+description: "Export sub namespace of Utils, with the toWorksheet and toCsv methods to export data from a workspace to a file."
 sidebar_label: Export
 ---
 

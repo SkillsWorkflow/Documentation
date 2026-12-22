@@ -1,7 +1,7 @@
 ---
 id: de-holidays
 title: DE-Holidays
-description: "Extracts the list of holidays."
+description: "Extracts the list of holidays with their day, company and modification date. Filter with the ModifiedFrom parameter."
 sidebar_label: Holidays
 sidebar_position: 1
 ---

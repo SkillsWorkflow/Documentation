@@ -1,13 +1,11 @@
 ---
 id: jasmin
 title: 'Jasmin'
-description: "Jasmin is Primavera BSS's cloud accounting platform — the agency's ERP, where the books are kept and where invoices, credit notes and purchase documents are…"
+description: "Jasmin integration: accounting master data comes into Skills Workflow, and approved bills, purchase orders and supplier invoices are created in Jasmin."
 sidebar_label: Jasmin
 ---
 
 ### Description
-
-This article describes the integration between **Jasmin** and `Skills Workflow`.
 
 Jasmin is Primavera BSS's cloud accounting platform — the agency's ERP, where the books are kept and where invoices, credit notes and purchase documents are legally issued. Skills Workflow is where the work those documents are for is planned, delivered and approved.
 

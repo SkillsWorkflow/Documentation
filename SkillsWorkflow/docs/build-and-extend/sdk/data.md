@@ -174,5 +174,5 @@ It will be sorted by the fields AggregatedName and MaxAge in an ascendent order 
 
 ![img-box-shadow](/img/sdk/data/aggregate_method.png)
 
-<figcaption></figcaption>
+<figcaption>Panel Data Source code that calls SW.Data.aggregate to sum a field by month</figcaption>
 </figure>

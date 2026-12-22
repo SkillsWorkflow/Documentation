@@ -1,6 +1,7 @@
 ---
 id: de-usercosts
 title: DE-UserCosts
+description: "Extracts the cost of users: monthly and hourly value, start and end date, company and currency."
 sidebar_label: UserCosts
 sidebar_position: 1
 ---

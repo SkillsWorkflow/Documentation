@@ -1,7 +1,7 @@
 ---
 id:  2019-05-02-RCA-Mitigated-All-Regions
 title: RCA - Mitigated - All Regions - 02-05-2019
-description: "Between 19:29 UTC and 22:35 UTC on 02 May 2019, users may have experienced errors when using Skills Workflow V1 or V2 on all our regions (West Europe, Brazil…"
+description: "On 2 May 2019, an Azure network connectivity problem caused errors in Skills Workflow V1 and V2 in all regions between 19:29 and 22:35 UTC."
 sidebar_label: RCA - Mitigated - All Regions - 02-05-2019
 ---
 

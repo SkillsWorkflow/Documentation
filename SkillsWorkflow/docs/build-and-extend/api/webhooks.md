@@ -44,7 +44,7 @@ Navigate to **Maintenance > Webhooks** and click **Create New Webhook**.
 
 <figure>
 
-![img](/img/api/webhooks/webhook.png)
+![img-box-shadow](/img/api/webhooks/webhook.png)
 <figcaption>Webhook configuration form</figcaption>
 </figure>
 
@@ -415,6 +415,7 @@ _Example:_ `{{MyAutomationPreferences/departments}}`
 ```
 
 ![img-box-shadow](/img/api/webhooks/dynamic-filter.png)
+<figcaption>Filters section with a System Parameter reference in the Value field</figcaption>
 
 ---
 

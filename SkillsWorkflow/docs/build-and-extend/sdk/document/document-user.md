@@ -1,7 +1,7 @@
 ---
 id: user
 title: User
-description: "A sub namespace of Document, exclusive for user operations --- Get Custom Fields Get Lookup Set Custom Fields Update ---"
+description: "User sub namespace of Document: the Document methods without the documentName parameter, plus getImages to get the image URLs of users."
 sidebar_label: User
 
 ---

@@ -1,6 +1,7 @@
 ---
 id: rejecting-time-sheets
 title: Rejeitar Time Sheets
+description: "Também é possível rejeitar todos clicando no ícone X no lado superior direito ao lado do ícone de verificação."
 sidebar_label: Rejeitar Time Sheets
 sidebar_position: 3
 ---

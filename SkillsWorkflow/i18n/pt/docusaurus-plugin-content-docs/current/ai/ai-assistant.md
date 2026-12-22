@@ -12,7 +12,7 @@ Dentro do painel escolhe um **agente**. Cada agente foi criado para um tipo de t
 
 <figure>
 
-![img](/img/ai/ai-assistant-panel.png)
+![img-box-shadow](/img/ai/ai-assistant-panel.png)
 <figcaption>O painel do Assistente de IA</figcaption>
 </figure>
 
@@ -98,7 +98,7 @@ Uma extensão que ninguém reconheça continua a ser permitida. Um `.psd` ou um 
 <figcaption>Chips de anexo acima da caixa de mensagem</figcaption>
 </figure>
 
-## Aprovar o que faz
+## Aprovar o que faz {#approve-what-it-does}
 
 Nada é escrito em seu nome sem um passo que dê. Existem dois mecanismos, e qual deles vê depende do agente.
 
@@ -128,7 +128,7 @@ Enquanto o assistente trabalha, a mensagem que está a escrever mostra a execuç
 
 Utilize isto quando uma resposta o surpreender. Um brief escrito a partir do template errado normalmente aparece aqui como o carregamento do template errado.
 
-## Ler uma resposta a partir dos seus dados
+## Ler uma resposta a partir dos seus dados {#read-an-answer-from-your-data}
 
 Quando um agente responde a partir de uma das suas consultas de extração de dados, as linhas não ficam apresentadas como uma tabela dentro de um parágrafo. O painel apresenta o resultado.
 

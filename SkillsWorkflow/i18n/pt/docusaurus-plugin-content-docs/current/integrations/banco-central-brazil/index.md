@@ -7,9 +7,7 @@ sidebar_position: 1
 
 ### Descrição
 
-Este artigo descreve a integração entre o **Banco Central do Brasil (BCB)** e o `Skills Workflow`.
-
-O BCB publica as taxas de câmbio oficiais face ao real brasileiro (BRL) em todos os dias úteis. Esta integração lê esse boletim e atualiza a taxa de compra e a taxa de venda das moedas registadas, pelo que as taxas de câmbio deixam de ser introduzidas à mão.
+O **Banco Central do Brasil (BCB)** publica as taxas de câmbio oficiais face ao real brasileiro (BRL) em todos os dias úteis. Esta integração lê esse boletim e atualiza a taxa de compra e a taxa de venda das moedas registadas, pelo que as taxas de câmbio deixam de ser introduzidas à mão.
 
 O BCB é a fonte de verdade destas taxas. O Skills Workflow segue-o.
 

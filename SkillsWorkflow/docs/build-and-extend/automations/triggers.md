@@ -16,7 +16,7 @@ Use this when the automation is a business rule: notify a channel when a project
 
 ## Webhooks
 
-A [webhook](../api/webhooks.md) can name an Automation Workflow as its destination. The external system calls the webhook, and the workflow receives the whole request, not just the body.
+A [webhook](/docs/build-and-extend/api/webhooks) can name an Automation Workflow as its destination. The external system calls the webhook, and the workflow receives the whole request, not just the body.
 
 ```json title="What {{['#HttpRequest']}} carries"
 {
@@ -38,7 +38,7 @@ A [webhook](../api/webhooks.md) can name an Automation Workflow as its destinati
 
 Every part of that is reachable: `{{['#HttpRequest'].Method}}`, `{{['#HttpRequest'].Query.TenantName}}`, `{{['#HttpRequest'].Headers.Accept}}`, and so on.
 
-Because the caller waits for an answer, webhook-triggered workflows usually end in a `Result` action that returns a real status code and body. See [Result](./actions-reference.md#result).
+Because the caller waits for an answer, webhook-triggered workflows usually end in a `Result` action that returns a real status code and body. See [Result](/docs/build-and-extend/automations/actions#result).
 
 ### Requiring authentication
 
@@ -74,14 +74,14 @@ A workflow can carry a `scheduler` block and run on a cadence, with no event and
 }
 ```
 
-A scheduled run has no inbound request, so `{{['#HttpRequest']}}` holds nothing useful. Fetch what you need in the first actions instead, and use [`SetParameter`](./actions-reference.md#setparameter) to hold values the later chain depends on.
+A scheduled run has no inbound request, so `{{['#HttpRequest']}}` holds nothing useful. Fetch what you need in the first actions instead, and use [`SetParameter`](/docs/build-and-extend/automations/actions#setparameter) to hold values the later chain depends on.
 
 <!-- TODO screenshot: the scheduler configuration on an Automation Workflow, showing unit, periodicity and start date. -->
-![img](/img/automation/scheduler-configuration.png)
+![img-box-shadow](/img/automation/scheduler-configuration.png)
 <figcaption>Scheduling an automation</figcaption>
 
 ## Related articles
 
-- [Workflow structure](./workflow-structure.md)
-- [Actions](./actions-reference.md)
-- [Webhooks](../api/webhooks.md)
+- [Workflow structure](/docs/build-and-extend/automations/workflow-structure)
+- [Actions](/docs/build-and-extend/automations/actions)
+- [Webhooks](/docs/build-and-extend/api/webhooks)

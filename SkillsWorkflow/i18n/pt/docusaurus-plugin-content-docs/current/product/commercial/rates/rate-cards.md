@@ -1,6 +1,7 @@
 ---
 id:  rate-cards
 title: Tabelas de preços
+description: "As Tabelas de Preços são preços/custos para grupos de tipologia e/ou usuários."
 sidebar_label: Criar tabelas de preços
 sidebar_position: 1
 ---

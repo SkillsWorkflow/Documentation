@@ -7,8 +7,6 @@ sidebar_label: Publi
 
 ### Description
 
-This article describes the integration between **Publi** and `Skills Workflow`.
-
 Publi is the agency's media-buying system, where media budgets are registered and bought against. Skills Workflow is where the estimate behind that budget is built and approved with the client.
 
 This integration hands the estimate over the moment it is approved. An estimate in Skills Workflow can be a substantial document — client, contract, currency, supplier, and a set of billed lines — and re-keying it into a media system is both slow and the kind of task where a transposed figure is expensive. Here the whole thing is assembled and sent in one step, and the reference Publi assigns is written back onto the estimate so both systems point at the same budget.

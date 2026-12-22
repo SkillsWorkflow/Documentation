@@ -1,6 +1,7 @@
 ---
 id:  create-user
 title: Criar Utilizador
+description: "Crie um utilizador na Manutenção de duas maneiras: preencha o formulário de um novo utilizador ou duplique um utilizador existente."
 sidebar_label: Criar Utilizador
 sidebar_position: 1 
 ---
@@ -15,6 +16,7 @@ Crie um utilizador e preencha todos os campos obrigatórios (estão marcados com
 <figure>
 
 ![img-box-shadow](/img/university/maintenance/create_new_user.png)
+<figcaption>O formulário User</figcaption>
 </figure>
 
 ### Duplicar
@@ -32,4 +34,5 @@ O novo utilizador é criado. A janela será aberta com os dados dele. Faça os a
 <figure>
 
 ![img-box-shadow](/img/university/maintenance/duplicate_user.png)
+<figcaption>Duplicate User no menu dos três pontos da lista de utilizadores</figcaption>
 </figure>

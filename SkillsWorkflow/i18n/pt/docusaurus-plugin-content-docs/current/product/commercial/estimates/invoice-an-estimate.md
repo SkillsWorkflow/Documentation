@@ -1,6 +1,7 @@
 ---
 id:  invoice-estimate
 title: Orçamentos
+description: "Os orçamentos podem ser criadas como retentores, e o sistema exibirá automaticamente seus valores."
 sidebar_label: Faturar um orçamento
 ---
 
@@ -13,7 +14,7 @@ Para gerar uma estimativa de retenção, navegue até a guia de informações ge
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson2-1.png)
-<figcaption></figcaption>
+<figcaption>Guia de informações do orçamento com a opção de recorrência marcada</figcaption>
 </figure>
 
 O sistema exibirá um novo campo chamado "Número do representante" no nível de entrega/cliente. 
@@ -21,7 +22,7 @@ O sistema exibirá um novo campo chamado "Número do representante" no nível de
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson2-2.png)
-<figcaption></figcaption>
+<figcaption>Coluna Rep. Number na secção de entregáveis</figcaption>
 </figure>
 
 Você pode ajustar o Rep.Number para o número de vezes que os valores precisam ser repetidos..
@@ -31,7 +32,7 @@ No exemplo abaixo, o campo Número do Rep é marcado como 6 (é uma estimativa d
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson2-3.png)
-<figcaption></figcaption>
+<figcaption>Entregável com Rep. Number igual a 6</figcaption>
 </figure>
 
 :::note
@@ -47,7 +48,7 @@ No nível do projeto, terceiros e despesas estarão disponíveis em "Custos plan
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson2-4.png)
-<figcaption></figcaption>
+<figcaption>Guia de custos planeados do projeto</figcaption>
 </figure>
 
 Os recursos estarão disponíveis em "Tempo planejado"
@@ -55,7 +56,7 @@ Os recursos estarão disponíveis em "Tempo planejado"
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson2-5.png)
-<figcaption></figcaption>
+<figcaption>Guia de tempo planeado do projeto</figcaption>
 </figure>
 
 ## Aprovar as entregas antes de faturar {#approve-deliverables}

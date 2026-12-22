@@ -1,6 +1,7 @@
 ---
 id: rejecting-time-sheets
 title: Rechazar Hojas de Tiempo
+description: "2. Para rechazar un grupo, simplemente haga clic en Aprobación de Timesheets."
 sidebar_label: Rechazar Hojas de Tiempo
 sidebar_position: 3
 ---

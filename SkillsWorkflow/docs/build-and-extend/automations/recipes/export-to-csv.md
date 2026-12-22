@@ -14,11 +14,11 @@ A common automation: fetch a set of records, turn them into a CSV file, and send
 
 ## How it works
 
-1. **[Start](../actions-reference.md#start)** hands off to the first action.
-2. **[Rest](../actions-reference.md#rest)** (`GetData`) fetches the rows to export — here, from a named analytics query.
-3. **[Csv](../actions-reference.md#csv)** (`CreateCsv`) turns those rows into a CSV, choosing which columns to include with `dataColumns`.
-4. **[Rest](../actions-reference.md#rest)** (`DeliverFile`) sends the file on, attaching it as Base64 with the `ToBase64` pipe: `{{['CreateCsv']$ | ToBase64}}`.
-5. **[Result](../actions-reference.md#result)** returns the outcome.
+1. **[Start](/docs/build-and-extend/automations/actions#start)** hands off to the first action.
+2. **[Rest](/docs/build-and-extend/automations/actions#rest)** (`GetData`) fetches the rows to export — here, from a named analytics query.
+3. **[Csv](/docs/build-and-extend/automations/actions#csv)** (`CreateCsv`) turns those rows into a CSV, choosing which columns to include with `dataColumns`.
+4. **[Rest](/docs/build-and-extend/automations/actions#rest)** (`DeliverFile`) sends the file on, attaching it as Base64 with the `ToBase64` pipe: `{{['CreateCsv']$ | ToBase64}}`.
+5. **[Result](/docs/build-and-extend/automations/actions#result)** returns the outcome.
 
 ## The full automation
 
@@ -81,5 +81,5 @@ A common automation: fetch a set of records, turn them into a CSV file, and send
 ```
 
 :::tip Adapt it
-Change the query URL and `dataColumns` to your data, and point `DeliverFile` at wherever the file should go. To email the file instead, swap `DeliverFile` for an [E-mail](../actions-reference.md#e-mail) action — see [Send an email notification](./email-notification.md).
+Change the query URL and `dataColumns` to your data, and point `DeliverFile` at wherever the file should go. To email the file instead, swap `DeliverFile` for an [E-mail](/docs/build-and-extend/automations/actions#e-mail) action — see [Send an email notification](/docs/build-and-extend/automations/recipes/recipe-email-notification).
 :::

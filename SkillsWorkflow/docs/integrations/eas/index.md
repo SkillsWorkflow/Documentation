@@ -7,8 +7,6 @@ sidebar_position: 1
 
 ### Description
 
-This article describes the integration between **EAS** and `Skills Workflow`.
-
 EAS holds the agency's people and commercial master data. This integration keeps Skills Workflow aligned with it, so that the platform always reflects the organisation as EAS knows it — the right people, in the right departments, working on the right clients and products — without anyone maintaining two lists.
 
 It is the broadest of the file-based integrations, covering both the people side and the commercial side, and it carries results back so the agency can see what happened to each delivery.

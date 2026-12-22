@@ -1,6 +1,7 @@
 ---
 id: create-expenses
 title: Criar Despesas
+description: "Para criar despesas, navegue até o módulo Projeto e selecione um projeto para adicionar recibos."
 sidebar_label: Criar Despesas
 sidebar_position: 2
 ---

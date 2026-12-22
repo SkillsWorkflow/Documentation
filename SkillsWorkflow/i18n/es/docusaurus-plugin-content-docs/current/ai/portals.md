@@ -79,7 +79,7 @@ Por eso, los gráficos se dibujan en la propia página.
 - Volver a publicar un archivo que ya existe debe sustituirlo como una nueva versión. Volver a subirlo crea un segundo archivo con el mismo nombre, y el portal puede seguir sirviendo el antiguo.
 - Un portal se sirve solo en modo lectura. No tiene almacenamiento propio; todo lo que guarde pasa por la API.
 
-## Lo que todavía no está
+## Lo que todavía no está {#what-is-not-there-yet}
 
 Esto es lo que se sabe y vale la pena decidir antes de llevar los portales a usuarios clientes:
 

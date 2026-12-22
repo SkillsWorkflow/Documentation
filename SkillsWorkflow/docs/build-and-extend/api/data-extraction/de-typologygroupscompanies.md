@@ -1,7 +1,7 @@
 ---
 id: de-typologygroupscompanies
 title: DE-TypologyGroupsCompanies
-description: "Extracts typology grous associated to companies"
+description: "Extracts the typology groups associated with companies. Each row returns a typology group and a company."
 sidebar_label: TypologyGroupsCompanies
 sidebar_position: 1
 ---

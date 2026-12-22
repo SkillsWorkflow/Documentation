@@ -1,7 +1,7 @@
 ---
 id: filling-time-sheets
 title: Filling in Time Sheets
-description: "Verify that you can navigate by clicking on the time sheets section."
+description: "Enter your hours in the Time Sheets module: add jobs to the grid, set the work type, fix invalid hours and submit the timesheet for approval."
 sidebar_label: Filling in Time Sheets
 sidebar_position: 1
 ---

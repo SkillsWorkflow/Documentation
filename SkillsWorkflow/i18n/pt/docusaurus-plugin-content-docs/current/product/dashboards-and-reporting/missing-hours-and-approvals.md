@@ -1,6 +1,7 @@
 ---
 id: timesheet-approvals-dashboard
 title: Workspace de aprovações e horas do quadro de horários ausentes
+description: "Informações em tempo real sobre usuários bloqueados por falta de horas ou por aprovações ausentes das planilhas de horas de seus subordinados."
 sidebar_label: Workspace de aprovações e horas do quadro de horários ausentes
 sidebar_position: 8
 ---
@@ -12,7 +13,7 @@ Para acessar, selecione “Horas e Aprovações do Quadro de Horários em Falta�
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/missing-timesheets-dashboard/university-missing-timesheets-1.png)
-<figcaption></figcaption>
+<figcaption>Workspace Missing Timesheet Hours and Approvals com os gráficos e a lista Blocked and Delinquent Users</figcaption>
 </figure>
 
 O workspace tem 2 seções que mostram o seguinte:
@@ -40,7 +41,7 @@ Uma lista mostrando os usuários bloqueados em cada departamento com as seguinte
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/missing-timesheets-dashboard/university-missing-timesheets-2.png)
-<figcaption></figcaption>
+<figcaption>Lista Blocked and Delinquent Users e registro Log of Blocking and Unblocking</figcaption>
 </figure>
 
 ## Artigos relacionados

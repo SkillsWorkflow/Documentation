@@ -1,13 +1,12 @@
 ---
 id: employees
 title: Empleados
+description: "Importe empleados desde un archivo. La importación crea cada empleado y lo vincula al usuario y a la empresa."
 sidebar_label: Empleados
 sidebar_position: 3
 ---
 
 import ReactPlayer from 'react-player';
-
-En este artículo, le guiaremos a través de los sencillos pasos necesarios para importar de forma eficiente los datos de sus empleados, asegurando un proceso de incorporación sin problemas.
 
 El proceso de importación de empleados:
 

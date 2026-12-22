@@ -8,7 +8,7 @@ sidebar_position: 4
 
 ## What is a Transition?
 
-A **transition** defines a path that moves a document from one [stage](stages.md) to another within the same workflow. For example, "Submit for Review" might move a document from *Draft* to *In Review*.
+A **transition** defines a path that moves a document from one [stage](/docs/administration/workflows/stages) to another within the same workflow. For example, "Submit for Review" might move a document from *Draft* to *In Review*.
 
 Transitions are the core mechanism for controlling **how** and **when** documents progress through their lifecycle.
 

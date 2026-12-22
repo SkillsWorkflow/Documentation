@@ -1,6 +1,7 @@
 ---
 id:  create-jobs
 title: Como criar atividades
+description: "Para criar uma nova atividade, navegue até ao módulo “Projetos”."
 sidebar_label: Criar Atividades
 sidebar_position: 2
 ---
@@ -22,7 +23,7 @@ sidebar_position: 2
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-1.png)
-<figcaption></figcaption>
+<figcaption>Popup de criação de atividade com os campos Título, Departamento, Tipo e datas de início e de fim</figcaption>
 </figure>
 
 ### Adicionar briefing
@@ -38,7 +39,7 @@ sidebar_position: 2
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-2.png)
-<figcaption></figcaption>
+<figcaption>Popup de criação de atividade com o briefing escrito e um ficheiro anexado</figcaption>
 </figure>
 
 ### Ativar a Atividade
@@ -52,7 +53,7 @@ Depois de preencher todos os campos, verifique que ativa a atividade
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-3.png)
-<figcaption></figcaption>
+<figcaption>Popup de criação de atividade com a seta no canto inferior direito que ativa a atividade</figcaption>
 </figure>
 
 
@@ -65,7 +66,7 @@ Depois de preencher todos os campos, verifique que ativa a atividade
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-4.png)
-<figcaption></figcaption>
+<figcaption>Opções de etapa da atividade, com "Send to PM"</figcaption>
 </figure>
 
 ### Atribuir uma equipe responsável pelo trabalho
@@ -81,7 +82,7 @@ Depois de preencher todos os campos, verifique que ativa a atividade
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-5.png)
-<figcaption></figcaption>
+<figcaption>Painel de atribuição com o lápis ao lado de um grupo da equipa</figcaption>
 </figure>
 
 
@@ -96,7 +97,7 @@ Depois de preencher todos os campos, verifique que ativa a atividade
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-6.png)
-<figcaption></figcaption>
+<figcaption>Feed da atividade com um ficheiro carregado, que também aparece no painel FILES</figcaption>
 </figure>
 
 :::info
@@ -112,7 +113,7 @@ Para notificar um usuário da equipe sobre um novo comentário, ou outros temas 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-7.png)
-<figcaption></figcaption>
+<figcaption>Publicação que marca um utilizador a notificar, com um comentário</figcaption>
 </figure>
 
 :::info

@@ -7,8 +7,6 @@ sidebar_label: VBS
 
 ### Description
 
-This article describes the integration between **VBS** and `Skills Workflow`.
-
 VBS is the agency's ERP. This is the widest integration in the platform: it covers the full commercial and financial cycle in both directions, so that the operational teams work in Skills Workflow and finance keeps working in VBS, with neither side retyping the other's data.
 
 The integration is modular — each flow can be switched on or off per company, so an agency can start with just clients and jobs and add the financial documents later.

@@ -37,7 +37,7 @@ Once you complete all the fields click on the option 'check'.
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-1.png)
-<figcaption></figcaption>
+<figcaption>Task creation popup with the Title, Department, Type, Start Date and End Date fields</figcaption>
 </figure>
 
 ### Add a Description and upload files
@@ -51,7 +51,7 @@ Once you complete all the fields click on the option 'check'.
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-2.png)
-<figcaption></figcaption>
+<figcaption>Task creation popup with the title and description filled in</figcaption>
 </figure>
 
 After filling in all the information, you will need to activate the Task.
@@ -65,7 +65,7 @@ After filling in all the information, you will need to activate the Task.
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-3.png)
-<figcaption></figcaption>
+<figcaption>Task creation popup with the arrow at the bottom right that activates the Task</figcaption>
 </figure>
 
 ### Add a checklist to your Task
@@ -85,13 +85,13 @@ You can add a list of smaller items inside your task in the form of a checklist.
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-4.png)
-<figcaption></figcaption>
+<figcaption>New checklist item form with the Name, Type and Date fields</figcaption>
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-5.png)
-<figcaption></figcaption>
+<figcaption>Checklist items on the Task's Description, with one marked as done</figcaption>
 </figure>
 
 ### Close the Task
@@ -107,7 +107,7 @@ You can add a list of smaller items inside your task in the form of a checklist.
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-6.png)
-<figcaption></figcaption>
+<figcaption>Stage change to "Completed" ready to submit on the Task feed</figcaption>
 </figure>
 
 ### Check the "My Tasks" list
@@ -121,7 +121,7 @@ You can add a list of smaller items inside your task in the form of a checklist.
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-7.png)
-<figcaption></figcaption>
+<figcaption>Jobs menu with the "My Tasks" list selected</figcaption>
 </figure>
 
 ## Related articles

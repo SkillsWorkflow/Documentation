@@ -1,99 +1,100 @@
 ---
 id:  create-activity
-title: Create an activity
-sidebar_label: Create an activity
+title: Criar uma atividade
+description: "Para criar uma nova Atividade, navegue até o Lead."
+sidebar_label: Criar uma atividade
 sidebar_position: 5
 ---
 
-1. To create a new Activity, navigate to the Lead.
-2. Select the active Lead under which you want to include the new Activity under, and click the "+" at the top right corner.
-3. Fill in the Activity creation popup form. 
-   - **Title** - Name you would like to give to the Activity.
-   - **Type** - Type of activity you want to create (e.g. Email, Call, Meeting, etc.)
-   - **Start/End** - Choose when the Job starts and when it will end.
-4. Once you complete all the fields click on the check mark icon.
+1. Para criar uma nova Atividade, navegue até o Lead.
+2. Selecione o Lead ativo no qual você deseja incluir a nova Atividade e clique no "+" no canto superior direito.
+3. Preencha o formulário da janela pop-up de criação da Atividade. 
+   - **Título** - Nome que você deseja dar à Atividade.
+   - **Tipo** - Tipo de atividade que você deseja criar (por exemplo, E-mail, Ligação, Reunião, etc.)
+   - **Início/Fim** - Escolha quando o Job começa e quando termina.
+4. Depois de preencher todos os campos, clique no ícone da marca de seleção.
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-1.png)
-<figcaption></figcaption>
+<figcaption>Janela pop-up de criação com os campos de título, departamento, tipo, data de início e data de fim</figcaption>
 </figure>
 
 
-### Add a description and files
+### Adicionar uma descrição e arquivos
 
-1. Just type in all the information on the description inside the creation popup.
-2. At any time you can change the Description. For that, you just need to click on the option that says "Edit".
-3. You can also attach files such as images, and emails, by dragging or clicking on the dotted square.
-4. Save it, close the Activity form by clicking on the check, and then on the bottom right side of the popup click on the small blue arrow.
-5. A pop-up will appear saying your Activity was successfully created. Click on this message to navigate directly to the Activity.
+1. Basta digitar todas as informações na descrição, dentro da janela pop-up de criação.
+2. Você pode alterar a Descrição a qualquer momento. Para isso, basta clicar na opção "Editar".
+3. Você também pode anexar arquivos, como imagens e e-mails, arrastando-os ou clicando no quadrado pontilhado.
+4. Salve, feche o formulário da Atividade clicando na marca de seleção e, em seguida, no canto inferior direito da janela pop-up, clique na pequena seta azul.
+5. Aparecerá um pop-up informando que a sua Atividade foi criada com sucesso. Clique nessa mensagem para navegar diretamente até a Atividade.
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-2.png)
-<figcaption></figcaption>
+<figcaption>Janela pop-up de criação com uma descrição e uma imagem anexada</figcaption>
 </figure>
 
-### Move the Activity status
+### Mover o status da Atividade
 
-1. Once you create the Activity you will need to continue to move the Activity Forward by changing the Activity Status.
-2. For that, you just need to click on the ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-2.png) symbol and select one of the available options.
+1. Depois de criar a Atividade, você precisará continuar a movê-la adiante, alterando o Status da Atividade.
+2. Para isso, basta clicar no símbolo ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-2.png) e selecionar uma das opções disponíveis.
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-4.png)
-<figcaption></figcaption>
+<figcaption>Feed com a opção de etapa Send to PM</figcaption>
 </figure>
 
-### Add people to the Team
+### Adicionar pessoas à Equipe
 
-1. If you have access to change the Team you will see an Add Assignment symbol below the description section.
-2. Add or remove people to each of the groups by clicking on the pencil.
-3. A dropdown will appear with a list of users.
-4. Select the users that you want and click on the check to add them to the Team.
+1. Se você tiver acesso para alterar a Equipe, verá um símbolo de Adicionar Atribuição abaixo da seção de descrição.
+2. Adicione ou remova pessoas de cada um dos grupos clicando no lápis.
+3. Um menu suspenso aparecerá com uma lista de usuários.
+4. Selecione os usuários que deseja e clique na marca de seleção para adicioná-los à Equipe.
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-5.png)
-<figcaption></figcaption>
+<figcaption>Grupos da equipe no feed, com o lápis ao lado de Responsible</figcaption>
 </figure>
 
 
-### Add a new file to the Activity
+### Adicionar um novo arquivo à Atividade
 
-1. To add a new file to the Activity you just need to click on the ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-1.png) symbol and submit the post.
-2. The file will appear automatically on the Activity feed, where you can easily download it.
-3. You can also check all Activity related files on the tab "Files".
+1. Para adicionar um novo arquivo à Atividade, basta clicar no símbolo ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-1.png) e enviar o post.
+2. O arquivo aparecerá automaticamente no feed da Atividade, onde você pode baixá-lo facilmente.
+3. Você também pode consultar todos os arquivos relacionados à Atividade na aba "Arquivos".
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-6.png)
-<figcaption></figcaption>
+<figcaption>Feed com o arquivo carregado e o painel de arquivos</figcaption>
 </figure>
 
 :::info
-In order to notify someone on your team about a new post or Activity related topic, you can always use the "Notifications" option.
+Para notificar alguém da sua equipe sobre um novo post ou um assunto relacionado à Atividade, você sempre pode usar a opção "Notificações".
 :::
 
-### Notificatify people
+### Notificar pessoas
 
-1. For that click on the ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-3.png) symbol and select the users you want to notify.
-2. The user will be tagged on this comment and a notification will be sent.
+1. Para isso, clique no símbolo ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-3.png) e selecione os usuários que deseja notificar.
+2. O usuário será marcado neste comentário e uma notificação será enviada.
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-7.png)
-<figcaption></figcaption>
+<figcaption>Comentário com Rachel marcada para ser notificada</figcaption>
 </figure>
 
-### Document tabs
+### Abas do documento
 
-At the top of the page, you will be able to find various tabs with information about this Activity
+Na parte superior da página, você encontrará várias abas com informações sobre esta Atividade
 
-- **Feed** - Activity and comments related to the Activity.
-- **Files** - All the files uploaded into this Activity will appear on this tab.
-- **History** - Track of status changes. You can see for example who created the Activity and at what time.
-- **Others** - You may also find other tabs depending on the modules of the system you have access to.
+- **Feed** - Atividade e comentários relacionados à Atividade.
+- **Arquivos** - Todos os arquivos carregados para esta Atividade aparecerão nesta aba.
+- **Histórico** - Registro de mudanças de status. Você pode ver, por exemplo, quem criou a Atividade e em que momento.
+- **Outros** - Você também pode encontrar outras abas, dependendo dos módulos do sistema aos quais você tem acesso.
 
 ## Artigos relacionados
 

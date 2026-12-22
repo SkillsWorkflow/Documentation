@@ -1,6 +1,7 @@
 ---
 id:  my-tasks
 title: Minhas tarefas
+description: "Após preencher todos os campos clique na opção 'verificar'."
 sidebar_label: Minhas tarefas
 sidebar_position: 8
 ---
@@ -36,7 +37,7 @@ Após preencher todos os campos clique na opção 'verificar'.
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-1.png)
-<figcaption></figcaption>
+<figcaption>Pop-up de criação de tarefa com os campos Título, Departamento, Tipo e datas de início e de fim</figcaption>
 </figure>
 
 ### Adicione uma Descrição e faça upload de arquivos
@@ -50,7 +51,7 @@ Após preencher todos os campos clique na opção 'verificar'.
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-2.png)
-<figcaption></figcaption>
+<figcaption>Pop-up de criação de tarefa com o título e a descrição preenchidos</figcaption>
 </figure>
 
 Após preencher todas as informações, você precisará ativar a Tarefa.
@@ -64,7 +65,7 @@ Após preencher todas as informações, você precisará ativar a Tarefa.
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-3.png)
-<figcaption></figcaption>
+<figcaption>Pop-up de criação de tarefa com a seta no canto inferior direito que ativa a tarefa</figcaption>
 </figure>
 
 ### Adicionar uma lista de verificação à sua tarefa
@@ -84,13 +85,13 @@ Você pode adicionar uma lista de itens menores dentro de sua tarefa na forma de
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-4.png)
-<figcaption></figcaption>
+<figcaption>Formulário de novo item da lista de verificação com os campos Name, Type e Date</figcaption>
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-5.png)
-<figcaption></figcaption>
+<figcaption>Itens da lista de verificação na descrição da tarefa, com um marcado como concluído</figcaption>
 </figure>
 
 ### Fechar a tarefa
@@ -106,7 +107,7 @@ Você pode adicionar uma lista de itens menores dentro de sua tarefa na forma de
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-6.png)
-<figcaption></figcaption>
+<figcaption>Alteração de etapa para "Completed" pronta a publicar no feed da tarefa</figcaption>
 </figure>
 
 ### Verifique a lista "Minhas tarefas"
@@ -120,7 +121,7 @@ Você pode adicionar uma lista de itens menores dentro de sua tarefa na forma de
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson8-7.png)
-<figcaption></figcaption>
+<figcaption>Menu Jobs com a lista "My Tasks" selecionada</figcaption>
 </figure>
 
 ## Artigos relacionados

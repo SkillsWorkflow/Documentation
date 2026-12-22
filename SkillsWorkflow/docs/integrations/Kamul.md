@@ -7,8 +7,6 @@ sidebar_label: Kamul
 
 ### Description
 
-This article describes the integration between **Kamul** and `Skills Workflow`.
-
 Kamul is the agency's ERP — where the client and supplier ledgers are kept and where invoices and purchase orders are processed. Skills Workflow is where the work is run and the documents originate.
 
 The integration keeps the two aligned so that the commercial teams work in Skills Workflow and finance keeps working in Kamul, without anyone maintaining the same brand, client, product or supplier list twice.

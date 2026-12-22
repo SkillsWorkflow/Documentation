@@ -1,6 +1,7 @@
 ---
 id: create-leave-type
 title: Criar Tipos de Ausências
+description: "Crie um tipo de ausência, como licença médica ou férias, no módulo Tipos de ausências da Manutenção e configure as suas opções."
 sidebar_label: Criar tipos de ausências
 sidebar_position: 6
 ---
@@ -22,6 +23,7 @@ Siga os passos abaixo para criar um novo tipo de ausência:
    <figure>
 
    ![img-with-border](/img/university/maintenance/create_leaves1.png)
+   <figcaption>Leave Types encontrado com a pesquisa da Manutenção</figcaption>
    </figure>
 
 2. Clique no ícone "+" no canto superior direito.
@@ -35,6 +37,7 @@ Siga os passos abaixo para criar um novo tipo de ausência:
    <figure>
 
    ![img-with-border](/img/university/maintenance/create_leaves2.png)
+   <figcaption>O formulário Leave Type</figcaption>
    </figure>
 
 4. Depois de preencher todas as informações, clique em "OK" para guardar.

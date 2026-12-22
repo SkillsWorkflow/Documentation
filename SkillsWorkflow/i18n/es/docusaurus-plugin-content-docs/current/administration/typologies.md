@@ -1,6 +1,7 @@
 ---
-id: create-typologies 
+id: create-typologies
 title: Crear Tipologias
+description: "Cada usuario registrado en Skills tiene su cargo vinculado a una tipología. Cree tipologías en Mantenimiento, en la opción Tipologías."
 sidebar_label: Crear Tipologias
 sidebar_position: 2
 ---
@@ -16,4 +17,5 @@ Es necesario rellenar los campos registrados en rojo.
 <figure>
 
 ![img-box-shadow](/img/university/maintenance/typologies.png)
+<figcaption>La opción Typologies en Mantenimiento</figcaption>
 </figure>

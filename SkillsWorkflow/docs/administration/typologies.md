@@ -1,5 +1,5 @@
 ---
-id: create-typologies 
+id: create-typologies
 title: Create Typologies
 description: "As every person has his specific role inside the company, every user registered in Skills has his position linked to a specific “typology”."
 sidebar_label: Create Typologies
@@ -10,6 +10,7 @@ As every person has his specific role inside the company, every user registered 
 <figure>
 
 ![img-box-shadow](/img/university/maintenance/typologies.png)
+<figcaption>The Typologies option in Maintenance</figcaption>
 </figure>
 
 To create a typology, navigate to Maintenance and locate the "Typologies" option

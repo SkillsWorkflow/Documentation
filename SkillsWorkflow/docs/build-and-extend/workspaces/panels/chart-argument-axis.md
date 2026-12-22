@@ -116,6 +116,7 @@ If the data source doesn't match the mapping to the default fields, it can be ma
 <figure>
 
 ![img-box-shadow](/img/craft/panels/chart/argumentaxis/image-label-properties.png)
+<figcaption>Argument axis label Format with Type image, Entity user and Mapping</figcaption>
 
 </figure>
 
@@ -124,5 +125,6 @@ If the data source doesn't match the mapping to the default fields, it can be ma
 <figure>
 
 ![img-box-shadow](/img/craft/panels/chart/argumentaxis/argument-axis-ui.png)
+<figcaption>Chart argument axis with user images as labels</figcaption>
 
 </figure>

@@ -1,7 +1,7 @@
 ---
 id: de-services
 title: DE-Services
-description: "Extracts the existing services."
+description: "Extracts the existing services with their company, service group, unit, default margin, external ID and the Active column."
 sidebar_label: Services
 sidebar_position: 1
 ---

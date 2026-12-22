@@ -13,7 +13,7 @@ This can be accessed by selecting “Client Staff Plan Summary” under “Works
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-staff-summary-dashboard/university-client-staff-summary-1.png)
-<figcaption></figcaption>
+<figcaption>Client Staff Plan Summary workspace with the Company and Client Group filters and the Deliverables Staffing table</figcaption>
 </figure>
 
 The workspace has 2 sections:
@@ -43,7 +43,7 @@ In the default report format above the following fields are shown:
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-staff-summary-dashboard/university-client-staff-summary-2.png)
-<figcaption></figcaption>
+<figcaption>Deliverables Staffing table with Hours and TableRate per deliverable</figcaption>
 </figure>
 
 ## Related articles

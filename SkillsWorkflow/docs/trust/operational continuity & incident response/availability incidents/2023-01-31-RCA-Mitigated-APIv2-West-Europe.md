@@ -1,7 +1,7 @@
 ---
 id: 2023-01-31-RCA-Mitigated-APIv2-West-Europe
 title: RCA - Mitigated - APIv2 - West Europe - 31-01-2023
-description: "On 31 January 2023, between 08:10 UTC and 08:22 UTC, some customers experienced errors or delays accessing the Web Application or API v2 in our West Europe…"
+description: "On 31 January 2023, a rollout in West Europe raised SQL Database load, causing errors or delays in the Web Application and API v2 between 08:10 and 08:22 UTC."
 sidebar_label: RCA - Mitigated - APIv2 - West Europe - 31-01-2023
 ---
 
