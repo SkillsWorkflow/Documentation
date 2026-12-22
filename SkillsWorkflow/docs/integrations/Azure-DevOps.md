@@ -78,7 +78,7 @@ Source: `[Azure DevOps] [Integrations] Create Work Item in Azure DevOps v2 (Auto
 
 **Creating a work item** (`Create Work Item in Azure DevOps`, triggered on demand by an inbound request carrying `event.documentId.id` — the export doesn't include the webhook/button that fires it):
 1. `POST /api/analytics/globalQuery/GetJobWorkItemAndBriefById/execute` looks up the deliverable/brief by id and checks flags `IsCustomization`, `HasWorkItem` and `HasFoundInBuild`. If it's a customization, already has a work item, or wasn't found in the build, the automation exits without creating anything.
-2. Otherwise it reads the `AzureDevOps` configuration key for the auth token, gets the team's current iteration (`GET .../Skill Team/_apis/work/teamsettings/iterations`), and creates the work item (`POST .../_apis/wit/workitems/$Bug`).
+2. Otherwise it reads the `AzureDevOps` configuration key for the auth token, gets the team's current iteration (`GET .../<team>/_apis/work/teamsettings/iterations`), and creates the work item (`POST .../_apis/wit/workitems/$Bug`).
 3. It downloads the brief's file from Skills Workflow (`GET /api/v3/file-system/files/{id}/content`, then the returned download link) and attaches it to the new work item (`POST .../_apis/wit/attachments`, then `PATCH .../_apis/wit/workitems/{id}` to link the attachment) and writes the result back to the deliverable (`POST /api/posts`).
 
 **Syncing status** (`Update work item stage based on Ticket stage` webhook → `Update work item stage` automation, confirmed by matching automation id `4369ef13-ade2-4bb1-a60f-8909a0b1a0fe`):
@@ -87,8 +87,8 @@ Source: `[Azure DevOps] [Integrations] Create Work Item in Azure DevOps v2 (Auto
 
 #### External System Contact Points
 
-- Azure DevOps REST API v6.0, organization `nextway`, project `Skill`, team `Skill Team` (`dev.azure.com/nextway/Skill/...`):
-  - `GET .../Skill Team/_apis/work/teamsettings/iterations`
+- Azure DevOps REST API v6.0, organization `<organization>`, project `<project>`, team `<team>` (`dev.azure.com/<organization>/<project>/...`):
+  - `GET .../<team>/_apis/work/teamsettings/iterations`
   - `POST .../_apis/wit/workitems/$Bug`
   - `PATCH .../_apis/wit/workitems/{id}`
   - `POST .../_apis/wit/attachments`

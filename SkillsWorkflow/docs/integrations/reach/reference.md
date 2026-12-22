@@ -1,6 +1,6 @@
 ---
 title: "Reach — Technical Reference"
-description: "--- Source: [Reach] [Integrations] Users v1 (Automation) {Active}."
+description: "Interface specification for the Reach (SAP SuccessFactors) integration: SFTP file transfer, CSV file naming and the user accounts template."
 sidebar_label: Technical Reference
 sidebar_position: 2
 ---
@@ -184,7 +184,7 @@ The `Reach users integration` automation (`[Reach] [Integrations] Users v1 (Auto
    - If the manager lookup fails, the user is still created, and the automation result payload notes that it was created without a manager.
 5. Once a file's rows are all processed, the file is moved to the SFTP success or failure subfolder (`ftpToPathSuccess` / `ftpToPathFailure`, both read from the same `SFTP-GSPSF` configuration key).
 
-The automation only sends error notifications (`sonia@skillsworkflow.com`); it does not notify on success.
+The automation only sends error notifications (to the Skills Workflow integration team); it does not notify on success.
 
 ---
 ### External System Contact Points
@@ -202,7 +202,7 @@ The automation only sends error notifications (`sonia@skillsworkflow.com`); it d
 ### Configuration
 
 - Configuration key **`SFTP-GSPSF`** — holds `ftpHostIp`, `ftpUsername`, `ftpPassword`, `ftpPath`, `ftpToPathSuccess`, `ftpToPathFailure` and `fileNameContains`. Its values are not part of the export.
-- Scheduler — daily, starting 2023-11-16 04:00 UTC; error notifications go to `sonia@skillsworkflow.com`.
+- Scheduler — daily, starting 2023-11-16 04:00 UTC; error notifications go to the Skills Workflow integration team.
 
 ### Open Questions
 

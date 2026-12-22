@@ -16,7 +16,7 @@ sidebar_position: 2
 
 - Título - Nome que gostará de atribuir á atividade.
 - Departamento - Departamento/Disciplina a que a sua atividade pertence.
-- Tipo Trabalho - Tipo de trabalho que pretende criar (ex. TVC, Radio, Imprensa, etc.)
+- Tipo - Tipo de trabalho que pretende criar (ex. TVC, Radio, Imprensa, etc.)
 - Início/ Fim - Selecione quando a atividade se inicia e acaba.
 
 
@@ -104,7 +104,7 @@ Depois de preencher todos os campos, verifique que ativa a atividade
 Para notificar um usuário da equipe sobre um novo comentário, ou outros temas relacionados com a Atividade, use a opção "Notificações".
 :::
 
-### Notifications
+### Notificações {#notifications}
 
 1. Pressione a opção ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-3.png) e selecione os usuários que pretende notificar.
 
@@ -117,7 +117,7 @@ Para notificar um usuário da equipe sobre um novo comentário, ou outros temas 
 </figure>
 
 :::info
-At the top of the page you will be able to find various tabs with information about this Job.
+Na parte superior da página, você encontra várias abas com informações sobre esta Atividade.
 :::
 
 - **Feed** - Ações e comentários da atividade.

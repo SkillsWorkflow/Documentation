@@ -232,7 +232,7 @@ Host: `https://integration-api-{Environment}.skillsworkflow.com`.
 
 ### Client API (v15)
 
-A much larger collection covering the day-to-day object model (host `https://apiv2-{Tenant}.skillsworkflow.com`, one request per folder shown; some environment-specific examples use a fixed tenant such as `chronicle`):
+A much larger collection covering the day-to-day object model (host `https://apiv2-{Tenant}.skillsworkflow.com`, one request per folder shown; some environment-specific examples use a fixed tenant):
 
 | Area | Endpoints |
 | --- | --- |

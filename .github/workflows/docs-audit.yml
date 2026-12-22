@@ -1,0 +1,32 @@
+name: Docs audit
+
+# The Netlify deploy preview already runs the full build, which fails on broken
+# links, broken anchors and missing images. This job covers what a build cannot
+# see: empty captions, untranslated or stub locale copies, blank titles and
+# mismatched ids. It uses only Node built-ins, so there is nothing to install.
+
+on:
+  pull_request:
+    paths:
+      - 'SkillsWorkflow/docs/**'
+      - 'SkillsWorkflow/i18n/**'
+      - 'SkillsWorkflow/static/**'
+      - 'SkillsWorkflow/scripts/audit-docs.mjs'
+      - '.github/workflows/docs-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: SkillsWorkflow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Audit documentation
+        run: node scripts/audit-docs.mjs --strict

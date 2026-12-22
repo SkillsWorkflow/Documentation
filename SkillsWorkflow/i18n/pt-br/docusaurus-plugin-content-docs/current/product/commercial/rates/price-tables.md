@@ -26,8 +26,24 @@ de Início**, **Data de Conclusão** e **Etapa**. As datas delimitam o período 
 Uma tabela de preços também tem seções de **Info**, **Arquivos** e **Feed**, e pode ter
 workspaces.
 
+## Itens da tabela de preços {#price-table-items}
+
+Os itens de uma tabela de preços são suas linhas com preço, editadas em uma grade.
+
+Cada linha precisa de um **Grupo de Serviço**, de um **Serviço**, ou de ambos. A lista de **Grupo de Serviço** contém os grupos da **Empresa** da tabela de preços. Salvar uma linha sem nenhum dos dois mostra o aviso "É necessário adicionar mais informação ao documento".
+
+- Ao escolher um **Serviço**, o **Grupo de Serviço** dele é preenchido. O **Departamento** também é preenchido quando a linha não tem nenhum.
+- Alterar o **Grupo de Serviço** ou o **Departamento** limpa o **Serviço**.
+- **Grupos de Mercado**, **Grupo de Idioma** e **Departamento** limitam uma linha a um grupo de mercado, a um grupo de idioma ou a um departamento. Essas colunas ficam ocultas até você adicioná-las com o seletor de colunas.
+- **Divisão**, **Descrição**, **Sow**, **Unitário** e **Correções** são somente leitura. Também ficam ocultas por padrão.
+
+A grade tem uma coluna de preço para cada coluna de preço da tabela, com o nome da coluna como título. Um preço deixado vazio é salvo como 0. As colunas de preço são mantidas em **Price Table Columns**, em [Maintenance](/docs/administration/maintenance).
+
+Adicionar uma linha precisa da permissão **PriceTableCreate** e editar um preço precisa de **PriceTableWrite**. A opção **Importar** do menu da grade é mostrada aos usuários com **MaintenanceWrite**. Para remover uma linha, clique no ícone da coluna **Ações** dela.
+
 ## Artigos relacionados
 
+- [Mercados, Grupos de Mercado e Marcas](/docs/product/commercial/crm/markets-and-brands)
 - [Criar Rate Cards](/docs/product/commercial/rates/rate-cards)
 - [Contratos](/docs/product/commercial/fees)
 - [Criar Proposta](/docs/product/commercial/estimates/create-estimate)

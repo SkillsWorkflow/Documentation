@@ -25,7 +25,7 @@ Da perspectiva do cliente, agora você pode criar e controlar suas próprias sol
 
 - Título - nome que você quer dar à atividade
 - Departamento - departamento pertencente à solicitação/atividade
-- Tipo de atividade - Tipo de atividade que pretende criar (exemplo: TVC, Print, etc)
+- Tipo - Tipo de atividade que pretende criar (exemplo: TVC, Print, etc)
 - Início/Fim - Selecione as datas de início e fim da atividade
 
 <figure>

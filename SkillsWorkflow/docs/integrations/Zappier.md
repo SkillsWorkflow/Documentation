@@ -84,13 +84,13 @@ Source: `[Zappier] [Integrations] Zappier-CreateJob v3 (Automation) {Active}.jso
    - "Enviado para Arizona" **and** the job came **from** "Devolvido Arizona" → treated as a stage update (`Visto-JobStageUpdate-Get`).
    - "Enviado para Arizona" from any other stage → treated as a new job entering the flow (`Visto-JobById-Get`, the fuller payload).
    - "Em Ajuste Arizona", "Em aprovação Arizona" or "Aprovado Arizona" → always a stage update (`Visto-JobStageUpdate-Get`).
-3. Either way, the resulting payload is `POST`ed as JSON to a Zapier "catch hook" URL (`https://hooks.zapier.com/hooks/catch/16059441/29959bj/`) — Zapier then presumably relays it into Visto, though what Zapier does with it isn't part of this export.
+3. Either way, the resulting payload is `POST`ed as JSON to a Zapier "catch hook" URL (`https://hooks.zapier.com/hooks/catch/<account>/<hook>/`) — Zapier then presumably relays it into Visto, though what Zapier does with it isn't part of this export.
 
 This lines up with the `Visto-JobStageUpdate-Get` query documented on the [Visto](./visto) page as "referenced but not exported" — it's exported here, under this differently-named package, and resolves that page's open question about what sends stage updates to Visto.
 
 #### External System Contact Points
 
-- Zapier: `POST https://hooks.zapier.com/hooks/catch/16059441/29959bj/` — no authentication beyond the URL itself being a secret.
+- Zapier: `POST https://hooks.zapier.com/hooks/catch/<account>/<hook>/` — no authentication beyond the URL itself being a secret.
 - Skills Workflow's own analytics: named queries `Visto-JobById-Get`, `Visto-JobStageUpdate-Get`.
 
 #### Configuration

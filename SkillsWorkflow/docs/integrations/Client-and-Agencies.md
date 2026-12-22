@@ -110,7 +110,7 @@ Source: `[Client and Agencies (Agency)] [Integrations] CA-Agency-HandleActivity 
 3. It `POST`s the job data, Base64-encoded, to that URL with header `x-integrationsecret: {Config.integrationSecret}` — landing on the agency tenant's `CA-Agency-HandleActivity`.
 4. `CA-Agency-HandleActivity` validates the `x-integrationsecret` header against its own `ca-agency-integration` configuration key; a mismatch exits without processing.
 5. It decodes the request body from Base64 and runs `CA-Agency-Project-Get`, which returns an `action`: `EXISTS` (job already has its project — go straight to job creation/update), `CREATE` (project needs creating first), or `COMPANYNOTFOUND` / `CLIENTNOTFOUND` (the incoming company or client isn't recognized on the agency tenant).
-6. On `COMPANYNOTFOUND` / `CLIENTNOTFOUND`, an email alert ("BB Error - ...") is sent to `helder.barreiros@skillsworkflow.com` and processing stops.
+6. On `COMPANYNOTFOUND` / `CLIENTNOTFOUND`, an email alert ("BB Error - ...") is sent to the Skills Workflow integration team and processing stops.
 7. Otherwise the project is created if needed, then the job is created/updated (`CreateJob` sub-workflow, using `CA-Agency-Job-Get`), and `AddJobAssignment` assigns the right user/team via `CA-Agency-ProjectAssignment-Get` and `POST /api/posts`.
 
 **Agency → Client:**

@@ -94,7 +94,34 @@ O avatar de um utilizador desativado apresenta o indicador de inativo. Este indi
 
 A cronologia apresenta primeiro a atividade mais recente. Cada entrada pode incluir o autor, a data e hora de publicação, a mensagem, os ficheiros, a atividade do workflow e as pessoas notificadas ou mencionadas. Utilize comentários e respostas numa publicação para manter a conversa e o respetivo contexto juntos.
 
-Utilize a pesquisa do Feed para encontrar atividade anterior quando esta estiver disponível no seu workspace. Também podem estar disponíveis reações e outras opções da publicação, consoante a configuração.
+Utilize a pesquisa do Feed para encontrar atividade anterior quando esta estiver disponível no seu workspace.
+
+## Mencionar pessoas e equipas {#mention-people-and-teams}
+
+Escreva `@` e pelo menos dois caracteres numa publicação ou numa resposta. A lista apresenta os utilizadores que correspondem, seguidos das equipas do documento e de **Todas as equipas**. Clique numa entrada ou prima Enter sobre a que está realçada.
+
+- Um utilizador mencionado é notificado quando publica.
+- Uma equipa mencionada notifica todas as pessoas atribuídas a essa equipa no documento. **Todas as equipas** notifica todas as pessoas atribuídas ao documento.
+- Um documento sem ninguém atribuído só oferece utilizadores.
+- A publicação indica as pessoas que notificou.
+
+Um administrador pode alterar os utilizadores que a lista oferece com uma [query de menções](/docs/administration/system/queryMentions).
+
+## Reagir a uma publicação ou a uma resposta {#react-to-a-post-or-a-reply}
+
+1. Passe o cursor sobre a publicação ou a resposta.
+2. Clique no ícone de reação. A tooltip diz **O que achas disto?**
+3. Clique numa das sete reações.
+
+As reações usadas aparecem por baixo da publicação, cada uma com o número de pessoas que a escolheram. Passe o cursor sobre uma para ver os nomes. Para remover a sua reação, abra novamente a lista e clique na reação que escolheu.
+
+## Ler uma versão anterior da descrição {#read-an-earlier-version-of-the-description}
+
+Uma transição de workflow com a ação `CreateVersion` cria uma nova versão de um job, de um orçamento ou de um pedido. A partir da versão 2:
+
+- Passe o cursor sobre o autor e a data, no canto superior direito da descrição. Aparecem duas setas com o número da versão entre elas. Clique na seta da esquerda para ler a descrição de uma versão anterior e na da direita para voltar.
+- A descrição só pode ser editada enquanto a última versão está visível.
+- Uma publicação feita na versão 2 ou posterior mostra esse número de versão junto ao autor e à hora. A tooltip diz **Versão**.
 
 ## Visibilidade para utilizadores cliente
 
@@ -135,3 +162,6 @@ Para manter uma discussão interna:
 
 - [Anotações](/docs/product/files-and-collaboration/annotations)
 - [Como criar atividades](/docs/product/projects-and-jobs/create-jobs)
+- [Etiquetas](/docs/product/files-and-collaboration/tags)
+- [Checklists](/docs/product/projects-and-jobs/checklists)
+- [Receber e gerir notificações](/docs/product/notifications/receive-and-manage-notifications)

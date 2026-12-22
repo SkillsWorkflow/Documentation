@@ -81,7 +81,7 @@ Source: `[Visto] [Integrations] Visto-HandleWebhookRequest v3 (Automation) {Acti
 **Inbound (Visto → Skills Workflow, exported):**
 1. Visto calls the automation's HTTP endpoint with a body containing `Action`, `ID_Skills` (the Skills Workflow job number), `ID_VG` (Visto's own job id) and `Etapa` (Visto's stage code).
 2. If `Action` is `Update`, `Visto-JobTransition-Get` looks up the job by `ID_Skills` and finds the transition whose external id matches `Etapa`. It also reports whether the job already has an `ExternalId` set (`Exists`) or not (`Create`).
-3. If no matching transition is found, an email alert is sent ("... - Transition Not Available") to `ines@skillsworkflow.com` and `helder.barreiros@skillsworkflow.com`.
+3. If no matching transition is found, an email alert is sent ("... - Transition Not Available") to the Skills Workflow integration team.
 4. If the job doesn't yet have an `ExternalId`, it's set to `ID_VG` (`PATCH /api/jobs/{jobId}`).
 5. The transition is applied (`POST /api/v3/posts`, `Actions.transition`).
 
@@ -90,7 +90,7 @@ Source: `[Visto] [Integrations] Visto-HandleWebhookRequest v3 (Automation) {Acti
 #### External System Contact Points
 
 - Inbound: Visto calls this automation's own HTTP endpoint (URL not included) with the job update payload.
-- Outbound: via the [Zappier](./zappier) package — `POST https://hooks.zapier.com/hooks/catch/16059441/29959bj/`.
+- Outbound: via the [Zappier](./zappier) package — `POST https://hooks.zapier.com/hooks/catch/<account>/<hook>/`.
 - Skills Workflow's own API: `PATCH /api/jobs/{jobId}`, `POST /api/v3/posts`, named query `Visto-JobTransition-Get`.
 
 #### Configuration

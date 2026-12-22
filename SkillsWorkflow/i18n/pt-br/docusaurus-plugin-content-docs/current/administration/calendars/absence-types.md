@@ -14,7 +14,7 @@ Siga os passos abaixo para assignar massivamente os tipos de ausência criados a
 
 - Na tela de usuários na coluna à esquerda de Nome, selecione os usuários (limitado a 25 users por vez)​
 - Clique nos três pontos ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-2.png)  à direita da barra de pesquisa.​
-- No menu escolha Atribuir Tipos de ausência
+- No menu escolha Atribuir Tipos de Ausências
   
  <figure>
 
@@ -24,7 +24,7 @@ Siga os passos abaixo para assignar massivamente os tipos de ausência criados a
 
 Feito o procedimento anterior, abrirá um popup de atribuição de ausências. 
 
- - No popup escolha Atribuir Tipos de Ausência​
+ - No popup escolha Atribuir Tipos de Ausências​
  - Seleciona a ausência a ser inserida
  - Revise as datas e ano
  - Clique no botão Aplicar

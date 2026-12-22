@@ -27,7 +27,7 @@ From the client perspective, you can now create and control your own requests us
 
 - **Department** - Department to which the request/Job belongs to.
 
-- **Job Type** - Type of Job you want to create (e.g. TVC, Print, etc).
+- **Type** - Type of Job you want to create (e.g. TVC, Print, etc).
 
 - **Begin/End** - Choose when the Job starts and when it will end.
 
@@ -57,7 +57,7 @@ From the client perspective, you can now create and control your own requests us
 
 1. Once you activate the Job you will need to continue to move the Job Forward by changing the Job Status.
 
-2. For that you just need to click on the Screen_Shot_2017-10-10_at_12.21.36.png symbol and select one of the available options.
+2. For that you just need to click on the ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson5-symbol-2.png) symbol and select one of the available options.
 
 3. Once you send the Job, the Agency will be able to review the request and Assign the team.
 

@@ -14,7 +14,7 @@ Follow the steps below to massively assign absence types.
 
 - In the list of users in the column to the left of "Name," select the users (limited to 25 users at a time)​
 - Click on the three dots ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-2.png) to the right of the search bar.​
-- In the menu, choose "Assign Absence Types"
+- In the menu, choose "Assign Leave Types"
   
  <figure>
 
@@ -24,7 +24,7 @@ Follow the steps below to massively assign absence types.
 
 After completing the previous procedure, a pop-up for assigning absences will open.
 
- - In the pop-up, choose "Assign Absence Types"​
+ - In the pop-up, choose "Assign Leave Types"​
  - Select the absence to be inserted
  - Verify the dates and year
  - Click the Apply button

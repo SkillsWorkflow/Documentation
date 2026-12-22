@@ -12,7 +12,7 @@ sidebar_position: 2
 4. Fill in the Job creation popup form. 
    - **Title** - Name you would like to give to the Job.
    - **Department** - Department/Cost Center to which the job belongs to.
-   - **Job Type** - Type of job you want to create (e.g. TVC, Print, etc.)
+   - **Type** - Type of job you want to create (e.g. TVC, Print, etc.)
    - **Start/ End** - Choose when the Job starts and when it will end.
 
 <figure>

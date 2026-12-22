@@ -88,7 +88,7 @@ In each case two things happen: an **e-mail notification** is sent, and the atte
 | Workday - CCW | Automation | 2 | Active | 6-hourly sync of Workday leave periods into Skills Workflow leave periods |
 | Workday-Absence-Validate-Get | Query | 3 | Active | Validates a Workday absence record and decides create/delete/error |
 | Workday-CCWAbsence-Validate-Get | Query | 3 | Active | Same validation for leave-period (CCW) records |
-| Workday-Companies-Get | Query | 2 | Active | Lists the companies (`VML%`, excluding some) this integration applies to |
+| Workday-Companies-Get | Query | 2 | Active | Lists the companies (by a company-name filter, excluding some) this integration applies to |
 
 Source: `[Workday Informatica] [Integrations] Workday - Absence v3 (Automation) {Active}.json`, `[Workday Informatica] [Integrations] Workday - CCW v2 (Automation) {Active}.json`, `[Workday Informatica] [Integrations] Workday-Absence-Validate-Get v3 (Query) {Active}.json`, `[Workday Informatica] [Integrations] Workday-CCWAbsence-Validate-Get v3 (Query) {Active}.json`, `[Workday Informatica] [Integrations] Workday-Companies-Get v2 (Query) {Active}.json`.
 
@@ -98,28 +98,28 @@ Both automations follow the same shape, calling Workday's Informatica-hosted int
 
 1. Authenticate: `POST {AuthUrl}` with Basic auth (credentials from the `workday-informatica` configuration key), expecting a bearer `access_token` back. A non-200 response exits with "Authentication Failure".
 2. Pull data:
-   - **Absence**: `POST {BaseUrl}/Workday_Absence_VML_LATAM_SubscriptionProcess100/v1/Workday_Absence_VML_LATAM_SubscriptionProcess`.
-   - **CCW**: the equivalent `Workday_Ccw_VML_LATAM_SubscriptionProcess100` endpoint.
+   - **Absence**: `POST {BaseUrl}/Workday_Absence_<Customer>_SubscriptionProcess100/v1/Workday_Absence_<Customer>_SubscriptionProcess`.
+   - **CCW**: the equivalent `Workday_Ccw_<Customer>_SubscriptionProcess100` endpoint.
    Both normalize the response (a single object or an array) into a list and loop over each record.
 3. For each record, a named query (`Workday-Absence-Validate-Get` / `Workday-CCWAbsence-Validate-Get`) checks the employee, vacation type and year against Skills Workflow and returns an `action`:
    - `Create` → the absence/leave period is created (`POST /api/leaves` for Absence; `POST /api/v3/leave-periods` then `PUT /api/leaves/status` / `PUT /api/v3/leave-periods/{id}` for CCW), impersonating the employee via `X-AppUser`.
    - `delete` → the existing leave is removed (`DELETE /api/leaves?forceDelete=true`).
    - `user` / `create-exists` → silently skipped (already up to date, or the user isn't applicable).
-   - `vacationType`, `year`, `delete-missing` → treated as errors: an HTML email is sent to `helder@skillsworkflow.com` and `skills.workflow@vml.com`, and the attempt is recorded via `POST /api/v3/company-integration-logs` (documentType `Leave`, `documentName: WorkdayLeave`).
+   - `vacationType`, `year`, `delete-missing` → treated as errors: an HTML email is sent to the Skills Workflow integration team and a client mailbox, and the attempt is recorded via `POST /api/v3/company-integration-logs` (documentType `Leave`, `documentName: WorkdayLeave`).
 4. A create/update call that itself fails (non-200) also emails the same error notification before logging.
 
-#`Workday-Companies-Get` restricts the integration to companies whose name matches `VML%` (with some exclusions in its `WHERE` clause) — this is a **VML**-specific integration.
+`Workday-Companies-Get` restricts the integration to companies whose name matches a customer-specific name filter (with some exclusions in its `WHERE` clause) — this is a customer-specific integration.
 
 #### External System Contact Points
 
-- Workday (via an Informatica-hosted integration layer): `POST {AuthUrl}` (Basic auth), `POST {BaseUrl}/Workday_Absence_VML_LATAM_SubscriptionProcess100/v1/...` and `.../Workday_Ccw_VML_LATAM_SubscriptionProcess100/v1/...` (Bearer auth).
+- Workday (via an Informatica-hosted integration layer): `POST {AuthUrl}` (Basic auth), `POST {BaseUrl}/Workday_Absence_<Customer>_SubscriptionProcess100/v1/...` and `.../Workday_Ccw_<Customer>_SubscriptionProcess100/v1/...` (Bearer auth).
 - Skills Workflow's own API: `POST /api/leaves`, `DELETE /api/leaves`, `POST /api/v3/leave-periods`, `PUT /api/leaves/status`, `PUT /api/v3/leave-periods/{id}`, `POST /api/v3/company-integration-logs`, named queries `Workday-Absence-Validate-Get`, `Workday-CCWAbsence-Validate-Get`, `Workday-Companies-Get`.
 
 #### Configuration
 
 - Configuration key **`workday-informatica`** — holds `AuthUrl`, `AuthorizationHeader` (Basic auth credentials) and `BaseUrl`. Values are not part of the export.
 - Scheduler: Absence runs daily; CCW runs every 6 hours.
-- Error/notification recipients are hard-coded in the automation bodies (`helder@skillsworkflow.com`, `skills.workflow@vml.com`) rather than configured.
+- Error/notification recipients are hard-coded in the automation bodies (the Skills Workflow integration team and a client mailbox) rather than configured.
 
 #### Open Questions
 

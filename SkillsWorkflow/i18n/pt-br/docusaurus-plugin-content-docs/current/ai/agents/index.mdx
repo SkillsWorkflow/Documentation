@@ -1,0 +1,72 @@
+---
+id: ai-agents-index
+title: Agentes de IA
+description: "Os agentes disponíveis no Assistente de IA, o que cada um pode fazer e como escolher o certo."
+sidebar_label: Visão geral
+sidebar_position: 1
+hide_title: true
+hide_table_of_contents: true
+---
+
+import '@site/docs/ai/_ai-kit.css';
+import Link from '@docusaurus/Link';
+
+<div className="ai-landing">
+
+<header className="ai-head ai-wrap">
+  <p className="ai-eyebrow ai-reveal">Agentes de IA</p>
+  <h1 className="ai-head__title ai-reveal">Um agente para cada tipo de trabalho.</h1>
+  <p className="ai-lead ai-reveal">Você escolhe um agente no painel do <Link className="ai-link" to="/docs/ai/ai-assistant">Assistente de IA</Link> antes de enviar uma mensagem. Cada um traz um conjunto diferente de <Link className="ai-link" to="/docs/ai/ai-tools">ferramentas</Link>, e esse conjunto é tudo o que ele pode fazer; escolher o agente certo é a maior parte de obter a resposta certa.</p>
+</header>
+
+<section className="ai-section ai-wrap">
+  <div className="ai-grid">
+    <Link className="ai-card ai-reveal" to="/docs/ai/agents/document-agent">
+      <h2 className="ai-card__title">Agente de Documentos</h2>
+      <p className="ai-card__body">Cria, atualiza, duplica, encontra e move jobs, deliverables e outros documentos. Escreve briefs a partir do template do job type, edita campos personalizados, altera equipes.</p>
+      <code className="ai-chip">"Crie um job para a campanha de primavera da Northwind"</code>
+      <p className="ai-card__more">Explorar →</p>
+    </Link>
+
+    <Link className="ai-card ai-reveal" to="/docs/ai/agents/workflow-agent">
+      <h2 className="ai-card__title">Agente de Workflows</h2>
+      <p className="ai-card__body">Consulta e configura workflows: etapas, transições, ações, roles, motivos, equipes e mapeamentos.</p>
+      <code className="ai-chip">"Mostre o workflow dos Deliverables"</code>
+      <p className="ai-card__more">Explorar →</p>
+    </Link>
+
+    <Link className="ai-card ai-reveal" to="/docs/ai/agents/workspace-agent">
+      <h2 className="ai-card__title">Agente de Workspaces</h2>
+      <p className="ai-card__body">Constrói e altera workspaces e dashboards (componentes, layout, filtros, fontes de dados) e edita os arquivos por trás deles quando uma alteração precisa de código.</p>
+      <code className="ai-chip">"Adicione um painel kanban a este workspace"</code>
+      <p className="ai-card__more">Explorar →</p>
+    </Link>
+
+    <Link className="ai-card ai-reveal" to="/docs/ai/agents/writing-agent">
+      <h2 className="ai-card__title">Agente de Escrita</h2>
+      <p className="ai-card__body">Reescreve, encurta, traduz ou muda o tom de qualquer texto. É o agente por trás das <Link className="ai-link" to="/docs/ai/ai-actions">Ações de IA</Link> na barra de ferramentas do editor.</p>
+      <code className="ai-chip">"Reescreva isto em um tom mais profissional"</code>
+      <p className="ai-card__more">Explorar →</p>
+    </Link>
+  </div>
+</section>
+
+<section className="ai-section ai-wrap">
+  <p className="ai-eyebrow">Como obter uma resposta melhor</p>
+  <ul className="ai-list">
+    <li>Diga aonde você quer chegar, não qual botão você acha que é preciso.</li>
+    <li>Informe o cliente, o projeto, o job ou o workspace quando souber; é isso que poupa uma rodada de perguntas.</li>
+    <li>Deixe ligado o interruptor de contexto do workspace ou do documento quando seu pedido for sobre o que está na tela.</li>
+    <li>Anexe o e-mail, a planilha ou a imagem de onde veio o pedido em vez de digitar tudo de novo.</li>
+    <li>Leia o cartão de aprovação antes de aprovar. Ele lista exatamente o que está prestes a ser gravado.</li>
+  </ul>
+</section>
+
+<section className="ai-section ai-wrap">
+  <div className="ai-callout ai-callout--tip">
+    <p className="ai-callout__label">Estes quatro são os agentes que o Skills Workflow entrega</p>
+    <p className="ai-callout__body">Sua agência pode acrescentar os seus próprios além deles, com instruções, ferramentas e conhecimento próprios. Veja <Link className="ai-link" to="/docs/ai/ai-extend">Adicionar suas próprias skills, agentes e ferramentas</Link>.</p>
+  </div>
+</section>
+
+</div>

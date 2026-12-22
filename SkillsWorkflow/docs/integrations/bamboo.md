@@ -3,12 +3,11 @@ id: bamboo
 title: 'BambooHR'
 description: "BambooHR is where the agency's people and their time off are managed."
 sidebar_label: BambooHR
+unlisted: true
 ---
 
-:::caution Mechanism corrected, and two of three jobs are currently disabled
-This page previously described the integration as event-driven, firing off a BambooHR webhook. The exported components (Module `BambooHR`) show three independently **scheduled, daily-polling** automations instead — each calling BambooHR's `/v1/employees/changed?since=...&type=...` endpoint for what changed since yesterday. No webhook file exists anywhere in this export. The "Data Exchange Technology" section below has been corrected accordingly.
-
-More importantly: of the three, **only `BambooHR - Daily Employee Update` has its scheduler switched on** (`isActive: true`). `BambooHR - Daily Create Employee` and `BambooHr - Leaves Update` are both exported with `isActive: false` on their scheduler — meaning, as exported, new employees are not being created automatically and leave is not being synced, only changes to existing users' fields are. If that's not the intended current state, it needs fixing in the platform, not in this page.
+:::caution Two of the three schedulers are delivered switched off
+Only `BambooHR - Daily Employee Update` is delivered with its scheduler switched on. Until the schedulers of `BambooHR - Daily Create Employee` and `BambooHr - Leaves Update` are switched on, new employees are not created automatically and leave is not synced on its own schedule.
 :::
 
 ### Description
@@ -24,17 +23,15 @@ The second one is what makes the difference day to day. Resourcing, scheduling, 
 
 ### Data Exchange Technology
 
-The integration is delivered as three separate **Marketplace automations**, each on its own daily schedule — not event-driven:
+The integration is delivered as three separate **Marketplace automations**, each on its own daily schedule. The integration polls BambooHR; it does not use webhooks.
 
-| Automation | Role | Scheduler (as exported) |
+| Automation | Role | Scheduler (as delivered) |
 | --- | --- | --- |
-| BambooHR - Daily Create Employee | New employees changed/inserted in BambooHR since yesterday → created as Users | **Disabled** (`isActive: false`) |
+| BambooHR - Daily Create Employee | Employees inserted in BambooHR → created as Users | **Disabled** |
 | BambooHR - Daily Employee Update | Employees updated in BambooHR since yesterday → matching User fields updated | **Active** |
-| BambooHr - Leaves Update | Time-off requests for the company's close-vacations period → leave created/updated/deleted in Skills Workflow | **Disabled** (`isActive: false`) |
+| BambooHr - Leaves Update | Time-off requests for the company's close-vacations period → leave created/updated/deleted in Skills Workflow | **Disabled** |
 
-Each run calls BambooHR's "changed employees" endpoint (`GET /v1/employees/changed?since=<yesterday>&type=...`), then for every id returned fetches that employee's full record (`GET /v1/employees/{id}?fields=...`) and applies it. Reading the current state rather than trusting the event/list payload means a run that's late or picks up the same id twice still leaves Skills Workflow correct.
-
-Source: `[BambooHR] [Integrations] Daily Create Employee v17 (Automation) {Active}.json`, `[BambooHR] [Integrations] Daily Employee Update v15 (Automation) {Active}.json`, `[BambooHR] [Integrations] Leaves Update v17 (Automation) {Active}.json`, plus 8 supporting named queries (`BambooHr-GetSkillsInformation`, `BambooHr-GerUserByExternalId`, `BambooHr-UserExists`, `BambooHr-GetSupervisorByExternalId`, `BambooHr-GetsupervisorByEmail`, `BambooHr-GetUserLeaveInformation`, `BambooHr-GetUserLeavesForYear`, `BambooHr-GetCompanyCloseVacationsPeriod`).
+The two employee automations ask BambooHR which employees were inserted or updated, then read each employee's full record and apply it. A run that is late or picks up the same employee twice still leaves Skills Workflow correct.
 
 ---
 
@@ -80,20 +77,20 @@ Leave is matched per employee and per day, so re-running the automation does not
 
 ### What the Agency Needs to Provide
 
-- A BambooHR account with API access, the company domain, and an API key (read via a `Config` configuration key referenced by all three automations — its exact name and value are not part of the export).
+- A BambooHR account with API access, the company domain, and an API key. All three automations read the domain and the key from a Skills Workflow configuration key.
 - Confirmation of which Skills Workflow leave types the BambooHR time-off types map onto.
 
 ---
 
 ### Package Contents
 
-To enable this integration, install the package from the Marketplace. As exported it contains three automations (`BambooHR - Daily Create Employee`, `BambooHR - Daily Employee Update`, `BambooHr - Leaves Update`) and 8 supporting named queries — not the single automation + single query previously documented here.
+To enable this integration, install the package from the Marketplace. It contains three automations (`BambooHR - Daily Create Employee`, `BambooHR - Daily Employee Update`, `BambooHr - Leaves Update`) and 8 supporting named queries (`BambooHr-GetSkillsInformation`, `BambooHr-GerUserByExternalId`, `BambooHr-UserExists`, `BambooHr-GetSupervisorByExternalId`, `BambooHr-GetsupervisorByEmail`, `BambooHr-GetUserLeaveInformation`, `BambooHr-GetUserLeavesForYear`, `BambooHr-GetCompanyCloseVacationsPeriod`).
 
 ---
 
 ### Security
 
-- All three automations poll BambooHR outbound, on a schedule — there's no public/inbound endpoint or shared key involved in what's exported (the previous "public endpoint with a shared key" description doesn't match; not determinable whether an older version worked that way).
+- All three automations call BambooHR outbound, on a schedule. The integration uses no public or inbound endpoint and no shared key.
 - All data is encrypted in transit and at rest.
 - PII, and therefore GDPR compliance for the source data, remains controlled by BambooHR.
 - The BambooHR API key is stored in Skills Workflow as a configuration key, not inside the automation.
@@ -104,4 +101,4 @@ To enable this integration, install the package from the Marketplace. As exporte
 
 - Users and leave are matched by the BambooHR ID. It should not be edited manually.
 - The integration is one-way. Leave approved in Skills Workflow does not create a request in BambooHR — HR remains the place where time off is booked.
-- Because it is event-driven, leave that already existed before the integration was switched on is not backfilled automatically.
+- Leave is read for the six months that start on the company's close-vacations period date. Leave outside that window is not loaded.

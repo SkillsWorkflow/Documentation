@@ -39,6 +39,16 @@ Para crear una nueva **Hoja de Gastos** (Hoja de Agregación de Gastos Múltiple
 - **Tipo**: Seleccione el tipo de gasto (esta información es muy importante, ya que definirá el flujo de gastos).
 - **Fecha de inicio/Fecha de finalización**: Seleccione la fecha de inicio y la fecha de finalización del gasto (debe reflejar la fecha en que se reembolsa al empleado).
 
+## Grupos de gastos {#expense-groups}
+
+Cada gasto pertenece a uno de tres grupos: **Adelantado**, **Solicitud** o **Reembolsable**. El grupo viene del **Tipo de gasto** que elija. La lista de tipos muestra cada tipo seguido de su grupo.
+
+Una hoja de gastos muestra sus gastos en un panel por grupo.
+
+- Solo ve un panel cuando tiene el permiso de su grupo: **ExpensesCashAdvanceRead**, **ExpensesRequestRead** o **ExpensesReimbursableRead**.
+- Los valores de **Adelantado** son siempre negativos. Los valores de **Solicitud** y **Reembolsable** son siempre positivos. El signo que escriba se corrige.
+- **Adelantado** y **Reembolsable** totalizan sus columnas **Importe con IVA**, **Importe sin IVA** y **Valor IVA**. **Solicitud** no tiene totales.
+
 ## Artículos relacionados
 
 - [Crear Gastos](/docs/product/billing-and-costs/expenses/create-expenses)

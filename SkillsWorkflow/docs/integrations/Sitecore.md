@@ -76,7 +76,7 @@ Source: `[Sitecore] [Integrations] Assets & Orders v43 (Workspace) {Active}.json
 #### How It Works
 
 **Assets & Orders** — every data source is plain SQL against Skills Workflow's own tables, no external calls:
-- `request-items` / `request-detail` — the Request's items and order details (language, market, sizes, dates), including custom fields `Zonza Reference` / `Zonza 5 ID` (see Open Questions).
+- `request-items` / `request-detail` — the Request's items and order details (language, market, sizes, dates), including custom fields `Zonza Reference` / `Zonza 5 ID`.
 - `submit-button-status` — compares the latest modification time on the Request/RequestDetail against the latest status-change `Post`, to decide whether the Submit button should be enabled (there's unsaved changes since the last submission).
 - `publication-data` / `section-data` — publication delivery details and section specs (bleed/safety sizes, ad size) used to lay out the order.
 - `deliverable-userfields` — the allowed "Media Type" values for a Deliverable.
@@ -99,6 +99,6 @@ Adding/removing items uses Skills Workflow's own API (`POST`/`DELETE v3/request-
 
 #### Open Questions
 
-- **This Workspace is functionally identical to the [Swivle](./swivle) `Content Library` Workspace** — both call the same automation ids `7f03ffb3-8a37-45b4-951a-f8369e98ad50` and `24737319-db17-4145-b9db-a01013f1e5fa`, and this version additionally calls `352a1423-6d00-4ac1-9045-ecf20d510763` for a user list whose result is internally named `zonzaResult` in the JavaScript. This is a concrete lead that the DAM behind "Swivle"/"Sitecore" may in fact be **Zonza** — see the note added to `docs/integrations/zonza.md`, which currently states no Zonza integration was found in the platform. That note should be revisited against this evidence.
+- **This Workspace is functionally identical to the [Swivle](./swivle) `Content Library` Workspace** — both call the same automation ids `7f03ffb3-8a37-45b4-951a-f8369e98ad50` and `24737319-db17-4145-b9db-a01013f1e5fa`, and this version additionally calls `352a1423-6d00-4ac1-9045-ecf20d510763` for a user list.
 - Nothing in either exported file references the Sitecore CMS product (no `sitecore`-domain URL, API, or field). "Sitecore" here is most likely a client/tenant name rather than the CMS product; not determinable from the export.
 - The three integration-workflow automations that do the real work are not part of this export, so their authentication and the external system(s) they call are not determinable.

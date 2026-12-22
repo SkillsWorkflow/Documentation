@@ -26,7 +26,7 @@ Navegue para o **Módulo Ausências**..
 
 1. O calendário mostra uma visão geral das ausências para aprovar, com cada usuário representado por uma cor diferente.
 2. Verifique que quando dois usuários submetem ausências para aprovar no mesmo dia, o dia fica marcado a preto no calendário.
-3. Você encontrará uma lista detalhada de ausências para aprovar por usuário, no lado direito do calendário.
+3. Você encontrará uma lista detalhada de ausências para aprovar por usuário, no lado esquerdo do calendário.
 4. Clique na seta ao lado do nome do usuário para expandir as informações acerca dos dias e do tipo de ausência a que se refere.
 
 <figure>

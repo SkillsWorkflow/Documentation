@@ -115,7 +115,7 @@ Source: `[7Log] [Integrations] 7Logs-Scheduler v2 (Automation) {Active}.json`, `
      - Otherwise `POST /api/v3/projects` creates it, `PUT /api/v3/documentUserFieldValues` sets the `Centro_Custo` custom field, and `POST /api/v3/posts` assigns the project owner (assignment type id `f00eff4d-a086-4d9c-bd9a-ee4df79fd401`). A `400/401/403/404` from the create call sends an email ("Create Project '...' Error").
    - `Update` — a project exists but its stage differs:
      - **`7Logs-TransitionByProjectAndName-Get`** looks up the transition to the target stage. If none is available, an email is sent ("Transition Not Available For Stage '...'"); otherwise `POST /api/posts` applies the transition.
-4. All error/skip emails go to `ines@skillsworkflow.com`, sent as "7Jobs | Skills Workflow". The scheduler notifies on error only, not on success.
+4. All error/skip emails go to the Skills Workflow integration team, sent as "7Jobs | Skills Workflow". The scheduler notifies on error only, not on success.
 
 Field mapping performed inside `7Logs-ProjectByNumber-Get`: `numeroPedido` → project number, `codEntidade` → client (via `externalId`), `descricao` → name (stripped of quotes and non-breaking spaces), `dataCriacao` → begin date (end date defaults to +30 days), `marca` → `commercialClientProduct`, `tipoIntervencao` → `projectNature` (with `Faturação` mapped to the nature named `Projeto`), `fase` → workflow state, `centroCustos` → `Centro_Custo`, `criadoPor`/`atualizadoPor` (e-mails) → users, falling back to the `internal process` user.
 

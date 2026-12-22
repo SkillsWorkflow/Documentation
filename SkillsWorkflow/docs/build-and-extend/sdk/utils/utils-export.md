@@ -74,7 +74,7 @@ This method will download a xlsx file named "TestName" with the data given in a 
 
 #### Description
 
-This method can be used to export data into an excel sheet.
+This method can be used to export data into a csv file.
 
 #### Method(s)
 

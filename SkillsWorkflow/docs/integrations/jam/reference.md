@@ -176,7 +176,7 @@ Please check below how to get each field.
 
 ```
 POST /api/posts 
-Host: integration-api-skills-dev-we.azurewebsites.net
+Host: integration-api.example.com
 Content-Type: application/json
 X-AppId: {{X-AppId}}
 X-AppSecret: {{X-AppSecret}}
@@ -231,7 +231,7 @@ X-AppSecret: {{X-AppSecret}}
 
 ```
 PUT /api/documentUserFieldValues 
-Host: integration-api-skills-dev-we.azurewebsites.net
+Host: integration-api.example.com
 Content-Type: application/json
 X-AppId: {{X-AppId}}
 X-AppSecret: {{X-AppSecret}}

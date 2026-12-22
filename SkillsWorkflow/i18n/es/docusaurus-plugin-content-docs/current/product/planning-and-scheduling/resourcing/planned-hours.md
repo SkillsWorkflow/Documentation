@@ -26,7 +26,7 @@ Después de crear su Proyecto, puede comenzar a planificar la cantidad de tiempo
 <figcaption>Lista de usuarios abierta en una nueva fila de la tabla de horas planificadas</figcaption>
 </figure>
 
-4. La tipología de la persona (es decir, la posición) aparecerá automáticamente en la columna Tipología.
+4. La tipología de la persona (es decir, la posición) aparecerá automáticamente en la columna Grupo de Tipología.
 
 5. En la columna Planificado, ingrese la cantidad de horas planificadas para esa persona.
 
@@ -42,7 +42,7 @@ Alternativamente, puede planificar las horas para una tipología genérica sin s
 
 1. Para hacerlo, siga los dos primeros pasos como se explicó anteriormente.
 
-2. En la columna Tipología, seleccione el puesto para el que necesita planificar las horas.
+2. En la columna Grupo de Tipología, seleccione el puesto para el que necesita planificar las horas.
 
 3. No rellene la columna de usuario.
 

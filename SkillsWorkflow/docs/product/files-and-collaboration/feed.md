@@ -94,7 +94,34 @@ A deactivated user's avatar carries the inactive marker. This marker takes prior
 
 The timeline shows the most recent activity first. Each entry can include the author, time of publication, message, files, workflow activity, and notified or mentioned people. Use comments and replies on a post to keep the conversation and its context together.
 
-Use the Feed search to find previous activity when it is available in your workspace. Reactions and other post options may also be available, depending on your configuration.
+Use the Feed search to find previous activity when it is available in your workspace.
+
+## Mention people and teams
+
+Type `@` and at least two characters in a post or a reply. The list shows the users that match, followed by the document's teams and **All teams**. Click an entry, or press Enter on the highlighted one.
+
+- A mentioned user is notified when you publish.
+- A mentioned team notifies every person assigned to that team on the document. **All teams** notifies everyone assigned to the document.
+- A document with nobody assigned offers users only.
+- The published post names the people it notified.
+
+An administrator can change which users the list offers with a [mentions query](/docs/administration/system/queryMentions).
+
+## React to a post or a reply
+
+1. Hover over the post or the reply.
+2. Click the reaction icon. Its tooltip reads **How do you feel about this?**
+3. Click one of the seven reactions.
+
+The reactions in use appear under the post, each with the number of people who chose it. Hover over one to see their names. To remove your reaction, open the list again and click the reaction you chose.
+
+## Read an earlier version of the description
+
+A workflow transition that carries the `CreateVersion` action creates a new version of a job, an estimate or a request. From version 2 onwards:
+
+- Hover over the author and date at the top right of the description. Two arrows appear with the version number between them. Click the left arrow to read the description of an earlier version and the right arrow to return.
+- The description can be edited only while the latest version is shown.
+- A post published on version 2 or later shows that version number next to its author and time. The tooltip reads **Version**.
 
 ## Visibility for client users
 
@@ -135,3 +162,6 @@ To keep a discussion internal:
 
 - [Annotations](/docs/product/files-and-collaboration/annotations)
 - [Create Jobs](/docs/product/projects-and-jobs/create-jobs)
+- [Tags](/docs/product/files-and-collaboration/tags)
+- [Checklists](/docs/product/projects-and-jobs/checklists)
+- [Receive and manage notifications](/docs/product/notifications/receive-and-manage-notifications)

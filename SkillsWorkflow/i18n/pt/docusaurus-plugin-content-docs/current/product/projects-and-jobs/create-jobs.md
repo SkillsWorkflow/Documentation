@@ -16,7 +16,7 @@ sidebar_position: 2
 
 - Título - Nome que gostará de atribuir á atividade.
 - Departamento - Departamento/Disciplina a que a sua atividade pertence.
-- Tipo Trabalho - Tipo de trabalho que pretende criar (ex. TVC, Radio, Imprensa, etc.)
+- Tipo - Tipo de trabalho que pretende criar (ex. TVC, Radio, Imprensa, etc.)
 - Início/ Fim - Selecione quando a atividade se inicia e acaba.
 
 

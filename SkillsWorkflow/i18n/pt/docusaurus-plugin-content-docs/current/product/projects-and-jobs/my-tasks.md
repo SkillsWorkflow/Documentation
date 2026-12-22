@@ -127,4 +127,5 @@ Você pode adicionar uma lista de itens menores dentro de sua tarefa na forma de
 ## Artigos relacionados
 
 - [Gerenciar a sua visualização de lista](/docs/product/projects-and-jobs/list-view)
+- [Checklists](/docs/product/projects-and-jobs/checklists)
 - [Preencher Time Sheets](/docs/product/time/timesheets/filling-time-sheets)

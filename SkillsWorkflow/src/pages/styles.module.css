@@ -234,6 +234,16 @@
   color: #fff;
   text-decoration: none;
 }
+/* The dark theme's primary is a light blue (#3ea6ff): white text on it is 2.6:1.
+   Use the deep end of the same scale for filled buttons. */
+:global(html[data-theme="dark"]) .btnPrimary {
+  background: var(--ifm-color-primary-darkest);
+  border-color: var(--ifm-color-primary-darkest);
+}
+:global(html[data-theme="dark"]) .btnPrimary:hover {
+  background: var(--system-main-color-1);
+  border-color: var(--system-main-color-1);
+}
 
 .btnGhost {
   background: var(--sw-surface);

@@ -21,7 +21,7 @@ A [webhook](/docs/build-and-extend/api/webhooks) can name an Automation Workflow
 ```json title="What {{['#HttpRequest']}} carries"
 {
   "Scheme": "https",
-  "Host": "integrationworkflow-skills-dev-we.azurewebsites.net",
+  "Host": "integrationworkflow.example.com",
   "Path": "/api/tenants/{tenantId}/integration-workflows/{AutomationId}/execute",
   "Method": "POST",
   "Query": {

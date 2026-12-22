@@ -32,7 +32,7 @@ sidebar_position: 9
 <figcaption>Ventana "Allocate Users" con la lista de tipos de asignación abierta</figcaption>
 </figure>
 
-- Elija el usuario previsto (puede escribir el nombre para encontrarlo más fácilmente) y haga clic en **OK**
+- Elija el usuario previsto (puede escribir el nombre para encontrarlo más fácilmente) y haga clic en **Guardar**
 
 <figure>
 
