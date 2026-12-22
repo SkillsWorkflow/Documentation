@@ -1,69 +1,71 @@
 ---
-id:  create-lead
-title: Create a lead
-sidebar_label: Create lead
+id: create-lead
+title: Criar um Lead
+description: "Para criar um novo Lead, navegue para o módulo “Clientes”."
+sidebar_label: Criar um Lead
 sidebar_position: 4
 ---
 
 :::info
-A Lead is an umbrella that groups a bundle of related activities and deals.
+Um Lead é um chapéu que agrupa um conjunto de atividades e negócios relacionados.
 :::
 
-1. To create a new Lead, navigate to the "Clients" module.
-2. After selecting a client click on the "+" to open a new Lead creation popup.
-3. Fill in the yellow (mandatory) fields.
+1. Para criar um novo Lead, navegue para o módulo "Clientes".
+2. Depois de selecionar um cliente, clique no "+" para abrir o popup de criação de um novo Lead.
+3. Preencha os campos a amarelo (obrigatórios).
 
-- **Name** - Name you would like to give to the Lead.
-- **Type** - Choose from a drop-down list. E.g. Partnership, Direct Sales, etc.
-- **Lead Owner** - The owner of the Lead.
-- **Domain** - The website domain of the Lead.
+- **Nome** - Nome que pretende dar ao Lead.
+- **Tipo** - Escolha a partir de uma lista. Por exemplo, Parceria, Venda Direta, etc.
+- **Responsável do Lead** - O responsável pelo Lead.
+- **Domínio** - O domínio do website do Lead.
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-3.png)
-<figcaption></figcaption>
+
+<figcaption>Popup de criação com os campos de título, tipo, data de início, data de fim e produto</figcaption>
 </figure>
 
-### Add a description and files
+### Adicionar uma descrição e ficheiros
 
-1. You can add a description with all the information and instructions.
-2. Just type in all the information on the description field, inside the creation popup.
-3. You can also attach files by dragging them inside the popup, or by clicking on the dotted square.
-4. This is useful for adding documents or presentations, in any of the main formats (Word, PPT, Excel, PDF, etc.)
+1. Pode adicionar uma descrição com toda a informação e instruções.
+2. Basta escrever toda a informação no campo de descrição, dentro do popup de criação.
+3. Também pode anexar ficheiros arrastando-os para dentro do popup, ou clicando no quadrado tracejado.
+4. Isto é útil para adicionar documentos ou apresentações, em qualquer um dos formatos principais (Word, PPT, Excel, PDF, etc.)
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-4.png)
-<figcaption></figcaption>
+
+<figcaption>Feed com a descrição e o ficheiro anexado no Brief</figcaption>
 </figure>
 
+### Adicionar pessoas à equipa
 
-
-### Add people to the team
-
-1. If you have access to change the Team you will see an Add Assignment symbol below the Description section.
-2. Add or remove people to each of the groups by clicking on the pencil.
-3. A dropdown will appear with a list of users.
-4. Select the users that you want to assign and click on the check to add them to the Team.
+1. Se tiver acesso para alterar a Equipa, verá um símbolo de Adicionar Atribuição por baixo da secção Descrição.
+2. Adicione ou remova pessoas de cada um dos grupos clicando no lápis.
+3. Aparecerá uma lista com os utilizadores.
+4. Selecione os utilizadores que pretende atribuir e clique no visto para os adicionar à Equipa.
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-5.png)
-<figcaption></figcaption>
+
+<figcaption>Grupos da equipa no feed, com o lápis ao lado de Requester</figcaption>
 </figure>
 
-### Document tabs
+### Tabs do documento
 
-At the top of the page, you will be able to find various tabs with information about this Lead:
+No topo da página, encontrará várias tabs com informação sobre este Lead:
 
-- **Feed** - All the stages and comments related to the Lead.
-- **Activities** - List of existing activities belonging to this Lead.
-- **Files** - All the files uploaded to this Lead will appear on this tab.
-- **History** - Track of status changes. You can see for example who created the Lead and at what time.
-- **Others** - You may also find other tabs depending on the modules of the system you have access to.
+- **Feed** - Todas as etapas e comentários relacionados com o Lead.
+- **Atividades** - Lista das atividades existentes que pertencem a este Lead.
+- **Ficheiros** - Todos os ficheiros carregados para este Lead aparecem nesta tab.
+- **Histórico** - Registo das alterações de estado. Pode ver, por exemplo, quem criou o Lead e a que horas.
+- **Outros** - Poderá também encontrar outras tabs, dependendo dos módulos do sistema a que tem acesso.
 
 ## Artigos relacionados
 
-- [Create an activity](/docs/product/commercial/crm/create-activity)
+- [Criar uma atividade](/docs/product/commercial/crm/create-activity)
 - [Como criar um Cliente Comercial?](/docs/product/commercial/crm/create-commercial-client)
-- [Create estimate](/docs/product/commercial/crm/create-estimate)
+- [Criar um orçamento](/docs/product/commercial/crm/create-estimate)

@@ -1,13 +1,11 @@
 ---
 id: siphon
 title: 'Siphon'
-description: "When a client approves a brief, the assets that brief covers usually need to be made available to someone outside Skills Workflow — a production partner, a…"
+description: "When a brief is marked Client Approved, the Siphon integration sends its details to the external system that produces the shared link."
 sidebar_label: Siphon
 ---
 
 ### Description
-
-This article describes the **Siphon** integration in `Skills Workflow`.
 
 When a client approves a brief, the assets that brief covers usually need to be made available to someone outside Skills Workflow — a production partner, a media owner, or the client themselves. Producing that shareable link is a small task, but it is a manual one, and it sits directly in the path between approval and the work actually starting.
 

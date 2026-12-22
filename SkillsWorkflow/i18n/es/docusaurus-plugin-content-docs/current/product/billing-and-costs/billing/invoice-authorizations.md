@@ -1,6 +1,7 @@
 ---
 id:  invoice-authorizations
 title: Autorizaciones de factura
+description: "Cree autorizaciones de factura a partir de un presupuesto aprobado: defina las condiciones de facturación, genere las solicitudes e imprímalas o consúltelas."
 sidebar_label: Autorizaciones de factura
 sidebar_position: 1
 ---
@@ -36,7 +37,7 @@ Después de establecer las condiciones de facturación que desea aplicar, navegu
 <figure>
 
 ![img-box-shadow](/img/university/bills/bills-lesson1-1.png)
-<figcaption></figcaption>
+<figcaption>Pestaña de condiciones de facturación de un presupuesto con dos clientes de facturación al 50 % cada uno</figcaption>
 </figure>
 
 ### Condiciones para el entregable
@@ -66,7 +67,7 @@ Puede establecer condiciones en las líneas ya sea por porcentaje o por valor.
 <figure>
 
 ![img-box-shadow](/img/university/bills/bills-lesson1-2.png)
-<figcaption></figcaption>
+<figcaption>Condiciones de facturación de un entregable, abiertas desde la pestaña de cotizaciones</figcaption>
 </figure>
 
 
@@ -82,7 +83,7 @@ Al navegar al feed y cambiar el estado del flujo de trabajo a "facturar", el sis
 <figure>
 
 ![img-box-shadow](/img/university/bills/bills-lesson1-3.png)
-<figcaption></figcaption>
+<figcaption>Pestaña de facturas del presupuesto con la factura generada</figcaption>
 </figure>
 
 Tenga en cuenta que la autorización de la factura se enviará al sistema financiero externo que emite los documentos finales.

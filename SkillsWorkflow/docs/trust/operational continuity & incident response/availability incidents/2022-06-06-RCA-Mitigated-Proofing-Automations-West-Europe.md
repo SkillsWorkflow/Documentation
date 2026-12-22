@@ -1,7 +1,7 @@
 ---
 id:  2022-06-06-RCA-Mitigated-Proofing-Automations-West-Europe
 title: RCA - Mitigated - Proofing Automations - West Europe - 06-06-2022
-description: "Between 23 March 16:28 UTC and 31 March 15:29, users reported some tasks getting stuck at the “Proof ID Generated” stage despite of already having Proofs…"
+description: "Between 23 and 31 March, some tasks stayed at the “Proof ID Generated” stage although proofs existed. A dependency between the two automations fixed it."
 sidebar_label: RCA - Mitigated - Proofing Automations - West Europe - 06-06-2022
 ---
 

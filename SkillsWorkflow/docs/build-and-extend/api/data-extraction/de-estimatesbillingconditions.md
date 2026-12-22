@@ -1,6 +1,7 @@
 ---
 id: de-estimatesbillingconditions
 title: DE-EstimatesBillingConditions
+description: "Extracts the billing conditions of estimates: billing client, type, frequency, payment condition, amount type, percentage, value, date, company and client."
 sidebar_label: EstimatesBillingConditions
 sidebar_position: 1
 ---

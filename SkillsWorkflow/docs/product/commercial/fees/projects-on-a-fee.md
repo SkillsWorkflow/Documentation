@@ -50,4 +50,4 @@ Click the check icon to submit.
 
 ## Related articles
 
-- [Fees](fees.md)
+- [Fees](/docs/product/commercial/fees/)

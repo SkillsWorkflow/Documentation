@@ -1,6 +1,7 @@
 ---
 id: create-client-requests
 title: Crear solicitudes de clientes
+description: "Desde la perspectiva del cliente, ahora puede crear y controlar sus propias solicitudes mediante Skills Workflow."
 sidebar_label: Crear solicitudes de clientes
 sidebar_position: 6
 ---
@@ -16,7 +17,7 @@ Desde la perspectiva del cliente, ahora puede crear y controlar sus propias soli
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-1.png)
 
-<figcaption></figcaption>
+<figcaption>Menú "+" de un Proyecto con la opción "Job"</figcaption>
 </figure>
 
 ### Rellenar el formulario emergente de creación de empleo.
@@ -33,7 +34,7 @@ Desde la perspectiva del cliente, ahora puede crear y controlar sus propias soli
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-2.png)
 
-<figcaption></figcaption>
+<figcaption>Formulario de creación del Job con los campos Título, Departamento, Tipo y las fechas de inicio y fin</figcaption>
 </figure>
 
 ### Después de completar todos los detalles, asegúrese de enviar la publicación para crear el Job
@@ -48,7 +49,7 @@ Desde la perspectiva del cliente, ahora puede crear y controlar sus propias soli
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-3.png)
 
-<figcaption></figcaption>
+<figcaption>Publicación del nuevo Job con la descripción y un archivo adjunto, lista para enviar</figcaption>
 </figure>
 
 ### Mover el estado del trabajo
@@ -63,9 +64,10 @@ Desde la perspectiva del cliente, ahora puede crear y controlar sus propias soli
 
 
 <figure>
+
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-4.png)
 
-<figcaption></figcaption>
+<figcaption>Opciones de estado del Job, con "Send to PM"</figcaption>
 </figure>
 
 ### A lo largo del proceso, siempre puede verificar la etapa de sus solicitudes haciendo clic en la sublista de Jobs "Mío".
@@ -78,7 +80,7 @@ Desde la perspectiva del cliente, ahora puede crear y controlar sus propias soli
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-5.png)
 
-<figcaption></figcaption>
+<figcaption>Menú Jobs con la sublista "Mío" seleccionada</figcaption>
 </figure>
 
 También es posible crear Sub-Trabajos bajo un Job principal.
@@ -95,7 +97,7 @@ También es posible crear Sub-Trabajos bajo un Job principal.
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-6.png)
 
-<figcaption></figcaption>
+<figcaption>Menú "+" de un Job con la opción "Sub-Job"</figcaption>
 </figure>
 
 ## Artículos relacionados

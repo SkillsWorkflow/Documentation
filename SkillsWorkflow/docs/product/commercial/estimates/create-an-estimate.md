@@ -16,7 +16,7 @@ To generate a estimate under a Project or Job you should navigate onto the docum
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-1.png)
 
-<figcaption></figcaption>
+<figcaption>The + menu on a project, with the Job and Estimate options</figcaption>
 </figure>
 
 Fill in the following fields:
@@ -31,7 +31,7 @@ Fill in the following fields:
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-2.png)
 
-<figcaption></figcaption>
+<figcaption>Estimate creation popup with the Title, Department, Type, Start Date and End Date fields</figcaption>
 </figure>
 
 On the Info tab you can fill in the following fields:
@@ -58,7 +58,7 @@ To start building your Estimate details navigate on the Quotes tab where you wil
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-3.png)
 
-<figcaption></figcaption>
+<figcaption>Quotes tab with the Deliverables, Third Party, Expenses and Resources sections</figcaption>
 </figure>
 
 To create new Quotes you should:
@@ -71,7 +71,7 @@ To create new Quotes you should:
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-4.png)
 
-<figcaption></figcaption>
+<figcaption>New deliverable line with the Service dropdown open</figcaption>
 </figure>
 
 3. For each Deliverable you should include:
@@ -108,7 +108,7 @@ Please note that you can have several external cost under one client line. It wi
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-5.png)
 
-<figcaption></figcaption>
+<figcaption>Third Party section with a quoted line under the selected deliverable</figcaption>
 </figure>
 
 To start quoting expenses, click on the "Expense" word and the section will open up.
@@ -129,7 +129,7 @@ To start quoting expenses, click on the "Expense" word and the section will open
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-6.png)
 
-<figcaption></figcaption>
+<figcaption>Expenses section with an expense line under the selected deliverable</figcaption>
 </figure>
 
 To start quoting the resources, click on the "Resources" word and the section will open up.
@@ -144,7 +144,7 @@ To start quoting the resources, click on the "Resources" word and the section wi
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-7.png)
 
-<figcaption></figcaption>
+<figcaption>Resources section with the Typologies button</figcaption>
 </figure>
 
 For each Typology you will have to fill in the following required fields:
@@ -167,7 +167,7 @@ For each Typology you will have to fill in the following required fields:
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-8.png)
 
-<figcaption></figcaption>
+<figcaption>Resources section with the quoted typologies grouped by deliverable</figcaption>
 </figure>
 
 As you fill in the values, the total per Deliverable on the Deliverables section at the top will be automatically updated.

@@ -1,14 +1,12 @@
 ---
 id: typology-groups
 title: Typology groups
-description: "In this article, we will guide you through the simple steps required to efficiently import typology group data, ensuring a smooth onboarding process."
+description: "Import typology groups from a file into the Typology Group listing in Maintenance, and check for duplicate entries before importing."
 sidebar_label: Typology groups
 sidebar_position: 7
 ---
 
 import ReactPlayer from 'react-player';
-
-In this article, we will guide you through the simple steps required to efficiently import typology group data, ensuring a smooth onboarding process.
 
 The typology group import process:
 

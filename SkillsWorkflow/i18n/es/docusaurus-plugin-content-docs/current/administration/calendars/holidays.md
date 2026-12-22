@@ -1,6 +1,7 @@
 ---
-id: create-holidays  
+id: create-holidays
 title: Vacaciones
+description: "Para crear un día festivo, vaya a “Mantenimiento” y busque “Día festivo”."
 sidebar_label: Registro Vacaciones
 sidebar_position: 5
 ---
@@ -10,7 +11,7 @@ Para crear un día festivo, vaya a "Mantenimiento" y busque "Día festivo".
 <figure>
 
 ![img-box-shadow](/img/Holiday.1.png)
-<figcaption></figcaption>
+<figcaption>Opción "Día festivo" encontrada al buscar en "Mantenimiento"</figcaption>
 </figure>
 
 
@@ -21,7 +22,7 @@ Se abrirá la pantalla de creación de Vacaciones.
 <figure>
 
 ![img-box-shadow](/img/Holiday.png)
-<figcaption></figcaption>
+<figcaption>Pantalla de creación de un día festivo con los campos Nombre, Fecha y Empresa</figcaption>
 </figure>
 
 

@@ -1,6 +1,7 @@
 ---
 id: de-requests
 title: DE-Requests
+description: "Extracts requests data: number, dates, creator, company, client, type, product, brand, contract, stage, workflow, priority, department and division."
 sidebar_label: Requests
 sidebar_position: 1
 ---

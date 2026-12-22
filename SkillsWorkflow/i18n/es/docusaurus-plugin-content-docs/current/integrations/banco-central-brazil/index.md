@@ -7,9 +7,7 @@ sidebar_position: 1
 
 ### Descripción
 
-Este artículo describe la integración entre el **Banco Central do Brasil (BCB)** y `Skills Workflow`.
-
-El BCB publica los tipos de cambio oficiales frente al real brasileño (BRL) todos los días hábiles. Esta integración lee ese boletín y actualiza el tipo de compra y el tipo de venta de las monedas registradas, de modo que los tipos de cambio ya no se introducen a mano.
+El **Banco Central do Brasil (BCB)** publica los tipos de cambio oficiales frente al real brasileño (BRL) todos los días hábiles. Esta integración lee ese boletín y actualiza el tipo de compra y el tipo de venta de las monedas registradas, de modo que los tipos de cambio ya no se introducen a mano.
 
 El BCB es la fuente de verdad de estos tipos. Skills Workflow lo sigue.
 

@@ -1,6 +1,7 @@
 ---
 id: leave-dashboard
 title: Ausências Workspace
+description: "Calendário que mostra quais usuários da sua empresa estão de licença em cada dia útil do mês, com uma tabela de licenças com aprovação pendente."
 sidebar_label: Ausências Workspace
 sidebar_position: 6
 ---
@@ -15,7 +16,7 @@ No lado direito do painel, há uma tabela que mostra os usuários cujas licença
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/leaves-dashboard/university-leaves-1.png)
-<figcaption></figcaption>
+<figcaption>Workspace Leaves com o calendário Team leaves e a lista Pending Approval</figcaption>
 </figure>
 
 Para selecionar o mês desejado, basta clicar nos botões avançar ou retroceder ao lado do campo de exibição do mês.

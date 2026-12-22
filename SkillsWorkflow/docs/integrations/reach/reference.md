@@ -15,7 +15,7 @@ For what this integration does and how it is configured, see **[Reach](./)**.
 
 ### Description
 
-This article describes how to exchange data between Reach (SAP SuccessFactors) and Skills Workflow.
+Reach (SAP SuccessFactors) and Skills Workflow exchange data as specified below.
 
 ---
 ### Components

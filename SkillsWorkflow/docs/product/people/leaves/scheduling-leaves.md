@@ -16,7 +16,7 @@ Navigate to the **Leaves module**.
 <figure>
 
 ![img-with-border](/img/university/leaves/scheduling-leaves_1.png)
-<figcaption></figcaption>
+<figcaption>Leave menu with the "Leave Scheduler" option selected</figcaption>
 </figure>
 
 
@@ -28,7 +28,7 @@ Navigate to the **Leaves module**.
 <figure>
 
 ![img-with-border](/img/university/leaves/scheduling-leaves_2.png)
-<figcaption></figcaption>
+<figcaption>"Leave Type" list open in the Leave Scheduler</figcaption>
 </figure>
 
 
@@ -39,7 +39,7 @@ Click on the days you want to book. There is no need to save. The system automat
 <figure>
 
 ![img-with-border](/img/university/leaves/scheduling-leaves_3.png)
-<figcaption></figcaption>
+<figcaption>Leave Scheduler with the selected days highlighted on the calendar</figcaption>
 </figure>
 
 
@@ -58,7 +58,7 @@ Click on the days you want to book. There is no need to save. The system automat
 <figure>
 
 ![img-with-border](/img/university/leaves/scheduling-leaves_4.png)
-<figcaption></figcaption>
+<figcaption>"Leave Form" popup with the Leave Type, Start Date, End Date, Half Day and Description fields</figcaption>
 </figure>
 
   
@@ -71,7 +71,7 @@ Click on the days you want to book. There is no need to save. The system automat
 <figure>
 
 ![img-with-border](/img/university/leaves/scheduling-leaves_5.png)
-<figcaption> </figcaption>
+<figcaption>Leave Scheduler after sending for approval, with the days in the "To Approve" colour</figcaption>
 </figure>
 
 ## Related articles

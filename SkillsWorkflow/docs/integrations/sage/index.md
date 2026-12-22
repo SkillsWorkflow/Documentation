@@ -7,9 +7,7 @@ sidebar_position: 1
 
 ### Description
 
-This article describes the integration between the **Sage** ERP and `Skills Workflow`.
-
-Sage is where the agency's finance team works. This integration removes the double entry between the two systems: the master data finance already maintains in Sage — clients, suppliers, VAT, currencies, payment conditions — flows into Skills Workflow so the operational teams book work against the correct records, and the financial documents produced by those teams flow back into Sage for invoicing and payment.
+The Sage ERP is where the agency's finance team works. This integration removes the double entry between the two systems: the master data finance already maintains in Sage — clients, suppliers, VAT, currencies, payment conditions — flows into Skills Workflow so the operational teams book work against the correct records, and the financial documents produced by those teams flow back into Sage for invoicing and payment.
 
 Neither side has to retype the other's data, and neither side has to wait for the other to catch up.
 

@@ -1,7 +1,7 @@
 ---
 id:  create-user
 title: Create User
-description: "Navigate to Maintenance and enter the “User” module To create a new user there are two ways"
+description: "Create a user in Maintenance in two ways: fill in the form for a new user, or duplicate an existing user."
 sidebar_label: Create User
 sidebar_position: 1 
 ---
@@ -16,6 +16,7 @@ Create a user and fill in all required fields (they are marked with a red dot) a
 <figure>
 
 ![img-box-shadow](/img/university/maintenance/create_new_user.png)
+<figcaption>The User form</figcaption>
 </figure>
 
 ### Duplicate
@@ -37,6 +38,7 @@ The new user is created. The screen will open with his data. Make the necessary 
 <figure>
 
 ![img-box-shadow](/img/university/maintenance/duplicate_user.png)
+<figcaption>Duplicate User in the three-dot menu of the Users list</figcaption>
 </figure>
 
 

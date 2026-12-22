@@ -1,6 +1,7 @@
 ---
 id:  leave-department-dashboard
 title: Workspace de Licenças meu Departamento
+description: "Calendário mensal que mostra quais usuários do seu departamento estão de licença, útil ao agendar ou aprovar licenças."
 sidebar_label: Workspace de Licenças meu Departamento
 sidebar_position: 7
 ---
@@ -14,7 +15,7 @@ Para acessar, selecione "Licenças - Meu Departamento" no menu Workspaces e o ca
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/leaves-department-dashboard/university-leaves-department-1.png)
-<figcaption></figcaption>
+<figcaption>Workspace Leaves - My Department com o calendário mensal</figcaption>
 </figure>
 
 Para selecionar o mês desejado, basta clicar nos botões avançar ou retroceder ao lado do campo de exibição do mês.

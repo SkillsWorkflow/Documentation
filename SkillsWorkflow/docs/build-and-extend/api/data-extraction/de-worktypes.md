@@ -1,6 +1,7 @@
 ---
 id: de-worktypes
 title: DE-WorkTypes
+description: "Extracts the work types list. Each row returns the work type and its company."
 sidebar_label: WorkTypes
 sidebar_position: 1
 ---

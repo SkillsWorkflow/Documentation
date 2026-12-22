@@ -15,7 +15,7 @@ sidebar_position: 6
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson5-1.png)
-<figcaption></figcaption>
+<figcaption>Side menu with the Projects module and its sub-lists</figcaption>
 </figure>
 
 ### Whenever you are looking for a specific Job or simply want to search for a job who is grouped in one category, you can always use the sub-lists available.
@@ -43,7 +43,7 @@ sidebar_position: 6
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson5-2.png)
-<figcaption></figcaption>
+<figcaption>Jobs module with the sub-lists All, ClientRequests, Closed, Delayed, Mine, MyTeam and Pending</figcaption>
 </figure>
 
 
@@ -54,7 +54,7 @@ You need to expand your view in order to be able to see all the available fields
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson5-3.png)
-<figcaption></figcaption>
+<figcaption>Jobs list with the "Expand" button</figcaption>
 </figure>
 
 
@@ -67,7 +67,7 @@ You need to expand your view in order to be able to see all the available fields
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson5-4.png)
-<figcaption></figcaption>
+<figcaption>Jobs list with the "Column Chooser" box open</figcaption>
 </figure>
 
 
@@ -80,7 +80,7 @@ You need to expand your view in order to be able to see all the available fields
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson5-5.png)
-<figcaption></figcaption>
+<figcaption>Column filter with the options to select and the OK button</figcaption>
 </figure>
 
 ## Related articles

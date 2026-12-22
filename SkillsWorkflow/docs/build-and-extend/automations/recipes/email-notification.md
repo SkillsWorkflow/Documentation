@@ -14,10 +14,10 @@ When something happens in Skills Workflow, let people know by email — optional
 
 ## How it works
 
-1. **[Start](../actions-reference.md#start)** hands off to the first action.
-2. **[Rest](../actions-reference.md#rest)** (`GetDetails`) is optional — use it to fetch extra information to include in the message. Drop this step if the trigger already carries everything you need via `{{['#HttpRequest']}}`.
-3. **[E-mail](../actions-reference.md#e-mail)** (`SendEmail`) sends the notification. The `body` supports HTML and can reference earlier results with `{{['ActionName']}}`.
-4. **[Result](../actions-reference.md#result)** returns once the email is sent.
+1. **[Start](/docs/build-and-extend/automations/actions#start)** hands off to the first action.
+2. **[Rest](/docs/build-and-extend/automations/actions#rest)** (`GetDetails`) is optional — use it to fetch extra information to include in the message. Drop this step if the trigger already carries everything you need via `{{['#HttpRequest']}}`.
+3. **[E-mail](/docs/build-and-extend/automations/actions#e-mail)** (`SendEmail`) sends the notification. The `body` supports HTML and can reference earlier results with `{{['ActionName']}}`.
+4. **[Result](/docs/build-and-extend/automations/actions#result)** returns once the email is sent.
 
 ## The full automation
 
@@ -57,5 +57,5 @@ When something happens in Skills Workflow, let people know by email — optional
 ```
 
 :::tip Adapt it
-Set `toAddress`, `subject` and `body` to your case. To attach a file — for example a generated CSV — see [Export data to a CSV file](./export-to-csv.md) and add the file to the E-mail action's `attachments`.
+Set `toAddress`, `subject` and `body` to your case. To attach a file — for example a generated CSV — see [Export data to a CSV file](/docs/build-and-extend/automations/recipes/recipe-export-to-csv) and add the file to the E-mail action's `attachments`.
 :::

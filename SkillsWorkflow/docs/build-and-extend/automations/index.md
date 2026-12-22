@@ -16,7 +16,7 @@ Every workflow has the same skeleton. It begins at a mandatory **Start** action 
 
 ## What starts a workflow
 
-Three things, covered in [How automations start](./triggers.md):
+Three things, covered in [How automations start](/docs/build-and-extend/automations/triggers):
 
 | Source | Use it for |
 |---|---|
@@ -26,16 +26,16 @@ Three things, covered in [How automations start](./triggers.md):
 
 ## Where to go next
 
-**New to automations?** [Build your first automation](./getting-started.md) walks from an empty screen to a working workflow that calls an external endpoint.
+**New to automations?** [Build your first automation](/docs/build-and-extend/automations/getting-started) walks from an empty screen to a working workflow that calls an external endpoint.
 
-**Building one now?** [Actions](./actions-reference.md) is the catalogue of every action type, with its required fields, JSON template and examples. [Workflow structure](./workflow-structure.md) covers the rules a workflow must satisfy before it will save.
+**Building one now?** [Actions](/docs/build-and-extend/automations/actions) is the catalogue of every action type, with its required fields, JSON template and examples. [Workflow structure](/docs/build-and-extend/automations/workflow-structure) covers the rules a workflow must satisfy before it will save.
 
-**Wiring data between actions?** [Expressions](./expressions/index.md) covers the `{{ }}` syntax, the functions and pipe functions available, and JSONPath for reaching into results.
+**Wiring data between actions?** [Expressions](/docs/build-and-extend/automations/expressions/) covers the `{{ }}` syntax, the functions and pipe functions available, and JSONPath for reaching into results.
 
-**Want a working starting point?** [Recipes](./recipes/export-to-csv.md) are complete automations you can copy and adapt.
+**Want a working starting point?** [Recipes](/docs/build-and-extend/automations/recipes/recipe-export-to-csv) are complete automations you can copy and adapt.
 
 ## Related articles
 
-- [Webhooks](../api/webhooks.md)
-- [Actions](./actions-reference.md)
-- [Expressions](./expressions/index.md)
+- [Webhooks](/docs/build-and-extend/api/webhooks)
+- [Actions](/docs/build-and-extend/automations/actions)
+- [Expressions](/docs/build-and-extend/automations/expressions/)

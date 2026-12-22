@@ -1,6 +1,7 @@
 ---
 id: de-usersadditionalinformation
 title: DE-UsersAdditionalInformation
+description: "Extracts the UserId and User of each user together with every column of the User_UserFields table."
 sidebar_label: UsersAdditionalInformation
 sidebar_position: 1
 ---

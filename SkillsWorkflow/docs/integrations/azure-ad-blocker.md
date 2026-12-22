@@ -7,8 +7,6 @@ sidebar_label: Azure AD Blocker
 
 ### Description
 
-This article describes the **Azure AD Blocker** integration between **Microsoft Entra ID** (Azure AD) and `Skills Workflow`.
-
 Unrecorded time is one of the hardest things for an agency to fix. Timesheets are everyone's lowest priority, reminders get ignored, and by the time the gap is visible in a report it is weeks old — and with it, the ability to bill accurately, measure utilisation or trust a project's cost.
 
 This integration gives that problem consequences. Anyone required to complete timesheets who falls behind has their **Microsoft 365 sign-in disabled**, and gets it back by submitting an unblock request once they are up to date. It is a deliberately blunt instrument, and it works because it makes recording time the path of least resistance rather than the thing that can always wait until tomorrow.
@@ -57,9 +55,11 @@ Using Microsoft Entra ID it is necessary to create a app registration to enable 
 - Set name as Shown Below
 - Press **Register**
 
-![App Registration](/img/integrations/azure-ad-blocker/adblocker-app-registrations.png)
+![img-box-shadow](/img/integrations/azure-ad-blocker/adblocker-app-registrations.png)
+<figcaption>App registrations page with the New registration button</figcaption>
 
-![Register](/img/integrations/azure-ad-blocker/adblocker-register.png)
+![img-box-shadow](/img/integrations/azure-ad-blocker/adblocker-register.png)
+<figcaption>Register an application form with the name filled in</figcaption>
 
 ### Api Permissions for Graph Api
 
@@ -69,7 +69,8 @@ Using Microsoft Entra ID it is necessary to create a app registration to enable 
   - User.ReadWrite.All
 - Grant admin consent for "Tenant Name"
 
-![Api Permissions](/img/integrations/azure-ad-blocker/adblocker-api-permissions.png)
+![img-box-shadow](/img/integrations/azure-ad-blocker/adblocker-api-permissions.png)
+<figcaption>API permissions with the two Microsoft Graph permissions granted</figcaption>
 
 > Note that all the permissions should have a green **Status**.
 
@@ -79,7 +80,8 @@ Using Microsoft Entra ID it is necessary to create a app registration to enable 
 - Navigate to **Client Secrets** tab
 - Add new Client Secret with the greatest expiration date
 
-![Client Secret](/img/integrations/azure-ad-blocker/adblocker-client-secret.png)
+![img-box-shadow](/img/integrations/azure-ad-blocker/adblocker-client-secret.png)
+<figcaption>Client secrets tab under Certificates & secrets</figcaption>
 
 > Copy right after creation the value key as it only shows one time
 
@@ -91,7 +93,8 @@ The creation of the App Registration should have a combination of the following:
 - ClientId
 - Client Secret (created on step above)
 
-![Definition](/img/integrations/azure-ad-blocker/adblocker-definitions.png)
+![img-box-shadow](/img/integrations/azure-ad-blocker/adblocker-definitions.png)
+<figcaption>App registration overview with the client ID and tenant ID</figcaption>
 
 ---
 

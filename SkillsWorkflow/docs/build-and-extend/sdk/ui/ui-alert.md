@@ -1,7 +1,7 @@
 ---
 id:  ui-alert
-title: ' '
-description: "A sub namespace of UI, exclusive for alert operations ---"
+title: Alert
+description: "SW.UI.Alert methods: show error, info, success and warning toastr messages in the window and in the console, and clear the one being displayed."
 sidebar_label: Alert
 ---
 
@@ -110,7 +110,8 @@ SW.UI.Alert.error("Toast error");
 ```
 #### Response
 
-![img](/img/responses/alertError_response.png)
+![img-box-shadow](/img/responses/alertError_response.png)
+<figcaption>Error toastr with the message “Toast error”</figcaption>
 
 ---
 
@@ -188,7 +189,8 @@ SW.UI.Alert.info("Toast info");
 ```
 #### Response
 
-![img](/img/responses/alertInfo_response.png)
+![img-box-shadow](/img/responses/alertInfo_response.png)
+<figcaption>Info toastr with the message “Toast info”</figcaption>
 
 ---
 
@@ -267,7 +269,8 @@ SW.UI.Alert.success("Toast success");
 ```
 #### Response
 
-![img](/img/responses/alertSuccess_response.png)
+![img-box-shadow](/img/responses/alertSuccess_response.png)
+<figcaption>Success toastr with the message “Toast success”</figcaption>
 
 ---
 
@@ -354,4 +357,5 @@ SW.UI.Alert.warning("User field is required");
 ```
 #### Response
 
-![img](/img/responses/alertWarning_response.png)
+![img-box-shadow](/img/responses/alertWarning_response.png)
+<figcaption>Warning toastr with the message “User field is required”</figcaption>

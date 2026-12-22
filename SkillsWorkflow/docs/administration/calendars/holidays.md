@@ -1,5 +1,5 @@
 ---
-id: create-holidays  
+id: create-holidays
 title: Holidays
 description: "To create a holiday, go to “Maintenance” and look for the “Holiday”."
 sidebar_label: Register Holidays
@@ -11,7 +11,7 @@ To create a holiday, go to "Maintenance" and look for the "Holiday".
 <figure>
 
 ![img-box-shadow](/img/Holiday.1.png)
-<figcaption></figcaption>
+<figcaption>"Holiday" option found by searching in "Maintenance"</figcaption>
 </figure>
 
 
@@ -22,7 +22,7 @@ The Holiday creation screen will open.
 <figure>
 
 ![img-box-shadow](/img/Holiday.png)
-<figcaption></figcaption>
+<figcaption>Holiday creation screen with the Name, Date and Company fields</figcaption>
 </figure>
 
 

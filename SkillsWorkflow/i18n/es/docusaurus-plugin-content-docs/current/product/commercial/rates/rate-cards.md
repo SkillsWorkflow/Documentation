@@ -1,6 +1,7 @@
 ---
 id:  rate-cards
 title: Como administrar tablas Rate Card
+description: "Las tablas de tarifas son precios para grupos de tipología y / o usuarios."
 sidebar_label: Administrar tablas Rate Card
 sidebar_position: 1
 ---

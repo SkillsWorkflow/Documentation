@@ -42,12 +42,12 @@ Once you get it, in the Power BI portal go to desired Dataset and click on datas
 
 <figure>
 
-![img-box-shadow](../../static/img/integrations/powerbi-0.png)
+![img-box-shadow](/img/integrations/powerbi-0.png)
 <figcaption>Update Every Data Source</figcaption>
 </figure>
 <figure>
 
-![img-box-shadow](../../static/img/integrations/powerbi-1.jpg)
+![img-box-shadow](/img/integrations/powerbi-1.jpg)
 <figcaption>Change the Privacy configuration to Private, Authentication mode SAS and add the token provided.</figcaption>
 </figure>
 
@@ -57,7 +57,7 @@ After changing all datasets setup, go to Scheduled Update:
 
 <figure>
 
-![img-box-shadow](../../static/img/integrations/powerbi-update3.png)
+![img-box-shadow](/img/integrations/powerbi-update3.png)
 <figcaption>Defining the schedule.</figcaption>
 </figure>
 
@@ -84,12 +84,12 @@ Skills Team will send you the information bellow:
 If you’re using REST API Endpoint (GET):
 <figure>
 
-![img-box-shadow](../../static/img/integrations/powerbi-3.png)
+![img-box-shadow](/img/integrations/powerbi-3.png)
 <figcaption>Aquire from web Endpoint</figcaption>
 </figure>
 <figure>
 
-![img-box-shadow](../../static/img/integrations/powerbi-2.png)
+![img-box-shadow](/img/integrations/powerbi-2.png)
 <figcaption>Advanced Form</figcaption>
 </figure>
 
@@ -110,7 +110,7 @@ To be able to manage your data in Power Bi, you will need to follow some steps:
 
 <figure>
 
-![img-box-shadow](../../static/img/integrations/powerbi3.png)
+![img-box-shadow](/img/integrations/powerbi3.png)
 <figcaption>Transform column into json</figcaption>
 </figure>
 
@@ -118,7 +118,7 @@ To be able to manage your data in Power Bi, you will need to follow some steps:
 
 <figure>
 
-![img-box-shadow](../../static/img/integrations/powerbi4.png)
+![img-box-shadow](/img/integrations/powerbi4.png)
 <figcaption>Transform list into json</figcaption>
 </figure>
 
@@ -126,7 +126,7 @@ To be able to manage your data in Power Bi, you will need to follow some steps:
 
 <figure>
 
-![img-box-shadow](../../static/img/integrations/powerbi-8.png)
+![img-box-shadow](/img/integrations/powerbi-8.png)
 <figcaption>Convert data into table</figcaption>
 </figure>
 
@@ -135,7 +135,7 @@ To be able to manage your data in Power Bi, you will need to follow some steps:
 
 <figure>
 
-![img-box-shadow](../../static/img/integrations/powerbi-5.png)
+![img-box-shadow](/img/integrations/powerbi-5.png)
 <figcaption>Split data into columns</figcaption>
 </figure>
 
@@ -143,6 +143,6 @@ To be able to manage your data in Power Bi, you will need to follow some steps:
 
 <figure>
 
-![img-box-shadow](../../static/img/integrations/powerbi-9.png)
+![img-box-shadow](/img/integrations/powerbi-9.png)
 <figcaption>The data will be in columns</figcaption>
 </figure>

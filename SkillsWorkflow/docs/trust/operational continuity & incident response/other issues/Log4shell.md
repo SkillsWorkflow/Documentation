@@ -1,11 +1,11 @@
 ---
 id:  Log4shell
 title: "Log4shell"
-description: "In this article, we clarify our clients about the newly found CVE-2021-44228 also known as “log4shell” and how it impacts (or not) SkillsWorkflow."
+description: "CVE-2021-44228 (Log4shell) does not expose Skills Workflow, which uses neither Java nor Apache services. Includes mitigations for customers’ own code."
 sidebar_label: Log4Shell
 ---
 
-In this article, we clarify our clients about the newly found CVE-2021-44228 also known as "log4shell" and how it impacts (or not) SkillsWorkflow.
+The vulnerability CVE-2021-44228, also known as "log4shell", does not expose Skills Workflow.
 
 ## Impact Summary
 

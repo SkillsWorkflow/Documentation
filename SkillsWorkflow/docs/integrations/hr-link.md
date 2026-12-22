@@ -1,13 +1,11 @@
 ---
 id: hr-link
 title: 'HR-Link'
-description: "HR-Link is the HR system of record."
+description: "HR-Link integration: employees in the HR system are created and kept up to date in Skills Workflow. HR-Link is the source of truth."
 sidebar_label: HR-Link
 ---
 
 ### Description
-
-This article describes the integration between **HR-Link** and `Skills Workflow`.
 
 HR-Link is the HR system of record. This integration takes care of the people side of the platform: every employee who exists in HR also exists in Skills Workflow, in the right company, department and typology, reporting to the right manager — without HR or IT having to maintain a second list.
 

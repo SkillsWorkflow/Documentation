@@ -1,7 +1,7 @@
 ---
 id: utils-datetime
 title: Datetime
-description: "A sub namespace of Utils, exclusive for date operations ---"
+description: "Datetime sub namespace of Utils: convert dates between UTC and local time, format dates and minutes, get a time range and get the time since a date."
 sidebar_label: Datetime
 ---
 
@@ -177,6 +177,7 @@ SW.Utils.Datetime.convertUtcToLocal("2021-08-25T15:23:26.222Z");
 <figure>
 
 ![img-box-shadow-200](/img/responses/convertUtcToLocal_example.png)
+<figcaption>Created On field showing a date and time</figcaption>
 
 </figure>
 

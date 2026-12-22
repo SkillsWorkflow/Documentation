@@ -1,159 +1,160 @@
 ---
 id: create-estimate
-title: Create estimate
-sidebar_label: Create estimate
+title: Criar um orçamento
+description: "Os orçamentos podem estar ligados a Fees ou ser criados diretamente numa Empresa, em Leads ou numa Atividade."
+sidebar_label: Criar um orçamento
 sidebar_position: 6
 ---
 
-Estimates can either be linked to Fees or created directly under a Company, Leads, or Activity.
+Os orçamentos podem estar ligados a Fees ou ser criados diretamente numa Empresa, em Leads ou numa Atividade.
 
-Should you wish to create an estimate associated with a specific Fee, please check our lesson 3 under the contracts section.
+Se pretender criar um orçamento associado a um Fee específico, consulte a nossa lição 3 na secção de contratos.
 
-To generate an estimate under a Company or Activity you should navigate onto the document you wish to generate the estimate, press on the option +, and choose "estimate"
+Para gerar um orçamento numa Empresa ou Atividade, deverá navegar para o documento no qual pretende gerar o orçamento, pressionar a opção + e escolher "orçamento"
 
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-1.png)
 
-<figcaption></figcaption>
+<figcaption>Menu + de um projeto, com as opções Job e Estimate</figcaption>
 </figure>
 
-Fill in the following fields:
+Preencha os seguintes campos:
 
-- **Department** - The system will suggest the user department by default, but you can select other planable departments and set up different workflows if needed.
-- **Estimate Type** - You can have several estimate types which will allow different configurations such as workflows, pull-out reports, etc.
-- Click on the check mark to submit the post. The system will show a popup message with the confirmation that the estimate was successfully created.
+- **Departamento** - O sistema sugere por defeito o departamento do utilizador, mas pode selecionar outros departamentos planeáveis e configurar workflows diferentes, se necessário.
+- **Tipo de Orçamento** - Pode ter vários tipos de orçamento, que permitem configurações diferentes, como workflows, relatórios de saída, etc.
+- Clique no visto para submeter o post. O sistema mostra uma mensagem pop-up com a confirmação de que o orçamento foi criado com sucesso.
 
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-2.png)
 
-<figcaption></figcaption>
+<figcaption>Pop-up de criação do orçamento com os campos de título, departamento, tipo, data de início e data de fim</figcaption>
 </figure>
 
-On the Info tab, you can fill in the following fields:
+Na guia Informações, pode preencher os seguintes campos:
 
-- **Payment Condition** - It can be inherited from the Client or manually chosen.
-- **Currency** - It can be inherited from the default currency defined in the Company or manually chosen.
-- **Rate Card** and **Rate Card Column** - It can be inherited from the Client or manually picked.
-- **Overheads** and **Margins** - Defined manually for each Estimate (optional).
+- **Condições de Pagamento** - Pode ser herdada do Cliente ou escolhida manualmente.
+- **Moeda** - Pode ser herdada da moeda por defeito definida na Empresa ou escolhida manualmente.
+- **Rate Card** e **Rate Card Column** - Pode ser herdada do Cliente ou escolhida manualmente.
+- **Overheads** e **Margens** - Definidos manualmente para cada Orçamento (opcional).
 
-## Create Quotes
+## Criar Cotações
 
-To start building your Estimate details navigate to the Quotes tab where you will find 4 different sections:
+Para começar a construir os detalhes do seu Orçamento, navegue para a guia Cotações, onde encontrará 4 secções diferentes:
 
-- **Deliverables** - these are the services sold to the client (each line can represent actual deliverables, i.e. projects/jobs; a monthly fee, or any other structure you want to use for breaking down your Estimate).
-- **Third Party Costs** - this is the first component of the estimate. These relate to external suppliers.
-- **Expenses** - this is the second component of the estimate. Transportation, meals, hotel, are just some examples of expenses that can be estimated here.
-- **Resources** - this is the final component of the estimate. Represents internal resources/man-hours being scoped for.
+- **Entregáveis** - são os serviços vendidos ao cliente (cada linha pode representar entregáveis reais, ou seja, projetos/jobs; um fee mensal, ou qualquer outra estrutura que queira usar para detalhar o seu Orçamento).
+- **Custos de Terceiros** - é o primeiro componente do orçamento. Dizem respeito a fornecedores externos.
+- **Despesas** - é o segundo componente do orçamento. Transporte, refeições e hotel são apenas alguns exemplos de despesas que podem ser orçamentadas aqui.
+- **Recursos** - é o componente final do orçamento. Representa os recursos internos/horas-homem que estão a ser considerados.
 
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-3.png)
 
-<figcaption></figcaption>
+<figcaption>Guia de cotações com as secções de entregáveis, terceiros, despesas e recursos</figcaption>
 </figure>
 
-To create new Quotes you should:
+Para criar novas Cotações deverá:
 
-1. Press on "+" to create a deliverable to estimate.
-2. Each deliverable can represent a month in the retainer fee; a service, etc.
+1. Pressionar "+" para criar um entregável a orçamentar.
+2. Cada entregável pode representar um mês no fee de avença; um serviço, etc.
 
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-4.png)
 
-<figcaption></figcaption>
+<figcaption>Nova linha de entregável com a lista de serviços aberta</figcaption>
 </figure>
 
-3. For each Deliverable you should include:
+3. Para cada Entregável deverá incluir:
 
-- **Description** - Fill in a name that describes what you are selling to the Client.
-- **Service** - Choose the type of service you are Quoting.
-- **Tax**- Can come directly from the Client or be manually entered.
+- **Descrição** - Preencha um nome que descreva o que está a vender ao Cliente.
+- **Serviço** - Escolha o tipo de serviço que está a cotar.
+- **Imposto**- Pode vir diretamente do Cliente ou ser introduzido manualmente.
 
-### Quoting Third Party
+### Cotar Terceiros
 
-To start quoting the Third Party, click on the word Third Party and the section will open up.
+Para começar a cotar os Terceiros, clique na palavra Terceiros e a secção abre-se.
 
-1. Select the deliverable you want to quote for from the dropdown.
-2. Press on "+" to add Estimate Details.
-3. The description, and service will be inhered from the deliverable line.
-4. Select the supplier (external costs), supplier payment conditions.
-5. Unit cost, and quantity cost (#).
-6. Fill in the % Fee, or value to get your sell value.
-7. Click on the Save icon.
-8. Repeat the process if you need to add several external costs.
+1. Selecione na lista o entregável para o qual pretende cotar.
+2. Pressione "+" para adicionar Detalhes do Orçamento.
+3. A descrição e o serviço são herdados da linha do entregável.
+4. Selecione o fornecedor (custos externos) e as condições de pagamento do fornecedor.
+5. Custo unitário e quantidade (#).
+6. Preencha a % de Fee, ou o valor, para obter o seu valor de venda.
+7. Clique no ícone Guardar.
+8. Repita o processo se precisar de adicionar vários custos externos.
 
 :::note
-Please note that you can have several external costs under one client line. It will depend on how you want to show the estimate details to clients.
+Tenha em conta que pode ter vários custos externos numa linha de cliente. Depende de como pretende mostrar os detalhes do orçamento aos clientes.
 :::
 
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-5.png)
 
-<figcaption></figcaption>
+<figcaption>Secção de terceiros com uma linha cotada no entregável selecionado</figcaption>
 </figure>
 
-### Quoting Expenses
+### Cotar Despesas
 
-To start quoting expenses, click on the "Expense" word and the section will open up.
+Para começar a cotar despesas, clique na palavra "Despesa" e a secção abre-se.
 
-1. Select the deliverable you want to quote for from the dropdown.
-2. Press on "+" to add Estimate Details.
-3. Select the expense type you need to quote (eg. Meals, Hotel).
-4. Fill in the unit cost and quantity #.
-5. Click on the Save icon.
-6. Repeat the process if you need to add several expenses.
+1. Selecione na lista o entregável para o qual pretende cotar.
+2. Pressione "+" para adicionar Detalhes do Orçamento.
+3. Selecione o tipo de despesa que precisa de cotar (por exemplo, Refeições, Hotel).
+4. Preencha o custo unitário e a quantidade #.
+5. Clique no ícone Guardar.
+6. Repita o processo se precisar de adicionar várias despesas.
 
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-6.png)
 
-<figcaption></figcaption>
+<figcaption>Secção de despesas com uma linha de despesa no entregável selecionado</figcaption>
 </figure>
 
-### Quoting Resources
+### Cotar Recursos
 
-To start quoting the resources, click on the "Resources" word and the section will open up.
+Para começar a cotar os recursos, clique na palavra "Recursos" e a secção abre-se.
 
-1. Select the deliverable you want to quote for from the dropdown.
-2. Press on "+" to add Estimate Details or add multiple Typologies at once by clicking on the button Typologies icon.
-3. You can scope based on typologies (i.e. titles) and/or specific Users.
+1. Selecione na lista o entregável para o qual pretende cotar.
+2. Pressione "+" para adicionar Detalhes do Orçamento, ou adicione várias Tipologias de uma só vez clicando no botão do ícone Tipologias.
+3. Pode definir o âmbito com base em tipologias (ou seja, cargos) e/ou em Utilizadores específicos.
 
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-7.png)
 
-<figcaption></figcaption>
+<figcaption>Secção de recursos com o botão Typologies</figcaption>
 </figure>
 
-For each Typology you will have to fill in the following required fields:
+Para cada Tipologia terá de preencher os seguintes campos obrigatórios:
 
-- **Table Rate** - Inherited automatically from the Table Rate chosen before on the Info tab.
-- **Unit Cost** - Automatically the same as the table rate, but could be manually changed. Used only if you want to use a different rate that the one from the chosen Rate Card (table rate).
-- **Hours** - Number of hours being sold to the Client.
-- **Total Cost** - Hours x Unit Cost.
-- **Unit Income** - Unit Cost + Margin.
-- **Total Sell** - Total Cost + Margin or Unit Income x Hours.
+- **Table Rate** - Herdada automaticamente da Table Rate escolhida antes na guia Informações.
+- **Custo Unitário** - Automaticamente igual à table rate, mas pode ser alterado manualmente. Usado apenas se quiser usar uma tarifa diferente da do Rate Card escolhido (table rate).
+- **Horas** - Número de horas vendidas ao Cliente.
+- **Custo Total** - Horas x Custo Unitário.
+- **Receita Unitária** - Custo Unitário + Margem.
+- **Venda Total** - Custo Total + Margem ou Receita Unitária x Horas.
 
-* The Margin is the one defined on the Estimate's Info tab.
+* A Margem é a definida na guia Informações do Orçamento.
 
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-8.png)
 
-<figcaption></figcaption>
+<figcaption>Secção de recursos com as tipologias cotadas agrupadas por entregável</figcaption>
 </figure>
 
-As you fill in the values, the total per Deliverable on the Deliverables section at the top will be automatically updated.
+À medida que preenche os valores, o total por Entregável na secção Entregáveis, no topo, é atualizado automaticamente.
 
-Note that each individual column on the Estimate is controlled by access roles.
+Note que cada coluna individual do Orçamento é controlada por perfis de acesso.
 
-Please note that you can have several external costs, expenses, and resources under one client line. It will depend on how you want to show the estimate details to clients
+Tenha em conta que pode ter vários custos externos, despesas e recursos numa linha de cliente. Depende de como pretende mostrar os detalhes do orçamento aos clientes
 
 ## Artigos relacionados
 
 - [Criar um Orçamento](/docs/product/commercial/estimates/create-estimate)
-- [Create a lead](/docs/product/commercial/crm/create-lead)
+- [Criar um Lead](/docs/product/commercial/crm/create-lead)

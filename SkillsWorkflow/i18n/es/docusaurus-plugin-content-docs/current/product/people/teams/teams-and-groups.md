@@ -1,6 +1,7 @@
 ---
 id: what-is-a-team
 title: Qué es un Equipo y qué representa cada Grupo?
+description: "Qué es el equipo de un Proyecto o Job, qué representa cada grupo del equipo y cómo asignar un ejecutor a un job."
 sidebar_label: Qué es un Equipo y qué representa cada Grupo?
 sidebar_position: 10
 ---
@@ -12,7 +13,7 @@ sidebar_position: 10
 
 ![img-box-shadow](/img/university/project-management/what-is-a-team1.png)
 
-<figcaption></figcaption>
+<figcaption>Job con el panel TEAM, que muestra los grupos del equipo</figcaption>
 </figure>
 
 - Quien esté en el equipo tendrá acceso a la información compartida en el Proyecto y/o Job
@@ -54,7 +55,7 @@ En la lista de Jobs, seleccione y haga clic en el trabajo al que desea asignar u
 <figure>
 
 ![img-box-shadow](/img/university/project-management/assign-executor1.png)
-<figcaption></figcaption>
+<figcaption>Job abierto desde la lista de Jobs</figcaption>
 </figure>
 
 
@@ -64,7 +65,7 @@ Haga clic en el icono "Agregar asignación" (Personas) y luego coloque el cursor
 <figure>
 
 ![img-box-shadow](/img/university/project-management/assign-executor2.png)
-<figcaption></figcaption>
+<figcaption>Panel de asignación con los grupos del equipo, incluido "Executor"</figcaption>
 </figure>
 
 - Se mostrará una lista de recursos para su selección:
@@ -73,7 +74,7 @@ Haga clic en el icono "Agregar asignación" (Personas) y luego coloque el cursor
 <figure>
 
 ![img-box-shadow](/img/university/project-management/assign-executor3.png)
-<figcaption></figcaption>
+<figcaption>Lista de recursos para seleccionar</figcaption>
 </figure>
 
 Elija un recurso en particular y luego haga clic en el icono "Enviar publicación" (punta de flecha derecha) para guardar.
@@ -81,7 +82,7 @@ Elija un recurso en particular y luego haga clic en el icono "Enviar publicació
 <figure>
 
 ![img-box-shadow](/img/university/project-management/assign-executor4.png)
-<figcaption></figcaption>
+<figcaption>Ejecutor elegido, con la publicación "added Fred to Executors" lista para enviar</figcaption>
 </figure>
 
 ## Artículos relacionados

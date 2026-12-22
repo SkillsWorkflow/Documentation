@@ -47,21 +47,21 @@ The interactive diagram below shows how workflow entities relate to each other. 
 
 The top-level container. A document type can have several workflows, each with its own initial and final stage. To create and edit workflows on a diagram, use [Workflow Management](/docs/administration/workflows/workflow-management).
 
-### [Stages](stages.md)
+### [Stages](/docs/administration/workflows/stages)
 
-The states a document passes through (e.g. Draft, In Review, Approved). Includes team permissions, translations, and visibility settings. [Read more →](stages.md)
+The states a document passes through (e.g. Draft, In Review, Approved). Includes team permissions, translations, and visibility settings. [Read more →](/docs/administration/workflows/stages)
 
-### [Stage Types](stage-types.md)
+### [Stage Types](/docs/administration/workflows/stage-types)
 
-Classify stages so reporting, automation, and visual rules stay consistent across the workflow. [Read more →](stage-types.md)
+Classify stages so reporting, automation, and visual rules stay consistent across the workflow. [Read more →](/docs/administration/workflows/stage-types)
 
-### [Transitions](transitions.md)
+### [Transitions](/docs/administration/workflows/transitions)
 
-Paths between stages. Configure actions, role restrictions, motives, validations, custom actions, and over 100 built-in action types. [Read more →](transitions.md)
+Paths between stages. Configure actions, role restrictions, motives, validations, custom actions, and over 100 built-in action types. [Read more →](/docs/administration/workflows/transitions)
 
-### [Stage Mappings](stage-mappings.md)
+### [Stage Mappings](/docs/administration/workflows/stage-mappings)
 
-Automatic stage links across workflows for parent–child document relationships. [Read more →](stage-mappings.md)
+Automatic stage links across workflows for parent–child document relationships. [Read more →](/docs/administration/workflows/stage-mappings)
 
 :::tip
 Click any node in the diagram above to see a summary and a link to the detailed page.

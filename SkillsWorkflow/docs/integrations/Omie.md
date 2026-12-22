@@ -1,13 +1,11 @@
 ---
 id: omie
 title: 'Omie'
-description: "Omie is the Brazilian cloud ERP many agencies use for accounting and tax compliance — including issuing the NFS-e, the electronic service invoice that is a…"
+description: "Omie integration: clients and bills go out to Omie, and the NFS-e invoice Omie issues is written back onto the bill in Skills Workflow."
 sidebar_label: Omie
 ---
 
 ### Description
-
-This article describes the integration between **Omie** and `Skills Workflow`.
 
 Omie is the Brazilian cloud ERP many agencies use for accounting and tax compliance — including issuing the *NFS-e*, the electronic service invoice that is a legal requirement for billing services in Brazil. Skills Workflow is where the work being billed is run.
 

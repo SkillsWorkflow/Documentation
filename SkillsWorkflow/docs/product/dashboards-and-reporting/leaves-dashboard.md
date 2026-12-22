@@ -1,7 +1,7 @@
 ---
 id: leave-dashboard
 title: Leaves Workspace
-description: "When scheduling our own leaves or approving leaves submitted by our subordinates, it's important to know if other employees in the company are also on leave…"
+description: "A calendar of which users in your company are on leave each working day of the month, with a table of leaves still pending approval."
 sidebar_label: Leaves Workspace
 sidebar_position: 6
 ---
@@ -16,7 +16,7 @@ On the right side of the workspace is a table showing users whose leave submitte
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/leaves-dashboard/university-leaves-1.png)
-<figcaption></figcaption>
+<figcaption>Leaves workspace with the Team leaves calendar and the Pending Approval list</figcaption>
 </figure>
 
 To select the desired month simply click the forward or backward buttons beside the month display field.

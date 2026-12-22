@@ -54,6 +54,17 @@ export async function generateDePages(deList, outputDir) {
         lines.push('---');
         lines.push(`id: ${fileSlug}`);
         lines.push(`title: ${de.Name}`);
+        // Search engines, site search and llms.txt read the frontmatter
+        // `description`. Hand-written text lives in data/de-overrides/<Name>.json
+        // as `metaDescription`, so a regeneration keeps it.
+        const metaDescription = (override.metaDescription || description || '')
+            .replace(/\s+/g, ' ')
+            .replace(/"([^"]*)"/g, '“$1”')
+            .replace(/"/g, '”')
+            .trim();
+        if (metaDescription) {
+            lines.push(`description: "${metaDescription}"`);
+        }
         lines.push(`sidebar_label: ${sidebarLabel}`);
         if (sidebarPosition != null) {
             lines.push(`sidebar_position: ${sidebarPosition}`);

@@ -7,8 +7,6 @@ sidebar_label: Swivle
 
 ### Description
 
-This article describes the integration between **Swivle** and `Skills Workflow`.
-
 Swivle is the agency's Digital Asset Management system — the library where approved creative assets live, with the metadata that makes them findable. Skills Workflow is where the work that uses those assets is requested and delivered.
 
 This integration brings the library **inside the Request**. Rather than a background sync, it is a working screen: someone raising or fulfilling a request searches Swivle, filters it, picks the assets they need, and adds them to the Request as line items — without leaving Skills Workflow, and without downloading and re-uploading anything.

@@ -1,6 +1,6 @@
 ---
 title: "JAM — Technical Reference"
-description: "There was a need to exchange data between JAM and Skills Workflow --- Service REST."
+description: "Interface specification for the JAM integration: the REST exchange of clients, products, projects, jobs and files, with field mappings."
 sidebar_label: Technical Reference
 sidebar_position: 2
 ---
@@ -39,8 +39,6 @@ The scope of data exchanged on this integration includes:
 
 ---
 ### Data Exchange
-
-This section describes the Data exchanged between systems. Please see below the data exchanged.
 
 <Tabs
   groupId="actions"

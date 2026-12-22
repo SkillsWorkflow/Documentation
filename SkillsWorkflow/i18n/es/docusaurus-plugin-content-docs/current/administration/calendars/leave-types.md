@@ -1,6 +1,7 @@
 ---
 id: create-leave-type
 title: Crear Tipos de Vacaciones
+description: "Cree un tipo de permiso, como baja médica o vacaciones, en el módulo Tipos de Permiso de Mantenimiento y configure sus opciones."
 sidebar_label: Crear Tipos de Vacaciones
 sidebar_position: 6
 ---
@@ -22,6 +23,7 @@ Siga los pasos que se indican a continuación para crear un nuevo tipo de permis
    <figure>
 
    ![img-with-border](/img/university/maintenance/create_leaves1.png)
+   <figcaption>Leave Types encontrado con la búsqueda de Mantenimiento</figcaption>
    </figure>
 
 2. Haga clic en el icono "+", en la esquina superior derecha.
@@ -35,6 +37,7 @@ Siga los pasos que se indican a continuación para crear un nuevo tipo de permis
    <figure>
 
    ![img-with-border](/img/university/maintenance/create_leaves2.png)
+   <figcaption>El formulario Leave Type</figcaption>
    </figure>
 
 4. Después de rellenar toda la información, haga clic en "Aceptar" para guardar.

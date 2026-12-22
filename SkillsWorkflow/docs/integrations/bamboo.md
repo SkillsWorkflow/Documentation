@@ -13,8 +13,6 @@ More importantly: of the three, **only `BambooHR - Daily Employee Update` has it
 
 ### Description
 
-This article describes the integration between **BambooHR** and `Skills Workflow`.
-
 BambooHR is where the agency's people and their time off are managed. This integration keeps Skills Workflow aligned with it on two fronts:
 
 - **People** — employees created in BambooHR become users in Skills Workflow.

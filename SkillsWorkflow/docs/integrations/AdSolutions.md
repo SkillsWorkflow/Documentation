@@ -1,7 +1,7 @@
 ---
 id: adsolutions
 title: 'AdSolutions'
-description: "AdIntegra is the agency's ad and media management back office — where campaigns and the individual pieces that make them up are registered for media planning…"
+description: "Integration with AdIntegra, the AdSolutions platform: master data comes into Skills Workflow, and projects and jobs go out as campaigns and ad pieces."
 sidebar_label: AdSolutions
 ---
 
@@ -11,9 +11,7 @@ Despite the similar-sounding name, this integration is unrelated to the [AdnNet]
 
 ### Description
 
-This article describes the integration between **AdIntegra** (the AdSolutions platform) and `Skills Workflow`.
-
-AdIntegra is the agency's ad and media management back office — where campaigns and the individual pieces that make them up are registered for media planning and billing. Skills Workflow is where that work is briefed, produced and tracked.
+AdIntegra (the AdSolutions platform) is the agency's ad and media management back office — where campaigns and the individual pieces that make them up are registered for media planning and billing. Skills Workflow is where that work is briefed, produced and tracked.
 
 The integration takes care of two jobs:
 

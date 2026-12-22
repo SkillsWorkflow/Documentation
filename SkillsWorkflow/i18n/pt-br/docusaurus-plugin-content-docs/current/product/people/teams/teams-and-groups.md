@@ -1,6 +1,7 @@
 ---
 id: what-is-a-team
 title: O que é uma Equipe e o que cada Grupo representa?
+description: "O que é a equipe de um Projeto ou Job, o que cada grupo da equipe representa e como atribuir um executor a um job."
 sidebar_label: O que é uma Equipe e o que cada Grupo representa?
 sidebar_position: 10
 ---
@@ -12,7 +13,7 @@ sidebar_position: 10
 
 ![img-box-shadow](/img/university/project-management/what-is-a-team1.png)
 
-<figcaption></figcaption>
+<figcaption>Job com o painel TEAM, que mostra os grupos da equipe</figcaption>
 </figure>
 
 - Quem estiver na equipe terá acesso às informações compartilhadas no Projeto e/ou Job
@@ -54,7 +55,7 @@ Na Lista de Atividades, selecione e clique uma Atividade que deseja atribuir a u
 <figure>
 
 ![img-box-shadow](/img/university/project-management/assign-executor1.png)
-<figcaption></figcaption>
+<figcaption>Job aberto a partir da lista</figcaption>
 </figure>
 
 Clique no ícone "Adicionar Atribuição" (Pessoas) e coloque o cursor ao lado de "Executor". O ícone de lápis aparecerá e clique.
@@ -62,7 +63,7 @@ Clique no ícone "Adicionar Atribuição" (Pessoas) e coloque o cursor ao lado d
 <figure>
 
 ![img-box-shadow](/img/university/project-management/assign-executor2.png)
-<figcaption></figcaption>
+<figcaption>Painel de atribuição com os grupos da equipe, incluindo "Executor"</figcaption>
 </figure>
 
 - Uma lista de recursos será exibida para seleção:
@@ -70,7 +71,7 @@ Clique no ícone "Adicionar Atribuição" (Pessoas) e coloque o cursor ao lado d
 <figure>
 
 ![img-box-shadow](/img/university/project-management/assign-executor3.png)
-<figcaption></figcaption>
+<figcaption>Lista de recursos para seleção</figcaption>
 </figure>
 
 Escolha um recurso específico e clique no ícone "Enviar postagem" (seta para a direita) para salvar.
@@ -78,7 +79,7 @@ Escolha um recurso específico e clique no ícone "Enviar postagem" (seta para a
 <figure>
 
 ![img-box-shadow](/img/university/project-management/assign-executor4.png)
-<figcaption></figcaption>
+<figcaption>Executor escolhido, com a postagem "added Fred to Executors" pronta para enviar</figcaption>
 </figure>
 
 ## Artigos relacionados

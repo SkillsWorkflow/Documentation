@@ -149,8 +149,10 @@ SW.Application.Workspace.setFilters([filters], "98226093-09B6-4E12-B9C6-2AEED296
 },
 ```
 ![img-box-shadow](/img/sdk/setfilters/apply-button.png)
+<figcaption>Apply button that calls setFilters, defined in the Set Items property</figcaption>
 
 ![img-box-shadow](/img/sdk/setfilters/setFilters-example.png)
+<figcaption>User FTE workspace with the From and To filters and the Apply button</figcaption>
 
 
 

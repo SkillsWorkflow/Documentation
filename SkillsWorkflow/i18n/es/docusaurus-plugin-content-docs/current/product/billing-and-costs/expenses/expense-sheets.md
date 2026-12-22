@@ -1,6 +1,7 @@
 ---
 id:  expense-sheets
 title: Crear Hojas de Gastos
+description: "Puede crear y administrar gastos relacionados con proyectos y otras actividades."
 sidebar_label: Crear Hojas de Gastos
 sidebar_position: 1
 ---

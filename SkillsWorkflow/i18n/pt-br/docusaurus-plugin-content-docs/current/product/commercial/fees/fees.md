@@ -27,6 +27,6 @@ Abrir Contratos requer a permissão **ContractNavigate**; visualizar um Contrato
 
 ## Artigos relacionados
 
-- [Criar um Orçamento](../estimates/create-an-estimate.md)
-- [Projetos em um Contrato](projects-on-a-fee.md)
-- [Tabelas de Preços](../rates/rate-cards.md)
+- [Criar um Orçamento](/docs/product/commercial/estimates/create-estimate)
+- [Projetos em um Contrato](/docs/product/commercial/fees/projects-on-a-fee)
+- [Tabelas de Preços](/docs/product/commercial/rates/rate-cards)

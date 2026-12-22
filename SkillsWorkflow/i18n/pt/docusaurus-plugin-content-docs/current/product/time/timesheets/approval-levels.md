@@ -1,6 +1,7 @@
 ---
 id: multi-approving-time-sheets
 title: Níveis de Aprovação de Time Sheets
+description: "Se a aprovação for igual para todos os clientes o tipo de aprovação de timesheet pode ser selecionada na empresa."
 sidebar_label: Níveis de Aprovação de Time Sheets
 sidebar_position: 4
 ---

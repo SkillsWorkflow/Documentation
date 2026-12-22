@@ -11,7 +11,7 @@ Despite the Marketplace package being named "Zappier" (and its files prefixed `Z
 
 ### Description
 
-This article describes the outbound half of the [Visto](./visto) integration, delivered through **Zapier**.
+This is the outbound half of the [Visto](./visto) integration, delivered through **Zapier**.
 
 [Visto](./visto) is the external print-production system. That page covers the inbound direction — production telling Skills Workflow that a piece has moved. This package covers the opposite direction: Skills Workflow telling Visto that a job is ready to be produced, and keeping it informed as the job advances.
 

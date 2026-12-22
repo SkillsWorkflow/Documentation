@@ -1,6 +1,7 @@
 ---
 id: filling-time-sheets
 title: Llenar Hojas de Tiempo
+description: "Registre sus horas en el módulo Time sheets: agregue trabajos a la cuadrícula, indique el tipo de trabajo, corrija horas no válidas y envíelas a aprobación."
 sidebar_label: Llenar Hojas de Tiempo
 sidebar_position: 1
 ---

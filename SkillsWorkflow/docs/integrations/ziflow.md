@@ -11,8 +11,6 @@ This page described only the inbound "proof decision moves the job's stage" webh
 
 ### Description
 
-This article describes the integration between **ZiFlow** and `Skills Workflow`.
-
 ZiFlow is the online proofing tool where creative work is reviewed and approved. This integration closes the loop between the review and the job: when a proof moves in ZiFlow, the corresponding deliverable moves in Skills Workflow, automatically.
 
 Without it, someone has to watch ZiFlow and manually drag jobs through their stages — which is exactly the kind of double bookkeeping that makes job status untrustworthy. With it, the stage a job is in reflects what the reviewers actually did.

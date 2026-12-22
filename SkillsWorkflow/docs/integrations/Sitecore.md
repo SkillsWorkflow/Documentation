@@ -1,13 +1,13 @@
 ---
 id: sitecore
 title: 'Sitecore'
-description: "These are not a background data exchange — they are two working screens built into the Request itself, for teams whose job is placing advertising orders…"
+description: "Assets & Orders and Content Library are two workspaces inside the Request for specifying advertising orders and adding approved assets as order items."
 sidebar_label: Sitecore
 ---
 
 ### Description
 
-This article describes the **Assets & Orders** and **Content Library** workspaces in `Skills Workflow`.
+**Assets & Orders** and **Content Library** are two workspaces in `Skills Workflow`.
 
 These are not a background data exchange — they are two working screens built into the Request itself, for teams whose job is placing advertising orders against publications and re-using approved assets to do it.
 

@@ -1,6 +1,7 @@
 ---
 id: create-estimate
 title: Crear un presupuesto
+description: "Los presupuestos pueden estar vinculados a tarifas o crearse directamente bajo una Compañía, Prospectos o Actividades."
 sidebar_label: Crear un presupuesto
 sidebar_position: 6
 ---
@@ -15,7 +16,7 @@ Para generar un presupuesto bajo una Compañía o Actividad, debe navegar hasta 
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-1.png)
 
-<figcaption></figcaption>
+<figcaption>Menú + de un proyecto, con las opciones Job y Estimate</figcaption>
 </figure>
 
 Complete los siguientes campos:
@@ -28,7 +29,7 @@ Complete los siguientes campos:
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-2.png)
 
-<figcaption></figcaption>
+<figcaption>Ventana emergente de creación del presupuesto con los campos de título, departamento, tipo, fecha de inicio y fecha de fin</figcaption>
 </figure>
 
 En la pestaña de Información, puede completar los siguientes campos:
@@ -51,7 +52,7 @@ Para comenzar a construir los detalles de su presupuesto, diríjase a la pestañ
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-3.png)
 
-<figcaption></figcaption>
+<figcaption>Pestaña de cotizaciones con las secciones de entregables, terceros, gastos y recursos</figcaption>
 </figure>
 
 Para crear nuevas Cotizaciones, debes:
@@ -63,7 +64,7 @@ Para crear nuevas Cotizaciones, debes:
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-4.png)
 
-<figcaption></figcaption>
+<figcaption>Nueva línea de entregable con el desplegable de servicio abierto</figcaption>
 </figure>
 
 3. Para cada entregable, debes incluir lo siguiente:
@@ -93,7 +94,7 @@ Por favor, ten en cuenta que puedes tener varios costos externos bajo una línea
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-5.png)
 
-<figcaption></figcaption>
+<figcaption>Sección de terceros con una línea cotizada bajo el entregable seleccionado</figcaption>
 </figure>
 
 ### Cotización de Gastos
@@ -111,7 +112,7 @@ Para empezar a cotizar gastos, haz clic en la palabra "Gasto" y se abrirá la se
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-6.png)
 
-<figcaption></figcaption>
+<figcaption>Sección de gastos con una línea de gasto bajo el entregable seleccionado</figcaption>
 </figure>
 
 ### Cotización de Recursos
@@ -126,7 +127,7 @@ Para comenzar a cotizar los recursos, haz clic en la palabra "Recursos" y se abr
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-7.png)
 
-<figcaption></figcaption>
+<figcaption>Sección de recursos con el botón Typologies</figcaption>
 </figure>
 
 Para cada tipología, deberás completar los siguientes campos obligatorios:
@@ -144,7 +145,7 @@ Para cada tipología, deberás completar los siguientes campos obligatorios:
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-8.png)
 
-<figcaption></figcaption>
+<figcaption>Sección de recursos con las tipologías cotizadas agrupadas por entregable</figcaption>
 </figure>
 
 A medida que completes los valores, el total por Entregable en la sección de Entregables en la parte superior se actualizará automáticamente.

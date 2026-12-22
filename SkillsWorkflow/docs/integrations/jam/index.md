@@ -7,8 +7,6 @@ sidebar_position: 1
 
 ### Description
 
-This article describes the integration between **JAM** and `Skills Workflow`.
-
 JAM is the agency's job administration system. This integration makes Skills Workflow the place where the commercial structure is maintained, and JAM the place where the administrative side of the job lives — with the two kept in step automatically.
 
 The clearest consequence for the agency: **client and product maintenance is switched off in JAM once the integration is enabled**. There is exactly one place to create a client, and it is Skills Workflow. That removes the most common source of mismatched records between the two systems.

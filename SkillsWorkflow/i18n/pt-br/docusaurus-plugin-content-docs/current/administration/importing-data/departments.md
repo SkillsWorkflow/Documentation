@@ -1,13 +1,12 @@
 ---
 id: departments
 title: Departamentos
+description: "Importe departamentos a partir de um arquivo. A importação cria cada departamento e o associa à empresa e à divisão configuradas no arquivo."
 sidebar_label: Departamentos
 sidebar_position: 2
 ---
 
 import ReactPlayer from 'react-player';
-
-Neste artigo, iremos guiá-lo através dos passos simples necessários para importar eficientemente os departamentos, garantindo um processo de integração sem problemas.
 
 O processo de importação de departamentos irá:
 

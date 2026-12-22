@@ -1,6 +1,7 @@
 ---
 id:  planned-hours
 title: Tiempo Planificado
+description: "Después de crear su Proyecto, puede comenzar a planificar la cantidad de tiempo que cada recurso dedicará a este Proyecto."
 sidebar_label: Tiempo Planificado
 sidebar_position: 7
 ---
@@ -14,7 +15,7 @@ Después de crear su Proyecto, puede comenzar a planificar la cantidad de tiempo
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson7-1.png)
-<figcaption></figcaption>
+<figcaption>Pestaña "Planned Hours" de un Proyecto con el botón "Add a row"</figcaption>
 </figure>
 
 3. En la columna Usuario, seleccione la persona específica para la que le gustaría planificar las horas.
@@ -22,7 +23,7 @@ Después de crear su Proyecto, puede comenzar a planificar la cantidad de tiempo
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson7-2.png)
-<figcaption></figcaption>
+<figcaption>Lista de usuarios abierta en una nueva fila de la tabla de horas planificadas</figcaption>
 </figure>
 
 4. La tipología de la persona (es decir, la posición) aparecerá automáticamente en la columna Tipología.
@@ -34,7 +35,7 @@ Después de crear su Proyecto, puede comenzar a planificar la cantidad de tiempo
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson7-3.png)
-<figcaption></figcaption>
+<figcaption>Tabla de horas planificadas con las columnas Planificado, Real, Pronóstico y las mensuales rellenadas</figcaption>
 </figure>
 
 Alternativamente, puede planificar las horas para una tipología genérica sin seleccionar una persona específica.
@@ -67,7 +68,7 @@ La columna Real y Pronóstico mostrará la suma de todos los pronósticos mensua
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson7-4.png)
-<figcaption></figcaption>
+<figcaption>Parte de horas con la columna "Remaining Time"</figcaption>
 </figure>
 
 Esta columna mostrará el tiempo planificado restante asignado específicamente a usted oa su puesto.

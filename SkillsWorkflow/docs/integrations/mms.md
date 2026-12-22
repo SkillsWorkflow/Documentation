@@ -7,8 +7,6 @@ sidebar_label: MMS
 
 ### Description
 
-This article describes the integration between **MMS** and `Skills Workflow`.
-
 MMS holds the agency's master data — the official list of clients, products, suppliers, services and people. This integration takes care of loading that master data into Skills Workflow and keeping it aligned, so that teams always plan and book work against the same client, product and service catalogue that the rest of the group uses.
 
 It is a one-way integration: MMS is the source of truth, and Skills Workflow follows it.

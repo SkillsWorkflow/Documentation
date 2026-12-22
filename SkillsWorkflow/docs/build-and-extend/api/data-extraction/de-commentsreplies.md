@@ -1,6 +1,7 @@
 ---
 id: de-commentsreplies
 title: DE-CommentsReplies
+description: "Extracts the replies to comments with their comment, document, author, text, dates, reactions and mentions."
 sidebar_label: CommentsReplies
 sidebar_position: 1
 ---

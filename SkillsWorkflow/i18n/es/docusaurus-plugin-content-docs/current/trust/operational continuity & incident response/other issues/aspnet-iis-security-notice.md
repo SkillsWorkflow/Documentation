@@ -5,7 +5,7 @@ description: "Impacto de las vulnerabilidades CVE-2026-142748 y CVE-2026-105519 
 sidebar_label: Vulnerabilidades en ASP.NET e IIS
 ---
 
-Este artículo explica el impacto de las vulnerabilidades de ASP.NET e IIS CVE-2026-142748 y CVE-2026-105519 en Skills Workflow.
+Los clientes de Skills Workflow no tienen que realizar ninguna acción ante las vulnerabilidades de ASP.NET e IIS CVE-2026-142748 y CVE-2026-105519.
 
 ## Resumen del impacto
 

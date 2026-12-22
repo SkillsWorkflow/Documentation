@@ -59,6 +59,6 @@ A ordem em que um projeto realmente avança, desde a chegada do brief até à ap
 
 ## Para onde ir a seguir
 
-- [Administrar um cliente](./administrator.md), se também configurar a plataforma.
+- [Administrar um cliente](/docs/learning-paths/administrator), se também configurar a plataforma.
 - [Dashboards e relatórios](/docs/product/dashboards-and-reporting) para os números por trás de
   tudo isto.

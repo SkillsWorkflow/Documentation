@@ -1,6 +1,7 @@
 ---
 id: de-attendances
 title: DE-Attendances
+description: "Extracts attendance records per user and day, with hours, minutes, type, motive and offset. Filter with the From and To parameters."
 sidebar_label: Attendances
 sidebar_position: 1
 ---

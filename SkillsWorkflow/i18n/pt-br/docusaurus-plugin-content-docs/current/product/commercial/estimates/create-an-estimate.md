@@ -1,6 +1,7 @@
 ---
 id:  create-estimate
 title: Criar um Orçamento
+description: "Crie um orçamento em um projeto ou trabalho, preencha as informações e monte as cotações com custos de terceiros, despesas e recursos."
 sidebar_label: Criar um Orçamento
 ---
 
@@ -13,7 +14,7 @@ Para gerar um orçamento sob um Projeto ou Trabalho você deve navegar até o do
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-1.png)
-<figcaption></figcaption>
+<figcaption>Menu + de um projeto, com as opções Job e Estimate</figcaption>
 </figure>
 
 Preencha os seguintes campos:
@@ -28,7 +29,7 @@ Preencha os seguintes campos:
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-2.png)
-<figcaption></figcaption>
+<figcaption>Pop-up de criação do orçamento com os campos de título, departamento, tipo, data de início e data de fim</figcaption>
 </figure>
 
 Na guia Informações, você pode preencher os seguintes campos:
@@ -54,7 +55,7 @@ Para começar a criar os detalhes do seu orçamento, navegue na guia Cotações,
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-3.png)
-<figcaption></figcaption>
+<figcaption>Guia de cotações com as seções de entregáveis, terceiros, despesas e recursos</figcaption>
 </figure>
 
 Para criar novas Cotações você deve:
@@ -66,7 +67,7 @@ Para criar novas Cotações você deve:
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-4.png)
-<figcaption></figcaption>
+<figcaption>Nova linha de entregável com a lista de serviços aberta</figcaption>
 </figure>
 
 3. Para cada Entregável você deve incluir:
@@ -103,7 +104,7 @@ Observe que você pode ter vários custos externos em uma linha de cliente. Depe
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-5.png)
-<figcaption></figcaption>
+<figcaption>Seção de terceiros com uma linha cotada no entregável selecionado</figcaption>
 </figure>
 
 
@@ -124,7 +125,7 @@ Para começar a cotar despesas, clique na palavra "Despesa" e a seção se abrir
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-6.png)
-<figcaption></figcaption>
+<figcaption>Seção de despesas com uma linha de despesa no entregável selecionado</figcaption>
 </figure>
 
  
@@ -141,7 +142,7 @@ Para começar a citar os recursos, clique na palavra "Recursos" e a seção se a
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-7.png)
-<figcaption></figcaption>
+<figcaption>Seção de recursos com o botão Typologies</figcaption>
 </figure>
 
 Para cada tipologia terá de preencher os seguintes campos obrigatórios:
@@ -163,7 +164,7 @@ Para cada tipologia terá de preencher os seguintes campos obrigatórios:
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson1-8.png)
-<figcaption></figcaption>
+<figcaption>Seção de recursos com as tipologias cotadas agrupadas por entregável</figcaption>
 </figure>
 
 Conforme você preenche os valores, o total por entrega na seção Entregas na parte superior será atualizado automaticamente. 

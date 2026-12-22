@@ -12,6 +12,7 @@ When you click on your name you will have the option to edit your profile
 <figure>
 
 ![img-box-shadow](/img/maintenance/Profile.png)
+<figcaption>The Profile page, with the personal data and My Notifications</figcaption>
 </figure>
 
 A screen will open with your previously registered profile.

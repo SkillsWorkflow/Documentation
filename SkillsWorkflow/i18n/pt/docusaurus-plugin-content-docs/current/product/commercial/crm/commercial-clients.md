@@ -1,6 +1,7 @@
 ---
 id: create-commercial-client
 title: Como criar um Cliente Comercial?
+description: "Para criar um cliente comercial, deverá aceder o back-office e navegar para o módulo “Manutenção”, clicando depois na sub-lista “Clientes”."
 sidebar_label: Como criar um Cliente Comercial?
 sidebar_position: 1
 ---

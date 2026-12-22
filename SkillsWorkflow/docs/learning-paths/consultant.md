@@ -11,13 +11,13 @@ sidebar_position: 4
 For the people who configure and extend Skills Workflow for a client.
 
 This route assumes you already understand what the client's users do. If you do not, start with
-[Using the platform](./end-user.md) — the same pages their users read.
+[Using the platform](/docs/learning-paths/end-user) — the same pages their users read.
 
 ## Ground yourself first
 
 1. [Glossary](/docs/start-here/glossary) — including where the interface and the API use different
    names for the same thing.
-2. [Administering a client](./administrator.md) — the configuration everything below sits on.
+2. [Administering a client](/docs/learning-paths/administrator) — the configuration everything below sits on.
 
 ## Workspaces
 

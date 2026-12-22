@@ -21,7 +21,7 @@ Ambos ajustes están en **Maintenance > Configuration > System > Artificial Inte
 
 <figure>
 
-![img](/img/ai/ai-actions.png)
+![img-box-shadow](/img/ai/ai-actions.png)
 <figcaption>El grupo de ajustes Artificial Intelligence (AI), donde se activan las Acciones de IA</figcaption>
 </figure>
 
@@ -32,7 +32,7 @@ Con ambos activos, el botón aparece en:
 
 <figure>
 
-![img](/img/ai/ai-actions-toolbar-button.png)
+![img-box-shadow](/img/ai/ai-actions-toolbar-button.png)
 <figcaption>El botón de Acciones de IA en la barra de herramientas del editor, con su menú abierto</figcaption>
 </figure>
 
@@ -54,7 +54,7 @@ Una acción puede recibir también la **plantilla de briefing** del job type, ad
 
 <figure>
 
-![img](/img/university/ai/writing-tools-description-template.png)
+![img-box-shadow](/img/university/ai/writing-tools-description-template.png)
 <figcaption>Una description template, en Maintenance &gt; Configuration &gt; Description Templates. Una acción rellena estas secciones con lo que escribiste.</figcaption>
 </figure>
 

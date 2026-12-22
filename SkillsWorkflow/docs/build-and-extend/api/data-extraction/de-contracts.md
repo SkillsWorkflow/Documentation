@@ -1,7 +1,7 @@
 ---
 id: de-contracts
 title: DE-Contracts
-description: "Extracts contracts information."
+description: "Extracts contracts information. Filter with the ModifiedFrom, ContractId and ContractNumber parameters."
 sidebar_label: Contracts
 sidebar_position: 1
 ---

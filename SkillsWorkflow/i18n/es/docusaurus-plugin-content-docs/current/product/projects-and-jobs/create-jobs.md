@@ -1,6 +1,7 @@
 ---
 id:  create-jobs
 title: Cómo crear Jobs?
+description: "Para crear un nuevo Job, navegue hasta el módulo “Proyectos”."
 sidebar_label: Crear Jobs
 sidebar_position: 2
 ---
@@ -26,7 +27,7 @@ sidebar_position: 2
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-1.png)
-<figcaption></figcaption>
+<figcaption>Ventana emergente de creación de Job con los campos Título, Departamento, Tipo, Fecha de Inicio y Fecha de Fin</figcaption>
 </figure>
 
  
@@ -52,7 +53,7 @@ sidebar_position: 2
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-2.png)
-<figcaption></figcaption>
+<figcaption>Ventana emergente de creación de Job con el Brief escrito y un archivo adjunto</figcaption>
 </figure>
 
 
@@ -78,7 +79,7 @@ Después de completar toda la información, deberá activar el Job
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-3.png)
-<figcaption></figcaption>
+<figcaption>Ventana emergente de creación de Job con la flecha de la parte inferior derecha que activa el Job</figcaption>
 </figure>
 
 
@@ -92,7 +93,7 @@ Después de completar toda la información, deberá activar el Job
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-4.png)
-<figcaption></figcaption>
+<figcaption>Opciones de estado del Job, con "Send to PM"</figcaption>
 </figure>
 
 
@@ -109,7 +110,7 @@ Después de completar toda la información, deberá activar el Job
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-5.png)
-<figcaption></figcaption>
+<figcaption>Panel de asignación con el lápiz junto a un grupo del equipo</figcaption>
 </figure>
 
 
@@ -125,7 +126,7 @@ Después de completar toda la información, deberá activar el Job
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-6.png)
-<figcaption></figcaption>
+<figcaption>Mural del Job con un archivo cargado, que también aparece en el panel FILES</figcaption>
 </figure>
 
 
@@ -144,7 +145,7 @@ Para notificar a alguien de su equipo sobre una nueva publicación o temas relac
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-7.png)
-<figcaption></figcaption>
+<figcaption>Publicación que identifica a un usuario para notificarlo, con un comentario</figcaption>
 </figure>
 
 ### En la parte superior de la página podrá encontrar varias pestañas con información sobre este Job.

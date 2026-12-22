@@ -1,6 +1,6 @@
 ---
 title: "Sage — Technical Reference"
-description: "This is the Documentation of how the Integration between the Sage and Skills Workflow."
+description: "Interface specification for the Sage ERP integration: the views that exchange master data and financial documents with Skills Workflow."
 sidebar_label: Technical Reference
 sidebar_position: 2
 ---
@@ -49,8 +49,6 @@ The scope of data exchanged on this integration includes:
 ---
 
 ### Data Exchange (To Skills Workflow)
-
-This section describes the Data exchanged between systems. Please see the data exchanged.
 
 The data is exchanged with Views available in the system.
 
@@ -295,8 +293,6 @@ The fields that will be populated into Skills Workflow:
 ---
 
 ### Data Exchange (OutBound)
-
-This section describes the Data exchanged between systems. Please see the data exchanged.
 
 The data is exchanged with Views available in the system.
 

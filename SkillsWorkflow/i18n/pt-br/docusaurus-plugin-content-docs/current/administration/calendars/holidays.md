@@ -1,6 +1,7 @@
 ---
-id: create-holidays  
+id: create-holidays
 title: Feriados
+description: "Para criar um feriado, vá para “Manutenção” e procure por “Feriado”."
 sidebar_label: Registrar feriados
 sidebar_position: 5
 ---
@@ -10,7 +11,7 @@ Para criar um feriado, vá para "Manutenção" e procure por "Feriado".
 <figure>
 
 ![img-box-shadow](/img/Holiday.1.png)
-<figcaption></figcaption>
+<figcaption>Opção "Feriado" encontrada ao pesquisar em "Manutenção"</figcaption>
 </figure>
 
 
@@ -21,7 +22,7 @@ A tela de criação de feriados será aberta.
 <figure>
 
 ![img-box-shadow](/img/Holiday.png)
-<figcaption></figcaption>
+<figcaption>Tela de criação de um feriado com os campos Nome, Data e Empresa</figcaption>
 </figure>
 
 

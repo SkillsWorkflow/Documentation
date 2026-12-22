@@ -1,11 +1,11 @@
 ---
 id: microsoft-entra
 title: Microsoft Entra
-description: "In this article, you'll learn how to integrate with Microsoft Entra."
+description: "Set up single sign-on (SSO) between Microsoft Entra and Skills Workflow from the Microsoft Entra gallery."
 sidebar_label: Microsoft Entra
 ---
 
-In this article, you'll learn how to integrate with Microsoft Entra. When you integrate Skills Workflow with Microsoft Entra, you can:
+When you integrate Skills Workflow with Microsoft Entra, you can:
 
 * Control in Microsoft Entra who has access to Skills Workflow.
 * Enable your users to be automatically signed-in to Skills Workflow with their Microsoft Entra accounts.

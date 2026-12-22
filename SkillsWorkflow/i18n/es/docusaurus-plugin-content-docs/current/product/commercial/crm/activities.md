@@ -1,6 +1,7 @@
 ---
 id: create-activity
 title: Crear una actividad
+description: "Para crear una nueva Actividad, navegue hasta el módulo."
 sidebar_label: Crear una actividad
 sidebar_position: 5
 ---
@@ -17,7 +18,7 @@ sidebar_position: 5
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-1.png)
 
-<figcaption></figcaption>
+<figcaption>Ventana emergente de creación con los campos de título, departamento, tipo, fecha de inicio y fecha de fin</figcaption>
 </figure>
 
 ### Añadir una descripción y archivos
@@ -32,7 +33,7 @@ sidebar_position: 5
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-2.png)
 
-<figcaption></figcaption>
+<figcaption>Ventana emergente de creación con una descripción y una imagen adjunta</figcaption>
 </figure>
 
 ### Mover el estado de la Actividad
@@ -44,7 +45,7 @@ sidebar_position: 5
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-4.png)
 
-<figcaption></figcaption>
+<figcaption>Feed con la opción de etapa Send to PM</figcaption>
 </figure>
 
 ### Añadir personas al Equipo
@@ -58,7 +59,7 @@ sidebar_position: 5
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-5.png)
 
-<figcaption></figcaption>
+<figcaption>Grupos del equipo en el feed, con el lápiz junto a Responsible</figcaption>
 </figure>
 
 ### Añadir un nuevo archivo a la Actividad
@@ -71,7 +72,7 @@ sidebar_position: 5
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-6.png)
 
-<figcaption></figcaption>
+<figcaption>Feed con el archivo subido y el panel de archivos</figcaption>
 </figure>
 
 :::info
@@ -87,7 +88,7 @@ Para notificar a alguien de tu equipo sobre un nuevo post o tema relacionado con
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-7.png)
 
-<figcaption></figcaption>
+<figcaption>Comentario con Rachel etiquetada para recibir la notificación</figcaption>
 </figure>
 
 ### Pestaña de los documentos

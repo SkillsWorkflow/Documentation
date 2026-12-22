@@ -1,6 +1,7 @@
 ---
 id: approve-expenses
 title: Aprobar gastos
+description: "Cómo el responsable del usuario y el responsable del proyecto aprueban o desaprueban los gastos, y dónde lo hace cada uno."
 sidebar_label: Aprobar gastos
 sidebar_position: 3
 ---

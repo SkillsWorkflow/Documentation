@@ -61,17 +61,20 @@ On this page you will find how to create a workspace using the Store as DataSour
 <figure>
 
 ![img-box-shadow](/img/craft/panels/datasource/query-store.png)
+<figcaption>Workspace Data Source tab with the expense query</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/craft/panels/datasource/store-function-example.png)
+<figcaption>Panel Data Source tab with Type set to Store, selecting the expense data source</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/craft/panels/datasource/grid-store-example.png)
+<figcaption>Grid loaded from the Store, grouped by Stage</figcaption>
 
 </figure>

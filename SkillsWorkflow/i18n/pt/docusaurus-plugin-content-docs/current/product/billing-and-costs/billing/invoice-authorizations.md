@@ -1,6 +1,7 @@
 ---
 id:  invoice-authorizations
 title: Autorizações de fatura
+description: "Crie autorizações de fatura a partir de um orçamento aprovado: defina as condições de faturação, gere os pedidos e imprima-os ou consulte a lista."
 sidebar_label: Autorizações de fatura
 sidebar_position: 1
 ---
@@ -27,7 +28,7 @@ Depois de estabelecer as condições de faturação que pretende aplicar, navegu
 <figure>
 
 ![img-box-shadow](/img/university/bills/bills-lesson1-1.png)
-<figcaption></figcaption>
+<figcaption>Condições de faturação de um orçamento com dois clientes de faturação a 50% cada</figcaption>
 </figure>
 
 ### Condições ao entregável
@@ -47,7 +48,7 @@ Pode definir condições nas linhas quer por percentagem, quer por valor.
 <figure>
 
 ![img-box-shadow](/img/university/bills/bills-lesson1-2.png)
-<figcaption></figcaption>
+<figcaption>Condições de faturação de um entregável, abertas a partir das cotações</figcaption>
 </figure>
 
 
@@ -63,7 +64,7 @@ Ao navegar para o feed e alterar o estado do workflow para "faturar" o sistema i
 <figure>
 
 ![img-box-shadow](/img/university/bills/bills-lesson1-3.png)
-<figcaption></figcaption>
+<figcaption>Lista de faturas do orçamento com a fatura gerada</figcaption>
 </figure>
 
 Note que a autorização de fatura será enviada para o sistema financeiro externo emitindo os documentos finais.

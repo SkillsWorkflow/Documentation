@@ -7,7 +7,7 @@ sidebar_label: Generic Automations
 
 ### Description
 
-This article describes the **Generic Create Project** endpoint in `Skills Workflow`.
+**Generic Create Project** is an endpoint in `Skills Workflow`.
 
 Unlike the other integrations in this section, this one is not tied to a named external system. It is a ready-made, credential-protected entry point that lets **any** system create a project in Skills Workflow by calling a web address — without a bespoke integration having to be built for it first.
 

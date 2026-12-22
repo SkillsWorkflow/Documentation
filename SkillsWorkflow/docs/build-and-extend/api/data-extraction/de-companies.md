@@ -1,7 +1,7 @@
 ---
 id: de-companies
 title: DE-Companies
-description: "Extracts the list of companies."
+description: "Extracts the list of companies with their code, currency, timesheet start, required hours, margin type and article."
 sidebar_label: Companies
 sidebar_position: 1
 ---

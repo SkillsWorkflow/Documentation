@@ -1,6 +1,7 @@
 ---
 id: production-access-report
 title: Production Access Report
+description: "Summary and PDF of the monthly Production Access Report: access logs, permissions, production changes, approvals and compliance confirmation."
 sidebar_label: Production Access Report
 ---
 

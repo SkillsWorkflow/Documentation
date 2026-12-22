@@ -1,6 +1,7 @@
 ---
 id: incident-management
 title: Incident Management
+description: "Summary and PDF of how Skills Workflow identifies, escalates and resolves critical incidents, including the 24/7 response team and stakeholder updates."
 sidebar_label: Incident Management
 ---
 

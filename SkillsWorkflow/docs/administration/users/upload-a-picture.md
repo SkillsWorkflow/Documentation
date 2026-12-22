@@ -21,7 +21,7 @@ It will be displayed next to your username in the chat list and every time you d
 <figure>
 
 ![img-box-shadow](/img/integrations/upload-picture1.png)
-<figcaption></figcaption>
+<figcaption>Username menu with the "Profile" option</figcaption>
 </figure>
 
 Click on the button called “Change Image” and upload a file from your computer.
@@ -30,7 +30,7 @@ Click on the button called “Change Image” and upload a file from your comput
 <figure>
 
 ![img-box-shadow](/img/integrations/upload-picture2.png)
-<figcaption></figcaption>
+<figcaption>Profile page with the "Change Image" button below the current picture</figcaption>
 </figure>
 
 - Click open to apply changes.

@@ -59,6 +59,6 @@ The order a project actually moves in, from the brief arriving to the hours bein
 
 ## Where to go next
 
-- [Administering a client](./administrator.md), if you also configure the platform.
+- [Administering a client](/docs/learning-paths/administrator), if you also configure the platform.
 - [Dashboards and reporting](/docs/product/dashboards-and-reporting) for the numbers behind all of
   the above.

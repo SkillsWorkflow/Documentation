@@ -1,6 +1,7 @@
 ---
 id:  client-dashboard
 title: Clientes Workspace
+description: "Workspaces son un recurso poderoso que se utiliza para respaldar rápidamente las decisiones relacionadas con un cliente o proyecto específico."
 sidebar_label: Clientes Workspace
 sidebar_position: 1
 ---
@@ -28,7 +29,7 @@ Planificado, real, ingresos y costes
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-dashboard/university-client-dashboard-1.png)
-<figcaption></figcaption>
+<figcaption>Pestaña Burn Dashboard de un cliente, con la lista Projects</figcaption>
 </figure>
 
 Seleccione el proyecto que desea analizar
@@ -61,7 +62,7 @@ Podrás analizar el beneficio planificado por proyecto y por tipología.
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-dashboard/university-client-dashboard-2.png)
-<figcaption></figcaption>
+<figcaption>Pestaña Profitability Dashboard con los gráficos Profit per Project y Typology Profitability</figcaption>
 </figure>
 
 Además, podrá consultar el margen de beneficio por proyecto por porcentaje y valor, y el beneficio por proyecto (basado en el ingreso de horas planificadas y el costo de horas reales) con la representación de Pareto.
@@ -69,7 +70,7 @@ Además, podrá consultar el margen de beneficio por proyecto por porcentaje y v
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-dashboard/university-client-dashboard-3.png)
-<figcaption></figcaption>
+<figcaption>Gráficos Profit Margin per Project y Profit per Project Pareto</figcaption>
 </figure>
 
  
@@ -89,7 +90,7 @@ Capacidad de Usuarios;
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-dashboard/university-client-dashboard-4.png)
-<figcaption></figcaption>
+<figcaption>Pestaña Projects Allocation Dashboard con la tabla Allocation per User</figcaption>
 </figure>
 
 Tenga en cuenta que este tablero es una tabla y le permite agregar más campos si es necesario.
@@ -99,7 +100,7 @@ Para ello deberá pulsar sobre el icono de su derecha (marcado en naranja), y el
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-dashboard/university-client-dashboard-5.png)
-<figcaption></figcaption>
+<figcaption>Ventana Field Chooser de la tabla Allocation per User</figcaption>
 </figure>
 
 Tenga en cuenta que puede exportar a Excel o imprimir este tablero presionando fuera de la cuadrícula con la función derecha de su mouse.

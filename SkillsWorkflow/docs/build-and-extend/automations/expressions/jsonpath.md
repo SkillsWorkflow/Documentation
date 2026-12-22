@@ -87,5 +87,5 @@ $..client[?(@.Code=='#eval(#eval(NewDateUtc(Today) | AddDays(-1)))')]
 
 ## Related articles
 
-- [Writing expressions](./index.md)
-- [Functions and pipe functions](./functions.md)
+- [Writing expressions](/docs/build-and-extend/automations/expressions/)
+- [Functions and pipe functions](/docs/build-and-extend/automations/expressions/functions)

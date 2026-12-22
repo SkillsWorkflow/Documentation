@@ -1,7 +1,7 @@
 ---
 id: de-estimatesquotesmonth
 title: DE-EstimatesQuotesMonth
-description: "Extracts all data from estimates."
+description: "Extracts all data from estimates: estimate items and item details with their month, time, cost, income, table rate and unit price cost."
 sidebar_label: EstimatesQuotesMonth
 sidebar_position: 2
 ---

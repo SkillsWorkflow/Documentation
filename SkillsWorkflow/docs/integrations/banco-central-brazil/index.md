@@ -7,9 +7,7 @@ sidebar_position: 1
 
 ### Description
 
-This article describes the integration between the **Banco Central do Brasil (BCB)** and `Skills Workflow`.
-
-The BCB publishes the official exchange rates against the Brazilian real (BRL) every business day. This integration reads that bulletin and updates the buy rate and sell rate of the registered currencies, so exchange rates no longer have to be typed in by hand.
+The **Banco Central do Brasil (BCB)** publishes the official exchange rates against the Brazilian real (BRL) every business day. This integration reads that bulletin and updates the buy rate and sell rate of the registered currencies, so exchange rates no longer have to be typed in by hand.
 
 The BCB is the source of truth for these rates. Skills Workflow follows it.
 

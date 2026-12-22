@@ -1,6 +1,7 @@
 ---
 id: de-projects
 title: DE-Projects
+description: "Extracts a list of projects with their number, company, client, contract, dates, brand, product, classification, nature, stage, owner and estimated values."
 sidebar_label: Projects
 sidebar_position: 1
 ---

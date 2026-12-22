@@ -1,9 +1,11 @@
 ---
 id:  utilization-burn-dashboard
 title: Burn e Workspaces de Utilização
+description: "Workspaces são um recurso poderoso usado para apoiar rapidamente as decisões relacionadas a um contrato específico."
 sidebar_label: Burn e Workspaces de Utilização
 sidebar_position: 5
---- 
+---
+ 
 
 ## Burn e Utilization de Utilização
 
@@ -23,7 +25,7 @@ Burn e Utilização - Fee
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/burn-utilization-dashboard/university-burn-utilization-1.png)
-<figcaption></figcaption>
+<figcaption>Aba Burn and Utilization - Fee de um contrato, com os projetos agrupados por etapa</figcaption>
 </figure>
  
 A primeira parte fornece um resumo total para todos os projetos mapeados para a taxa do seguinte:
@@ -44,7 +46,7 @@ Clique na guia "Burn e Utilizatição Por Função - Fee";
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/burn-utilization-dashboard/university-burn-utilization-2.png)
-<figcaption></figcaption>
+<figcaption>Aba Burn and Utilization per Role - Fee, com as horas por departamento e grupo de tipologia</figcaption>
 </figure> 
 
 A primeira parte fornece um resumo total para todos os grupos de tipologia citados na taxa e/ou horas reais registradas para os projetos mapeados para a taxa do seguinte:
@@ -62,7 +64,7 @@ A segunda parte mostra o detalhamento por Grupo de Tipologia por Departamento. O
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/burn-utilization-dashboard/university-burn-utilization-3.png)
-<figcaption></figcaption>
+<figcaption>Gráficos Monthly Distribution e Contribution by Typology Group</figcaption>
 </figure>
 
 #### Distribuição Mensal
@@ -78,7 +80,7 @@ Um gráfico de pizza mostrando o detalhamento das horas reais por grupo de tipol
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/burn-utilization-dashboard/university-burn-utilization-4.png)
-<figcaption></figcaption>
+<figcaption>Gráficos Utilization by Typology Group e Utilization by User</figcaption>
 </figure> 
 
 #### Utilização por Grupo de Tipologia

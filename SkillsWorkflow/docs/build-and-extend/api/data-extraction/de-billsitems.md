@@ -1,7 +1,7 @@
 ---
 id: de-billsitems
 title: DE-BillsItems
-description: "Extracts Bill Items information."
+description: "Extracts bill items with their service, description, user, VAT, unit price, discount, quantity and values, plus the estimate item values."
 sidebar_label: BillsItems
 sidebar_position: 1
 ---

@@ -1,6 +1,7 @@
 ---
 id: create-client-requests
 title: Como criar solicitações de clientes
+description: "Da perspectiva do cliente, agora você pode criar e controlar suas próprias solicitações usando o Skills Workflow."
 sidebar_label: Criar solicitações de clientes
 sidebar_position: 6
 ---
@@ -17,7 +18,7 @@ Da perspectiva do cliente, agora você pode criar e controlar suas próprias sol
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-1.png)
 
-<figcaption></figcaption>
+<figcaption>Menu "+" de um projeto com a opção "Job"</figcaption>
 </figure>
 
 ### Preenchimento do formulário de criação de uma atividade.
@@ -31,7 +32,7 @@ Da perspectiva do cliente, agora você pode criar e controlar suas próprias sol
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-2.png)
 
-<figcaption></figcaption>
+<figcaption>Formulário de criação de uma atividade com os campos Título, Departamento, Tipo e as datas de início e fim</figcaption>
 </figure>
 
 ### Depois de preencher o formulário com toda a informação, por favor certifique-se de enviar a postagem para que a atividade fique criada no Skills.
@@ -44,7 +45,7 @@ Da perspectiva do cliente, agora você pode criar e controlar suas próprias sol
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-3.png)
 
-<figcaption></figcaption>
+<figcaption>Nova atividade com a descrição e um anexo, pronta a enviar</figcaption>
 </figure>
 
 ### Movendo a etapa de uma atividade
@@ -61,7 +62,7 @@ Da perspectiva do cliente, agora você pode criar e controlar suas próprias sol
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-4.png)
 
-<figcaption></figcaption>
+<figcaption>Opções de etapa da atividade, com "Send to PM"</figcaption>
 </figure>
 
 ### Ao longo do processo, você sempre poderá verificar a etapa em que a atividade está, clicando na sub-lista de atividades "Minhas".
@@ -74,7 +75,7 @@ Da perspectiva do cliente, agora você pode criar e controlar suas próprias sol
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-5.png)
 
-<figcaption></figcaption>
+<figcaption>Menu de atividades com a sub-lista "Minhas" selecionada</figcaption>
 </figure>
 
 Also it is possible to create Sub-Jobs under a main Job.
@@ -91,7 +92,7 @@ Also it is possible to create Sub-Jobs under a main Job.
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson6-6.png)
 
-<figcaption></figcaption>
+<figcaption>Menu "+" de uma atividade com a opção "Sub-Job"</figcaption>
 </figure>
 
 ## Artigos relacionados

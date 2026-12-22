@@ -1,7 +1,7 @@
 ---
 id:  ui-selectBox
-title: ' '
-description: "A sub namespace of UI, exclusive for select box operations ---"
+title: Select Box
+description: "SW.UI.SelectBox methods: get the data source of a SelectBox from an endpoint and set the width of its list to fit the largest item."
 sidebar_label: Select Box
 ---
 

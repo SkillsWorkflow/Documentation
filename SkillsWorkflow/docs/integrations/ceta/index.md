@@ -7,8 +7,6 @@ sidebar_position: 1
 
 ### Description
 
-This article describes the integration between **CETA** and `Skills Workflow`.
-
 CETA is the agency's job and financial back office. This integration splits the responsibilities cleanly between the two systems, so each one owns what it is best at:
 
 - **Skills Workflow owns the commercial master data** — clients and products are managed there and pushed to CETA.

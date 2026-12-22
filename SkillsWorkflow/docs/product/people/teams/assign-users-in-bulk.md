@@ -1,7 +1,7 @@
 ---
 id:  assign-users
 title: Massively assign or unassign users
-description: "Follow the next steps to massively assign or unassign users on the Jobs' teams: If the intention is to unassign users from the jobs' teams, the process is the…"
+description: "Assign or unassign users on the teams of several Jobs at once: select the Jobs, choose the assignment type and pick the users."
 sidebar_label: Massively assign or unassign users
 sidebar_position: 10
 ---
@@ -19,7 +19,7 @@ Follow the next steps to massively assign or unassign users on the Jobs' teams:
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson9-1.png)
-<figcaption></figcaption>
+<figcaption>Jobs list with several Jobs selected and the "Allocate users" button</figcaption>
 </figure>
 
  
@@ -29,7 +29,7 @@ Follow the next steps to massively assign or unassign users on the Jobs' teams:
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson9-2.png)
-<figcaption></figcaption>
+<figcaption>"Allocate Users" popup with the Assignment Type list open</figcaption>
 </figure>
 
 - Choose the intended user (you can type the name for easier finding) and click **OK**
@@ -37,7 +37,7 @@ Follow the next steps to massively assign or unassign users on the Jobs' teams:
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson9-3.png)
-<figcaption></figcaption>
+<figcaption>"Allocate Users" popup with the User list open</figcaption>
 </figure>
 
 - Repeat this action if more users need to be assigned
@@ -47,7 +47,7 @@ If the intention is to unassign users from the jobs' teams, the process is the s
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson9-4.png)
-<figcaption></figcaption>
+<figcaption>"Remove Allocated Users" popup with the Assignment Type and User selected</figcaption>
 </figure>
 
 ## Related articles

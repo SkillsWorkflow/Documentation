@@ -34,7 +34,7 @@ A workflow is a JSON document holding a list of actions. The builder draws it, b
 | `requiresAuthentication` | Whether an inbound call must be authenticated. |
 | `actions` | The chain. See below. |
 | `subWorkflows` | Named action chains this workflow can call. |
-| `scheduler` | Present only on scheduled workflows. See [How automations start](./triggers.md#schedules). |
+| `scheduler` | Present only on scheduled workflows. See [How automations start](/docs/build-and-extend/automations/triggers#schedules). |
 
 ## Chaining actions
 
@@ -46,7 +46,7 @@ Every action carries an `actionType` and a `name`, and the `name` is how the res
 { "actionType": "Result", "name": "Exit" }
 ```
 
-Branching works differently: [`Case`](./actions-reference.md#case) replaces `next` with `nextActions`, a list of candidate branches, and one of them may be marked `{ "default": true }`.
+Branching works differently: [`Case`](/docs/build-and-extend/automations/actions#case) replaces `next` with `nextActions`, a list of candidate branches, and one of them may be marked `{ "default": true }`.
 
 ## Rules a workflow must satisfy
 
@@ -59,11 +59,11 @@ These are checked when the workflow is saved. A workflow that breaks any of them
 - `Result` must not carry `next`.
 - No cycle without a way out.
 
-Scheduled workflows add their own rules, listed under [Schedules](./triggers.md#schedules).
+Scheduled workflows add their own rules, listed under [Schedules](/docs/build-and-extend/automations/triggers#schedules).
 
 ## Sub-workflows
 
-A sub-workflow is a named chain kept beside the main one and called by [`ExecuteSubWorkflow`](./actions-reference.md#executesubworkflow) or run per item by [`Loop`](./actions-reference.md#loop). It follows the same rules as the workflow: its own `Start`, its own `Result`, unique names inside it.
+A sub-workflow is a named chain kept beside the main one and called by [`ExecuteSubWorkflow`](/docs/build-and-extend/automations/actions#executesubworkflow) or run per item by [`Loop`](/docs/build-and-extend/automations/actions#loop). It follows the same rules as the workflow: its own `Start`, its own `Result`, unique names inside it.
 
 ```json title="An empty sub-workflow, ready to fill in"
 {
@@ -105,6 +105,6 @@ Name actions after what they do rather than what they are. `FetchSuppliers` tell
 
 ## Related articles
 
-- [Actions](./actions-reference.md)
-- [Expressions](./expressions/index.md)
-- [How automations start](./triggers.md)
+- [Actions](/docs/build-and-extend/automations/actions)
+- [Expressions](/docs/build-and-extend/automations/expressions/)
+- [How automations start](/docs/build-and-extend/automations/triggers)

@@ -1,11 +1,11 @@
 ---
 id: okta
 title: 'Okta'
-description: "In this article, you'll learn how to integrate with Okta SSO."
+description: "Set up SAML single sign-on (SSO) between Okta and Skills Workflow: create the app in Okta and copy its settings to the SSO page."
 sidebar_label: Okta
 ---
 
-In this article, you'll learn how to integrate with Okta SSO. When you integrate Skills Workflow with Okta, you can:
+When you integrate Skills Workflow with Okta, you can:
 
 * Control in Okta who has access to Skills Workflow.
 * Enable your users to be automatically signed-in to Skills Workflow with their Okta accounts.
@@ -58,16 +58,20 @@ Follow these steps to enable Okta SSO in the Admin center.
 
 1. In the **Admin center**, on the left pane navigate to **Applications** and click on **Create New App**.   
 
-    ![Screenshot shows button to create a new App.](/img/integrations/okta/1-Okta-Applications.png "Create New App")
-    ![Screenshot shows button to create a new App.](/img/integrations/okta/1-Okta-Create-App-Integration.png "Create New App")
+    ![img-box-shadow](/img/integrations/okta/1-Okta-Applications.png "Create New App")
+    <figcaption>Applications page with the Create App Integration button</figcaption>
+    ![img-box-shadow](/img/integrations/okta/1-Okta-Create-App-Integration.png "Create New App")
+    <figcaption>Create New App button in the app integration catalog</figcaption>
 
 2. For Sign-in method, select **SAML 2.0**, and click **Next**.   
 
-   ![Screenshot shows sign-in method.](/img/integrations/okta/2-Okta-Create-New-App-SAML2.png "Sign-in method")
+   ![img-box-shadow](/img/integrations/okta/2-Okta-Create-New-App-SAML2.png "Sign-in method")
+   <figcaption>SAML 2.0 selected as the sign-in method</figcaption>
 
 3. On the **General Settings**, configure the  **App Name** and **App Logo**.
 
-   ![Screenshot shows button to add an App.](/img/integrations/okta/3-Okta-AppNameImage.png "App Name and Logo")
+   ![img-box-shadow](/img/integrations/okta/3-Okta-AppNameImage.png "App Name and Logo")
+   <figcaption>General Settings with the app name and logo</figcaption>
 
 4. On the **SAML Settings** section, perform the following steps:
 
@@ -75,21 +79,26 @@ Follow these steps to enable Okta SSO in the Admin center.
     - In the **Audiance URI (SP Entity ID)** text box, type the URL: `https://auth.skillsworkflow.com/saml2`
     - Leave the other settings with the default values
 
-        ![Screenshot shows button to add an App.](/img/integrations/okta/4-Okta-Configure-SAML2.png "Sign-on URL and Audiance URI")
-        ![Screenshot shows button to add an App.](/img/integrations/okta/5-Okta-Complete-SAML2.png "App Name and Image")
+        ![img-box-shadow](/img/integrations/okta/4-Okta-Configure-SAML2.png "Sign-on URL and Audiance URI")
+        <figcaption>SAML Settings with the Single sign-on URL and Audience URI</figcaption>
+        ![img-box-shadow](/img/integrations/okta/5-Okta-Complete-SAML2.png "App Name and Image")
+        <figcaption>End of the Configure SAML step, with the Next button</figcaption>
     
     
 5. On the **Are you a Customer or partner** section, select the  **I'm an Okta customer adding an internal app**, and then click on **Finish**.
 
-	![Screenshot shows the Certificate download link.](/img/integrations/okta/6-Okta-Finish-SAML2.png "Finish")
+	![img-box-shadow](/img/integrations/okta/6-Okta-Finish-SAML2.png "Finish")
+	<figcaption>Feedback step with the Okta customer option selected</figcaption>
 
 6. Once the app is created, go to the **Assignments** tab, assign the people or groups that will have access to use the SSO App.
 
-	![Screenshot shows how to assing people](/img/integrations/okta/7-Okta-Assign-People.png "Metadata")
+	![img-box-shadow](/img/integrations/okta/7-Okta-Assign-People.png "Metadata")
+	<figcaption>Assign menu on the Assignments tab</figcaption>
 
 7. On the **Sign On** tab, click on the **View SAML setup instructions**.
 
-	![Screenshot shows te metadata configuration.](/img/integrations/okta/8-Okta-SignOn-Tab-View-SAML-Instructions.png "Metadata Configuration")
+	![img-box-shadow](/img/integrations/okta/8-Okta-SignOn-Tab-View-SAML-Instructions.png "Metadata Configuration")
+	<figcaption>View SAML setup instructions button on the Sign On tab</figcaption>
 
 8. Copy the configurations to the system SSO configuration, by accessing the **Maintenance** and navigating to **SSO page**.
    
@@ -97,8 +106,10 @@ Follow these steps to enable Okta SSO in the Admin center.
       - Okta **Identity Provider Issuer** to the system `Entity ID`
       - Okta **X.509 Certificate** to the system `Certificate`
 
-    ![Screenshot shows Okta Configuration.](/img/integrations/okta/9-Okta-SignOn-Data-Configuration.png "Metadata Configuration")
-    ![Screenshot shows Skills Workflow SSO Configuration.](/img/integrations/okta/10-Okta-SkillsWorkflow-SSO-Setup.png "Metadata Configuration")
+    ![img-box-shadow](/img/integrations/okta/9-Okta-SignOn-Data-Configuration.png "Metadata Configuration")
+    <figcaption>Okta SAML setup instructions with the URL, issuer and certificate</figcaption>
+    ![img-box-shadow](/img/integrations/okta/10-Okta-SkillsWorkflow-SSO-Setup.png "Metadata Configuration")
+    <figcaption>SSO configuration in Skills Workflow</figcaption>
 
 ---
 ### Improving user experience
@@ -112,7 +123,8 @@ Please proceed with the following steps:
 
 1. On the **General tab**, set the **application visibility** as **not visible** to the users
 
-    ![Screenshot shows Okta App Visibility.](/img/integrations/okta/11-Okta-Hide-App-Icon.png "Do not display application icon to users")
+    ![img-box-shadow](/img/integrations/okta/11-Okta-Hide-App-Icon.png "Do not display application icon to users")
+    <figcaption>Do not display application icon to users selected in App Settings</figcaption>
 
 3. Go to **Applications**, and create a **Bookmark App**. 
    
@@ -121,6 +133,9 @@ Please proceed with the following steps:
    - And assign the users to this new **Bookmark App**
    - Once it is created, go back to Bookmark App settings and under **General** tab, add a **Logo** to the Bookmark App
 
-    ![Screenshot shows Okta App Visibility.](/img/integrations/okta/12-Okta-Create-Bookmark-App.png "Configuring Bookmark app")
-    ![Screenshot shows Okta App Visibility.](/img/integrations/okta/13-Okta-Edit-Bookmark-App-Logo.png "Adding Bookmark app Logo")
-    ![Screenshot shows Okta App Visibility.](/img/integrations/okta/14-Okta-End-User.png "Okta End User App")
+    ![img-box-shadow](/img/integrations/okta/12-Okta-Create-Bookmark-App.png "Configuring Bookmark app")
+    <figcaption>Add Bookmark App general settings</figcaption>
+    ![img-box-shadow](/img/integrations/okta/13-Okta-Edit-Bookmark-App-Logo.png "Adding Bookmark app Logo")
+    <figcaption>Edit Logo popup of the Bookmark App</figcaption>
+    ![img-box-shadow](/img/integrations/okta/14-Okta-End-User.png "Okta End User App")
+    <figcaption>Skills Workflow app on the Okta end-user dashboard</figcaption>

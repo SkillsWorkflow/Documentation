@@ -8,7 +8,7 @@ sidebar_position: 3
 
 ## What is a Stage Type?
 
-A **stage type** is the classification attached to a [stage](stages.md). Every stage must have exactly one stage type.
+A **stage type** is the classification attached to a [stage](/docs/administration/workflows/stages). Every stage must have exactly one stage type.
 
 Stage types are used for:
 - **Reporting** — group and filter documents by stage category rather than individual stage names
@@ -37,7 +37,7 @@ This is useful when different teams or document types use slightly different sta
 
 Skills Workflow includes a default list of stage types. Not every environment will use all of them, but this list is the correct reference when you need the default system values.
 
-If you need to confirm which stage types are actually being used in your environment, check [`DE-Stages`](../../build-and-extend/api/data-extraction/de-stages.md).
+If you need to confirm which stage types are actually being used in your environment, check [`DE-Stages`](/docs/build-and-extend/api/data-extraction/de-stages).
 
 In that query:
 
@@ -113,4 +113,4 @@ In that query:
 
 - Keep stage names user-friendly, but keep stage types consistent.
 - Reuse the same stage type for stages that have the same business meaning.
-- Before creating reports or integrations, confirm the values used in your environment with [`DE-Stages`](../../build-and-extend/api/data-extraction/de-stages.md).
+- Before creating reports or integrations, confirm the values used in your environment with [`DE-Stages`](/docs/build-and-extend/api/data-extraction/de-stages).

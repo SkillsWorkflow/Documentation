@@ -60,6 +60,6 @@ aprueban las horas.
 
 ## A dónde ir después
 
-- [Administrar un cliente](./administrator.md), si también configuras la plataforma.
+- [Administrar un cliente](/docs/learning-paths/administrator), si también configuras la plataforma.
 - [Dashboards e informes](/docs/product/dashboards-and-reporting) para los números detrás de
   todo esto.

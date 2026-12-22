@@ -7,8 +7,6 @@ sidebar_label: Timely
 
 ### Description
 
-This article describes the integration between **Timely** and `Skills Workflow`.
-
 Timely is where people actually record their hours — a lightweight, pleasant time tracker that teams will genuinely use. Skills Workflow is where those hours have to end up, because that is where cost, capacity, utilisation and billing are calculated.
 
 This integration lets the agency have both: people track time in the tool they like, and the platform gets the time data it needs, without anyone entering the same hours twice or exporting spreadsheets at month end.

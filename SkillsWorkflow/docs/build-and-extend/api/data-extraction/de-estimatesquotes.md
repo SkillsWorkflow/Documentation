@@ -1,7 +1,7 @@
 ---
 id: de-estimatesquotes
 title: DE-EstimatesQuotes
-description: "Extracts the estimate details."
+description: "Extracts the estimate details: estimate items and item details with supplier, service, department, typology group, user, cost, income and margin."
 sidebar_label: EstimatesQuotes
 sidebar_position: 1
 ---

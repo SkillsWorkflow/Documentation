@@ -9,7 +9,7 @@ sidebar_position: 3
 import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem';
 import ActionCatalog from '@site/src/components/automations/ActionCatalog.jsx';
 
-This section describes the action types available in an Automation Workflow. Browse them by category below — each card jumps to that action's full reference, with its configuration, JSON template and examples.
+Browse the action types available in an Automation Workflow by category. Each card jumps to that action's full reference, with its configuration, JSON template and examples.
 
 <ActionCatalog />
 

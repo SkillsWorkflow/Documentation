@@ -1,6 +1,7 @@
 ---
 id: timesheet-approvals-dashboard
 title: Horas de Tiempo en Falta y Aprobaciones Workspace
+description: "Información en tiempo real sobre los usuarios bloqueados por horas faltantes o por aprobaciones faltantes de las hojas de tiempo de sus subordinados."
 sidebar_label: Horas de Tiempo en Falta y Aprobaciones Workspace
 sidebar_position: 8
 ---
@@ -12,7 +13,7 @@ Para acceder, seleccione "Horas de Tiempo en Falta y Aprobaciones" en el menú d
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/missing-timesheets-dashboard/university-missing-timesheets-1.png)
-<figcaption></figcaption>
+<figcaption>Workspace Missing Timesheet Hours and Approvals con los gráficos y la lista Blocked and Delinquent Users</figcaption>
 </figure>
 
 El workspace tiene 2 secciones que muestran lo siguiente:
@@ -40,7 +41,7 @@ Una lista que muestra los usuarios bloqueados en cada departamento con las sigui
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/missing-timesheets-dashboard/university-missing-timesheets-2.png)
-<figcaption></figcaption>
+<figcaption>Lista Blocked and Delinquent Users y registro Log of Blocking and Unblocking</figcaption>
 </figure>
 
 ## Artículos relacionados

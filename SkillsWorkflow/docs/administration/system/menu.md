@@ -55,6 +55,7 @@ To activate one or more properties of the the new menu, the Show new menu button
 <figure>
 
 ![img-box-shadow](/img/craft/configuration/system/properties.png)
+<figcaption>The properties of the Left menu, on the System tab of Maintenance &gt; Configuration</figcaption>
 
 </figure>
 
@@ -75,11 +76,13 @@ function onShowing(menus) {
 <figure>
 
 ![img-box-shadow](/img/craft/configuration/system/menu-icon-property-example.png)
+<figcaption>The On showing function of the Left menu</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/craft/configuration/system/menu-icon-example.png)
+<figcaption>The Fees menu entry with the calendar icon</figcaption>
 
 </figure>

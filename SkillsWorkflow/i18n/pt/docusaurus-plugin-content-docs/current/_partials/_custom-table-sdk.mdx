@@ -1,8 +1,10 @@
+{/* Shared partial: Custom Table SDK reference. Imported by SDK page and university guide. */}
+
 ### get
 
 #### Descrição
 
-Obtém todas as linhas de uma tabela personalizada e devolve-as como objetos JavaScript simples.
+Obtém todas as linhas de uma tabela personalizada e devolve-as como objetos JavaScript simples (com os nomes das colunas como chaves).
 Opcionalmente ordena o resultado por uma coluna no cliente.
 
 #### Método(s)
@@ -14,10 +16,41 @@ declare function get(
 ): Promise<object[]>
 ```
 
+<table className="custom-table">
+    <thead>
+        <tr>
+            <th>Parâmetro</th>
+            <th>Tipo</th>
+            <th>Obrigatório</th>
+            <th>Predefinição</th>
+            <th>Descrição</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr className="selected">
+            <td><code>customTableName</code></td>
+            <td>string</td>
+            <td>true</td>
+            <td></td>
+            <td>Nome da tabela personalizada</td>
+        </tr>
+        <tr className="selected">
+            <td><code>orderByColumnName</code></td>
+            <td>string</td>
+            <td>false</td>
+            <td>null</td>
+            <td>Nome da coluna pela qual os resultados são ordenados (no cliente)</td>
+        </tr>
+    </tbody>
+</table>
+
 #### Utilização básica
 
 ```javascript
+// Get all rows from the "ProductCatalog" table
 const rows = await SW.Document.CustomTable.get("ProductCatalog");
+
+// Get rows sorted by "Name"
 const sorted = await SW.Document.CustomTable.get("ProductCatalog", "Name");
 ```
 
@@ -27,16 +60,89 @@ const sorted = await SW.Document.CustomTable.get("ProductCatalog", "Name");
 
 #### Descrição
 
-Cria a definição de uma tabela personalizada ou adiciona colunas a uma tabela já existente.
+Cria a definição de uma nova tabela personalizada ou adiciona colunas a uma tabela já existente.
+Define a coluna chave e o esquema (nomes das colunas e tipos de dados).
+
+#### Método(s)
+
+```js
+declare function create(
+    customTableName: string,
+    model: CustomTablePostModel
+): Promise<any>
+```
+
+<table className="custom-table">
+    <thead>
+        <tr>
+            <th>Parâmetro</th>
+            <th>Tipo</th>
+            <th>Obrigatório</th>
+            <th>Predefinição</th>
+            <th>Descrição</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr className="selected">
+            <td><code>customTableName</code></td>
+            <td>string</td>
+            <td>true</td>
+            <td></td>
+            <td>Nome da tabela personalizada a criar</td>
+        </tr>
+        <tr className="selected">
+            <td><code>model</code></td>
+            <td>CustomTablePostModel</td>
+            <td>true</td>
+            <td></td>
+            <td>Definição da tabela, incluindo a coluna chave e as colunas</td>
+        </tr>
+    </tbody>
+</table>
+
+**CustomTablePostModel**
+
+<table className="custom-table">
+    <thead>
+        <tr>
+            <th>Propriedade</th>
+            <th>Tipo</th>
+            <th>Obrigatório</th>
+            <th>Descrição</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr className="selected">
+            <td><code>KeyColumnName</code></td>
+            <td>string</td>
+            <td>true</td>
+            <td>Nome da coluna de chave primária (por exemplo <code>"Oid"</code>)</td>
+        </tr>
+        <tr className="selected">
+            <td><code>KeyDataTypeId</code></td>
+            <td>number</td>
+            <td>false</td>
+            <td>Tipo de dados da coluna chave (consulte a tabela de tipos de dados abaixo)</td>
+        </tr>
+        <tr className="selected">
+            <td><code>Columns</code></td>
+            <td>CustomTableColumnPostModel[]</td>
+            <td>true</td>
+            <td>Array de definições de coluna</td>
+        </tr>
+    </tbody>
+</table>
+
+#### Utilização básica
 
 ```javascript
 await SW.Document.CustomTable.create("ProductCatalog", {
     KeyColumnName: "Oid",
-    KeyDataTypeId: 9,
+    KeyDataTypeId: 9, // UniqueIdentifier
     Columns: [
-        { ColumnName: "Name", ColumnDataTypeId: 6 },
-        { ColumnName: "Price", ColumnDataTypeId: 4 },
-        { ColumnName: "IsActive", ColumnDataTypeId: 0 }
+        { ColumnName: "Name", ColumnDataTypeId: 6 },       // Varchar100
+        { ColumnName: "Price", ColumnDataTypeId: 4 },       // Money
+        { ColumnName: "IsActive", ColumnDataTypeId: 0 },    // Boolean
     ]
 });
 ```
@@ -48,21 +154,151 @@ await SW.Document.CustomTable.create("ProductCatalog", {
 #### Descrição
 
 Insere ou atualiza uma ou várias linhas numa tabela personalizada.
+Aceita uma única linha ou um array de linhas. Cada linha define a sua chave e os valores das suas colunas.
+
+#### Método(s)
+
+```js
+declare function insert(
+    customTableName: string,
+    rows: CustomTableRowPostModel | CustomTableRowPostModel[]
+): Promise<any[]>
+```
+
+<table className="custom-table">
+    <thead>
+        <tr>
+            <th>Parâmetro</th>
+            <th>Tipo</th>
+            <th>Obrigatório</th>
+            <th>Predefinição</th>
+            <th>Descrição</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr className="selected">
+            <td><code>customTableName</code></td>
+            <td>string</td>
+            <td>true</td>
+            <td></td>
+            <td>Nome da tabela personalizada</td>
+        </tr>
+        <tr className="selected">
+            <td><code>rows</code></td>
+            <td>CustomTableRowPostModel | CustomTableRowPostModel[]</td>
+            <td>true</td>
+            <td></td>
+            <td>Uma linha ou um array de linhas a inserir ou atualizar</td>
+        </tr>
+    </tbody>
+</table>
+
+**CustomTableRowPostModel**
+
+<table className="custom-table">
+    <thead>
+        <tr>
+            <th>Propriedade</th>
+            <th>Tipo</th>
+            <th>Obrigatório</th>
+            <th>Descrição</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr className="selected">
+            <td><code>KeyValue</code></td>
+            <td>any</td>
+            <td>false</td>
+            <td>Valor da coluna chave para esta linha (por exemplo um GUID)</td>
+        </tr>
+        <tr className="selected">
+            <td><code>KeyColumnName</code></td>
+            <td>string</td>
+            <td>false</td>
+            <td>Nome da coluna chave (por exemplo <code>"Oid"</code>)</td>
+        </tr>
+        <tr className="selected">
+            <td><code>Columns</code></td>
+            <td>CustomTableRowColumnPostModel[]</td>
+            <td>true</td>
+            <td>Array de pares nome/valor de coluna para esta linha</td>
+        </tr>
+    </tbody>
+</table>
+
+**CustomTableRowColumnPostModel**
+
+<table className="custom-table">
+    <thead>
+        <tr>
+            <th>Propriedade</th>
+            <th>Tipo</th>
+            <th>Obrigatório</th>
+            <th>Descrição</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr className="selected">
+            <td><code>ColumnName</code></td>
+            <td>string</td>
+            <td>true</td>
+            <td>Nome da coluna</td>
+        </tr>
+        <tr className="selected">
+            <td><code>ColumnDataTypeId</code></td>
+            <td>number</td>
+            <td>false</td>
+            <td>ID do tipo de dados (consulte a tabela de tipos de dados)</td>
+        </tr>
+        <tr className="selected">
+            <td><code>Value</code></td>
+            <td>any</td>
+            <td>true</td>
+            <td>O valor a guardar</td>
+        </tr>
+    </tbody>
+</table>
+
+#### Utilização básica
 
 ```javascript
+// Insert a single row
 await SW.Document.CustomTable.insert("ProductCatalog", {
     KeyValue: SW.Utils.Guid.getNew(),
     KeyColumnName: "Oid",
     Columns: [
         { ColumnName: "Name", ColumnDataTypeId: 6, Value: "Widget A" },
-        { ColumnName: "Price", ColumnDataTypeId: 4, Value: 29.99 }
+        { ColumnName: "Price", ColumnDataTypeId: 4, Value: 29.99 },
+        { ColumnName: "IsActive", ColumnDataTypeId: 0, Value: true },
     ]
 });
+
+// Insert multiple rows at once
+await SW.Document.CustomTable.insert("ProductCatalog", [
+    {
+        KeyValue: SW.Utils.Guid.getNew(),
+        KeyColumnName: "Oid",
+        Columns: [
+            { ColumnName: "Name", Value: "Widget A" },
+            { ColumnName: "Price", Value: 29.99 },
+        ]
+    },
+    {
+        KeyValue: SW.Utils.Guid.getNew(),
+        KeyColumnName: "Oid",
+        Columns: [
+            { ColumnName: "Name", Value: "Widget B" },
+            { ColumnName: "Price", Value: 49.99 },
+        ]
+    }
+]);
 ```
 
 ---
 
 ### Referência de tipos de dados
+
+Cada coluna tem um `ColumnDataTypeId` que define o tipo de dados SQL usado para o armazenamento.
 
 <table className="custom-table">
     <thead>
@@ -74,15 +310,15 @@ await SW.Document.CustomTable.insert("ProductCatalog", {
     </thead>
     <tbody>
         <tr className="selected"><td><code>0</code></td><td>Boolean</td><td>Verdadeiro / Falso</td></tr>
-        <tr className="selected"><td><code>1</code></td><td>Date</td><td>Data</td></tr>
+        <tr className="selected"><td><code>1</code></td><td>Date</td><td>Valor de data</td></tr>
         <tr className="selected"><td><code>2</code></td><td>Float</td><td>Número decimal</td></tr>
         <tr className="selected"><td><code>3</code></td><td>Integer</td><td>Número inteiro</td></tr>
         <tr className="selected"><td><code>4</code></td><td>Money</td><td>Valor monetário</td></tr>
-        <tr className="selected"><td><code>5</code></td><td>Varchar50</td><td>Texto até 50 caracteres</td></tr>
-        <tr className="selected"><td><code>6</code></td><td>Varchar100</td><td>Texto até 100 caracteres</td></tr>
-        <tr className="selected"><td><code>7</code></td><td>VarcharMax</td><td>Texto sem limite prático</td></tr>
+        <tr className="selected"><td><code>5</code></td><td>Varchar50</td><td>Texto (máx. 50 caracteres)</td></tr>
+        <tr className="selected"><td><code>6</code></td><td>Varchar100</td><td>Texto (máx. 100 caracteres)</td></tr>
+        <tr className="selected"><td><code>7</code></td><td>VarcharMax</td><td>Texto (ilimitado)</td></tr>
         <tr className="selected"><td><code>8</code></td><td>Text</td><td>Texto longo</td></tr>
         <tr className="selected"><td><code>9</code></td><td>UniqueIdentifier</td><td>GUID / UUID</td></tr>
-        <tr className="selected"><td><code>10</code></td><td>Varchar200</td><td>Texto até 200 caracteres</td></tr>
+        <tr className="selected"><td><code>10</code></td><td>Varchar200</td><td>Texto (máx. 200 caracteres)</td></tr>
     </tbody>
 </table>

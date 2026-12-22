@@ -15,7 +15,7 @@ After creating your Project, you can start planning the amount of time that each
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson7-1.png)
-<figcaption></figcaption>
+<figcaption>"Planned Hours" tab of a Project with the "Add a row" button</figcaption>
 </figure>
 
 3. On the User column, select the specific person that you would like to plan the hours for.
@@ -23,7 +23,7 @@ After creating your Project, you can start planning the amount of time that each
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson7-2.png)
-<figcaption></figcaption>
+<figcaption>User list open on a new row of the planned hours table</figcaption>
 </figure>
 
 4. The person's typology (i.e. position) will appear automatically on the Typology column.
@@ -35,7 +35,7 @@ After creating your Project, you can start planning the amount of time that each
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson7-3.png)
-<figcaption></figcaption>
+<figcaption>Planned hours table with the Planned, Actual, Forecast and monthly columns filled in</figcaption>
 </figure>
 
 Alternatively, you may plan the hours for a generic typology without selecting a specific person.
@@ -68,7 +68,7 @@ The column Actual and Forecast will show the sum of all monthly forecasts with t
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson7-4.png)
-<figcaption></figcaption>
+<figcaption>Timesheets Scheduler with the "Remaining Time" column</figcaption>
 </figure>
 
 This column will show the remaining planned time allocated to you specifically, or to your position.

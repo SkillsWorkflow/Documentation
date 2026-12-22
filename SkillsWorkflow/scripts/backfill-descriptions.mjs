@@ -19,6 +19,7 @@
  *
  * Apply:
  *   node scripts/backfill-descriptions.mjs --write
+ *   node scripts/backfill-descriptions.mjs --locale=pt-br --write
  */
 
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
@@ -27,9 +28,14 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
-const DOCS_DIR = resolve(ROOT, 'docs');
-
 const WRITE = process.argv.includes('--write');
+
+// `--locale=es` backfills the translated copies under i18n/, deriving each
+// description from the translated page's own opening text.
+const LOCALE = (process.argv.find((a) => a.startsWith('--locale=')) || '').slice('--locale='.length);
+const DOCS_DIR = LOCALE
+    ? resolve(ROOT, 'i18n', LOCALE, 'docusaurus-plugin-content-docs', 'current')
+    : resolve(ROOT, 'docs');
 const SHOW_ALL = process.argv.includes('--all');
 const FILTER = (process.argv.find((a) => a.startsWith('--filter=')) || '').slice('--filter='.length);
 
@@ -129,7 +135,10 @@ function deriveDescription(body, title) {
     if (!text) return null;
 
     // Repo-wide boilerplate opener — the sentence after it is the informative one.
-    const withoutBoilerplate = text.replace(/^This (article|document|page) describes[^.]*\.\s*/i, '').trim();
+    const withoutBoilerplate = text
+        .replace(/^This (article|document|page) describes[^.]*\.\s*/i, '')
+        .replace(/^Est[ea] (artigo|documento|página|artículo) descr(eve|ibe)[^.]*\.\s*/i, '')
+        .trim();
     if (withoutBoilerplate.length >= MIN_LENGTH) text = withoutBoilerplate;
 
     // MDX hero components flatten to their own heading text, repeating the page

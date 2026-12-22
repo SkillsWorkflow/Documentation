@@ -1,6 +1,7 @@
 ---
 id:  create-projects
 title: Crear proyectos
+description: "Para crear un nuevo Proyecto, navegue hasta el módulo “Clientes”."
 sidebar_label: Crear proyectos
 sidebar_position: 1
 ---
@@ -13,7 +14,7 @@ sidebar_position: 1
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-1.png)
-<figcaption></figcaption>
+<figcaption>Módulo Clientes con un cliente seleccionado y sus proyectos</figcaption>
 </figure>
 
 3. Después de seleccionar un cliente, haga clic en "+" para abrir una nueva ventana emergente de creación de proyectos.
@@ -27,7 +28,7 @@ sidebar_position: 1
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-2.png)
-<figcaption></figcaption>
+<figcaption>Ventana emergente de creación de Proyecto con los campos Título, Tipo, Fecha de Inicio, Fecha de Fin y Producto</figcaption>
 </figure>
 
 ### Agregar un resumen al proyecto
@@ -38,7 +39,7 @@ sidebar_position: 1
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-3.png)
-<figcaption></figcaption>
+<figcaption>Ventana emergente de creación de Proyecto con el brief escrito en la descripción</figcaption>
 </figure>
 
 ### Adjuntar un archivo
@@ -54,7 +55,7 @@ sidebar_position: 1
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-4.png)
-<figcaption></figcaption>
+<figcaption>Proyecto activado con su código, estado y equipo</figcaption>
 </figure>
 
 ### Agregar personas al equipo del Proyecto
@@ -67,7 +68,7 @@ sidebar_position: 1
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-5.png)
-<figcaption></figcaption>
+<figcaption>Panel de asignación con el lápiz junto a un grupo del equipo</figcaption>
 </figure>
 
 ### En la parte superior de la página podrá encontrar varias pestañas con información sobre este Proyecto

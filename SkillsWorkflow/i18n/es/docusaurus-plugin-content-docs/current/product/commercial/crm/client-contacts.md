@@ -1,6 +1,7 @@
 ---
 id: create-client-contact
 title: Crear un nuevo contacto de Cliente
+description: "Para crear un nuevo contacto de cliente con todos los datos del cliente, debe acceder al módulo “CLIENTES” y dirigirse a la pestaña “Contacto de cliente”."
 sidebar_label: Crear un nuevo contacto de Cliente
 sidebar_position: 2
 ---

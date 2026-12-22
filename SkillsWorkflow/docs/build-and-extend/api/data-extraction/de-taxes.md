@@ -1,7 +1,7 @@
 ---
 id: de-taxes
 title: DE-Taxes
-description: "Extracts information about taxes."
+description: "Extracts information about taxes: company, percentage and external ID, plus the IsActive and Default columns."
 sidebar_label: Taxes
 sidebar_position: 1
 ---

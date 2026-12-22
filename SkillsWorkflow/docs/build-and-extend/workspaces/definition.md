@@ -18,6 +18,7 @@ To have access to the these options, you need to click in the Edit workspace to 
 <figure>
 
 ![img-box-shadow](/img/craft/workspace/definition.png)
+<figcaption>Definition in the workspace options menu</figcaption>
 
 </figure>
 
@@ -26,16 +27,18 @@ To have access to the these options, you need to click in the Edit workspace to 
 1. Choose the parameters tab and insert the parameter name and value.
 
 ![img-box-shadow](/img/craft/workspace/parameter.png)
+<figcaption>Parameters tab with the Id parameter and its value</figcaption>
 
 2. Add the created parameter in the query.
 
 ![img-box-shadow](/img/craft/workspace/usingParameter.png)
+<figcaption>Data Source tab with the query filtered by @Id</figcaption>
 
 ---
 
 ## Translations
 
-In this section you will find how to translate the terms of your workspace that don't exist in the system by default.
+Translate the terms of your workspace that don't exist in the system by default.
 
 <table className="custom-table">
     <thead> 
@@ -73,12 +76,14 @@ In this section you will find how to translate the terms of your workspace that 
 <figure>
 
 ![img-box-shadow](/img/craft/workspace/Translation.png)
+<figcaption>Translations tab with terms translated to en and pt-PT</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/craft/workspace/Translation-example.png)
+<figcaption>Workspace with the column names shown in Portuguese</figcaption>
 
 </figure>
 
@@ -86,7 +91,7 @@ In this section you will find how to translate the terms of your workspace that 
 
 ## About
 
-In this section you will find how to update the workspace to the version that you want.
+Update the workspace to the version that you want.
 
 <table className="custom-table">
     <thead> 
@@ -130,5 +135,6 @@ In the Version section you have three colors:
 <figure>
 
 ![img-box-shadow](/img/craft/workspace/About-example.png)
+<figcaption>About tab with the list of workspace versions</figcaption>
 
 </figure>

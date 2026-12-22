@@ -1,6 +1,7 @@
 ---
 id:  create-user
 title: Crear Usuario
+description: "Cree un usuario en Mantenimiento de dos formas: complete el formulario de un nuevo usuario o duplique un usuario existente."
 sidebar_label: Crear Usuario
 sidebar_position: 1 
 ---
@@ -17,6 +18,7 @@ Cree un usuario y complete todos los campos obligatorios (están marcados con un
 <figure>
 
 ![img-box-shadow](/img/university/maintenance/create_new_user.png)
+<figcaption>El formulario User</figcaption>
 </figure>
 
 ### Duplicar
@@ -35,6 +37,7 @@ Se crea el nuevo usuario. Se abrirá la pantalla con sus datos. Realice los ajus
 <figure>
 
 ![img-box-shadow](/img/university/maintenance/duplicate_user.png)
+<figcaption>Duplicate User en el menú de los tres puntos de la lista de usuarios</figcaption>
 </figure>
 
 

@@ -1,6 +1,7 @@
 ---
 id:  contract-dashboard
 title: Fee Workspace
+description: "Workspaces son una característica poderosa que se utiliza para respaldar rápidamente las decisiones relacionadas con un contrato específico."
 sidebar_label: Fee Workspace
 sidebar_position: 3
 ---
@@ -28,7 +29,7 @@ Después de seleccionar el proyecto dentro del contrato que desea analizar en de
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/contract-dashboard/university-contract-dashboard-1.png)
-<figcaption></figcaption>
+<figcaption>Pestaña Burn Dashboard de un contrato, con la lista Projects</figcaption>
 </figure>
 
 A continuación encontrará varias representaciones circulares relacionadas con el proyecto que ha seleccionado.
@@ -36,7 +37,7 @@ A continuación encontrará varias representaciones circulares relacionadas con 
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/contract-dashboard/university-contract-dashboard-2.png)
-<figcaption></figcaption>
+<figcaption>Gráficos Typology Group Planned Time, Actual Time y Contracted Time</figcaption>
 </figure>
 
 ####  Tipología grupo tiempo previsto
@@ -59,7 +60,7 @@ Esta representación muestra el número de horas contratadas por grupo tipológi
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/contract-dashboard/university-contract-dashboard-3.png)
-<figcaption></figcaption>
+<figcaption>Pestaña Resources Dashboard con el resumen Summary y el gráfico Typology Group Monthly Burn</figcaption>
 </figure>
 
 3. Encontrarás un resumen con el estado general de tu contrato, en este ejemplo podemos observar que el tiempo real casi se está agotando las horas contratadas
@@ -69,7 +70,7 @@ Además, podrás controlar qué tipología está llenando más horas reales.
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/contract-dashboard/university-contract-dashboard-4.png)
-<figcaption></figcaption>
+<figcaption>Gráficos Typology Group Burn y User Burn</figcaption>
 </figure>
 
 #### Grupo de tipología burn
@@ -89,7 +90,7 @@ Además, podrá verificar qué usuario está completando más horas en su proyec
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/contract-dashboard/university-contract-dashboard-5.png)
-<figcaption></figcaption>
+<figcaption>Tabla Deliverables Staffing con Rate, Time y Utilization por entregable</figcaption>
 </figure>
 
 La primera representación funciona como una tabla dinámica y le muestra el tiempo planificado por grupo de tipología por entregable (es decir, los servicios que ha vendido/cotizado previamente a su cliente)
@@ -101,7 +102,7 @@ De manera predeterminada, podrá verificar por entregable la cantidad de horas p
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/contract-dashboard/university-contract-dashboard-6.png)
-<figcaption></figcaption>
+<figcaption>Gráficos Monthly Distribution y Typology Group Contribution</figcaption>
 </figure>
 
 #### Distribución mensual

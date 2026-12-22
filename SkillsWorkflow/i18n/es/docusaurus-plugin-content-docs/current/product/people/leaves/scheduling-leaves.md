@@ -1,6 +1,7 @@
 ---
 id:  scheduling-leaves
 title: Programar Permisos/Vacaciones
+description: "Para programar Permisos/Vacaciones, entre en el módulo de Permisos y luego elija el menú “Calendário”."
 sidebar_label: Programar Permisos/Vacaciones
 sidebar_position: 1
 ---
@@ -15,7 +16,7 @@ Acceder al módulo de **Permisos/Vacaciones**.
 <figure>
 
 ![img-with-border](/img/university/leaves/scheduling-leaves_1.png)
-<figcaption></figcaption>
+<figcaption>Menú de permisos con la opción "Leave Scheduler" seleccionada</figcaption>
 </figure>
 
 
@@ -26,7 +27,7 @@ Acceder al módulo de **Permisos/Vacaciones**.
 <figure>
 
 ![img-with-border](/img/university/leaves/scheduling-leaves_2.png)
-<figcaption></figcaption>
+<figcaption>Lista desplegable de tipos de permiso abierta</figcaption>
 </figure>
 
 
@@ -37,7 +38,7 @@ Acceder al módulo de **Permisos/Vacaciones**.
 <figure>
 
 ![img-with-border](/img/university/leaves/scheduling-leaves_3.png)
-<figcaption></figcaption>
+<figcaption>Calendario de permisos con los días seleccionados resaltados</figcaption>
 </figure>
 
 
@@ -56,7 +57,7 @@ Acceder al módulo de **Permisos/Vacaciones**.
 <figure>
 
 ![img-with-border](/img/university/leaves/scheduling-leaves_4.png)
-<figcaption></figcaption>
+<figcaption>Formulario de permiso con el tipo de permiso, las fechas inicial y final y la descripción</figcaption>
 </figure>
 
   
@@ -68,7 +69,7 @@ Acceder al módulo de **Permisos/Vacaciones**.
 <figure>
 
 ![img-with-border](/img/university/leaves/scheduling-leaves_5.png)
-<figcaption> </figcaption>
+<figcaption>Calendario de permisos tras solicitar la aprobación, con los días en el color "To Approve"</figcaption>
 </figure>
 
 ## Artículos relacionados

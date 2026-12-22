@@ -7,9 +7,7 @@ sidebar_label: CS
 
 ### Description
 
-This article describes the integration between **CS (Career Settings)** and `Skills Workflow`.
-
-Career Settings is the HR system of record. This integration takes care of the people side of the platform: it makes sure that every employee who exists in HR also exists in Skills Workflow, with the right company, department, job typology, manager and profile — and that everyone who leaves the organisation is deactivated on time, without HR or IT having to touch Skills Workflow at all.
+CS (Career Settings) is the HR system of record. This integration takes care of the people side of the platform: it makes sure that every employee who exists in HR also exists in Skills Workflow, with the right company, department, job typology, manager and profile — and that everyone who leaves the organisation is deactivated on time, without HR or IT having to touch Skills Workflow at all.
 
 It covers two distinct flows:
 

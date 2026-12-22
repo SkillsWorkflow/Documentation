@@ -1,13 +1,12 @@
 ---
 id: typologies
 title: Tipologías
+description: "Importe tipologías desde un archivo al listado de Tipologías de Mantenimiento y compruebe antes si hay entradas duplicadas."
 sidebar_label: Tipologías
 sidebar_position: 6
 ---
 
 import ReactPlayer from 'react-player';
-
-En este artículo, le guiaremos a través de los sencillos pasos necesarios para importar de forma eficiente los datos de las tipologias, asegurando un proceso de incorporación sin problemas.
 
 El proceso de importación de las tipologias:
 

@@ -1,6 +1,7 @@
 ---
 id:  mobile-features
 title: Funciones dispositivos moviles
+description: "Skills Workflow Mobile app está disponible en todos los dispositivos iOS y Android."
 sidebar_label: Funciones dispositivos moviles
 sidebar_position: 2
 ---

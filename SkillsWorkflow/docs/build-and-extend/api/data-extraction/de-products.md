@@ -1,7 +1,7 @@
 ---
 id: de-products
 title: DE-Products
-description: "Extracts the list of products."
+description: "Extracts the list of products with their client, brand and modification date."
 sidebar_label: Products
 sidebar_position: 1
 ---

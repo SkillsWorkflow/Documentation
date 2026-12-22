@@ -1,7 +1,7 @@
 ---
 id: de-estimatesquotescount
 title: DE-EstimatesQuotesCount
-description: "Counts the occurrences of quotes."
+description: "Counts the occurrences of quotes. The query returns one output column, Count."
 sidebar_label: EstimatesQuotesCount
 sidebar_position: 1
 ---

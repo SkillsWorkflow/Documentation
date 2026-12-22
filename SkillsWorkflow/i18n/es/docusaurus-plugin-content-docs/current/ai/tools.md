@@ -124,7 +124,7 @@ No hay una transition predeterminada. El agent lista lo que está disponible, t�
 |---|---|
 | `create_timesheet_entry` | Registrar tiempo. Sin un usuario definido, registra a nombre de quien pregunta |
 
-### Tus datos
+### Tus datos {#your-data}
 
 | Herramienta | Qué puede hacer el agente |
 |---|---|
@@ -139,7 +139,7 @@ Cada llamada tiene un límite. Un agent que no indica un número de filas recibe
 
 El catálogo de queries es por tenant. Consulta [Data Extraction API](/docs/build-and-extend/api/data-extraction-api) para saber qué queries existen y qué lleva cada una.
 
-### Memoria
+### Memoria {#memory}
 
 | Herramienta | Qué puede hacer el agente |
 |---|---|

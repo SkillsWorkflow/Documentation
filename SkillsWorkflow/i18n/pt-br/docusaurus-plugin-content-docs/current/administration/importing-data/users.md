@@ -1,13 +1,12 @@
 ---
 id: users
 title: Usuários
+description: "Importe usuários a partir de um arquivo. A importação cria cada usuário e o associa à empresa, divisão, departamento e tipologia."
 sidebar_label: Usuários
 sidebar_position: 8
 ---
 
 import ReactPlayer from 'react-player';
-
-Neste artigo, iremos guiá-lo através dos passos simples necessários para importar eficientemente os dados dos seus usuários, garantindo um processo de integração sem problemas.
 
 O processo de importação de usuários irá:
 

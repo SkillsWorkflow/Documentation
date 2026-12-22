@@ -1,6 +1,7 @@
 ---
 id:  project-burn-dashboard
 title: Proyecto Burn Workspace
+description: "Workspaces una característica poderosa que se utiliza para respaldar rápidamente las decisiones relacionadas con un cliente o proyecto específico."
 sidebar_label: Proyecto Burn Workspace
 sidebar_position: 2
 ---
@@ -28,7 +29,7 @@ Esta representación muestra el número de horas previstas frente al número de 
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/project-burn-dashboard/university-project-burn-dashboard-1.png)
-<figcaption></figcaption>
+<figcaption>Pestaña Burn Dashboard de un proyecto, con los gráficos Time Burn y Revenue Burn</figcaption>
 </figure>
 
 #### Revenue Burn
@@ -40,7 +41,7 @@ Los valores de ingresos se basan en horas planificadas/contratadas y el valor as
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/project-burn-dashboard/university-project-burn-dashboard-2.png)
-<figcaption></figcaption>
+<figcaption>Gráficos Typology Group Burn, Department Burn y User Burn</figcaption>
 </figure>
 
 #### Tipología Grupo Burn

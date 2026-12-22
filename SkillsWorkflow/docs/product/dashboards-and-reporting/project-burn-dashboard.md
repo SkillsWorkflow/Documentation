@@ -28,7 +28,7 @@ This representation shows the number of forecasted hours versus number of real h
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/project-burn-dashboard/university-project-burn-dashboard-1.png)
-<figcaption></figcaption>
+<figcaption>Burn Dashboard tab of a project, with the Time Burn and Revenue Burn charts</figcaption>
 </figure>
 
 #### Revenue Burn
@@ -40,7 +40,7 @@ Revenue values are based on planned/contracted hours and the associated value fo
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/project-burn-dashboard/university-project-burn-dashboard-2.png)
-<figcaption></figcaption>
+<figcaption>Typology Group Burn, Department Burn and User Burn charts</figcaption>
 </figure>
 
 #### Typology Group Burn

@@ -1,6 +1,7 @@
 ---
 id:  invoice-estimate
 title: Factura un Presupuesto
+description: "Los Presupuestos se pueden crear como anticipos y el sistema mostrará automáticamente sus valores."
 sidebar_label: Factura un Presupuesto
 sidebar_postion: 2
 ---
@@ -16,7 +17,7 @@ Para generar un presupuesto de retención, vaya a la pestaña de información ge
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson2-1.png)
-<figcaption></figcaption>
+<figcaption>Pestaña de información del presupuesto con la opción de recurrencia marcada</figcaption>
 </figure>
 
 El sistema mostrará un nuevo campo llamado "Número de representante" a nivel de entregable/cliente. 
@@ -24,7 +25,7 @@ El sistema mostrará un nuevo campo llamado "Número de representante" a nivel d
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson2-2.png)
-<figcaption></figcaption>
+<figcaption>Columna Rep. Number en la sección de entregables</figcaption>
 </figure>
 
 Puede ajustar Rep.Number al número de veces que se deben repetir los valores.
@@ -34,7 +35,7 @@ En el ejemplo a continuación, el campo Número de representante está marcado c
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson2-3.png)
-<figcaption></figcaption>
+<figcaption>Entregable con Rep. Number igual a 6</figcaption>
 </figure>
 
 :::note
@@ -49,7 +50,7 @@ A nivel de proyecto, los gastos de terceros y estarán disponibles en "Costos pl
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson2-4.png)
-<figcaption></figcaption>
+<figcaption>Pestaña de costos planificados del proyecto</figcaption>
 </figure>
 
 Los recursos estarán disponibles en "Tiempo planificado"
@@ -57,7 +58,7 @@ Los recursos estarán disponibles en "Tiempo planificado"
 <figure>
 
 ![img-box-shadow](/img/university/estimates/estimates-lesson2-5.png)
-<figcaption></figcaption>
+<figcaption>Pestaña de tiempo planificado del proyecto</figcaption>
 </figure>
 
 ## Aprobar los entregables antes de facturar {#approve-deliverables}

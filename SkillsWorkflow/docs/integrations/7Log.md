@@ -7,8 +7,6 @@ sidebar_label: 7Log
 
 ### Description
 
-This article describes the integration between **7Log** and `Skills Workflow`.
-
 7Log is where the agency's client requests are registered and tracked commercially. Skills Workflow is where the work those requests turn into is planned, staffed and delivered. This integration connects the two, so that a request accepted in 7Log becomes a live project in Skills Workflow on its own, and stays aligned as it advances.
 
 Without it, someone reads the day's requests in 7Log and re-creates each one by hand — retyping the client, the description, the dates, the cost centre and the owner, and then remembering to move the project every time the request changes phase. That is slow, and it quietly drifts: the two systems end up disagreeing about which jobs exist and what state they are in.

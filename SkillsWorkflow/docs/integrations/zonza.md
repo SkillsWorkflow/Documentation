@@ -1,7 +1,7 @@
 ---
 id:  zonza
 title: 'Zonza'
-description: "This is the Documentation of how the Integration between the Zonza and Skills Workflow."
+description: "Unpublished page. The Zonza integration content is not verified and is kept only for history."
 sidebar_label: Zonza
 unlisted: true
 ---
@@ -45,7 +45,6 @@ The scope of data exchanged on this integration is the User's Data.
 
 ### Data Exchange (To Skills Workflow)
 
-This section describes the Data exchanged between systems. Please see the data exchanged.
 The data is exchanged with Views available in the system.
 
 

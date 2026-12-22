@@ -7,8 +7,6 @@ sidebar_label: Azure DevOps
 
 ### Description
 
-This article describes the integration between **Azure DevOps** and `Skills Workflow`.
-
 Azure DevOps (Boards) is where the development team tracks its work items. Skills Workflow is where the ticket was raised, prioritised and approved. This integration keeps the two in step, so a ticket does not have to be logged twice and the two records do not drift apart.
 
 The gap it closes is a familiar one: a bug is reported and approved in Skills Workflow, then someone re-types it into Azure DevOps and, from that point on, the two systems have separate lives. The developer closes the work item; the requester still sees the ticket sitting open. This integration means the work item is created from the ticket, carries the brief's attachment with it, and follows the ticket's stage automatically — with the change attributed to whoever actually moved it, not to a service account.

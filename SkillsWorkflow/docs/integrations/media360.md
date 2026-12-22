@@ -7,8 +7,6 @@ sidebar_label: Media360
 
 ### Description
 
-This article describes the integration between **Media360** and `Skills Workflow`.
-
 Media360 is the agency's media and financial back office. This integration is the widest of the financial integrations: it keeps the client and supplier base aligned in both systems, and it pushes the whole commercial and billing cycle produced in Skills Workflow — projects, contracts, bills, credit notes, supplier invoices and supplier notes — into Media360, so that finance never has to re-enter a document that was already approved by the operational teams.
 
 ---

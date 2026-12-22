@@ -1,6 +1,7 @@
 ---
 id: de-users
 title: DE-Users
+description: "Extracts the list of users with their department, division, company, typology, type, country, dates, email, user names, required hours and working days."
 sidebar_label: Users
 sidebar_position: 1
 ---

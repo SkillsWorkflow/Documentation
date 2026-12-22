@@ -17,7 +17,7 @@ sidebar_position: 5
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-1.png)
-<figcaption></figcaption>
+<figcaption>Creation popup with the Title, Department, Type, Begin Date and End Date fields</figcaption>
 </figure>
 
 
@@ -32,7 +32,7 @@ sidebar_position: 5
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-2.png)
-<figcaption></figcaption>
+<figcaption>Creation popup with a description and an attached image</figcaption>
 </figure>
 
 ### Move the Activity status
@@ -43,7 +43,7 @@ sidebar_position: 5
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-4.png)
-<figcaption></figcaption>
+<figcaption>Feed with the stage option Send to PM</figcaption>
 </figure>
 
 ### Add people to the Team
@@ -56,7 +56,7 @@ sidebar_position: 5
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-5.png)
-<figcaption></figcaption>
+<figcaption>Team groups in the feed, with the pencil next to Responsible</figcaption>
 </figure>
 
 
@@ -69,14 +69,14 @@ sidebar_position: 5
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-6.png)
-<figcaption></figcaption>
+<figcaption>Feed showing the uploaded file and the Files panel</figcaption>
 </figure>
 
 :::info
 In order to notify someone on your team about a new post or Activity related topic, you can always use the "Notifications" option.
 :::
 
-### Notificatify people
+### Notify people
 
 1. For that click on the ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-3.png) symbol and select the users you want to notify.
 2. The user will be tagged on this comment and a notification will be sent.
@@ -84,7 +84,7 @@ In order to notify someone on your team about a new post or Activity related top
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-7.png)
-<figcaption></figcaption>
+<figcaption>Comment with Rachel tagged to be notified</figcaption>
 </figure>
 
 ### Document tabs

@@ -1,10 +1,9 @@
 ---
 id: 2026-05-11-RCA-Mitigated-Production-Outage-East-US
 title: RCA - Mitigated - Production Outage East US - 11-05-2026
-description: "----------------------------------------------------------------"
+description: "On 11 May 2026, an Azure Kubernetes Service bug made East US production inaccessible to all tenants until about 15:30 UTC. Services moved to a new cluster."
 sidebar_label: RCA - Mitigated - Production Outage East US - 11-05-2026
 ---
-----------------------------------------------------------------
 
 ### Impact summary
 

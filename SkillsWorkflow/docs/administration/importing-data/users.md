@@ -1,14 +1,12 @@
 ---
 id: users
 title: Users
-description: "In this article, we will guide you through the simple steps necessary to efficiently import user data, ensuring a seamless integration process."
+description: "Import users from a file. The import creates each user and associates it with the company, division, department and typology."
 sidebar_label: Users
 sidebar_position: 8
 ---
 
 import ReactPlayer from 'react-player';
-
-In this article, we will guide you through the simple steps necessary to efficiently import user data, ensuring a seamless integration process.
 
 The user import process will:
 

@@ -26,7 +26,7 @@ With both on, the button appears in:
 
 <figure>
 
-![img](/img/ai/ai-actions-toolbar-button.png)
+![img-box-shadow](/img/ai/ai-actions-toolbar-button.png)
 <figcaption>The AI Actions button in the editor toolbar, with its menu open</figcaption>
 </figure>
 
@@ -48,7 +48,7 @@ An action can be given the job type's **briefing template** as well as the edito
 
 <figure>
 
-![img](/img/university/ai/writing-tools-description-template.png)
+![img-box-shadow](/img/university/ai/writing-tools-description-template.png)
 <figcaption>A description template, in Maintenance &gt; Configuration &gt; Description Templates. An action fills these sections from what you wrote.</figcaption>
 </figure>
 

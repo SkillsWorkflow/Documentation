@@ -106,10 +106,14 @@ async function sidebarItemsGenerator(args) {
 
 module.exports = {
   title: 'Skills Workflow’s Documentation',
-  tagline: 'We are here to let you shine! Let´s get everything done',
+  tagline: 'We are here to let you shine! Let’s get everything done',
   url: 'https://documentation.skillsworkflow.com',
   baseUrl: '/',
   onBrokenLinks: 'throw',
+  // Localized headings get a different auto-generated id from the English one,
+  // so a cross-page `#anchor` silently breaks in one locale. Fail the build:
+  // pin the id on the translated heading with `## Título {#english-id}`.
+  onBrokenAnchors: 'throw',
   markdown: { hooks: { onBrokenMarkdownLinks: 'warn' } },
   favicon: 'img/favicon.ico',
   scripts: fontAwesomeKitId
@@ -231,7 +235,10 @@ module.exports = {
           editUrl:
             'https://github.com/SkillsWorkflow/Documentation/edit/master/SkillsWorkflow',
           editLocalizedFiles: true,
-          admonitions: { keywords: ['preview'], extendDefaults: true }
+          admonitions: { keywords: ['preview'], extendDefaults: true },
+          // Image alt values are styling hooks in this repo. This moves the hook to
+          // the class and uses the figcaption as the real alt text.
+          remarkPlugins: [require('./src/remark/image-style-alt.cjs')]
         },
         theme: {
           customCss: require.resolve('./src/css/custom.css')

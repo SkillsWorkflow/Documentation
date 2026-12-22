@@ -1,14 +1,12 @@
 ---
 id: projects
 title: Projects
-description: "In this article, we will guide you through the simple steps required to efficiently import projects, ensuring a seamless integration process."
+description: "Import projects from a file. The import creates each project associated with its client and sets the state defined in the file."
 sidebar_label: Projects
 sidebar_position: 5
 ---
 
 import ReactPlayer from 'react-player';
-
-In this article, we will guide you through the simple steps required to efficiently import projects, ensuring a seamless integration process.
 
 The project import process will:
 

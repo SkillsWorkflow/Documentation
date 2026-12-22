@@ -29,7 +29,7 @@ After selecting the project inside the contract you wish to analyze in detail, t
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/contract-dashboard/university-contract-dashboard-1.png)
-<figcaption></figcaption>
+<figcaption>Burn Dashboard tab of a contract, with the Projects list</figcaption>
 </figure>
 
 4. Below you will find several pie representations related to the project you have selected.
@@ -37,7 +37,7 @@ After selecting the project inside the contract you wish to analyze in detail, t
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/contract-dashboard/university-contract-dashboard-2.png)
-<figcaption></figcaption>
+<figcaption>Typology Group Planned Time, Actual Time and Contracted Time charts</figcaption>
 </figure>
 
 #### Typology group planned time
@@ -60,7 +60,7 @@ This representation shows the number of contracted hours per typology group, app
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/contract-dashboard/university-contract-dashboard-3.png)
-<figcaption></figcaption>
+<figcaption>Resources Dashboard tab with the Summary and the Typology Group Monthly Burn chart</figcaption>
 </figure>
 
 You will find out a summary with the overall status of your contract, in this example, we can observe that the actual time is almost burning out the contracted hours 
@@ -70,7 +70,7 @@ Additionally, you will be able to control which typology is filling in more actu
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/contract-dashboard/university-contract-dashboard-4.png)
-<figcaption></figcaption>
+<figcaption>Typology Group Burn and User Burn charts</figcaption>
 </figure>
 
 #### Typology group burn
@@ -88,7 +88,7 @@ Also, you will be able to check which user is filling in more hours under your p
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/contract-dashboard/university-contract-dashboard-5.png)
-<figcaption></figcaption>
+<figcaption>Deliverables Staffing table with Rate, Time and Utilization per deliverable</figcaption>
 </figure>
 
 The first representation works as a pivot table and shows you the planned time per typology group per deliverable (meaning the services you have previously sold/quote to your client)
@@ -100,7 +100,7 @@ By default, you will be able to check per deliverable the number of planned hour
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/contract-dashboard/university-contract-dashboard-6.png)
-<figcaption></figcaption>
+<figcaption>Monthly Distribution and Typology Group Contribution charts</figcaption>
 </figure>
 
 #### Monthly distribution

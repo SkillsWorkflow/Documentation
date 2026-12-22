@@ -1,6 +1,7 @@
 ---
 id: change-management-adoption
 title: Change Management and System Adoption
+description: "Summary and PDF of the deployment strategies, support methods and ADKAR change management principles used to drive adoption within Skills Workflow."
 sidebar_label: Change Management and System Adoption
 ---
 

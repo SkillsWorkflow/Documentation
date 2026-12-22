@@ -15,7 +15,7 @@ Navigate to the **Leaves module**.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_1.png)
-<figcaption></figcaption>
+<figcaption>Leave menu with the "Approval" option selected</figcaption>
 </figure>
 
 
@@ -29,7 +29,7 @@ Navigate to the **Leaves module**.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_2.png)
-<figcaption></figcaption>
+<figcaption>Approval screen with the leaves to approve listed by user next to the calendar</figcaption>
 </figure>
 
 
@@ -44,7 +44,7 @@ Navigate to the **Leaves module**.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_3.png)
-<figcaption></figcaption>
+<figcaption>"Approve" button on a leave entry</figcaption>
 </figure>
 
 ## Disapprove a Leave
@@ -58,7 +58,7 @@ Navigate to the **Leaves module**.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_4.png)
-<figcaption></figcaption>
+<figcaption>"Reject" button on a leave entry</figcaption>
 </figure>
 
   
@@ -70,7 +70,7 @@ You can provide the user with a motive for rejecting his leave.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_5.png)
-<figcaption> </figcaption>
+<figcaption>"Rejection Reason" popup with the motive filled in</figcaption>
 </figure>
 
 
@@ -82,7 +82,7 @@ You can provide the user with a motive for rejecting his leave.
 <figure>
 
 ![img-with-border](/img/university/leaves/approve-leaves_6.png)
-<figcaption> </figcaption>
+<figcaption>Leaves Scheduler showing the rejection motive on a rejected day</figcaption>
 </figure>
 
 ## Related articles

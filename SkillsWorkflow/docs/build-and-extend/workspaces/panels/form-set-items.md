@@ -258,6 +258,7 @@ values={[
 <figure>
 
 ![img-box-shadow-popup](/img/craft/form/setitems/item-format-priority.png)
+<figcaption>Jobs form with the Priority field</figcaption>
 
 </figure>
 
@@ -397,11 +398,13 @@ value: the value of the filter (boolean, string)
 <figure>
 
 ![img-box-shadow-popup](/img/craft/form/setitems/info-cascade-example.png)
+<figcaption>Set Items function with lookup filters on RateCardId and dependencyEditor on RateCardColumnId</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow-popup](/img/craft/form/setitems/info-example.png)
+<figcaption>Project Info form with Rate Card Column disabled while Rate Card is empty</figcaption>
 
 </figure>

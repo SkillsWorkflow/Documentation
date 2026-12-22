@@ -1,6 +1,7 @@
 ---
 id:  create-projects
 title: Criar um Projeto
+description: "Um projeto é uma campanha que pode ter várias atividades para diferentes departamentos."
 sidebar_label: Criar um Projeto
 sidebar_position: 1
 ---
@@ -14,7 +15,7 @@ Um projeto é uma campanha que pode ter várias atividades para diferentes depar
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-1.png)
-<figcaption></figcaption>
+<figcaption>Módulo Clientes com um cliente selecionado e os seus projetos</figcaption>
 </figure>
 
 3. Depois de selecionar um cliente clique no "+" para abrir um novo popup criação de projeto.
@@ -28,7 +29,7 @@ Um projeto é uma campanha que pode ter várias atividades para diferentes depar
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-2.png)
-<figcaption></figcaption>
+<figcaption>Popup de criação de projeto com os campos Título, Tipo, datas de início e de fim e Produto</figcaption>
 </figure>
 
 ### Adicionar um Briefing a um projeto
@@ -39,7 +40,7 @@ Um projeto é uma campanha que pode ter várias atividades para diferentes depar
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-3.png)
-<figcaption></figcaption>
+<figcaption>Popup de criação de projeto com o briefing escrito na descrição</figcaption>
 </figure>
 
 ### Adicionar ficheiros
@@ -58,7 +59,7 @@ Depois de preencher todos os campos, verifique que activa o Projeto
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-4.png)
-<figcaption></figcaption>
+<figcaption>Projeto ativado com o código, a etapa e a equipa</figcaption>
 </figure>
 
 ## Atribuir uma equipe para o seu Projeto
@@ -68,7 +69,7 @@ Depois de preencher todos os campos, verifique que activa o Projeto
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson1-5.png)
-<figcaption></figcaption>
+<figcaption>Painel de atribuição com o lápis ao lado de um grupo da equipa</figcaption>
 </figure>
 
 

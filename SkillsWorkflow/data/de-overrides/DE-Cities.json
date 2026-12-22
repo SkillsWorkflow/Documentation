@@ -1,0 +1,3 @@
+{
+  "metaDescription": "Extracts all cities. Each row returns the CityId, City, CountryId and Country columns."
+}

@@ -8,7 +8,7 @@ sidebar_position: 2
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-This article describes how the job maintenance is done in Skills Workflow when there is an interface with iSAP in place.
+Job maintenance in Skills Workflow works as follows when an interface with iSAP is in place.
 
 For what the iSAP integration covers overall — employees, clients, products and the job exchange — see **[iSAP](./)**.
 

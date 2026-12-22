@@ -1,6 +1,7 @@
 ---
 id: custom-tables
 title: Tablas Personalizadas
+description: "Las Tablas Personalizadas le permiten ampliar el modelo de datos de Skills Workflow creando sus propias tablas con columnas y tipos de datos personalizados."
 sidebar_label: Tablas Personalizadas
 sidebar_position: 10
 slug: /administration/custom-tables
@@ -11,38 +12,43 @@ import ApiReference from "../_partials/_custom-table-api.mdx";
 
 ## Resumen
 
-Las Tablas Personalizadas le permiten ampliar el modelo de datos de Skills Workflow creando sus propias tablas, columnas y tipos de datos.
+Las Tablas Personalizadas le permiten ampliar el modelo de datos de Skills Workflow creando sus propias tablas con columnas y tipos de datos personalizados.
+Son ideales para almacenar datos estructurados adicionales que no encajan en los campos estándar de los documentos, por ejemplo catálogos de productos, mapeos de especificaciones o tablas de consulta.
 
-Soportan:
+Las tablas personalizadas admiten:
 
-- esquema personalizado
-- permisos por rol
-- CRUD completo desde UI, SDK o API
-- consultas SQL con el namespace `CustomTable`
-- importación y exportación en JSON
+- **Esquema personalizado**: defina sus propias columnas con tipos de datos específicos
+- **Permisos por rol**: controle quién puede leer y quién puede escribir
+- **CRUD completo**: cree, lea, actualice y elimine desde la UI, el SDK o la API
+- **Integración con consultas**: lea datos mediante consultas SQL con el namespace `CustomTable`
+- **Importación / Exportación**: gestión masiva de datos mediante archivos JSON
 
 ---
 
 ## Navegación a Tablas Personalizadas
 
-1. Vaya a **Maintenance** en el menú principal
+1. Vaya a **Mantenimiento** en el menú principal
 2. Seleccione el módulo **Custom Tables**
+
+Verá una lista de todas las tablas personalizadas existentes en el sistema.
 
 <figure>
 
 ![img-box-shadow](/img/maintenance/custom_tables_list.png)
 
-<figcaption>Lista de tablas personalizadas en Maintenance</figcaption>
+<figcaption>Lista de Custom Tables en Mantenimiento</figcaption>
 </figure>
 
 ---
 
 ## Crear una tabla personalizada
 
-1. Haga clic en **+**
-2. Defina el nombre de la tabla
-3. Configure la columna clave, normalmente `Oid` con tipo `UniqueIdentifier`
-4. Agregue las columnas necesarias y sus tipos de datos
+Para crear una nueva tabla personalizada:
+
+1. Haga clic en el botón **+** de la lista de Custom Tables
+2. Introduzca el **Table Name** (debe ser único y sin espacios; use PascalCase, p. ej. `ProductCatalog`)
+3. Defina la **Key Column**, normalmente `Oid` con el tipo de datos `UniqueIdentifier` (GUID)
+4. Agregue las **Columns** con sus nombres y tipos de datos
 
 <figure>
 
@@ -51,27 +57,43 @@ Soportan:
 <figcaption>Creación de una nueva tabla personalizada</figcaption>
 </figure>
 
+:::note
+Los nombres de las columnas deben usar PascalCase (p. ej. `ProductName`, `IsActive`). Una vez creada una columna, su tipo de datos no se puede cambiar; solo se pueden agregar columnas nuevas.
+:::
+
 ---
 
 ## Gestionar permisos
 
-Cada tabla personalizada tiene dos roles:
+Cada tabla personalizada tiene dos roles de permiso:
 
-- **Read Role** para leer datos
-- **Save Role** para insertar, actualizar o eliminar
+- **Read Role**: determina qué usuarios pueden leer datos de la tabla
+- **Save Role**: determina qué usuarios pueden insertar, actualizar o eliminar datos
+
+Para configurar los permisos:
+
+1. Seleccione una tabla personalizada de la lista
+2. En el panel **Permissions**, defina el **Read Role** y el **Save Role**
+3. Haga clic en **Save**
 
 <figure>
 
 ![img-box-shadow](/img/maintenance/custom_tables_permissions.png)
 
-<figcaption>Configuración de permisos de lectura y escritura</figcaption>
+<figcaption>Configuración de los roles Read y Save</figcaption>
 </figure>
 
 ---
 
 ## Ver datos
 
-La cuadrícula muestra la columna clave, las columnas personalizadas y el conteo total de filas.
+Después de seleccionar una tabla personalizada, la cuadrícula de datos muestra todas las filas almacenadas con los valores de sus columnas.
+
+La cuadrícula muestra:
+
+- La **columna clave** (p. ej. Oid)
+- Todas las columnas personalizadas y sus valores actuales
+- Un **recuento de filas** en la parte inferior
 
 <figure>
 
@@ -84,7 +106,14 @@ La cuadrícula muestra la columna clave, las columnas personalizadas y el conteo
 
 ## Leer datos mediante consultas
 
-Al crear consultas en **Maintenance → Queries**, configure el namespace como `CustomTable` y consulte el esquema `[customtables]`.
+Para leer los datos de una tabla personalizada mediante consultas SQL:
+
+1. Vaya a **Mantenimiento → Queries**
+2. Cree o edite una consulta
+3. Defina el **Namespace** como `CustomTable`
+4. Escriba su SQL haciendo referencia a la tabla como `[customtables].[YourTableName]`
+
+**Ejemplo:**
 
 ```sql
 SELECT Oid, Name, Price, IsActive
@@ -93,9 +122,17 @@ WHERE IsActive = 1
 ORDER BY Name
 ```
 
+:::note
+El namespace `CustomTable` es necesario para que el motor de consultas resuelva las referencias a tablas personalizadas en tiempo de ejecución. Sin él, la consulta no encontrará sus tablas.
+:::
+
 ---
 
 ## Referencia del SDK
+
+Use los métodos del SDK que aparecen a continuación para interactuar con las tablas personalizadas mediante código desde workspaces, automatizaciones o cualquier contexto JavaScript dentro de Skills Workflow.
+
+**Namespace:** `SW.Document.CustomTable`
 
 <details>
 <summary><strong>Ver métodos del SDK</strong></summary>
@@ -107,6 +144,8 @@ ORDER BY Name
 ---
 
 ## Referencia de API
+
+Para integraciones externas o llamadas HTTP directas, use los endpoints de la API REST que aparecen a continuación.
 
 <details>
 <summary><strong>Ver endpoints de API</strong></summary>

@@ -26,12 +26,14 @@ By default all the columns appear not editable.
 <figure>
 
 ![img-box-shadow](/img/craft/grid/allowinlineediting/allowInline-property.png)
+<figcaption>Allow inline editing turned on in the Grid properties</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/craft/grid/allowinlineediting/gridExample.png)
+<figcaption>Comment cell being edited inline in the grid</figcaption>
 
 </figure>
 
@@ -104,12 +106,14 @@ if the name of the field doesn't match with the original name (the that exists i
 <figure>
 
 ![img-box-shadow](/img/craft/grid/allowinlineediting/queryExample.png)
+<figcaption>Query returning puf.ProjectComment as Comment</figcaption>
 
 </figure>
 
 <figure>
 
 ![img-box-shadow](/img/craft/grid/allowinlineediting/UserfieldTextColumnExample.png)
+<figcaption>Set columns function with saveOptions on the Comment column</figcaption>
 
 </figure>
 

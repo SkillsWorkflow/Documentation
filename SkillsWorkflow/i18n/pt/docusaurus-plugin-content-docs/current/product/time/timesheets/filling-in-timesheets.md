@@ -1,6 +1,7 @@
 ---
 id: filling-time-sheets
 title: Preencher Time Sheets
+description: "Preencha as suas horas no módulo Time sheets: adicione trabalhos à grade, indique o tipo de trabalho, corrija horas inválidas e envie para aprovação."
 sidebar_label: Preencher Time Sheets
 sidebar_position: 1
 ---

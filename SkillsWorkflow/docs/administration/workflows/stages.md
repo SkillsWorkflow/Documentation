@@ -10,7 +10,7 @@ sidebar_position: 2
 
 A **stage** represents a state that a document can be in at any point during its lifecycle. For example, a Deliverable might pass through stages like *Draft*, *In Review*, *Approved*, and *Closed*.
 
-Every workflow is built from a sequence of stages connected by [transitions](transitions.md).
+Every workflow is built from a sequence of stages connected by [transitions](/docs/administration/workflows/transitions).
 
 ---
 
@@ -21,7 +21,7 @@ Every workflow is built from a sequence of stages connected by [transitions](tra
 | **Name** | The display name of the stage (e.g. "In Review"). |
 | **Color** | A hex color used to visually distinguish the stage in the UI. |
 | **Order** | Determines the display order. Must be unique within the document type. |
-| **Stage Type** | Classifies the stage — see [Stage Types](stage-types.md). |
+| **Stage Type** | Classifies the stage — see [Stage Types](/docs/administration/workflows/stage-types). |
 | **Delayed** | Marks the stage as a delay indicator for reporting. |
 | **Visible to Client** | Whether external client users can see documents in this stage. |
 | **Allows Timesheet** | Whether users can log time against documents in this stage. |
@@ -76,6 +76,6 @@ For example, a stage named "Approved" might have:
 
 - The **initial stage** is the stage where new documents are created (e.g. "Draft").
 - The **final stage** is the terminal state (e.g. "Closed" or "Completed").
-- Stages referenced by [transitions](transitions.md) cannot be deleted until those transitions are removed first.
-- Use [stage types](stage-types.md) to group stages for reporting and automation rules.
+- Stages referenced by [transitions](/docs/administration/workflows/transitions) cannot be deleted until those transitions are removed first.
+- Use [stage types](/docs/administration/workflows/stage-types) to group stages for reporting and automation rules.
 - To edit stages on a diagram, use [Workflow Management](/docs/administration/workflows/workflow-management).

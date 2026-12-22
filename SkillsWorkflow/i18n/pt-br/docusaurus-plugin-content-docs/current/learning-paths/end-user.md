@@ -60,6 +60,6 @@ horas.
 
 ## Para onde ir depois
 
-- [Administrar um cliente](./administrator.md), se você também configura a plataforma.
+- [Administrar um cliente](/docs/learning-paths/administrator), se você também configura a plataforma.
 - [Dashboards e relatórios](/docs/product/dashboards-and-reporting) para os números por trás
   de tudo isso.

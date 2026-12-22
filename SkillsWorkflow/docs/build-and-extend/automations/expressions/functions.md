@@ -86,7 +86,7 @@ A pipe function goes after a value, separated by `|`. Some take an argument in p
 | `IsNullOrEmpty` | True when the value is null or empty. |
 | `Contains('value')` | True when the value contains `value`. |
 
-These are what a [`Case`](../actions-reference.md#case) action's `test` is usually built from.
+These are what a [`Case`](/docs/build-and-extend/automations/actions#case) action's `test` is usually built from.
 
 ### Arithmetic
 
@@ -119,5 +119,5 @@ Negative arguments move backwards.
 
 ## Related articles
 
-- [Writing expressions](./index.md)
-- [JSONPath](./jsonpath.md)
+- [Writing expressions](/docs/build-and-extend/automations/expressions/)
+- [JSONPath](/docs/build-and-extend/automations/expressions/jsonpath)

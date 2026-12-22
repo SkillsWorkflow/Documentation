@@ -1,7 +1,7 @@
 ---
 id: de-projectsclassifications
 title: DE-ProjectsClassifications
-description: "Extract project classifications."
+description: "Extracts project classifications with their code and company, plus the Active, Billable and Default columns."
 sidebar_label: ProjectsClassifications
 sidebar_position: 1
 ---

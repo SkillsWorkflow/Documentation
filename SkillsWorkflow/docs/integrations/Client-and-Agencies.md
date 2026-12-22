@@ -11,8 +11,6 @@ This is not a connection to an external product — it's a bridge between **two 
 
 ### Description
 
-This article describes the **Client and Agencies** integration between two `Skills Workflow` environments.
-
 Some clients run Skills Workflow themselves. When they do, the client's marketing team and the agency delivering the work are both in the same product — but in separate environments, each with its own users, data and security. That separation is the point: neither side wants the other inside their tenant.
 
 This integration bridges the two without collapsing them. The client raises and follows work in their own environment; the agency plans and delivers it in theirs; and the job, its stage and the conversation around it stay in step across the boundary.

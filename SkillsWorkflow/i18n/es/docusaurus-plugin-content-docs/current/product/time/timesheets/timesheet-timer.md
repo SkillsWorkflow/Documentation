@@ -1,6 +1,7 @@
 ---
 id: timesheet-timer
 title: Cronómetro de Hoja de Tiempo
+description: "El Cronómetro de Timesheet le permite registrar en tiempo real el tiempo que dedica a un documento."
 sidebar_label: Cronómetro de Hoja de Tiempo
 sidebar_position: 5
 ---

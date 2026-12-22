@@ -1,6 +1,7 @@
 ---
 id:  mobile-features
 title: Mobile app 
+description: "Skills Workflow Mobile app está disponível em todos os dispositivos iOS e Android."
 sidebar_label: Mobile app
 sidebar_position: 2
 ---

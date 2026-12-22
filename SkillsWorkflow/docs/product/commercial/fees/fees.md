@@ -27,6 +27,6 @@ Opening Fees needs the **ContractNavigate** permission; viewing a Fee needs **Co
 
 ## Related articles
 
-- [Create an Estimate](../estimates/create-an-estimate.md)
-- [Projects on a Fee](projects-on-a-fee.md)
-- [Rate Cards](../rates/rate-cards.md)
+- [Create an Estimate](/docs/product/commercial/estimates/create-estimate)
+- [Projects on a Fee](/docs/product/commercial/fees/projects-on-a-fee)
+- [Rate Cards](/docs/product/commercial/rates/rate-cards)

@@ -1,6 +1,6 @@
 ---
 title: Integrations
-description: "Skills Workflow connects to the systems an agency already runs — the ERP finance works in, the HR system that owns the people, the proofing tool the creatives…"
+description: "Every available Skills Workflow integration, what it covers and which way the data flows."
 sidebar_label: Overview
 ---
 

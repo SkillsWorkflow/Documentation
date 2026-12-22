@@ -1,13 +1,12 @@
 ---
 id: typology-groups
 title: Grupos de Tipologia
+description: "Importe grupos de tipologia a partir de um ficheiro para a listagem de Grupos de Tipologia da Manutenção e verifique antes se existem entradas duplicadas."
 sidebar_label: Grupos de Tipologia
 sidebar_position: 7
 ---
 
 import ReactPlayer from 'react-player';
-
-Neste artigo, iremos orientá-lo pelos simples passos necessários para importar eficientemente os dados dos grupos de tipologia, garantindo um processo de integração sem problemas.
 
 O processo de importação de grupos de tipologia:
 

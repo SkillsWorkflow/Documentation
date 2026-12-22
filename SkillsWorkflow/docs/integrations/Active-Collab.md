@@ -7,8 +7,6 @@ sidebar_label: Active Collab
 
 ### Description
 
-This article describes the integration between **ActiveCollab** and `Skills Workflow`.
-
 ActiveCollab is the day-to-day task tracker some teams live in — a board of tasks, lists, comments and attachments. Skills Workflow is where those tasks have to exist as jobs, so they can be costed, resourced, reported on and billed. This integration mirrors one into the other continuously.
 
 The value is that neither team has to change how they work. The people executing keep their board in ActiveCollab; the agency keeps a complete, current picture of the work in Skills Workflow — including the conversation around it, not just the task title. Every comment and attachment added on the board lands on the job, so the job record is genuinely the full story rather than an empty shell someone has to go elsewhere to understand.

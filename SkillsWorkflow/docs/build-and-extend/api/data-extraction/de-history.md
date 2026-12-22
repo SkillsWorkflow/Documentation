@@ -1,6 +1,7 @@
 ---
 id: de-history
 title: DE-History
+description: "Extracts the history of documents: version, dates, motive, user, action, stage and stage type of each history entry."
 sidebar_label: History
 sidebar_position: 1
 ---

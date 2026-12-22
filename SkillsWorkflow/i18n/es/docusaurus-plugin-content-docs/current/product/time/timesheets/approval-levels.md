@@ -1,6 +1,7 @@
 ---
 id: multi-approving-time-sheets
 title: Niveles de Aprobación de Hojas de Tiempo
+description: "Si la aprobación es la misma para todos los clientes, el tipo de aprobación del parte de horas puede seleccionarse en la empresa."
 sidebar_label: Niveles de Aprobación de Hojas de Tiempo
 sidebar_position: 4
 ---

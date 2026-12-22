@@ -16,7 +16,7 @@ An expression is written between double braces:
 
 ## Reading an action's result
 
-Every action produces a result, available under the action's `name`. Add a [JSONPath](./jsonpath.md) expression to reach inside it.
+Every action produces a result, available under the action's `name`. Add a [JSONPath](/docs/build-and-extend/automations/expressions/jsonpath) expression to reach inside it.
 
 ```json title="Using the Uri from an earlier GetProjectFile action"
 {
@@ -38,11 +38,11 @@ Every action produces a result, available under the action's `name`. Add a [JSON
 {{['#HttpRequest'].Query.TenantName}}
 ```
 
-Scheduled runs have no inbound request, so there is nothing useful in it. See [How automations start](../triggers.md).
+Scheduled runs have no inbound request, so there is nothing useful in it. See [How automations start](/docs/build-and-extend/automations/triggers).
 
 ## Reading parameters
 
-[`SetParameter`](../actions-reference.md#setparameter) stores a value under a name you choose, and it is read back exactly like an action result:
+[`SetParameter`](/docs/build-and-extend/automations/actions#setparameter) stores a value under a name you choose, and it is read back exactly like an action result:
 
 ```
 {{['SupplierCode']}}
@@ -66,6 +66,6 @@ Reach for it only when a plain expression cannot express what you need. Nested p
 
 ## Related articles
 
-- [Functions and pipe functions](./functions.md)
-- [JSONPath](./jsonpath.md)
-- [Actions](../actions-reference.md)
+- [Functions and pipe functions](/docs/build-and-extend/automations/expressions/functions)
+- [JSONPath](/docs/build-and-extend/automations/expressions/jsonpath)
+- [Actions](/docs/build-and-extend/automations/actions)

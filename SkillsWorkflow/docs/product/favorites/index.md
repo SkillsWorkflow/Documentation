@@ -20,7 +20,7 @@ There are several ways to mark a document as a favorite:
 
 <figure>
 
-![img](/img/university/favorites/add-favorite-header.png)
+![img-box-shadow](/img/university/favorites/add-favorite-header.png)
 <figcaption>Adding a favorite from the document header context menu</figcaption>
 </figure>
 
@@ -32,7 +32,7 @@ There are several ways to mark a document as a favorite:
 
 <figure>
 
-![img](/img/university/favorites/add-favorite-grid.png)
+![img-box-shadow](/img/university/favorites/add-favorite-grid.png)
 <figcaption>Bookmark icon on a grid row</figcaption>
 </figure>
 
@@ -59,7 +59,7 @@ To remove a document from your favorites:
 
 <figure>
 
-![img](/img/university/favorites/search-popup-favorites-tab.png)
+![img-box-shadow](/img/university/favorites/search-popup-favorites-tab.png)
 <figcaption>Favorites tab in the search popup</figcaption>
 </figure>
 
@@ -79,7 +79,7 @@ When enabled, your favorites also appear as a dedicated section in the left side
 
 <figure>
 
-![img](/img/university/favorites/side-menu-favorites.png)
+![img-box-shadow](/img/university/favorites/side-menu-favorites.png)
 <figcaption>Favorites section in the side menu</figcaption>
 </figure>
 
@@ -87,7 +87,7 @@ When enabled, your favorites also appear as a dedicated section in the left side
 The Favorites section in the side menu must be enabled by your administrator in **System Settings > Favorites > Enable Favorites in Menu**.
 <figure>
 
-![img](/img/university/favorites/enable-favorites.png)
+![img-box-shadow](/img/university/favorites/enable-favorites.png)
 <figcaption>Enable Favorites in Menu</figcaption>
 </figure>
 :::

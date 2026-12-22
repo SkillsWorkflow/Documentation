@@ -1,6 +1,7 @@
 ---
 id:  client-staff-dashboard
 title: Workspace de resumo do plano de equipe do cliente
+description: "Workspace com um relatório resumido de todas as taxas e estimativas de uma empresa, um grupo de clientes e um período selecionados."
 sidebar_label: Workspace de resumo do plano de equipe do cliente
 sidebar_position: 11
 ---
@@ -13,7 +14,7 @@ Isso pode ser acessado selecionando "Resumo do plano de equipe do cliente" no me
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-staff-summary-dashboard/university-client-staff-summary-1.png)
-<figcaption></figcaption>
+<figcaption>Workspace Client Staff Plan Summary com os filtros Company and Client Group e a tabela Deliverables Staffing</figcaption>
 </figure>
 
 O painel tem 2 seções:
@@ -57,7 +58,7 @@ No formato de relatório padrão acima, os seguintes campos são mostrados:
 <figure>
 
 ![img-box-shadow](/img/university/dashboards/client-staff-summary-dashboard/university-client-staff-summary-2.png)
-<figcaption></figcaption>
+<figcaption>Tabela Deliverables Staffing com Hours e TableRate por entregável</figcaption>
 </figure>
 
 ## Artigos relacionados

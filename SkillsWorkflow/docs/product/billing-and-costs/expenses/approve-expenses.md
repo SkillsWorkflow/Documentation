@@ -1,7 +1,7 @@
 ---
 id: approve-expenses
 title: Approve Expenses
-description: "Change the expense sheet stage."
+description: "How the user's responsible and the project's responsible approve or disapprove expenses, and where each of them does it."
 sidebar_label: Approve Expenses
 sidebar_position: 3
 ---

@@ -1,6 +1,7 @@
 ---
 id: custom-tables
 title: Tabelas Personalizadas
+description: "As Tabelas Personalizadas permitem ampliar o modelo de dados do Skills Workflow criando as suas próprias tabelas com colunas e tipos de dados personalizados."
 sidebar_label: Tabelas Personalizadas
 sidebar_position: 10
 slug: /administration/custom-tables
@@ -11,30 +12,43 @@ import ApiReference from "../_partials/_custom-table-api.mdx";
 
 ## Visão geral
 
-As Tabelas Personalizadas permitem ampliar o modelo de dados do Skills Workflow com tabelas, colunas e tipos de dados próprios.
+As Tabelas Personalizadas permitem ampliar o modelo de dados do Skills Workflow criando as suas próprias tabelas com colunas e tipos de dados personalizados.
+São ideais para armazenar dados estruturados adicionais que não se encaixam nos campos padrão dos documentos, por exemplo catálogos de produtos, mapeamentos de especificações ou tabelas de consulta.
+
+As tabelas personalizadas oferecem suporte a:
+
+- **Schema personalizado**: defina as suas próprias colunas com tipos de dados específicos
+- **Permissões por role**: controle quem pode ler e quem pode gravar
+- **CRUD completo**: crie, leia, atualize e exclua pela UI, pelo SDK ou pela API
+- **Integração com queries**: leia dados com queries SQL usando o namespace `CustomTable`
+- **Importação / Exportação**: gerenciamento de dados em massa por meio de arquivos JSON
 
 ---
 
-## Navegar para Custom Tables
+## Navegar para Tabelas Personalizadas
 
-1. Vá em **Maintenance**
+1. Vá em **Manutenção** no menu principal
 2. Selecione o módulo **Custom Tables**
+
+Você verá uma lista de todas as tabelas personalizadas existentes no sistema.
 
 <figure>
 
 ![img-box-shadow](/img/maintenance/custom_tables_list.png)
 
-<figcaption>Lista de tabelas personalizadas</figcaption>
+<figcaption>Lista de Custom Tables em Manutenção</figcaption>
 </figure>
 
 ---
 
 ## Criar uma tabela personalizada
 
-1. Clique em **+**
-2. Defina o nome da tabela
-3. Configure a coluna chave, normalmente `Oid`
-4. Adicione colunas e tipos de dados
+Para criar uma nova tabela personalizada:
+
+1. Clique no botão **+** na lista de Custom Tables
+2. Informe o **Table Name** (precisa ser único e sem espaços; use PascalCase, por exemplo `ProductCatalog`)
+3. Defina a **Key Column**, normalmente `Oid` com o tipo de dados `UniqueIdentifier` (GUID)
+4. Adicione as **Columns** com os seus nomes e tipos de dados
 
 <figure>
 
@@ -43,27 +57,63 @@ As Tabelas Personalizadas permitem ampliar o modelo de dados do Skills Workflow 
 <figcaption>Criação de uma nova tabela personalizada</figcaption>
 </figure>
 
+:::note
+Os nomes das colunas devem usar PascalCase (por exemplo `ProductName`, `IsActive`). Depois que uma coluna é criada, o seu tipo de dados não pode ser alterado; só é possível adicionar novas colunas.
+:::
+
 ---
 
-## Permissões
+## Gerenciar permissões
 
-Cada tabela possui:
+Cada tabela personalizada tem dois roles de permissão:
 
-- **Read Role** para leitura
-- **Save Role** para inserção, atualização e remoção
+- **Read Role**: determina quais usuários podem ler dados da tabela
+- **Save Role**: determina quais usuários podem inserir, atualizar ou excluir dados
+
+Para configurar as permissões:
+
+1. Selecione uma tabela personalizada na lista
+2. No painel **Permissions**, defina o **Read Role** e o **Save Role**
+3. Clique em **Save**
 
 <figure>
 
 ![img-box-shadow](/img/maintenance/custom_tables_permissions.png)
 
-<figcaption>Configuração de permissões</figcaption>
+<figcaption>Configuração dos roles Read e Save</figcaption>
+</figure>
+
+---
+
+## Ver dados
+
+Depois de selecionar uma tabela personalizada, a grade de dados exibe todas as linhas armazenadas com os valores das suas colunas.
+
+A grade mostra:
+
+- A **coluna chave** (por exemplo Oid)
+- Todas as colunas personalizadas e os seus valores atuais
+- Uma **contagem de linhas** na parte inferior
+
+<figure>
+
+![img-box-shadow](/img/maintenance/custom_tables_data.png)
+
+<figcaption>Grade de dados da tabela personalizada</figcaption>
 </figure>
 
 ---
 
 ## Ler dados com queries
 
-Use o namespace `CustomTable` e consulte o schema `[customtables]`.
+Para ler os dados de uma tabela personalizada com queries SQL:
+
+1. Navegue até **Manutenção → Queries**
+2. Crie ou edite uma query
+3. Defina o **Namespace** como `CustomTable`
+4. Escreva o seu SQL referenciando a tabela como `[customtables].[YourTableName]`
+
+**Exemplo:**
 
 ```sql
 SELECT Oid, Name, Price, IsActive
@@ -72,9 +122,17 @@ WHERE IsActive = 1
 ORDER BY Name
 ```
 
+:::note
+O namespace `CustomTable` é necessário para que o mecanismo de queries resolva as referências a tabelas personalizadas em tempo de execução. Sem ele, a query não encontrará as suas tabelas.
+:::
+
 ---
 
 ## Referência do SDK
+
+Use os métodos do SDK abaixo para interagir com as tabelas personalizadas por código a partir de workspaces, automações ou qualquer contexto JavaScript dentro do Skills Workflow.
+
+**Namespace:** `SW.Document.CustomTable`
 
 <details>
 <summary><strong>Ver métodos do SDK</strong></summary>
@@ -86,6 +144,8 @@ ORDER BY Name
 ---
 
 ## Referência da API
+
+Para integrações externas ou chamadas HTTP diretas, use os endpoints da API REST abaixo.
 
 <details>
 <summary><strong>Ver endpoints da API</strong></summary>

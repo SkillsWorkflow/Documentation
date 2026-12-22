@@ -1,6 +1,7 @@
 ---
 id: de-cities
 title: DE-Cities
+description: "Extracts all cities. Each row returns the CityId, City, CountryId and Country columns."
 sidebar_label: Cities
 sidebar_position: 1
 ---

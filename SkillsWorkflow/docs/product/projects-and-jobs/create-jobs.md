@@ -18,7 +18,7 @@ sidebar_position: 2
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-1.png)
-<figcaption></figcaption>
+<figcaption>Job creation popup with the Title, Department, Type, Begin Date and End Date fields</figcaption>
 </figure>
 
 5. Once you complete all the fields click on the option 'check'.
@@ -32,7 +32,7 @@ sidebar_position: 2
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-2.png)
-<figcaption></figcaption>
+<figcaption>Job creation popup with the brief typed in and a file attached</figcaption>
 </figure>
 
 :::info
@@ -47,7 +47,7 @@ After filling in all the information, you will need to activate the Job
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-3.png)
-<figcaption></figcaption>
+<figcaption>Job creation popup with the arrow at the bottom right that activates the Job</figcaption>
 </figure>
 
 
@@ -59,7 +59,7 @@ After filling in all the information, you will need to activate the Job
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-4.png)
-<figcaption></figcaption>
+<figcaption>Stage options on the Job, showing "Send to PM"</figcaption>
 </figure>
 
 ### Add people to the Job's Team
@@ -72,7 +72,7 @@ After filling in all the information, you will need to activate the Job
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-5.png)
-<figcaption></figcaption>
+<figcaption>Add Assignment panel with the pencil next to a team group</figcaption>
 </figure>
 
 
@@ -85,7 +85,7 @@ After filling in all the information, you will need to activate the Job
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-6.png)
-<figcaption></figcaption>
+<figcaption>Job feed with an uploaded file, also listed in the FILES panel</figcaption>
 </figure>
 
 :::info
@@ -100,7 +100,7 @@ In order to notify someone on your team about a new post or Job related topics, 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-7.png)
-<figcaption></figcaption>
+<figcaption>Post that tags a user to be notified, with a comment</figcaption>
 </figure>
 
 ### At the top of the page you will be able to find various tabs with information about this Job.

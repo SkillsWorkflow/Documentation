@@ -1,7 +1,7 @@
 ---
 id: de-countries
 title: DE-Countries
-description: "Extracts the list of countries."
+description: "Extracts the list of countries. Each row returns the CountryId and Country columns."
 sidebar_label: Countries
 sidebar_position: 1
 ---

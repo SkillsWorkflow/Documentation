@@ -1,6 +1,7 @@
 ---
 id: de-workloads
 title: DE-Workloads
+description: "Extracts data from Workloads: the day, timesheet, user, client, project and job of each workload."
 sidebar_label: Workloads
 sidebar_position: 1
 ---

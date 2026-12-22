@@ -1,6 +1,7 @@
 ---
 id: create-assign-type
 title: Asignar Tipos de Ausencia
+description: "Asigne tipos de ausencia a hasta 25 usuarios a la vez desde el módulo Usuarios de Mantenimiento y elimine una asignación."
 sidebar_label: Tipos de Ausencia
 sidebar_position: 7
 ---
@@ -18,6 +19,7 @@ Siga los pasos a continuación para asignar masivamente los tipos de ausencia.
  <figure>
 
    ![img-with-border](/img/university/maintenance/Assign_Leave_Types.png)
+   <figcaption>Assign Leave Types en el menú de los tres puntos de la lista de usuarios</figcaption>
    </figure>
 
 Realizado el procedimiento anterior, se abrirá un pop-up de asignación de ausencias.
@@ -31,6 +33,7 @@ Realizado el procedimiento anterior, se abrirá un pop-up de asignación de ause
  <figure>
 
    ![img-with-border](/img/university/maintenance/Leave_Type.png)
+   <figcaption>El pop-up Leave Type, en la pestaña Assign Leave Types</figcaption>
    </figure>
 
  :::note

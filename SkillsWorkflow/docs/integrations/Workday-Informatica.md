@@ -7,8 +7,6 @@ sidebar_label: Workday Informatica
 
 ### Description
 
-This article describes the integration between **Workday** and `Skills Workflow`.
-
 Workday is the HR system of record — where employees request time off and where it is approved. Skills Workflow is where the consequences of that time off are felt: resourcing, scheduling, capacity, FTE and timesheets all depend on knowing who is actually available.
 
 This integration brings absence out of HR and into planning. If leave only lives in Workday, every resourcing view in Skills Workflow is quietly wrong — someone is shown as available on a week they are on holiday, and the plan is built on it. Here, approved time off appears against the person automatically, and disappears again if it is cancelled.

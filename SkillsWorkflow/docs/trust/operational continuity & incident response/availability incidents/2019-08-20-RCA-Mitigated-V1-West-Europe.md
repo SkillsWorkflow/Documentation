@@ -1,7 +1,7 @@
 ---
 id:  2019-08-20-RCA-Mitigated-V1-West-Europe
 title: RCA - Mitigated - V1 - West Europe - 20-08-2018
-description: "Starting at around 20-08-2018 2:03 UTC until 7:40 UTC a small subset or users using Skills Workflow V1 hosted on the West Europe region may have experienced…"
+description: "On 20 August 2018, about 1% of requests to Skills Workflow V1 in West Europe were affected by login errors. A hard restart of the affected server mitigated it."
 sidebar_label: RCA - Mitigated - V1 - West Europe - 20-08-2018
 ---
 

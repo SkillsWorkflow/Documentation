@@ -1,6 +1,7 @@
 ---
 id: de-types
 title: DE-Types
+description: "Extracts job types with their code, duration in days, company, division, department, workflow, briefing template, service and work type."
 sidebar_label: Types
 sidebar_position: 1
 ---
