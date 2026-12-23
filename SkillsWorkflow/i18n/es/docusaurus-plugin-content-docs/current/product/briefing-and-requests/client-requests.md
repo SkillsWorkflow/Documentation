@@ -26,7 +26,7 @@ Desde la perspectiva del cliente, ahora puede crear y controlar sus propias soli
 
 - **Departamento** - Departamento al que pertenece la solicitud/Job
 
-- **Job Type** - Tipo de trabajo que desea crear (por ejemplo, TVC, impresión, etc.).
+- **Tipo** - Tipo de trabajo que desea crear (por ejemplo, TVC, impresión, etc.).
 
 - **Empezar/Terminar** - Elija cuándo comienza el Job y cuándo finalizará.
 
@@ -56,7 +56,7 @@ Desde la perspectiva del cliente, ahora puede crear y controlar sus propias soli
 
 1. Una vez que active el Job, deberá continuar avanzando el Job cambiando el estado del Job.
 
-2. Para eso solo tienes que hacer click en el Screen_Shot_2017-10-10_at_12.21.36.png y seleccione una de las opciones disponibles.
+2. Para eso solo tienes que hacer click en el símbolo ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson5-symbol-2.png) y seleccione una de las opciones disponibles.
 
 3. Una vez que envíe el Job, la agencia podrá revisar la solicitud y asignar el equipo.
 

@@ -82,8 +82,6 @@ Nothing is created unless the whole request succeeds, so a failed call never lea
 | --- | --- | --- | --- | --- |
 | Generic - Create Project | Automation | 1 | Active | Inbound HTTP endpoint that authenticates a request and creates a Skills Workflow project |
 
-Source: `[Automations] [Integrations] Generic - Create Project v1 (Automation) {Active}.json`.
-
 #### How It Works
 
 The automation is exposed as an HTTP endpoint (`isApiCall: true` on every action, no scheduler defined — it runs on demand when called, not on a timer).
@@ -97,15 +95,10 @@ The automation is exposed as an HTTP endpoint (`isApiCall: true` on every action
 
 #### External System Contact Points
 
-- Inbound: an HTTP endpoint on this automation (URL not present in the export — automations are invoked via their own execute URL, keyed by the automation's id).
+- Inbound: an HTTP endpoint on this automation. Automations are invoked through their own execute URL, keyed by the automation's id.
 - Outbound (internal): calls Skills Workflow's own API — `POST /api/v3/projects`, `GET /api/workflowStateTransitions`, `POST /api/posts`.
 - Auth: custom header pair `X-AppId` / `X-AppSecret`, validated against the `Generic-Authentication` configuration key.
 
 #### Configuration
 
-- Configuration key **`Generic-Authentication`** — holds the accepted `x-appId` and `x-appSecret` values. Its content is not part of the export.
-
-#### Open Questions
-
-- Which external system(s) actually call this endpoint is not determinable from the export — the component is generic by design and not scoped to a named third party.
-- The endpoint URL and the specific caller(s) authorized via `Generic-Authentication` are not determinable from the export.
+- Configuration key **`Generic-Authentication`** — holds the accepted `x-appId` and `x-appSecret` values. The agency supplies the values.

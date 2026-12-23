@@ -46,4 +46,3 @@ No será necesario guardar los cambios realizados, ya que el sistema lo hará au
 ## Artículos relacionados
 
 - [Crear un nuevo cliente comercial](/docs/product/commercial/crm/create-commercial-client)
-- [Crear un Lead](/docs/product/commercial/crm/create-lead)

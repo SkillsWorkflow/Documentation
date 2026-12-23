@@ -72,23 +72,21 @@ Any other stage change is ignored, so unrelated movement in Skills Workflow does
 | Azure DevOps - Update work item stage | Automation | 1 | Active | Updates the Azure DevOps work item's `System.State` when the Skills Workflow deliverable's stage changes |
 | Azure DevOps - Update work item stage based on Ticket stage | Webhook | 1 | Active | Fires "Update work item stage" whenever a deliverable's stage changes to To Install, Approved by PM, or PM Tests |
 
-Source: `[Azure DevOps] [Integrations] Create Work Item in Azure DevOps v2 (Automation) {Active}.json`, `[Azure DevOps] [Integrations] Update work item stage v1 (Automation) {Active}.json`, `[Azure DevOps] [Integrations] Update work item stage based on Ticket stage v1 (Webhook) {Active}.json`.
-
 #### How It Works
 
-**Creating a work item** (`Create Work Item in Azure DevOps`, triggered on demand by an inbound request carrying `event.documentId.id` — the export doesn't include the webhook/button that fires it):
+**Creating a work item** (`Create Work Item in Azure DevOps`, triggered on demand by an inbound request carrying `event.documentId.id`):
 1. `POST /api/analytics/globalQuery/GetJobWorkItemAndBriefById/execute` looks up the deliverable/brief by id and checks flags `IsCustomization`, `HasWorkItem` and `HasFoundInBuild`. If it's a customization, already has a work item, or wasn't found in the build, the automation exits without creating anything.
-2. Otherwise it reads the `AzureDevOps` configuration key for the auth token, gets the team's current iteration (`GET .../Skill Team/_apis/work/teamsettings/iterations`), and creates the work item (`POST .../_apis/wit/workitems/$Bug`).
+2. Otherwise it reads the `AzureDevOps` configuration key for the auth token, gets the team's current iteration (`GET .../<team>/_apis/work/teamsettings/iterations`), and creates the work item (`POST .../_apis/wit/workitems/$Bug`).
 3. It downloads the brief's file from Skills Workflow (`GET /api/v3/file-system/files/{id}/content`, then the returned download link) and attaches it to the new work item (`POST .../_apis/wit/attachments`, then `PATCH .../_apis/wit/workitems/{id}` to link the attachment) and writes the result back to the deliverable (`POST /api/posts`).
 
 **Syncing status** (`Update work item stage based on Ticket stage` webhook → `Update work item stage` automation, confirmed by matching automation id `4369ef13-ade2-4bb1-a60f-8909a0b1a0fe`):
 1. The webhook listens for `StageUpdated` events on `Skill.Module.BusinessObjects.Deliverable` where the transition name is "To Install", "Approved by PM" or "PM Tests".
-2. The automation looks up the work item and the user's email (`POST /api/analytics/globalQuery/execute?queryName=WorkItemUserMail`), maps the transition name to an Azure DevOps state (`To Install`→`Done`, `PM Tests`→`PM Validation(Dev)`, `Approved by PM`→`Approved by PM`), and enqueues a background patch of the work item's `System.State` and `System.ChangedBy` fields (target workflow id `7d5b3107-0afb-4f2f-87c0-aa746dd3f77c`, not part of this export).
+2. The automation looks up the work item and the user's email (`POST /api/analytics/globalQuery/execute?queryName=WorkItemUserMail`), maps the transition name to an Azure DevOps state (`To Install`→`Done`, `PM Tests`→`PM Validation(Dev)`, `Approved by PM`→`Approved by PM`), and enqueues a background patch of the work item's `System.State` and `System.ChangedBy` fields (target workflow id `7d5b3107-0afb-4f2f-87c0-aa746dd3f77c`).
 
 #### External System Contact Points
 
-- Azure DevOps REST API v6.0, organization `nextway`, project `Skill`, team `Skill Team` (`dev.azure.com/nextway/Skill/...`):
-  - `GET .../Skill Team/_apis/work/teamsettings/iterations`
+- Azure DevOps REST API v6.0, organization `<organization>`, project `<project>`, team `<team>` (`dev.azure.com/<organization>/<project>/...`):
+  - `GET .../<team>/_apis/work/teamsettings/iterations`
   - `POST .../_apis/wit/workitems/$Bug`
   - `PATCH .../_apis/wit/workitems/{id}`
   - `POST .../_apis/wit/attachments`
@@ -97,10 +95,5 @@ Source: `[Azure DevOps] [Integrations] Create Work Item in Azure DevOps v2 (Auto
 
 #### Configuration
 
-- Configuration key **`AzureDevOps`** — holds the Azure DevOps access token. Its content is not part of the export.
-- Two Skills Workflow global (analytics) queries, `GetJobWorkItemAndBriefById` and `WorkItemUserMail`, are referenced by name but not included in this export — their exact logic (how "customization" and "found in build" are determined) is not determinable.
-
-#### Open Questions
-
-- What triggers `Create Work Item in Azure DevOps` (a webhook, a panel button, or another automation) is not included in this export.
-- The background target workflow `7d5b3107-0afb-4f2f-87c0-aa746dd3f77c` that actually performs the Azure DevOps state patch is not part of this export.
+- Configuration key **`AzureDevOps`** — holds the Azure DevOps access token. The agency supplies the values.
+- The automations call two Skills Workflow global (analytics) queries by name: `GetJobWorkItemAndBriefById` and `WorkItemUserMail`.

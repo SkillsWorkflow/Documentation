@@ -26,7 +26,7 @@ Após criar seu projeto, você pode começar planejando as horas que cada usuár
 <figcaption>Lista "User" aberta numa nova linha da tabela de horas planeadas</figcaption>
 </figure>
 
-4. A tipologia do usuário (exemplo: cargo) irá aparecer de forma automática na coluna de Tipologia.
+4. A tipologia do usuário (exemplo: cargo) irá aparecer de forma automática na coluna Grupo de Cargo.
 
 5. Na coluna "Planejadas", coloque o número de horas que você está planejando para que esse usuário complete o projeto.
 
@@ -44,7 +44,7 @@ Você também poderá planejar as horas para uma determinada tipologia e não pa
 
 2. Clique no ícone "+" para adicionar uma nova linha à sua planilha de horas planejadas
 
-3. Na coluna de tipologia, selecione o cargo/função que você precisa adicionar à sua planilha para o planejamento de horas
+3. Na coluna Grupo de Cargo, selecione o cargo/função que você precisa adicionar à sua planilha para o planejamento de horas
 
 4. Não preencha a coluna "Usuário
 

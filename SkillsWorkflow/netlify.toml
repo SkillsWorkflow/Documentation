@@ -32,6 +32,14 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
+# Every docs page has a Markdown twin at `<page URL>.md`, written after the build
+# by scripts/generate-llms-txt.mjs for AI assistants. `nosniff` is set above, so
+# the type has to be declared: without it a client may be handed a download.
+[[headers]]
+  for = "/*.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+
 # Docusaurus fingerprints everything under /assets/ (and each locale's copy),
 # so a changed file always gets a new URL and the old one can be cached forever.
 [[headers]]

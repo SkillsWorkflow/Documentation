@@ -41,6 +41,16 @@ Para criar uma nova **Folha de Despesas** (folha de agregação de várias despe
 - **Tipo** - Selecione o tipo de gasto (esta informação é muito importante, pois definirá o fluxo da despesa).
 - **Data Inicio / Data Fim** - Selecione a data de início da despesa e a data de fim (deve refletir a data em que o funcionário é reembolsado).
 
+## Grupos de despesas {#expense-groups}
+
+Cada despesa pertence a um de três grupos: **Adiantamentos**, **Pedidos** ou **Reembolsos**. O grupo vem do **Tipo de despesa** que escolher. A lista de tipos mostra cada tipo seguido do seu grupo.
+
+Uma folha de despesas lista as despesas num painel por grupo.
+
+- Só vê um painel quando tem a permissão do respetivo grupo: **ExpensesCashAdvanceRead**, **ExpensesRequestRead** ou **ExpensesReimbursableRead**.
+- Os valores em **Adiantamentos** são sempre negativos. Os valores em **Pedidos** e **Reembolsos** são sempre positivos. O sinal que escrever é corrigido.
+- **Adiantamentos** e **Reembolsos** totalizam as colunas **Total com IVA**, **Total sem IVA** e **Valor IVA**. **Pedidos** não tem totais.
+
 ## Artigos relacionados
 
 - [Criar Despesas](/docs/product/billing-and-costs/expenses/create-expenses)

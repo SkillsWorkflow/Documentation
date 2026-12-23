@@ -4,6 +4,7 @@ title: Crear un presupuesto
 description: "Los presupuestos pueden estar vinculados a tarifas o crearse directamente bajo una Compañía, Prospectos o Actividades."
 sidebar_label: Crear un presupuesto
 sidebar_position: 6
+unlisted: true
 ---
 
 Los presupuestos pueden estar vinculados a tarifas o crearse directamente bajo una Compañía, Prospectos o Actividades.

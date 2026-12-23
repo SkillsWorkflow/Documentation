@@ -4,6 +4,7 @@ title: Criar um Lead
 description: "Vá para o módulo “Clientes”.  Selecione um cliente e clique no símbolo “+” para abrir uma janela pop-up para criar uma nova iniciativa."
 sidebar_label: Criar um Lead
 sidebar_position: 4
+unlisted: true
 ---
 
 :::info
@@ -26,12 +27,12 @@ Para criar um novo cliente em potencial, siga estas etapas
 <figcaption>Janela pop-up de criação com os campos de título, tipo, data de início, data de fim e produto</figcaption>
 </figure>
 
-### Add a description and files
+### Adicionar uma descrição e arquivos {#add-a-description-and-files}
 
-1. You can add a description with all the information and instructions.
-2. Just type in all the information on the description field, inside the creation popup.
-3. You can also attach files by dragging them inside the popup, or by clicking on the dotted square.
-4. This is useful for adding documents or presentations, in any of the main formats (Word, PPT, Excel, PDF, etc.)
+1. Você pode adicionar uma descrição com todas as informações e instruções.
+2. Basta digitar todas as informações no campo de descrição, dentro da janela pop-up de criação.
+3. Você também pode anexar arquivos arrastando-os para dentro da janela pop-up ou clicando no quadrado pontilhado.
+4. Isso é útil para adicionar documentos ou apresentações, em qualquer um dos principais formatos (Word, PPT, Excel, PDF, etc.)
 
 <figure>
 
@@ -66,6 +67,6 @@ Na parte superior da página, você encontrará várias guias com informações 
 
 ## Artigos relacionados
 
-- [Create an activity](/docs/product/commercial/crm/create-activity)
+- [Criar uma atividade](/docs/product/commercial/crm/create-activity)
 - [Como criar um Cliente Comercial?](/docs/product/commercial/crm/create-commercial-client)
-- [Create estimate](/docs/product/commercial/crm/create-estimate)
+- [Criar um orçamento](/docs/product/commercial/crm/create-estimate)

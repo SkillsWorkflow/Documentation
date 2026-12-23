@@ -4,6 +4,7 @@ title: Create lead
 description: "To create a new Lead, navigate to the “Clients” module."
 sidebar_label: Create lead
 sidebar_position: 4
+unlisted: true
 ---
 
 :::info

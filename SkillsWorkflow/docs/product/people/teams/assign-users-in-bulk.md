@@ -32,7 +32,7 @@ Follow the next steps to massively assign or unassign users on the Jobs' teams:
 <figcaption>"Allocate Users" popup with the Assignment Type list open</figcaption>
 </figure>
 
-- Choose the intended user (you can type the name for easier finding) and click **OK**
+- Choose the intended user (you can type the name for easier finding) and click **Save**
 
 <figure>
 

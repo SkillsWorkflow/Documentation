@@ -1,0 +1,94 @@
+---
+id: zappier
+title: 'Zappier'
+description: "O Visto é o sistema externo de produção gráfica."
+sidebar_label: Zappier
+---
+
+:::info Esta é a metade de saída da integração Visto
+Apesar de o pacote do Marketplace se chamar "Zappier" (e de os seus ficheiros terem o prefixo `Zappier-`), o nome interno, a categoria (`Visto-Integration`) e o comportamento de todos os componentes mostram que este é o lado de **saída** da integração de produção gráfica [Visto](./visto): notifica o Visto da criação de jobs e das mudanças de etapa através de um webhook do Zapier, em vez de chamar o Visto diretamente. Consulte [Visto](./visto) para o lado de entrada (o Visto a informar o Skills Workflow das mudanças de etapa).
+:::
+
+### Descrição {#description}
+
+Esta é a metade de saída da integração [Visto](./visto), entregue através do **Zapier**.
+
+O [Visto](./visto) é o sistema externo de produção gráfica. Essa página cobre a direção de entrada: a produção a dizer ao Skills Workflow que uma peça mudou. Este pacote cobre a direção oposta: o Skills Workflow a dizer ao Visto que um job está pronto para ser produzido e a mantê-lo informado à medida que o job avança.
+
+Os dois juntos fecham o ciclo. Um job chega à etapa em que deve ir para produção, e a produção fica a saber sem que ninguém o envie. A partir daí, cada lado reporta as suas próprias alterações ao outro.
+
+O Zapier fica no meio como mecanismo de entrega. Em vez de o Skills Workflow se integrar diretamente com o Visto, envia o job para um webhook do Zapier, e o Zapier encaminha-o. A vantagem prática é que o encaminhamento pode ser alterado (um novo destino, uma notificação adicional, uma transformação) sem mudar nada no Skills Workflow.
+
+---
+
+### Tecnologia de Troca de Dados {#data-exchange-technology}
+
+A troca é **uma única chamada de saída para um webhook do Zapier**, feita quando a etapa de um job muda. Não há agendamento; a chamada acontece na própria mudança de etapa.
+
+O endereço do webhook é a credencial (quem o tiver pode enviar para ele), pelo que é tratado como um segredo.
+
+---
+
+### Troca de Dados (A Partir do Skills Workflow) {#data-exchange-from-skills-workflow}
+
+**Mudanças de etapa de jobs → Visto**
+
+A integração reage aos jobs que entram nas etapas de produção e envia uma quantidade de detalhe diferente consoante o Visto esteja ou não a ver o job pela primeira vez:
+
+| Situação | O que é enviado |
+| --- | --- |
+| Um job entra em produção pela primeira vez (*Enviado para Arizona*, a partir de uma etapa que não seja *Devolvido Arizona*) | O detalhe completo do job, suficiente para o Visto criar o seu próprio registo |
+| Um job volta a entrar em produção depois de ter sido devolvido (*Enviado para Arizona*, a partir de *Devolvido Arizona*) | Uma atualização de etapa |
+| Um job passa para *Em Ajuste Arizona*, *Em aprovação Arizona* ou *Aprovado Arizona* | Uma atualização de etapa |
+| Qualquer outra mudança de etapa | Nada é enviado |
+
+Enviar o registo mais completo apenas na primeira entrada mantém o tráfego corrente leve e, ainda assim, dá ao Visto tudo aquilo de que precisa logo de início.
+
+---
+
+### O Que a Agência Tem de Fornecer {#what-the-agency-needs-to-provide}
+
+- **Uma conta Zapier** com um catch-hook configurado para receber os dados do job e encaminhá-los para o Visto.
+- **As etapas de produção** acima no tipo de documento do job, com nomes que permitam fazer a correspondência.
+- **O endereço do webhook**, configurado no Skills Workflow e tratado como um segredo.
+
+---
+
+### Bom Saber {#good-to-know}
+
+- **Só as etapas de produção a disparam.** A movimentação noutros pontos do workflow do job não envia nada.
+- **A primeira entrada em produção envia mais do que as seguintes**: é intencional, não uma inconsistência.
+- **O Zapier é um intermediário, não o destino.** O que acaba por acontecer aos dados do job depende de como o Zap está configurado, o que é gerido no Zapier e não no Skills Workflow.
+- Apesar de este pacote se chamar "Zappier" no Marketplace, tudo o que contém pertence à integração Visto; consulte a página [Visto](./visto) para a outra direção.
+
+---
+
+### Referência Técnica {#technical-reference}
+
+#### Componentes {#components}
+
+| Nome | Tipo | Versão | Estado | Função |
+| --- | --- | --- | --- | --- |
+| Visto-StageChanged (nome no pacote `Zappier-CreateJob`) | Automação | 3 | Ativa | Constrói o payload do job e envia-o para um webhook do Zapier |
+| Visto-StageChanged (nome no pacote `Zappier-OnJobStageUpdated`) | Webhook | 3 | Ativo | Dispara a automação nas mudanças de etapa de Deliverable |
+| Visto-JobById-Get (nome no pacote `Zappier-GetJobById`) | Query | 5 | Ativa | Constrói o payload completo do job, usado da primeira vez que um job entra no fluxo |
+| Visto-JobStageUpdate-Get | Query | 2 | Ativa | Constrói um payload mais leve de atualização de etapa, usado nas mudanças de etapa seguintes |
+| Visto-JobTransition-Get | Query | 2 | Ativa | Presente neste pacote, mas não é chamada pela sua automação |
+
+#### Como Funciona {#how-it-works}
+
+1. O webhook dispara em `StageUpdated` para um `Deliverable` em que a etapa de destino é "Enviado para Arizona", "Em Ajuste Arizona" ou "Aprovado Arizona" (id de automação correspondente `98610c89-b3a6-455b-9ecd-e7b2dbe922b4`).
+2. A automação ramifica consoante a etapa de **destino**:
+   - "Enviado para Arizona" **e** o job veio **de** "Devolvido Arizona" → tratado como atualização de etapa (`Visto-JobStageUpdate-Get`).
+   - "Enviado para Arizona" a partir de qualquer outra etapa → tratado como um novo job a entrar no fluxo (`Visto-JobById-Get`, o payload mais completo).
+   - "Em Ajuste Arizona", "Em aprovação Arizona" ou "Aprovado Arizona" → sempre uma atualização de etapa (`Visto-JobStageUpdate-Get`).
+3. Em qualquer dos casos, é feito `POST` do payload resultante, em JSON, para um URL de "catch hook" do Zapier (`https://hooks.zapier.com/hooks/catch/<account>/<hook>/`).
+
+#### Pontos de Contacto com Sistemas Externos {#external-system-contact-points}
+
+- Zapier: `POST https://hooks.zapier.com/hooks/catch/<account>/<hook>/`; sem autenticação para além de o próprio URL ser um segredo.
+- Analytics do próprio Skills Workflow: queries nomeadas `Visto-JobById-Get`, `Visto-JobStageUpdate-Get`.
+
+#### Configuração {#configuration}
+
+- O URL do catch hook do Zapier é definido na automação. A agência fornece-o.

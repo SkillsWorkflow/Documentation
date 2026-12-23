@@ -19,7 +19,7 @@ Seleccione el cliente comercial en el que necesita crear el producto.
 
 Para crear un nuevo producto, tendrás que:
 
-- Vaya a la pestaña de productos en la parte superior
+- Vaya a la pestaña **Products**
 - Presione el botón "+"
 
 <figure>
@@ -43,7 +43,7 @@ Para crear un nuevo producto, tendrás que:
 > Esto solo es aplicable si dentro del mismo cliente, ciertos productos solo están disponibles para una empresa y no para las otras.
 > Una vez que toda la información esté completa, haga clic en la parte superior del producto para ir a la página del producto.
 
-- En la módulo Mantenimiento Productos, haga clic en el "+" para agregar la empresa que trabajará con este producto específico.
+- En la pestaña **Companies**, haga clic en el "+" para agregar la empresa que trabajará con este producto específico.
 - Elija la empresa del menú desplegable y luego guarde haciendo clic en el símbolo del disco.
 - Si tienes productos de facturación también podrás asociarlos a tus productos comerciales.
 

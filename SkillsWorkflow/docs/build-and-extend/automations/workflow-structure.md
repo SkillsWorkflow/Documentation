@@ -46,7 +46,7 @@ Every action carries an `actionType` and a `name`, and the `name` is how the res
 { "actionType": "Result", "name": "Exit" }
 ```
 
-Branching works differently: [`Case`](/docs/build-and-extend/automations/actions#case) replaces `next` with `nextActions`, a list of candidate branches, and one of them may be marked `{ "default": true }`.
+Branching works differently: [`Case`](/docs/build-and-extend/automations/actions#case) replaces `next` with `nextActions`, a list of candidate branches, and exactly one of them must be marked `{ "default": true }`.
 
 ## Rules a workflow must satisfy
 
@@ -56,8 +56,7 @@ These are checked when the workflow is saved. A workflow that breaks any of them
 - At least one `Result` action.
 - Action names are unique within the workflow, and within each sub-workflow.
 - Every `next` names an action that exists.
-- `Result` must not carry `next`.
-- No cycle without a way out.
+- No cycles: an action cannot lead back to an action already on its path.
 
 Scheduled workflows add their own rules, listed under [Schedules](/docs/build-and-extend/automations/triggers#schedules).
 
@@ -91,15 +90,15 @@ Reach for one when the same few actions repeat, and whenever you need `Loop`, wh
 
 ## When an action fails
 
-Some actions accept `nextOnError` alongside `next`. When the action fails, the chain continues at the action `nextOnError` names instead of stopping. Use it for failures you can recover from: fall back to a default, log and carry on, or return a considered error from `Result`.
+A failing action ends the run. `nextOnError` is not a general error route: only [`ValidateJson`](/docs/build-and-extend/automations/actions#jsonvalidation) uses it. When the payload it checks is missing a required property, the chain continues at the action `nextOnError` names, and the list of problems is stored under the action name.
 
-Without `nextOnError`, a failing action ends the run.
+To handle a failed call yourself, leave `ensureSuccessStatusCode` off on the `Rest` action and branch on its status code with `Case`.
 
 ## Practices worth keeping
 
 Keep only the fields an action needs, and drop the ones left null. An exported workflow full of unused properties is hard to read and hides the fields that matter.
 
-Give `Case` a default branch. Without one, an unmatched test is a dead end.
+Point the default branch of `Case` at an action that handles the unexpected. A `Case` without a default branch is rejected when the workflow is saved.
 
 Name actions after what they do rather than what they are. `FetchSuppliers` tells the next reader more than `Rest1`, and the name is what every expression downstream will quote.
 

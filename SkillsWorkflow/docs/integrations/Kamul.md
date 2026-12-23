@@ -86,15 +86,13 @@ Each submitted document carries a Kamul reference from then on. Documents still 
 | Kamul-UpdatePendingDocuments | Automation | 1 | Active | Checks Kamul for the status of bills/purchase orders still pending and patches them |
 | Kamul-GetBrand, Kamul-GetClient, Kamul-GetProduct, Kamul-GetSupplier | Query | 1–3 | Active | Resolve existing records for each master-data sync |
 | Kamul-GetClientTransitionByName | Query | 1 | Active | Resolves the workflow transition to apply to a newly created client |
-| Kamul-GetStageByName | Query | 1 | Active | Resolves a workflow stage by name — not called by any automation in this export |
+| Kamul-GetStageByName | Query | 1 | Active | Resolves a workflow stage by name |
 | Kamul-BillById | Query | 5 | Active | Builds the outbound payload for a bill |
 | Kamul-PurchaseOrderById | Query | 2 | Active | Builds the outbound payload for a purchase order |
 | Kamul-DocumentsPending | Query | 1 | Active | Lists bills/purchase orders still awaiting a Kamul response |
 
-Source: `[Kamul] [Integrations] Integration Schedule v2 (Automation) {Active}.json`, `[Kamul] [Integrations] Brands v2 (Automation) {Active}.json`, `[Kamul] [Integrations] Clients v3 (Automation) {Active}.json`, `[Kamul] [Integrations] Products v3 (Automation) {Active}.json`, `[Kamul] [Integrations] Suppliers v3 (Automation) {Active}.json`, `[Kamul] [Integrations] Bill v3 (Automation) {Active}.json`, `[Kamul] [Integrations] Purchase Order v2 (Automation) {Active}.json`, `[Kamul] [Integrations] Update Pending Documents v1 (Automation) {Active}.json`, and the named queries above.
-
 :::info Individual schedulers are off, but the daily sync still runs
-`Kamul-Brands`, `Kamul-Clients`, `Kamul-Products` and `Kamul-Suppliers` are each exported with their own scheduler `isActive: false` — but `Kamul-Integration Schedule`'s scheduler **is** active, runs daily, and enqueues all four directly by automation id with `since: yesterday`. So the daily master-data sync is live; only each automation's own (now-redundant) standalone schedule is switched off, most likely because they were consolidated under the single orchestrator.
+`Kamul-Brands`, `Kamul-Clients`, `Kamul-Products` and `Kamul-Suppliers` are each exported with their own scheduler `isActive: false` — but `Kamul-Integration Schedule`'s scheduler **is** active, runs daily, and enqueues all four directly by automation id with `since: yesterday`. So the daily master-data sync is live; only each automation's own (now-redundant) standalone schedule is switched off.
 :::
 
 #### How It Works
@@ -106,14 +104,9 @@ Source: `[Kamul] [Integrations] Integration Schedule v2 (Automation) {Active}.js
 
 #### External System Contact Points
 
-- Kamul API (`{host}` / `{hostUat}` from a `Config` configuration key — note `Kamul-PurchaseOrder` and `Kamul-UpdatePendingDocuments` use `hostUat`, suggesting purchase orders and status polling may run against a UAT/test Kamul environment rather than production; see Open Questions): `GET /api/exportdata/marcaget`, `.../entidadget`, `.../productoget`; `POST /api/integraptos/factura`, `.../ordencompra`; `GET /api/integraptos/factura`, `.../ordencompra` (status polling).
+- Kamul API (`{host}` / `{hostUat}` from a `Config` configuration key): `GET /api/exportdata/marcaget`, `.../entidadget`, `.../productoget`; `POST /api/integraptos/factura`, `.../ordencompra`; `GET /api/integraptos/factura`, `.../ordencompra` (status polling).
 - Skills Workflow's own API/analytics: the named queries above; `POST /api/v3/brands`, `POST /api/v3/commercial-clients`, `POST /api/v3/billing-clients`, `POST /api/v3/commercial-client-companies`, `POST /api/v3/commercial-products`, `POST /api/v3/billing-products`, `POST /api/v3/commercial-product-companies`, `POST /api/v3/suppliers`, `PATCH /api/bills/{id}`, `PATCH /api/purchase-orders/{id}`; `GET /api/v3/iso-codes/lookup`.
 
 #### Configuration
 
-- A `Config` configuration key — holds Kamul's `host`, `hostUat` and credentials. Values are not part of the export.
-
-#### Open Questions
-
-- `Kamul-PurchaseOrder` and `Kamul-UpdatePendingDocuments` call `Config.hostUat` while the master-data pulls and `Kamul-Bill` call `Config.host` — whether this is intentional (a genuinely separate UAT integration for those flows) or a leftover from testing is not determinable from the export.
-- `Kamul-GetStageByName` isn't called by any exported automation.
+- A `Config` configuration key: holds Kamul's `host`, `hostUat` and credentials. `Kamul-PurchaseOrder` and `Kamul-UpdatePendingDocuments` call `hostUat`; the other automations call `host`. The agency supplies the values.

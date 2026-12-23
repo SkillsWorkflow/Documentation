@@ -32,7 +32,7 @@ Siga as próximas etapas para atribuir ou cancelar a atribuição massiva de usu
 <figcaption>Janela "Allocate Users" com a lista de tipos de atribuição aberta</figcaption>
 </figure>
 
-- Escolha o usuário pretendido (você pode digitar o nome para facilitar a localização) e clique em **OK**
+- Escolha o usuário pretendido (você pode digitar o nome para facilitar a localização) e clique em **Gravar**
 
 <figure>
 

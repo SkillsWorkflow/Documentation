@@ -56,12 +56,12 @@ To configure and test Okta SSO, perform the following steps:
 
 Follow these steps to enable Okta SSO in the Admin center.
 
-1. In the **Admin center**, on the left pane navigate to **Applications** and click on **Create New App**.   
+1. In the **Admin center**, on the left pane navigate to **Applications** and click on **Create App Integration**.   
 
     ![img-box-shadow](/img/integrations/okta/1-Okta-Applications.png "Create New App")
-    <figcaption>Applications page with the Create App Integration button</figcaption>
-    ![img-box-shadow](/img/integrations/okta/1-Okta-Create-App-Integration.png "Create New App")
     <figcaption>Create New App button in the app integration catalog</figcaption>
+    ![img-box-shadow](/img/integrations/okta/1-Okta-Create-App-Integration.png "Create New App")
+    <figcaption>Applications page with the Create App Integration button</figcaption>
 
 2. For Sign-in method, select **SAML 2.0**, and click **Next**.   
 

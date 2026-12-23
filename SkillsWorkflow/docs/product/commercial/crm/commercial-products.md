@@ -19,7 +19,7 @@ Select the commercial client which you need to create the product under.
 
 To create a new product, you will have to:
 
-- Go to the tab products at the bottom;
+- Go to the **Products** tab;
 - Press on "+" button
 
 <figure>
@@ -43,7 +43,7 @@ To create a new product, you will have to:
 > This is only applicable if within the same client, certain products are only available for one company and not the other(s).
 > Once all the information is complete click on the top of the product to go to the product's page.
 
-- On the tab, CommercialProductCompanies click on the "+" to add the company that will work with this specific product.
+- On the **Companies** tab, click on the "+" to add the company that will work with this specific product.
 - Choose the company from the dropdown and then save by clicking on the disk symbol.
 - If you have billing products you will also be able to associate them with your commercial products.
 

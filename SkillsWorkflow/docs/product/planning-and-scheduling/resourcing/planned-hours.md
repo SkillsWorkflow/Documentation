@@ -26,7 +26,7 @@ After creating your Project, you can start planning the amount of time that each
 <figcaption>User list open on a new row of the planned hours table</figcaption>
 </figure>
 
-4. The person's typology (i.e. position) will appear automatically on the Typology column.
+4. The person's typology (i.e. position) will appear automatically on the Typology Group column.
 
 5. On the column Planned, enter the amount of hours planned for that person.
 
@@ -42,7 +42,7 @@ Alternatively, you may plan the hours for a generic typology without selecting a
 
 1. To do so follow the first two steps as explained above.
 
-2. On the Typology column select the position that you need to plan the hours for.
+2. On the Typology Group column select the position that you need to plan the hours for.
 
 3. Do not fill in the user column.
 

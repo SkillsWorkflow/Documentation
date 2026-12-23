@@ -71,33 +71,26 @@ If Visto reports a stage that the job has no valid transition to, the integratio
 | --- | --- | --- | --- | --- |
 | Visto-HandleWebhookRequest | Automation | 3 | Active | Inbound endpoint: applies a job stage update requested by Visto |
 | Visto-JobTransition-Get | Query | 3 | Active | Resolves the Skills Workflow transition matching Visto's requested stage, keyed by job number and Visto's stage code |
-| Visto-JobStageUpdate-Get | Query | 5 | Active | Builds the outbound payload (job, Visto stage label, comment, link) for a Skills Workflow stage change — not called by the exported automation |
-| Visto-jobToStage-Get | Query | 1 | Active | Alternate lookup of the transition to a named stage, keyed by stage name rather than Visto's external code — not called by the exported automation |
-
-Source: `[Visto] [Integrations] Visto-HandleWebhookRequest v3 (Automation) {Active}.json`, `[Visto] [Integrations] Visto-JobTransition-Get v3 (Query) {Active}.json`, `[Visto] [Integrations] Visto-JobStageUpdate-Get v5 (Query) {Active}.json`, `[Visto] [Integrations] Visto-jobToStage-Get v1 (Query) {Active}.json`.
+| Visto-JobStageUpdate-Get | Query | 5 | Active | Builds the outbound payload (job, Visto stage label, comment, link) for a Skills Workflow stage change |
+| Visto-jobToStage-Get | Query | 1 | Active | Alternate lookup of the transition to a named stage, keyed by stage name rather than Visto's external code |
 
 #### How It Works
 
-**Inbound (Visto → Skills Workflow, exported):**
+**Inbound (Visto → Skills Workflow):**
 1. Visto calls the automation's HTTP endpoint with a body containing `Action`, `ID_Skills` (the Skills Workflow job number), `ID_VG` (Visto's own job id) and `Etapa` (Visto's stage code).
 2. If `Action` is `Update`, `Visto-JobTransition-Get` looks up the job by `ID_Skills` and finds the transition whose external id matches `Etapa`. It also reports whether the job already has an `ExternalId` set (`Exists`) or not (`Create`).
-3. If no matching transition is found, an email alert is sent ("... - Transition Not Available") to `ines@skillsworkflow.com` and `helder.barreiros@skillsworkflow.com`.
+3. If no matching transition is found, an email alert is sent ("... - Transition Not Available") to the Skills Workflow integration team.
 4. If the job doesn't yet have an `ExternalId`, it's set to `ID_VG` (`PATCH /api/jobs/{jobId}`).
 5. The transition is applied (`POST /api/v3/posts`, `Actions.transition`).
 
-**Outbound (Skills Workflow → Visto):** `Visto-JobStageUpdate-Get` is built to run when a deliverable enters one of three stages — "Enviado para Arizona", "Em Ajuste Arizona", "Aprovado Arizona" (naming suggests an Arizona-brand large-format printer output stage) — and maps each to a Visto-facing label (`To do`, `Para ajustar`, `Aprovado`), together with the latest comment and a link back to the job. **This direction is actually implemented by the [Zappier](./zappier) Marketplace package** — despite its name, that package's components are internally named `Visto-StageChanged` / `Visto-JobStageUpdate-Get` / `Visto-JobById-Get` and send exactly this data to Visto via a Zapier webhook. See that page for the full flow.
+**Outbound (Skills Workflow → Visto):** `Visto-JobStageUpdate-Get` is built to run when a deliverable enters one of three stages — "Enviado para Arizona", "Em Ajuste Arizona", "Aprovado Arizona" — and maps each to a Visto-facing label (`To do`, `Para ajustar`, `Aprovado`), together with the latest comment and a link back to the job. **This direction is actually implemented by the [Zappier](./zappier) Marketplace package** — despite its name, that package's components are internally named `Visto-StageChanged` / `Visto-JobStageUpdate-Get` / `Visto-JobById-Get` and send exactly this data to Visto via a Zapier webhook. See that page for the full flow.
 
 #### External System Contact Points
 
 - Inbound: Visto calls this automation's own HTTP endpoint (URL not included) with the job update payload.
-- Outbound: via the [Zappier](./zappier) package — `POST https://hooks.zapier.com/hooks/catch/16059441/29959bj/`.
+- Outbound: via the [Zappier](./zappier) package — `POST https://hooks.zapier.com/hooks/catch/<account>/<hook>/`.
 - Skills Workflow's own API: `PATCH /api/jobs/{jobId}`, `POST /api/v3/posts`, named query `Visto-JobTransition-Get`.
 
 #### Configuration
 
-- Not determinable from the export — no configuration key or system parameter is referenced by the inbound automation.
-
-#### Open Questions
-
-- `Visto-jobToStage-Get` is not called by any exported automation, in either this package or [Zappier](./zappier) — whether it's dead, used by an unexported component, or a manual/ad-hoc query is not determinable.
-- The copies of `Visto-JobStageUpdate-Get` and `Visto-JobTransition-Get` exported under [Zappier](./zappier) are older versions (v2) than the ones here (v5, v3) — whether that package is running stale copies isn't determinable.
+- The inbound automation uses no configuration key or system parameter.

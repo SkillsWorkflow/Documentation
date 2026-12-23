@@ -336,7 +336,7 @@ Once scheduled, the system will run the query at the specified time and generate
 
 ### Configuration Example
 
-Here’s a configuration example of a schedule set up to export timesheet data every day at 5:00 AM UTC:
+Here’s a configuration example of a schedule set up to export timesheet data every day at 00:05 UTC:
 <figure>
 
 ![img-box-shadow](/img/api/data-extraction-api/schedule-timesheet.png)
@@ -355,7 +355,7 @@ The **Cron Expression (UTC)** field defines when the job should run. For example
 5 0 * * *
 ```
 
-This runs the job daily at 5:00 AM UTC.
+This runs the job daily at 00:05 UTC.
 
 :::tip Best Practice
 We recommend running schedules outside working hours to minimize system load and ensure the data is complete.

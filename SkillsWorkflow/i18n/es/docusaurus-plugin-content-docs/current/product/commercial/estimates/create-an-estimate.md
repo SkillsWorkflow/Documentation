@@ -17,7 +17,7 @@ Para generar un estimado bajo un Proyecto o Trabajo, debe navegar hasta el docum
 <figcaption>Menú + de un proyecto, con las opciones Job y Estimate</figcaption>
 </figure>
 
-Preencha os seguintes campos:
+Complete los siguientes campos:
 
 - **Departamento** - El sistema sugerirá el departamento de usuario de forma predeterminada, pero puede seleccionar otros departamentos planificables y configurar diferentes flujos de trabajo si es necesario.
 

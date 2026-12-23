@@ -32,7 +32,7 @@ Por lo general, los jefes de departamento o los responsables del cliente
 
 ## Associado
 La persona que asigna las creatividades a cada Job.
-The person who controls the workload of creatives
+La persona que controla la carga de trabajo de los creativos
 
 ## Ejecutor
 La persona que ejecuta el Job, p. creativos, analíticos, redactores, estrategas, etc.

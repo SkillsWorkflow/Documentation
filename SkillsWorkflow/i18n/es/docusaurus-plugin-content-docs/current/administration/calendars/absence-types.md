@@ -14,7 +14,7 @@ Siga los pasos a continuación para asignar masivamente los tipos de ausencia.
 
 - En la lista de usuarios en la columna a la izquierda de Nombre, seleccione los usuarios (limitado a 25 usuarios a la vez)​)​
 - Haga clic en los tres puntos ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-2.png) a la derecha de la barra de búsqueda.​
-- En el menú, elija Asignar Tipos de Ausencia
+- En el menú, elija Asignar Tipos de Permisos
   
  <figure>
 
@@ -24,7 +24,7 @@ Siga los pasos a continuación para asignar masivamente los tipos de ausencia.
 
 Realizado el procedimiento anterior, se abrirá un pop-up de asignación de ausencias.
 
- - En el pop-up, elija Asignar Tipos de Ausencia​
+ - En el pop-up, elija Asignar Tipos de Permisos​
  - Seleccione la ausencia a ser insertada
  - Verifique las fechas y el año
  - Haga clic en el botón Aplicar

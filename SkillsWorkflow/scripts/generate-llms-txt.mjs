@@ -3,7 +3,7 @@
 /**
  * llms.txt Generator
  *
- * Emits two machine-readable entry points into build/, following the
+ * Emits the machine-readable entry points into build/, following the
  * convention at https://llmstxt.org:
  *
  *   llms.txt       A curated index — every page grouped by section, one line
@@ -14,26 +14,49 @@
  *                  navigation chrome, JSX and image markup stripped. Lets a
  *                  model answer without fetching 350+ HTML pages.
  *
- * Both are built from the Markdown sources, not the rendered HTML, so they
+ *   docs/….md      One Markdown twin per page, next to its HTML, so that
+ *                  `<page URL>.md` returns the page alone. A rendered page
+ *                  carries the whole sidebar; the twin is only the article.
+ *
+ * English is written at the root of the build. Every other locale that was
+ * built gets the same three under `build/<locale>/`, from its translated source
+ * where one exists and from the English source otherwise — the same fallback
+ * Docusaurus applies when it renders the page.
+ *
+ * All are built from the Markdown sources, not the rendered HTML, so they
  * carry no sidebars, headers or footers.
  *
- * Content excluded from both (same rule as the sitemap and the search index):
+ * Content excluded from all (same rule as the sitemap and the search index):
  *   - docs/to-review/**  — unreviewed material migrated from the old Knowledge
  *                          Base; must never be quoted back as current docs
- *   - any page marked `unlisted: true` in its frontmatter
+ *   - any page marked `unlisted: true` or `draft: true` in its frontmatter
+ *   - any page the build did not render, so no link here can be a 404
  *
  * Runs automatically after `npm run build`. Standalone:
- *   node scripts/generate-llms-txt.mjs
+ *   node scripts/generate-llms-txt.mjs [--out-dir <build directory>]
  */
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
 const DOCS_DIR = resolve(ROOT, 'docs');
-const BUILD_DIR = resolve(ROOT, 'build');
+const I18N_DIR = resolve(ROOT, 'i18n');
+
+// `--out-dir` mirrors the flag of `docusaurus build`, so a build written
+// somewhere other than build/ can be post-processed in place.
+const outDirFlag = process.argv.indexOf('--out-dir');
+const BUILD_DIR = resolve(
+    process.cwd(),
+    (outDirFlag !== -1 && process.argv[outDirFlag + 1]) || process.env.LLMS_BUILD_DIR || resolve(ROOT, 'build')
+);
+
+// Keep in step with `i18n` in docusaurus.config.cjs. A locale is processed only
+// when its folder exists in the build, so `docusaurus build --locale en` works.
+const DEFAULT_LOCALE = 'en';
+const LOCALES = ['en', 'es', 'pt', 'pt-br'];
 
 const SITE_URL = 'https://documentation.skillsworkflow.com';
 const SITE_NAME = "Skills Workflow Documentation";
@@ -59,6 +82,7 @@ const SECTION_LABELS = [
 /** Recursively collect every Markdown file under a directory. */
 function walk(dir) {
     const found = [];
+    if (!existsSync(dir)) return found;
     for (const entry of readdirSync(dir)) {
         const full = resolve(dir, entry);
         if (statSync(full).isDirectory()) {
@@ -94,10 +118,11 @@ function parseFrontmatter(raw) {
 }
 
 /**
- * Map a source file to its published URL path, honouring an explicit
- * frontmatter `slug`/`id` and Docusaurus' index-file behaviour.
+ * Map a source file (its path relative to the docs root) to its published URL
+ * path, honouring an explicit frontmatter `slug`/`id` and Docusaurus'
+ * index-file behaviour.
  */
-function toUrlPath(absPath, data) {
+function toUrlPath(relPath, data) {
     // Some folders contain spaces (e.g. "time sheets"). Docusaurus publishes
     // those percent-encoded, so encode each segment to match the sitemap —
     // emitting raw spaces here would hand a model an unfetchable URL.
@@ -111,8 +136,7 @@ function toUrlPath(absPath, data) {
         return data.slug === '/' ? '/docs' : `/docs${encodePath(data.slug)}`;
     }
 
-    let rel = relative(DOCS_DIR, absPath).split(sep).join('/');
-    rel = rel.replace(/\.mdx?$/, '');
+    const rel = relPath.replace(/\.mdx?$/, '');
 
     const dir = rel.includes('/') ? rel.slice(0, rel.lastIndexOf('/')) : '';
     const base = rel.slice(rel.lastIndexOf('/') + 1);
@@ -121,7 +145,8 @@ function toUrlPath(absPath, data) {
     if (base === 'index' || (dir && base === dir.slice(dir.lastIndexOf('/') + 1))) {
         return `/docs/${encodePath(dir)}`;
     }
-    return `/docs/${encodePath(rel)}`;
+    // A frontmatter `id` replaces the file name as the last URL segment.
+    return `/docs/${encodePath(dir ? `${dir}/${data.id || base}` : data.id || base)}`;
 }
 
 /** Strip Markdown/JSX down to readable prose for the full-text corpus. */
@@ -162,8 +187,8 @@ function firstSentence(body, limit = 200) {
     return out.replace(/[*_`]/g, '').trim();
 }
 
-function sectionOf(absPath) {
-    const rel = relative(DOCS_DIR, absPath).split(sep);
+function sectionOf(relPath) {
+    const rel = relPath.split('/');
     return rel.length > 1 ? rel[0] : 'root';
 }
 
@@ -173,23 +198,61 @@ function labelFor(section) {
     return section.charAt(0).toUpperCase() + section.slice(1).replace(/[-_]/g, ' ');
 }
 
-// ---------------------------------------------------------------------------
+/** Paths of every Markdown file under a docs root, relative to it, with `/`. */
+function relativeFiles(root) {
+    return walk(root).map((file) => relative(root, file).split(sep).join('/'));
+}
 
-function main() {
-    if (!existsSync(DOCS_DIR)) {
-        console.error(`[llms.txt] docs directory not found at ${DOCS_DIR}`);
-        process.exit(1);
-    }
+/** Where a locale's build lives, and the URL prefix its pages are served under. */
+function localeTarget(locale) {
+    const isDefault = locale === DEFAULT_LOCALE;
+    return {
+        dir: isDefault ? BUILD_DIR : resolve(BUILD_DIR, locale),
+        baseUrl: isDefault ? SITE_URL : `${SITE_URL}/${locale}`
+    };
+}
+
+/**
+ * Every published page of one locale. A page is read from the locale's
+ * translation when there is one and from the English source otherwise.
+ */
+function collectPages(locale) {
+    const { dir: localeBuildDir, baseUrl } = localeTarget(locale);
+    const localizedDir =
+        locale === DEFAULT_LOCALE ? null : resolve(I18N_DIR, locale, 'docusaurus-plugin-content-docs', 'current');
+
+    // Docusaurus also publishes a page that exists only in the locale folder,
+    // so the list is the union of both trees, not just the English one.
+    const relPaths = new Set(relativeFiles(DOCS_DIR));
+    if (localizedDir) for (const rel of relativeFiles(localizedDir)) relPaths.add(rel);
 
     const pages = [];
-    let skippedUnlisted = 0;
+    const skipped = { unlisted: 0, draft: 0, notBuilt: [] };
 
-    for (const file of walk(DOCS_DIR)) {
+    for (const rel of [...relPaths].sort()) {
+        const localized = localizedDir && resolve(localizedDir, rel);
+        const file = localized && existsSync(localized) ? localized : resolve(DOCS_DIR, rel);
         const raw = readFileSync(file, 'utf8');
         const { data, body } = parseFrontmatter(raw);
 
         if (String(data.unlisted).toLowerCase() === 'true') {
-            skippedUnlisted += 1;
+            skipped.unlisted += 1;
+            continue;
+        }
+        // A production build does not render drafts at all.
+        if (String(data.draft).toLowerCase() === 'true') {
+            skipped.draft += 1;
+            continue;
+        }
+
+        const urlPath = toUrlPath(rel, data);
+        const route = decodeURIComponent(urlPath).replace(/^\//, '');
+
+        // The Markdown twin sits next to the page's HTML and every index links
+        // to it, so a page the build did not render is left out rather than
+        // advertised at a URL that does not exist.
+        if (!existsSync(resolve(localeBuildDir, route, 'index.html'))) {
+            skipped.notBuilt.push(rel);
             continue;
         }
 
@@ -199,16 +262,37 @@ function main() {
             (data.title || '').trim() ||
             (/^#\s+(.+)$/m.exec(body)?.[1] ?? '').trim() ||
             (data.sidebar_label || '').trim() ||
-            relative(DOCS_DIR, file).replace(/\.mdx?$/, '');
+            rel.replace(/\.mdx?$/, '');
 
         pages.push({
             title: title.replace(/^['"]|['"]$/g, ''),
-            url: `${SITE_URL}${toUrlPath(file, data)}`,
+            url: `${baseUrl}${urlPath}`,
+            markdownUrl: `${baseUrl}${urlPath}.md`,
+            markdownFile: resolve(localeBuildDir, `${route}.md`),
             summary: data.description || firstSentence(body),
-            section: sectionOf(file),
+            section: sectionOf(rel),
             body: toPlainMarkdown(body)
         });
     }
+
+    return { pages, skipped };
+}
+
+/** One page as a standalone Markdown document. */
+function toMarkdownTwin(page) {
+    // The title is written as the H1 here, so a body that opens with its own
+    // H1 would repeat it.
+    const body = page.body.replace(/^#\s+.+\n+/, '');
+    const head = [`# ${page.title}`, ''];
+    if (page.summary) head.push(page.summary, '');
+    head.push(`Source: ${page.url}`, '');
+    return `${head.join('\n')}\n${body}\n`;
+}
+
+function writeLocale(locale) {
+    const { dir: localeBuildDir, baseUrl } = localeTarget(locale);
+    const { pages, skipped } = collectPages(locale);
+    const isDefault = locale === DEFAULT_LOCALE;
 
     // Group by section, ordered per SECTION_LABELS then alphabetically.
     const order = SECTION_LABELS.map(([key]) => key);
@@ -223,23 +307,37 @@ function main() {
 
     // --- llms.txt ---------------------------------------------------------
     const index = [
-        `# ${SITE_NAME}`,
+        `# ${SITE_NAME}${isDefault ? '' : ` (${locale})`}`,
         '',
         '> Product documentation for Skills Workflow, the operations platform for',
         '> agencies — covering day-to-day use (projects, jobs, estimates, timesheets,',
         '> expenses, contracts), platform configuration, the public API and SDK, and',
         '> every supported third-party integration.',
         '',
-        `Full text of every page below, as a single file: ${SITE_URL}/llms-full.txt`,
-        '',
+        `Full text of every page below, as a single file: ${baseUrl}/llms-full.txt`,
+        ''
+    ];
+
+    if (!isDefault) {
+        index.push(
+            `This is the "${locale}" edition. A page that has not been translated yet is`,
+            `listed with its English text. English index: ${SITE_URL}/llms.txt`,
+            ''
+        );
+    }
+
+    index.push(
         'Notes for retrieval:',
-        '- Each page is self-contained; the URL is stable and safe to cite.',
+        '- Each link below returns the page as plain Markdown, without the site',
+        '  navigation. Remove the `.md` suffix for the page a person should open;',
+        '  that URL is stable and safe to cite, and each Markdown file names it on',
+        '  its `Source:` line. Appending `.md` to any page URL works the same way.',
         '- Integration pages open with a plain-language product description and end',
         '  with a technical reference — quote the former to end users.',
         '- Content under /docs/to-review/ is unreviewed legacy material. It is excluded',
         '  from this index, the sitemap and site search, and should not be used.',
         ''
-    ];
+    );
 
     for (const section of sections) {
         const inSection = pages
@@ -249,16 +347,20 @@ function main() {
 
         index.push(`## ${labelFor(section)}`, '');
         for (const page of inSection) {
-            index.push(page.summary ? `- [${page.title}](${page.url}): ${page.summary}` : `- [${page.title}](${page.url})`);
+            index.push(
+                page.summary
+                    ? `- [${page.title}](${page.markdownUrl}): ${page.summary}`
+                    : `- [${page.title}](${page.markdownUrl})`
+            );
         }
         index.push('');
     }
 
     // --- llms-full.txt ----------------------------------------------------
     const full = [
-        `# ${SITE_NAME} — Full Text`,
+        `# ${SITE_NAME}${isDefault ? '' : ` (${locale})`} — Full Text`,
         '',
-        `Source: ${SITE_URL}`,
+        `Source: ${baseUrl}`,
         `Generated: ${new Date().toISOString().slice(0, 10)}`,
         `Pages: ${pages.length}`,
         '',
@@ -281,18 +383,46 @@ function main() {
         }
     }
 
-    if (!existsSync(BUILD_DIR)) mkdirSync(BUILD_DIR, { recursive: true });
-
-    const indexOut = resolve(BUILD_DIR, 'llms.txt');
-    const fullOut = resolve(BUILD_DIR, 'llms-full.txt');
+    const indexOut = resolve(localeBuildDir, 'llms.txt');
+    const fullOut = resolve(localeBuildDir, 'llms-full.txt');
     writeFileSync(indexOut, `${index.join('\n')}\n`, 'utf8');
     writeFileSync(fullOut, `${full.join('\n')}\n`, 'utf8');
 
+    // --- Markdown twins ---------------------------------------------------
+    for (const page of pages) {
+        writeFileSync(page.markdownFile, toMarkdownTwin(page), 'utf8');
+    }
+
     const kb = (p) => `${(statSync(p).size / 1024).toFixed(0)} KB`;
-    console.log(`[llms.txt] ${pages.length} pages across ${sections.length} sections`);
-    if (skippedUnlisted) console.log(`[llms.txt] skipped ${skippedUnlisted} unlisted page(s)`);
-    console.log(`[llms.txt] wrote build/llms.txt      (${kb(indexOut)})`);
-    console.log(`[llms.txt] wrote build/llms-full.txt (${kb(fullOut)})`);
+    const shown = (p) => relative(BUILD_DIR, p).split(sep).join('/');
+    const tag = `[llms.txt] ${locale}:`;
+    console.log(`${tag} ${pages.length} pages across ${sections.length} sections`);
+    if (skipped.unlisted) console.log(`${tag} skipped ${skipped.unlisted} unlisted page(s)`);
+    if (skipped.draft) console.log(`${tag} skipped ${skipped.draft} draft page(s)`);
+    if (skipped.notBuilt.length) {
+        console.warn(`${tag} left out ${skipped.notBuilt.length} page(s) with no built HTML at the expected URL:`);
+        for (const rel of skipped.notBuilt) console.warn(`${tag}   ${rel}`);
+    }
+    console.log(`${tag} wrote ${shown(indexOut)} (${kb(indexOut)})`);
+    console.log(`${tag} wrote ${shown(fullOut)} (${kb(fullOut)})`);
+    console.log(`${tag} wrote ${pages.length} Markdown twins under ${shown(resolve(localeBuildDir, 'docs'))}/`);
+}
+
+// ---------------------------------------------------------------------------
+
+function main() {
+    if (!existsSync(DOCS_DIR)) {
+        console.error(`[llms.txt] docs directory not found at ${DOCS_DIR}`);
+        process.exit(1);
+    }
+
+    const built = LOCALES.filter((locale) => existsSync(resolve(localeTarget(locale).dir, 'docs')));
+    if (!built.includes(DEFAULT_LOCALE)) {
+        console.error(`[llms.txt] no built docs found in ${BUILD_DIR} — run \`docusaurus build\` first`);
+        process.exit(1);
+    }
+
+    for (const locale of built) writeLocale(locale);
 }
 
 main();

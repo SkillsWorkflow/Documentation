@@ -67,13 +67,12 @@ This page lists every available integration, what it covers and which way the da
 | Integration | What it covers | Direction |
 | --- | --- | --- |
 | [ADP](adp) | Employee provisioning from ADP payroll files | In |
-| [BambooHR](bamboo) | Employees and time off, from three independent daily-scheduled automations (only the employee-update one currently runs — see the page) | In |
 | [CS](cs) | Employee provisioning and terminations from Career Settings | In |
 | [EAS](./eas) | Users, leaves, timesheets, clients, products and job jackets | Both |
 | [HR-Link](hr-link) | Employee provisioning from HR-Link personal and job data | In |
 | [Reach](./reach) | User provisioning from SAP SuccessFactors | In |
 | [UtilPro](./utilpro) | Employee provisioning, including working-time rules | In |
-| [Workday Informatica](./workday-informatica) | Absences and leave periods from Workday (VML), synced daily / every 6 hours | In |
+| [Workday Informatica](./workday-informatica) | Absences and leave periods from Workday, synced daily / every 6 hours | In |
 
 ---
 
@@ -81,7 +80,7 @@ This page lists every available integration, what it covers and which way the da
 
 | Integration | What it covers | Direction |
 | --- | --- | --- |
-| [VBS Timesheet](vbs-timesheet) | Time and leave out to VBS, with status read back; also includes a client-specific cost-centre export view | Both |
+| [VBS Timesheet](vbs-timesheet) | Time and leave out to VBS, with status read back; also includes a cost-centre export view | Both |
 | [GSP Timesheet Importer](gsp-dynamic-timesheet-importer) | Dynamics timesheet report loaded for reporting | In |
 | [Timely](./timely) | Clients/projects/assignments/work types synced with Timely; hours logged in Timely become timesheets (two parallel sync mechanisms exist — see the page) | Both |
 
@@ -96,7 +95,7 @@ This page lists every available integration, what it covers and which way the da
 | [Cloud Storage](cloud-storage/box) | Box, Google Drive and SharePoint — folders, uploads and previews (client folder auto-creation currently disabled) | Both |
 | [Sitecore](./sitecore) | Order-brief submission panel plus an asset-library panel closely related to [Swivle](./swivle) | Both |
 | [Swivle](./swivle) | Asset-library search/browse/cart panel embedded in a Request | In |
-| [Siphon](./siphon) | Forwards an approved brief's data to an external webhook, likely to create a Swivle shared link | Out |
+| [Siphon](./siphon) | Forwards an approved brief's data to an external webhook | Out |
 
 ---
 
@@ -129,9 +128,9 @@ Some components and connections span more than one integration page in this list
 | `Client and Agencies (Agency)` module ↔ `Client and Agencies (Client)` module | [Client and Agencies](./client-and-agencies) | Two Skills Workflow tenants (an agency's and its client's) calling each other's integration-workflow endpoints to keep jobs/projects/comments in sync. Shipped as two Marketplace packages, documented as one integration. |
 | `WMS (Server)` module ↔ `WMS (Client)` module | [WMS](./wms) | Two halves of one bridge to a Work Management System, sharing the same `x-shared-secret` webhook credential. Shipped as two Marketplace packages, documented as one integration. |
 | `Visto` module ↔ `Zappier` module | [Visto](./visto), [Zappier](./zappier) | The `Zappier` Marketplace package's components are internally named `Visto-StageChanged` / `Visto-JobStageUpdate-Get` / `Visto-JobById-Get` — despite the package name, it's the outbound half of the Visto integration, delivering job/stage data to Visto via a Zapier catch-hook. |
-| `Sitecore` module ↔ `Swivle` module | [Sitecore](./sitecore), [Swivle](./swivle) | Both modules' `Content Library` Workspaces call the same underlying integration-workflow automations (asset search, filters) for what looks like the same DAM — variable naming inside one of them (`zonzaResult`) is a lead that the real system behind it is Zonza; see the note on [Zonza](zonza). |
+| `Sitecore` module ↔ `Swivle` module | [Sitecore](./sitecore), [Swivle](./swivle) | Both modules' `Content Library` Workspaces call the same integration-workflow automations (asset search, filters). |
 | `Box` module ↔ `Ziflow` module | [Cloud Storage — Box](cloud-storage/box), [ZiFlow](ziflow) | `Box - Ziflow - Create temporary shared link` creates temporary Box file links used to feed previews into ZiFlow proofs. |
-| `SQL Server` module | [VBD](vbd) | Every component in the Marketplace export's `SQL Server` module is internally named `VBD - ...`; it's documented under the existing VBD page, whose direction has been corrected from "Skills Workflow publishes" to "Skills Workflow polls an external VBD feed" based on the export. |
+| `SQL Server` module | [VBD](vbd) | Every component in the `SQL Server` Marketplace module is named `VBD - ...` and is documented on the VBD page. |
 | `AdSolutions` vs `AdnNet` | [AdSolutions](./adsolutions), [AdnNet](adnet) | **Not the same integration**, despite the similar name — `AdSolutions` connects to "AdIntegra" (a different external system); noted here only to prevent the two being confused. |
 
 ---

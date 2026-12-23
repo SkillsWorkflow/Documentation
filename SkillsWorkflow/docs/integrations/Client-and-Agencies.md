@@ -6,7 +6,7 @@ sidebar_label: Client and Agencies
 ---
 
 :::info Two-tenant integration
-This is not a connection to an external product — it's a bridge between **two separate Skills Workflow tenants**: an agency's own tenant and its client's own tenant. The Marketplace export ships it as two packages, `Client and Agencies (Agency)` and `Client and Agencies (Client)`, one installed on each side. Both halves are documented together on this page.
+This is not a connection to an external product — it's a bridge between **two separate Skills Workflow tenants**: an agency's own tenant and its client's own tenant. It ships as two Marketplace packages, `Client and Agencies (Agency)` and `Client and Agencies (Client)`, one installed on each side. Both halves are documented together on this page.
 :::
 
 ### Description
@@ -100,8 +100,6 @@ If work arrives from the client for a company or a client record the agency's en
 | CA-Client-Job-Get | Query | 2 | Active | Builds the outbound payload describing a job for the agency tenant |
 | CA-Client-JobUpdateFromRequest-Get | Query | 2 | Active | Resolves an incoming agency update against the client's own job/workflow |
 
-Source: `[Client and Agencies (Agency)] [Integrations] CA-Agency-HandleActivity v2 (Automation) {Active}.json`, `[Client and Agencies (Agency)] [Integrations] CA-Agency-JobUpdated v1 (Automation) {Active}.json`, `[Client and Agencies (Agency)] [Integrations] CA-Agency-Post-Created v1 (Webhook) {Active}.json`, `[Client and Agencies (Agency)] [Integrations] CA-Agency-Integration v1 (System Parameter) {Active}.json`, `[Client and Agencies (Agency)] [Integrations] CA-Agency-Project-Get v2 (Query) {Active}.json`, `[Client and Agencies (Agency)] [Integrations] CA-Agency-Job-Get v2 (Query) {Active}.json`, `[Client and Agencies (Agency)] [Integrations] CA-Agency-JobDetails-Get v1 (Query) {Active}.json`, `[Client and Agencies (Agency)] [Integrations] CA-Agency-ProjectAssignment-Get v2 (Query) {Active}.json`, `[Client and Agencies (Client)] [Integrations] CA-Client-Job-StageUpdated v3 (Automation) {Active}.json`, `[Client and Agencies (Client)] [Integrations] CA-Client-Job-StageUpdated v2 (Webhook) {Active}.json`, `[Client and Agencies (Client)] [Integrations] CA-Client-ReceivedActivity v1 (Automation) {Active}.json`, `[Client and Agencies (Client)] [Integrations] CA-Client-Integration v1 (System Parameter) {Active}.json`, `[Client and Agencies (Client)] [Integrations] CA-Client-Job-Get v2 (Query) {Active}.json`, `[Client and Agencies (Client)] [Integrations] CA-Client-JobUpdateFromRequest-Get v1 (Query) {Active} - Query.json`.
-
 #### How It Works
 
 **Client → Agency:**
@@ -110,7 +108,7 @@ Source: `[Client and Agencies (Agency)] [Integrations] CA-Agency-HandleActivity 
 3. It `POST`s the job data, Base64-encoded, to that URL with header `x-integrationsecret: {Config.integrationSecret}` — landing on the agency tenant's `CA-Agency-HandleActivity`.
 4. `CA-Agency-HandleActivity` validates the `x-integrationsecret` header against its own `ca-agency-integration` configuration key; a mismatch exits without processing.
 5. It decodes the request body from Base64 and runs `CA-Agency-Project-Get`, which returns an `action`: `EXISTS` (job already has its project — go straight to job creation/update), `CREATE` (project needs creating first), or `COMPANYNOTFOUND` / `CLIENTNOTFOUND` (the incoming company or client isn't recognized on the agency tenant).
-6. On `COMPANYNOTFOUND` / `CLIENTNOTFOUND`, an email alert ("BB Error - ...") is sent to `helder.barreiros@skillsworkflow.com` and processing stops.
+6. On `COMPANYNOTFOUND` / `CLIENTNOTFOUND`, an email alert ("BB Error - ...") is sent to the Skills Workflow integration team and processing stops.
 7. Otherwise the project is created if needed, then the job is created/updated (`CreateJob` sub-workflow, using `CA-Agency-Job-Get`), and `AddJobAssignment` assigns the right user/team via `CA-Agency-ProjectAssignment-Get` and `POST /api/posts`.
 
 **Agency → Client:**
@@ -129,9 +127,4 @@ Source: `[Client and Agencies (Agency)] [Integrations] CA-Agency-HandleActivity 
 
 - Agency side, configuration key **`ca-agency-integration`** — `integrationSecret` (validates inbound calls from the client), `client` (the client tenant's name/automation id, used for outbound calls, `x-api-auth`), and `stages` (which workflow stages on the agency side are eligible to be pushed to the client).
 - Client side, configuration key **`ca-client-integration`** — `agency` (context for the agency side), `webhook` (the agency automation id to call), and `integrationSecret`.
-- Values for both are not part of the export.
-
-#### Open Questions
-
-- What "BB" stands for in the agency-side error email subject is not stated anywhere in the export.
-- The exact set of fields in the job/project payload exchanged between tenants depends on the full SQL of `CA-Agency-JobDetails-Get`, `CA-Agency-Project-Get`, `CA-Agency-Job-Get` and `CA-Client-Job-Get`, not fully explored here.
+- The agency supplies the values of both.

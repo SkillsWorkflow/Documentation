@@ -29,7 +29,7 @@ sidebar_position: 5
 - Todas - Na sub-lista "Todas" você poderá ver todas as atividades em que você está envolvido.
 - Pedidos Cliente - Na sub-lista "Pedidos Cliente" você poderá ver todas as atividades solicitadas pelos seus clientes.
 - Fechadas - Todas as atividades que são fechadas serão automaticamente movidas para a sub-lista de atividades "Fechadas".
-- Atrasadas - Na sub-lista "Atrasadas" você poderá encontrar uma lista de todas as atividades que estão em atraso. Isto significa que todas as atividades que ainda não foram concluídas mas cuja data de fim já passou aparecerão nesta lista.
+- Atrasadas - Na sub-lista "Atrasadas" você poderá encontrar uma lista de todas as atividades que estão em atraso. Isto significa que a data de fim da atividade já passou e a atividade está numa etapa de workflow marcada como **À espera de terceiros** no Workflow Management. Consulte [Etapas](/docs/administration/workflows/stages).
 - Minhas - Todas as atividades que são criadas por você aparecerão automaticamente na sub-lista das "Minhas" atividades.
 - Minha Equipe - Você apenas pretende dar uma revisada nas atividades da sua equipe, você terá de aceder a lista "Minha Equipe".
 - Pendentes - Na sub-lista "Pendentes", você poderá encontrar todas as atividades que requerem uma ação sua, ou a sua atenção. Por exemplo, uma atividade em que você tenha de pautar um usuário ou mudar a etapa de uma atividade para que seja enviada para aprovação.

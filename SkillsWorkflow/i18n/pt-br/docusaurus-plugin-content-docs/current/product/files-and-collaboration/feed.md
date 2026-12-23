@@ -94,7 +94,34 @@ O avatar de um usuário desativado exibe o indicador de inativo. Esse indicador 
 
 A linha do tempo mostra primeiro a atividade mais recente. Cada entrada pode incluir o autor, a data e hora de publicação, a mensagem, os arquivos, a atividade do workflow e as pessoas notificadas ou mencionadas. Use comentários e respostas em uma publicação para manter a conversa e seu contexto juntos.
 
-Use a pesquisa do Feed para encontrar atividades anteriores quando ela estiver disponível no seu workspace. Reações e outras opções da publicação também podem estar disponíveis, dependendo da configuração.
+Use a pesquisa do Feed para encontrar atividades anteriores quando ela estiver disponível no seu workspace.
+
+## Mencionar pessoas e equipes {#mention-people-and-teams}
+
+Digite `@` e pelo menos dois caracteres em uma publicação ou em uma resposta. A lista mostra os usuários que correspondem, seguidos das equipes do documento e de **Todas as equipas**. Clique em uma entrada ou pressione Enter sobre a que está destacada.
+
+- Um usuário mencionado é notificado quando você publica.
+- Uma equipe mencionada notifica todas as pessoas atribuídas a essa equipe no documento. **Todas as equipas** notifica todas as pessoas atribuídas ao documento.
+- Um documento sem ninguém atribuído só oferece usuários.
+- A publicação indica as pessoas que notificou.
+
+Um administrador pode alterar os usuários que a lista oferece com uma [query de menções](/docs/administration/system/queryMentions).
+
+## Reagir a uma publicação ou a uma resposta {#react-to-a-post-or-a-reply}
+
+1. Passe o cursor sobre a publicação ou a resposta.
+2. Clique no ícone de reação. A tooltip diz **O que você acha disto?**
+3. Clique em uma das sete reações.
+
+As reações usadas aparecem abaixo da publicação, cada uma com o número de pessoas que a escolheram. Passe o cursor sobre uma para ver os nomes. Para remover a sua reação, abra a lista novamente e clique na reação que escolheu.
+
+## Ler uma versão anterior da descrição {#read-an-earlier-version-of-the-description}
+
+Uma transição de workflow com a ação `CreateVersion` cria uma nova versão de um job, de um orçamento ou de uma solicitação. A partir da versão 2:
+
+- Passe o cursor sobre o autor e a data, no canto superior direito da descrição. Aparecem duas setas com o número da versão entre elas. Clique na seta da esquerda para ler a descrição de uma versão anterior e na da direita para voltar.
+- A descrição só pode ser editada enquanto a última versão está visível.
+- Uma publicação feita na versão 2 ou posterior mostra esse número de versão junto ao autor e à hora. A tooltip diz **Versão**.
 
 ## Visibilidade para usuários clientes
 
@@ -107,7 +134,7 @@ Use a pesquisa do Feed para encontrar atividades anteriores quando ela estiver d
 
 Um usuário é tratado como cliente quando a flag `IsClient` está ativa. A visibilidade de uma discussão é definida na publicação principal por meio de `IsVisibleToClient`; ela não é configurada separadamente em um comentário ou resposta.
 
-O sistema determina automaticamente a visibilidade da publicação a partir do workflow: a configuração `IsVisibleToClient` da etapa atual ou da etapa de destino determina se a publicação fica visível para os clientes. Comentários e respostas em uma publicação que não é visível para clientes são internos, pois o cliente não vê essa publicação principal no Feed normal.
+Quando uma publicação é criada, o sistema define automaticamente a visibilidade dela a partir do workflow: a configuração `IsVisibleToClient` da etapa atual ou da etapa de destino determina se a publicação fica visível para os clientes. Comentários e respostas em uma publicação que não é visível para clientes são internos, pois o cliente não vê essa publicação principal no Feed normal.
 
 ### Criar uma discussão interna
 
@@ -123,15 +150,18 @@ Para manter uma discussão interna:
 - Consulte a descrição e as informações de apoio antes de publicar, para manter a conversa alinhada ao contexto do documento.
 - Mantenha mensagens, decisões e acompanhamentos relacionados na mesma publicação e nas respectivas respostas.
 - Use uma etapa do workflow que não seja visível para clientes antes de iniciar uma conversa interna.
-- Valide uma publicação como usuário interno: uma publicação visível para clientes exibe o indicador **Cliente pode ver**. Se o indicador não estiver presente, a publicação não está visível para clientes.
+- Valide uma publicação como usuário interno: uma publicação visível para clientes exibe o indicador **Pode ser visto pelo cliente**. Se o indicador não estiver presente, a publicação não está visível para clientes.
 
 ## Limitações e atenções
 
 - Um cliente continua vendo as publicações que criou. Não use uma publicação criada pelo cliente para uma discussão interna.
-- Na WebApp atual, não há um controle funcional visível para alterar manualmente a privacidade de uma publicação depois de criada. Coloque o documento na etapa adequada do workflow antes de criar a publicação.
+- Só o autor de uma publicação pode alterar a visibilidade dela depois de criada, e apenas se o autor não for um usuário cliente. Clique em **Editar** na publicação, escolha **Apenas equipe interna** ou **Cliente e equipe** no seletor ao lado do botão de salvar e clique em **Salvar**. Os outros usuários não podem alterar a visibilidade dessa publicação.
 - Os campos, as ações e as opções mostrados no Feed podem variar de acordo com o tipo de documento, a configuração do workflow e as permissões do usuário.
 
 ## Artigos relacionados
 
 - [Anotações](/docs/product/files-and-collaboration/annotations)
 - [Como criar atividades](/docs/product/projects-and-jobs/create-jobs)
+- [Etiquetas](/docs/product/files-and-collaboration/tags)
+- [Checklists](/docs/product/projects-and-jobs/checklists)
+- [Receber e gerenciar notificações](/docs/product/notifications/receive-and-manage-notifications)

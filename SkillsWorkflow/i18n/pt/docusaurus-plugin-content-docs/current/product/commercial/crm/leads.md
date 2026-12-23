@@ -4,6 +4,7 @@ title: Criar um Lead
 description: "Para criar um novo Lead, navegue para o módulo “Clientes”."
 sidebar_label: Criar um Lead
 sidebar_position: 4
+unlisted: true
 ---
 
 :::info

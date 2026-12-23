@@ -100,8 +100,6 @@ A problem with one request does not stop the run — the remaining requests are 
 | 7Logs-ProjectByNumber-Get | Query | 3 | Active | Decides, per job, whether to Create/Update/Ignore or flag a missing client mapping |
 | 7Logs-TransitionByProjectAndName-Get | Query | 1 | Active | Looks up the workflow transition needed to move a project to a given stage |
 
-Source: `[7Log] [Integrations] 7Logs-Scheduler v2 (Automation) {Active}.json`, `[7Log] [Integrations] 7Logs-GetJobsByPeriod v2 (Automation) {Active}.json`, `[7Log] [Integrations] 7Logs-ProjectByNumber-Get v3 (Query) {Active}.json`, `[7Log] [Integrations] 7Logs-TransitionByProjectAndName-Get v1 (Query) {Active}.json`.
-
 #### How It Works
 
 1. **`7Logs-Scheduler`** runs every 15 minutes. It computes a `Start`/`End` window (now minus one hour, to now) and enqueues `7Logs-GetJobsByPeriod` (its own automation id) as background work with that window.
@@ -115,7 +113,7 @@ Source: `[7Log] [Integrations] 7Logs-Scheduler v2 (Automation) {Active}.json`, `
      - Otherwise `POST /api/v3/projects` creates it, `PUT /api/v3/documentUserFieldValues` sets the `Centro_Custo` custom field, and `POST /api/v3/posts` assigns the project owner (assignment type id `f00eff4d-a086-4d9c-bd9a-ee4df79fd401`). A `400/401/403/404` from the create call sends an email ("Create Project '...' Error").
    - `Update` — a project exists but its stage differs:
      - **`7Logs-TransitionByProjectAndName-Get`** looks up the transition to the target stage. If none is available, an email is sent ("Transition Not Available For Stage '...'"); otherwise `POST /api/posts` applies the transition.
-4. All error/skip emails go to `ines@skillsworkflow.com`, sent as "7Jobs | Skills Workflow". The scheduler notifies on error only, not on success.
+4. All error/skip emails go to the Skills Workflow integration team, sent as "7Jobs | Skills Workflow". The scheduler notifies on error only, not on success.
 
 Field mapping performed inside `7Logs-ProjectByNumber-Get`: `numeroPedido` → project number, `codEntidade` → client (via `externalId`), `descricao` → name (stripped of quotes and non-breaking spaces), `dataCriacao` → begin date (end date defaults to +30 days), `marca` → `commercialClientProduct`, `tipoIntervencao` → `projectNature` (with `Faturação` mapped to the nature named `Projeto`), `fase` → workflow state, `centroCustos` → `Centro_Custo`, `criadoPor`/`atualizadoPor` (e-mails) → users, falling back to the `internal process` user.
 
@@ -128,11 +126,6 @@ Field mapping performed inside `7Logs-ProjectByNumber-Get`: `numeroPedido` → p
 
 #### Configuration
 
-- Configuration key **`7log-api`** — holds the 7Log API host. Credentials in this export are inline in the automation body rather than in the configuration key — see Open Questions.
+- Configuration key **`7log-api`**: holds the 7Log API host. The API user and password are set in the automation. The agency supplies them.
 - Custom field **`Centro_Custo`** on Project.
 - Assignment type id `f00eff4d-a086-4d9c-bd9a-ee4df79fd401` — used to assign the project owner.
-
-#### Open Questions
-
-- The 7Log API password appears in plain text in the exported automation body rather than in a configuration key — whether this reflects the live system or is an export artefact is not determinable from the export.
-- The full set of project-nature and client-mapping rules lives inside the `7Logs-ProjectByNumber-Get` SQL and depends on data in Skills Workflow's own tables — which specific 7Log values map to which records is not enumerable from the export alone.

@@ -32,7 +32,7 @@ sidebar_position: 6
 
 - Closed - All the jobs that are closed are automatically moved to the sub-list "Closed".
 
-- Delayed - In the sub-list “Delayed”, you may see all the jobs that are delayed. This means that the agreed date has passed and the Job is still not finished/closed.
+- Delayed - In the sub-list “Delayed”, you may see all the jobs that are delayed. This means that the job's end date has passed and the job is in a workflow stage marked as **Waiting on others** in Workflow Management. See [Stages](/docs/administration/workflows/stages).
 
 - Mine - All jobs that are created by you will automatically appear on the sub-list "Mine".
 

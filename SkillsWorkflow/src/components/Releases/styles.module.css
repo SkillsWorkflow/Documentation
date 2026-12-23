@@ -139,18 +139,19 @@
   white-space: nowrap;
 }
 
-/* Semantic colours are the product's own --system-* values. */
+/* Semantic colours are the product's own --system-* values, darkened until the
+   0.7rem label reaches 4.5:1 on its tinted pill. */
 .improvement {
   background: color-mix(in srgb, var(--system-green-color-1) 18%, transparent);
-  color: color-mix(in srgb, var(--system-green-color-1) 72%, black);
+  color: color-mix(in srgb, var(--system-green-color-1) 45%, black);
 }
 .change {
   background: color-mix(in srgb, var(--system-orange-color-1) 20%, transparent);
-  color: color-mix(in srgb, var(--system-orange-color-1) 76%, black);
+  color: color-mix(in srgb, var(--system-orange-color-1) 45%, black);
 }
 .fix {
   background: color-mix(in srgb, var(--system-red-color-1) 12%, transparent);
-  color: color-mix(in srgb, var(--system-red-color-1) 82%, black);
+  color: color-mix(in srgb, var(--system-red-color-1) 62%, black);
 }
 
 :global(html[data-theme="dark"]) .improvement { color: color-mix(in srgb, var(--system-green-color-1) 88%, white); }

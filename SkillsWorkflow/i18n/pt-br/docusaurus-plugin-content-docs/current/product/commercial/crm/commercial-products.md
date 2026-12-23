@@ -22,7 +22,7 @@ Selecione o cliente comercial no qual você precisa criar o produto.
 
 Para criar um novo produto, você terá que:
 
-- Acesse a aba produtos na parte superior;
+- Acesse a aba **Products**;
 - Pressione o botão "+"
 
 <figure>
@@ -46,7 +46,7 @@ Para criar um novo produto, você terá que:
 > Isso só é aplicável se dentro do mesmo cliente, determinados produtos estiverem disponíveis apenas para uma empresa e não para a(s) outra(s).
 > Quando todas as informações estiverem completas, clique em cima do produto para entrar na página do produto.
 
-- Na aba CommercialProductCompanies clique no "+" para adicionar a empresa que irá trabalhar com este produto específico.
+- Na aba **Companies**, clique no "+" para adicionar a empresa que irá trabalhar com este produto específico.
 - Escolha a empresa no menu suspenso e salve clicando no símbolo do disco.
 - Se você tiver produtos de cobrança, também poderá associá-los aos seus produtos comerciais.
 

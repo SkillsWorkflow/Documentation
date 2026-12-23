@@ -103,12 +103,10 @@ The credit-note flow is fully built, but the trigger that fires it is switched o
 | Purchase Items (expense types) | On demand | Jasmin - PurchaseItems (v2) | Jasmin-GetPurchaseItems, custom table `JasminTaxSchema` |
 | Reversal Reasons | On demand | Jasmin - ReversalReason (v2) | Jasmin-GetMemoReasons |
 
-Plus **setup/plumbing**: `Jasmin - Initial Configuration` (creates the custom fields this package needs, `POST /api/v3/document-user-fields`), `Jasmin-CreateTaxSchemaCustomTable` (creates the `JasminTaxSchema` custom table), `Jasmin-OauthClientCredentials` (shared OAuth2 client-credentials token helper), `Jasmin-WebhookEndpoint` and `Jasmin - Webhook Received` (a no-op stub and a generic event-type dispatcher respectively — neither is wired to a webhook in this export), and named query `Jasmin-DocumentsNotSettled` (lists bills/expenses/supplier invoices not yet settled — not called by any exported automation).
-
-Source: files under `[Jasmin] [Integrations] ...` in the Marketplace export (43 files, 42 distinct components after de-duplicating one attachment pair).
+Plus **setup/plumbing**: `Jasmin - Initial Configuration` (creates the custom fields this package needs, `POST /api/v3/document-user-fields`), `Jasmin-CreateTaxSchemaCustomTable` (creates the `JasminTaxSchema` custom table), `Jasmin-OauthClientCredentials` (shared OAuth2 client-credentials token helper), `Jasmin-WebhookEndpoint` and `Jasmin - Webhook Received` (a no-op stub and a generic event-type dispatcher respectively), and named query `Jasmin-DocumentsNotSettled` (lists bills/expenses/supplier invoices not yet settled).
 
 :::caution Client Credit Note integration is switched off
-`Jasmin-OnCreditNoteCreated` is exported with `"active": false` — its target automation, `Jasmin-IntegrateCreditNote`, exists and is Active, but nothing currently triggers it (confirmed: the webhook's `automationId` matches `Jasmin-IntegrateCreditNote`'s own id exactly). As exported, client credit notes are not sent to Jasmin.
+`Jasmin-OnCreditNoteCreated` is exported with `"active": false` — its target automation, `Jasmin-IntegrateCreditNote`, exists and is Active, but nothing currently triggers it. As exported, client credit notes are not sent to Jasmin.
 :::
 
 #### How It Works
@@ -127,11 +125,5 @@ Every Jasmin-calling automation gets an OAuth2 client-credentials token first (`
 
 #### Configuration
 
-- A `Config` configuration key — holds Jasmin's `host` and OAuth client credentials. Values are not part of the export.
+- A `Config` configuration key — holds Jasmin's `host` and OAuth client credentials. The agency supplies the values.
 - Custom table **`JasminTaxSchema`** — caches Jasmin tax-schema lookups used when resolving purchase item taxes.
-
-#### Open Questions
-
-- Whether disabling the Credit Note webhook was intentional (e.g. credit notes are handled another way) or an oversight is not determinable from the export.
-- `Jasmin-WebhookEndpoint` is a no-op (Start → Exit with nothing in between) and `Jasmin - Webhook Received` is a generic dispatcher — neither has a matching webhook file in this export, so what (if anything) currently calls them isn't determinable.
-- `Jasmin-DocumentsNotSettled` isn't called by any exported automation.

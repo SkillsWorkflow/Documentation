@@ -26,7 +26,7 @@ Navegue para el **Módulo Permisos**.
 
 1. El calendario muestra un resumen de los permisos que se encuentran por aprobar. Cada usuario es representado en el calendario con un color diferente.
 2. Verifique que cuando dos o más usuarios programan permisos en el mismo día, ese día cambia a color negro en el calendario.
-3. Encontrará una lista detallada de los permisos por aprobar por usuario, en el lado derecho del calendario.
+3. Encontrará una lista detallada de los permisos por aprobar por usuario, en el lado izquierdo del calendario.
 4. Haga clic en el botón de verificación, junto al nombre del usuario, para expandir la información de los días y tipo de permiso a que se refieren.
 
 <figure>
@@ -38,7 +38,7 @@ Navegue para el **Módulo Permisos**.
 
 ## Aprobar Permisos/Vacaciones
 
-1. Utilice los campos del lado derecho para poder filtrar los permisos por fecha, departamento, usuario, tipo de permiso y estado del permiso.
+1. Utilice los campos del lado izquierdo para poder filtrar los permisos por fecha, departamento, usuario, tipo de permiso y estado del permiso.
 2. Para aprobar los permisos/vacaciones de todos los usuarios a la vez, haga clic en el botón "cierto", ubicado en la parte de arriba de la tabla.
 3. Para aprobar al mismo tiempo todos los permisos/vacaciones de un usuario en específico, haga clic en el botón "cierto" al lado del nombre de cada usuario.
 4. Para aprobar permisos/vacaciones en días específicos, expanda los datos del usuario y haga clic en el botón "cierto" en cada línea/entrada.
@@ -52,7 +52,7 @@ Navegue para el **Módulo Permisos**.
 
 ## Rechazar Permisos/Vacaciones
 
-1. Utilice los campos del lado derecho para poder filtrar los permisos a rechazar por fecha, departamento, usuario, tipo de permiso y estado del permiso.
+1. Utilice los campos del lado izquierdo para poder filtrar los permisos a rechazar por fecha, departamento, usuario, tipo de permiso y estado del permiso.
 2. Para rechazar los permisos/vacaciones de todos los usuarios a la vez, haga clic en el botón "x", ubicado en la parte de arriba de la tabla.
 3. Para rechazar al mismo tiempo todos los permisos/vacaciones de un usuario en específico, haga clic en el botón "x" al lado del nombre de cada usuario.
 4. Para rechazar permisos/vacaciones en días específicos, expanda los datos del usuario y haga clic en el botón "x" en cada línea/entrada.

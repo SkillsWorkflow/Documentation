@@ -64,25 +64,17 @@ When a Request reaches the **Client Approved** stage, the following is sent:
 | Request to create Brief shared link | Webhook | 1 | Active | Fires the automation when a Request's stage changes to "Client Approved" |
 | GetBriefData | Query | 1 | Active | Looks up the brief's id, name, client name, brand name and brand number |
 
-Source: `[Siphon] [Integrations] Swivle - Request brief shared link v1 (Automation) {Active}.json`, `[Siphon] [Integrations] Request to create Brief shared link v1 (Webhook) {Active}.json`, `[Siphon] [Integrations] GetBriefData v1 (Query) {Active}.json`.
-
 #### How It Works
 
 1. The webhook listens for `StageUpdated` events on `Skill.Module.BusinessObjects.Request` where `toWorkflowStageName` equals "Client Approved", and calls the `Swivle - Request brief shared link` automation (id `9fa9842e-26ec-4807-9d1b-da1471e8020c`).
 2. The automation reads the `Siphon` configuration key (which holds a target URL and an auth key), then runs the `GetBriefData` query (`POST /api/v3/analytics/named-query/GetBriefData/execute`) with the Request's id, returning `briefId`, `briefName`, `clientName`, `brandName` and `brandNumber`.
 3. It `POST`s that data as JSON to the URL stored in the configuration key (`Authorization: Bearer <key>`), then exits.
 
-The automation's name (`Swivle - Request brief shared link`) indicates the receiving endpoint is expected to create a shared link in Swivle, the agency's DAM (see the [Swivle](./swivle) integration) — but the export only shows the outbound call to a generically-named `Siphon` webhook target, not the receiving side.
-
 #### External System Contact Points
 
-- Outbound webhook: URL and bearer key are both read from the `Siphon` configuration key at runtime, not hard-coded — the actual endpoint is not part of the export.
+- Outbound webhook: the URL and the bearer key are read from the `Siphon` configuration key at runtime.
 - Skills Workflow's own analytics API: `POST /api/v3/analytics/named-query/GetBriefData/execute`.
 
 #### Configuration
 
-- Configuration key **`Siphon`** — holds `webhooksUrl` (the outbound target) and `key` (bearer token). Values are not part of the export.
-
-#### Open Questions
-
-- What system actually receives the "Siphon" webhook, and what it does with the brief data, is not determinable from the export — the automation's name suggests it results in a Swivle shared link, but this is not confirmed by any Swivle-side file.
+- Configuration key **`Siphon`** — holds `webhooksUrl` (the outbound target) and `key` (bearer token). The agency supplies the values.

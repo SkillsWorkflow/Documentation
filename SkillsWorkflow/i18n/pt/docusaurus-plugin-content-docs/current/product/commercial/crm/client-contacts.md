@@ -45,4 +45,3 @@ Não será necessário salvar, pois o sistema irá fazê-lo automaticamente.
 ## Artigos relacionados
 
 - [Como criar um Cliente Comercial?](/docs/product/commercial/crm/create-commercial-client)
-- [Create a lead](/docs/product/commercial/crm/create-lead)

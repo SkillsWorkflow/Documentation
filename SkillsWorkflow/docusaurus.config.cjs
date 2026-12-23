@@ -255,7 +255,11 @@ module.exports = {
             '/tags/**',
             '/search',
             '**/to-review/**',
-            '**/docs/integrations/zonza'
+            '**/docs/integrations/zonza',
+            '**/docs/integrations/bamboo',
+            '**/docs/product/commercial/crm/create-lead',
+            '**/docs/product/commercial/crm/create-activity',
+            '**/docs/product/commercial/crm/create-estimate'
           ],
           filename: 'sitemap.xml'
         }
@@ -335,7 +339,11 @@ module.exports = {
         // old Knowledge Base. Leaving it indexed means site search — and any LLM reading
         // /search-doc.json — can quote stale material back as current documentation.
         excludeRoutes: [
-          '**/docs/integrations/zonza'
+          '**/docs/integrations/zonza',
+          '**/docs/integrations/bamboo',
+            '**/docs/product/commercial/crm/create-lead',
+            '**/docs/product/commercial/crm/create-activity',
+            '**/docs/product/commercial/crm/create-estimate'
         ]
       }
     ]

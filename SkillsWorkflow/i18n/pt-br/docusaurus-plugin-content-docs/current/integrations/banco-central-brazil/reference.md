@@ -19,8 +19,6 @@ Para saber o que esta integração faz e como ela é configurada, consulte **[Ba
 
 A automação tem um subfluxo, `UpdateCurrencyRateSW`, executado uma vez para cada moeda correspondente.
 
-Origem: `BancoCentralBrazil-ExchangeRates - (Automation v4).json`.
-
 ---
 
 ### Como Funciona

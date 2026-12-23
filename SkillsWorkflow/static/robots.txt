@@ -88,3 +88,7 @@ Sitemap: https://documentation.skillsworkflow.com/sitemap.xml
 # Curated entry point for LLMs (https://llmstxt.org):
 #   https://documentation.skillsworkflow.com/llms.txt       — index of every page
 #   https://documentation.skillsworkflow.com/llms-full.txt  — full text, single file
+#
+# Each locale has its own pair under its prefix (/es/, /pt/, /pt-br/), for
+# example https://documentation.skillsworkflow.com/es/llms.txt. Every docs page
+# is also available as plain Markdown by appending `.md` to its URL.

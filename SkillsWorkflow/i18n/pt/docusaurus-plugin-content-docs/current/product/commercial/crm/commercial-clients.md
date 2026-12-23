@@ -39,4 +39,3 @@ Assim que estes campos estejam preenchidos, você poderá então criar projetos 
 
 - [Como criar um novo contato de cliente](/docs/product/commercial/crm/create-client-contact)
 - [Criar um novo producto Comercial](/docs/product/commercial/crm/create-commercial-product)
-- [Create a lead](/docs/product/commercial/crm/create-lead)

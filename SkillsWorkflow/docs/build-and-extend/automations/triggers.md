@@ -21,11 +21,11 @@ A [webhook](/docs/build-and-extend/api/webhooks) can name an Automation Workflow
 ```json title="What {{['#HttpRequest']}} carries"
 {
   "Scheme": "https",
-  "Host": "integrationworkflow-skills-dev-we.azurewebsites.net",
+  "Host": "integrationworkflow.example.com",
   "Path": "/api/tenants/{tenantId}/integration-workflows/{AutomationId}/execute",
   "Method": "POST",
   "Query": {
-    "TenantName": ["playground-dev"]
+    "TenantName": ["example"]
   },
   "Headers": {
     "Accept": ["application/json"]
@@ -50,8 +50,8 @@ A workflow can carry a `scheduler` block and run on a cadence, with no event and
 
 | Field | Meaning |
 |---|---|
-| `unit` | How many periods between runs. Must be greater than zero. |
-| `periodicity` | `Minutes`, `Hours`, `Days`, `Weeks` or `Months`. |
+| `unit` | How many periods between runs. Cannot be zero. |
+| `periodicity` | `Minutely`, `Hourly`, `Daily`, `Weekly` or `Monthly`. |
 | `startDateUtc` | When the schedule begins. Cannot be left at its default. |
 | `userId` | The user the run executes as. Cannot be an empty GUID. |
 | `isActive` | Whether the schedule is currently running. |
@@ -65,7 +65,7 @@ A workflow can carry a `scheduler` block and run on a cadence, with no event and
   "requiresAuthentication": false,
   "scheduler": {
     "unit": 6,
-    "periodicity": "Hours",
+    "periodicity": "Hourly",
     "startDateUtc": "2026-01-05T02:00:00Z",
     "userId": "0f3b9c21-6d0e-4a55-9d6c-0b1f8b7d2a44",
     "isActive": true

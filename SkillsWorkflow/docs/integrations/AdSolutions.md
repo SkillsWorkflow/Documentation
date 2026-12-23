@@ -6,7 +6,7 @@ sidebar_label: AdSolutions
 ---
 
 :::info Not the same as "AdnNet"
-Despite the similar-sounding name, this integration is unrelated to the [AdnNet](adnet) integration already documented on this site — the two connect to different external systems (this one to "AdIntegra", a SOAP/ASMX web service, per every exported component's `AdIntegraSkillsWS-` prefix and `AdIntegraSkills.asmx` endpoint).
+Despite the similar name, this integration is unrelated to the [AdnNet](adnet) integration. The two connect to different external systems. This one connects to AdIntegra, a SOAP/ASMX web service.
 :::
 
 ### Description
@@ -94,17 +94,15 @@ In both cases the reference AdIntegra returns is stored back on the Skills Workf
 | AdIntegraSkillsWS-Parameters | System Parameter | 2 | Active | Holds AdIntegra login (`usuario`, `senha`), the departments in scope, and the "client is clear" stage name |
 | AdIntegraSkillsWS-BillingClient-Get, -BillingProduct-Get, -Client-Get, -ClientesCompany-Filter, -CompaniesAndDates-Get, -Product-Get, -Service-Get, -Supplier-Get, -Job-Get, -Project-Get | Query | various | Active | Resolve/build the payloads for the automations above |
 
-Source: files under `[AdSolutions] [Integrations] AdIntegraSkillsWS-...` in the Marketplace export (26 files, 22 distinct components after de-duplicating attachments and version history).
-
 :::caution Periodic master-data sync has no active trigger
-`AdIntegraSkillsWS-ScheduleTask` is exported in two versions (v1 and v2) and **both have their scheduler `isActive: false`**. Its job is to enqueue `AdIntegraSkillsWS-BillingClients`, `-Suppliers` and `-Services` (confirmed by matching target automation ids) — with no active scheduler calling it, none of those three master-data pulls currently run on their own. Only the job/project webhook-triggered push to AdIntegra remains live.
+`AdIntegraSkillsWS-ScheduleTask` is exported in two versions (v1 and v2) and **both have their scheduler `isActive: false`**. Its job is to enqueue `AdIntegraSkillsWS-BillingClients`, `-Suppliers` and `-Services` — with no active scheduler calling it, none of those three master-data pulls currently run on their own. Only the job/project webhook-triggered push to AdIntegra remains live.
 :::
 
 #### How It Works
 
 **Periodic master data** (currently untriggered — see above): `AdIntegraSkillsWS-ScheduleTask` would authenticate (`AdIntegraSkillsWS-Authenticate`, `POST {host}/AdIntegraSkills.asmx/TOKEN`) and then, for each company/date range from `AdIntegraSkillsWS-CompaniesAndDates-Get`, enqueue `AdIntegraSkillsWS-BillingClients`, `-Suppliers` and `-Services` as background work. Each of those pulls the relevant AdIntegra endpoint (`POST {host}/AdIntegraSkills.asmx/CLIENTES` / `FORNECEDORES` / `PRODUTOS`), parses the XML response, resolves each record against Skills Workflow (`AdIntegraSkillsWS-BillingClient-Get` etc.), and creates/updates it. `AdIntegraSkillsWS-BillingProducts` follows the same pattern but isn't wired into the scheduler at all in this export.
 
-**Job/Project hand-off** (active, webhook-triggered): when a Deliverable or Project transitions out of "Rascunho", the matching webhook fires `Job-CreatePeca` or `Project-CreateCampanha` (confirmed by matching automation ids). Each authenticates, runs its own `-Get` query (`AdIntegraSkillsWS-Job-Get` / `-Project-Get`) to build the AdIntegra payload, sends it (`POST {host}/AdIntegraSkills.asmx/PECAS` / `CAMPANHAS`), and writes the returned external reference back (`PUT /api/v3/documentUserFieldValues` for jobs, `PATCH /api/v3/project-companies/{id}` for projects).
+**Job/Project hand-off** (active, webhook-triggered): when a Deliverable or Project transitions out of "Rascunho", the matching webhook fires `Job-CreatePeca` or `Project-CreateCampanha`. Each authenticates, runs its own `-Get` query (`AdIntegraSkillsWS-Job-Get` / `-Project-Get`) to build the AdIntegra payload, sends it (`POST {host}/AdIntegraSkills.asmx/PECAS` / `CAMPANHAS`), and writes the returned external reference back (`PUT /api/v3/documentUserFieldValues` for jobs, `PATCH /api/v3/project-companies/{id}` for projects).
 
 #### External System Contact Points
 
@@ -113,9 +111,4 @@ Source: files under `[AdSolutions] [Integrations] AdIntegraSkillsWS-...` in the 
 
 #### Configuration
 
-- System Parameter **`AdIntegraSkillsWS-Parameters`** — `usuario`, `senha` (AdIntegra login), `departamentos` (departments in scope), `etapaClienteClaro` (the stage name meaning "client is clear/confirmed"). Values are redacted in the export.
-
-#### Open Questions
-
-- Whether the master-data sync being untriggered is intentional (e.g. run manually, or superseded by something else) is not determinable from the export.
-- `AdIntegraSkillsWS-BillingProducts` isn't enqueued by `AdIntegraSkillsWS-ScheduleTask` even if that scheduler were re-enabled — what's meant to trigger it isn't determinable.
+- System Parameter **`AdIntegraSkillsWS-Parameters`** — `usuario`, `senha` (AdIntegra login), `departamentos` (departments in scope), `etapaClienteClaro` (the stage name meaning "client is clear/confirmed"). The agency supplies the values.

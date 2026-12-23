@@ -4,6 +4,7 @@ title: Create estimate
 description: "Estimates can either be linked to Fees or created directly under a Company, Leads, or Activity."
 sidebar_label: Create estimate
 sidebar_position: 6
+unlisted: true
 ---
 
 Estimates can either be linked to Fees or created directly under a Company, Leads, or Activity.

@@ -127,4 +127,5 @@ You can add a list of smaller items inside your task in the form of a checklist.
 ## Related articles
 
 - [Manage List View](/docs/product/projects-and-jobs/list-view)
+- [Checklists](/docs/product/projects-and-jobs/checklists)
 - [Filling in Time Sheets](/docs/product/time/timesheets/filling-time-sheets)

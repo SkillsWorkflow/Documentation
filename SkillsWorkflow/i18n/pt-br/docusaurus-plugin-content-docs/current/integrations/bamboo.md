@@ -3,12 +3,11 @@ id: bamboo
 title: 'BambooHR'
 description: "O BambooHR é onde são gerenciadas as pessoas da agência e as suas ausências."
 sidebar_label: BambooHR
+unlisted: true
 ---
 
-:::caution Mecanismo corrigido, e duas das três tarefas estão atualmente desativadas
-Esta página descrevia anteriormente a integração como orientada a eventos, disparada por um webhook do BambooHR. Os componentes exportados (Module `BambooHR`) mostram, em vez disso, três automações **agendadas, com consulta diária**, independentes entre si. Cada uma chama o endpoint `/v1/employees/changed?since=...&type=...` do BambooHR para obter o que mudou desde ontem. Não existe nenhum arquivo de webhook nesta exportação. A seção "Tecnologia de Troca de Dados" abaixo foi corrigida de acordo.
-
-Mais importante: das três, **apenas a `BambooHR - Daily Employee Update` está com o agendador ligado** (`isActive: true`). A `BambooHR - Daily Create Employee` e a `BambooHr - Leaves Update` são ambas exportadas com `isActive: false` no agendador. Isso significa que, como exportadas, os novos funcionários não estão sendo criados automaticamente e as licenças não estão sendo sincronizadas; apenas são sincronizadas as alterações nos campos dos usuários existentes. Se esse não for o estado atual pretendido, ele precisa ser corrigido na plataforma, não nesta página.
+:::caution Dois dos três agendadores são entregues desligados
+Apenas a `BambooHR - Daily Employee Update` é entregue com o agendador ligado. Até que os agendadores da `BambooHR - Daily Create Employee` e da `BambooHr - Leaves Update` sejam ligados, os novos funcionários não são criados automaticamente e as licenças não são sincronizadas com o seu próprio agendamento.
 :::
 
 ### Descrição
@@ -24,17 +23,15 @@ A segunda é a que faz a diferença no dia a dia. O Resourcing, o planejamento, 
 
 ### Tecnologia de Troca de Dados
 
-A integração é entregue como três **automações do Marketplace** separadas, cada uma com o seu próprio agendamento diário; não é orientada a eventos:
+A integração é entregue como três **automações do Marketplace** separadas, cada uma com o seu próprio agendamento diário. A integração consulta o BambooHR periodicamente; não usa webhooks.
 
-| Automação | Função | Agendador (como exportado) |
+| Automação | Função | Agendador (como entregue) |
 | --- | --- | --- |
-| BambooHR - Daily Create Employee | Novos funcionários alterados ou inseridos no BambooHR desde ontem → criados como Users | **Desativado** (`isActive: false`) |
+| BambooHR - Daily Create Employee | Funcionários inseridos no BambooHR → criados como Users | **Desativado** |
 | BambooHR - Daily Employee Update | Funcionários atualizados no BambooHR desde ontem → os campos do User correspondente são atualizados | **Ativo** |
-| BambooHr - Leaves Update | Solicitações de ausência para o período de fechamento para férias da empresa → licenças criadas, atualizadas ou excluídas no Skills Workflow | **Desativado** (`isActive: false`) |
+| BambooHr - Leaves Update | Solicitações de ausência para o período de fechamento para férias da empresa → licenças criadas, atualizadas ou excluídas no Skills Workflow | **Desativado** |
 
-Cada execução chama o endpoint de "funcionários alterados" do BambooHR (`GET /v1/employees/changed?since=<yesterday>&type=...`) e, em seguida, para cada id retornado obtém o registro completo desse funcionário (`GET /v1/employees/{id}?fields=...`) e o aplica. Ao ler o estado atual, sem confiar no conteúdo do evento ou da lista, uma execução que atrase ou que pegue o mesmo id duas vezes ainda deixa o Skills Workflow correto.
-
-Origem: `[BambooHR] [Integrations] Daily Create Employee v17 (Automation) {Active}.json`, `[BambooHR] [Integrations] Daily Employee Update v15 (Automation) {Active}.json`, `[BambooHR] [Integrations] Leaves Update v17 (Automation) {Active}.json`, mais 8 queries nomeadas de suporte (`BambooHr-GetSkillsInformation`, `BambooHr-GerUserByExternalId`, `BambooHr-UserExists`, `BambooHr-GetSupervisorByExternalId`, `BambooHr-GetsupervisorByEmail`, `BambooHr-GetUserLeaveInformation`, `BambooHr-GetUserLeavesForYear`, `BambooHr-GetCompanyCloseVacationsPeriod`).
+As duas automações de funcionários perguntam ao BambooHR quais funcionários foram inseridos ou atualizados e, em seguida, leem o registro completo de cada funcionário e o aplicam. Uma execução que atrase ou que pegue o mesmo funcionário duas vezes ainda deixa o Skills Workflow correto.
 
 ---
 
@@ -80,20 +77,20 @@ As licenças são associadas por funcionário e por dia, então executar a autom
 
 ### O Que a Agência Precisa Fornecer
 
-- Uma conta BambooHR com acesso à API, o domínio da empresa e uma chave de API (lida por meio de uma chave de configuração `Config` referenciada pelas três automações; o seu nome exato e o seu valor não fazem parte da exportação).
+- Uma conta BambooHR com acesso à API, o domínio da empresa e uma chave de API. As três automações leem o domínio e a chave a partir de uma chave de configuração do Skills Workflow.
 - Confirmação de a quais tipos de licença do Skills Workflow correspondem os tipos de ausência do BambooHR.
 
 ---
 
 ### Conteúdo do Pacote
 
-Para ativar esta integração, instale o pacote a partir do Marketplace. Como exportado, ele contém três automações (`BambooHR - Daily Create Employee`, `BambooHR - Daily Employee Update`, `BambooHr - Leaves Update`) e 8 queries nomeadas de suporte, e não a única automação e a única query documentadas aqui anteriormente.
+Para ativar esta integração, instale o pacote a partir do Marketplace. Ele contém três automações (`BambooHR - Daily Create Employee`, `BambooHR - Daily Employee Update`, `BambooHr - Leaves Update`) e 8 queries nomeadas de suporte (`BambooHr-GetSkillsInformation`, `BambooHr-GerUserByExternalId`, `BambooHr-UserExists`, `BambooHr-GetSupervisorByExternalId`, `BambooHr-GetsupervisorByEmail`, `BambooHr-GetUserLeaveInformation`, `BambooHr-GetUserLeavesForYear`, `BambooHr-GetCompanyCloseVacationsPeriod`).
 
 ---
 
 ### Segurança
 
-- As três automações consultam o BambooHR com chamadas de saída, de forma agendada. No que foi exportado não há nenhum endpoint público ou de entrada nem nenhuma chave compartilhada (a descrição anterior, "endpoint público com uma chave compartilhada", não corresponde; não é possível determinar se uma versão mais antiga funcionava assim).
+- As três automações chamam o BambooHR com chamadas de saída, de forma agendada. A integração não usa nenhum endpoint público ou de entrada nem nenhuma chave compartilhada.
 - Todos os dados são criptografados em trânsito e em repouso.
 - Os dados pessoais (PII), e portanto a conformidade com a GDPR para os dados de origem, continuam sendo controlados pelo BambooHR.
 - A chave de API do BambooHR é armazenada no Skills Workflow como chave de configuração, não dentro da automação.
@@ -104,4 +101,4 @@ Para ativar esta integração, instale o pacote a partir do Marketplace. Como ex
 
 - Os usuários e as licenças são associados pelo ID do BambooHR. Ele não deve ser editado manualmente.
 - A integração é unidirecional. Uma licença aprovada no Skills Workflow não cria uma solicitação no BambooHR; o RH continua sendo o local onde as ausências são marcadas.
-- Por ser orientada a eventos, as licenças que já existiam antes de a integração ser ligada não são carregadas retroativamente de forma automática.
+- As licenças são lidas para os seis meses que começam na data do período de fechamento para férias da empresa. As licenças fora desse intervalo não são carregadas.

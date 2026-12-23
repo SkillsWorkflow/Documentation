@@ -32,7 +32,7 @@ sidebar_position: 5
 
 - Cerrado: todos los Job que están cerrados se mueven automáticamente a la sublista "Cerrado".
 
-- Retrasado: en la sublista "Retrasado", puede ver todos los Job que están retrasados. Esto significa que la fecha acordada ha pasado y el Job aún no está terminado/cerrado.
+- Retrasado: en la sublista "Retrasado", puede ver todos los Job que están retrasados. Esto significa que la fecha de fin del Job ha pasado y el Job está en una etapa de workflow marcada como **Esperando a terceros** en Workflow Management. Consulte [Etapas](/docs/administration/workflows/stages).
 
 - Mío: todos los Job creados por usted aparecerán automáticamente en la sublista "Mío".
 

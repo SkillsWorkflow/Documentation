@@ -19,8 +19,6 @@ Para saber qué hace esta integración y cómo se configura, consulte **[Banco C
 
 La automatización tiene un subflujo, `UpdateCurrencyRateSW`, que se ejecuta una vez por cada moneda coincidente.
 
-Origen: `BancoCentralBrazil-ExchangeRates - (Automation v4).json`.
-
 ---
 
 ### Cómo Funciona
