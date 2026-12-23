@@ -134,7 +134,7 @@ Uma transição de workflow com a ação `CreateVersion` cria uma nova versão d
 
 Um utilizador é tratado como cliente quando tem a flag `IsClient` ativa. A visibilidade de uma discussão é definida na publicação-pai através de `IsVisibleToClient`; não é configurada separadamente num comentário ou numa resposta.
 
-O sistema determina automaticamente a visibilidade da publicação a partir do workflow: a definição `IsVisibleToClient` da fase atual ou da fase de destino determina se a publicação é visível para os clientes. Os comentários e as respostas de uma publicação que não está visível para clientes são internos, porque o cliente não vê essa publicação-pai no Feed normal.
+Quando uma publicação é criada, o sistema define automaticamente a sua visibilidade a partir do workflow: a definição `IsVisibleToClient` da fase atual ou da fase de destino determina se a publicação é visível para os clientes. Os comentários e as respostas de uma publicação que não está visível para clientes são internos, porque o cliente não vê essa publicação-pai no Feed normal.
 
 ### Criar uma discussão interna
 
@@ -150,12 +150,12 @@ Para manter uma discussão interna:
 - Consulte a descrição e a informação de apoio antes de publicar, para manter a conversa alinhada com o contexto do documento.
 - Mantenha mensagens, decisões e seguimentos relacionados na mesma publicação e nas respetivas respostas.
 - Utilize uma fase do workflow que não seja visível para clientes antes de iniciar uma conversa interna.
-- Valide uma publicação como utilizador interno: uma publicação visível para clientes apresenta o indicador **Cliente pode ver**. Se o indicador não estiver presente, a publicação não está visível para clientes.
+- Valide uma publicação como utilizador interno: uma publicação visível para clientes apresenta o indicador **Pode ser visto pelo Cliente**. Se o indicador não estiver presente, a publicação não está visível para clientes.
 
 ## Limitações e atenções
 
 - Um cliente continua a ver as publicações que criou. Não utilize uma publicação criada pelo cliente para uma discussão interna.
-- Na WebApp atual, não existe um controlo funcional visível para alterar manualmente a privacidade de uma publicação depois de criada. Coloque o documento na fase de workflow adequada antes de criar a publicação.
+- Só o autor de uma publicação pode alterar a sua visibilidade depois de criada, e apenas se o autor não for um utilizador cliente. Clique em **Editar** na publicação, escolha **Apenas equipa interna** ou **Cliente e equipa** no seletor junto ao botão de gravar e clique em **Gravar**. Os outros utilizadores não podem alterar a visibilidade dessa publicação.
 - Os campos, as ações e as opções apresentados no Feed podem variar conforme o tipo de documento, a configuração do workflow e as permissões do utilizador.
 
 ## Artigos relacionados

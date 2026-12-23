@@ -42,7 +42,7 @@ O resultado é que o arquivo está em um único lugar, uma única vez, com um ú
 
 - **As permissões vêm do Box.** O Skills Workflow não concede acesso a arquivos; um usuário vê o que a sua conta do Box permite.
 - **Cada registro armazena a referência da sua pasta do Box**, que é o que liga os dois; veja o campo *Box Folder* abaixo.
-- **A criação de pastas de cliente está desligada no momento** nesta configuração; as pastas de projeto e de job não são afetadas. Veja a referência da exportação no fim desta página.
+- **A criação de pastas de cliente está desligada no momento** nesta configuração; as pastas de projeto e de job não são afetadas. Veja a referência no fim desta página.
 
 ---
 
@@ -159,7 +159,7 @@ Habilite a opção: **Enabled**
 | Nome | Tipo | Versão | Status | Função |
 | --- | --- | --- | --- | --- |
 | Box - Create client folder | Webhook | 1 | Ativo | Dispara na criação de um Commercial Client |
-| Box - Create client folder | Automação | 2 | **Desativada** (`active: false` na exportação) | Criaria a pasta do cliente no Box; atualmente desligada |
+| Box - Create client folder | Automação | 2 | **Desativada** (`active: false`) | Criaria a pasta do cliente no Box; atualmente desligada |
 | Box - Create job folder | Webhook | 1 | Ativo | Dispara na criação de um Deliverable (job) |
 | Box - Create job folder | Automação | 3 | Ativa | Cria a pasta do job no Box |
 | Box - Create project folder | Webhook | 1 | Ativo | Dispara na criação de um Project |
@@ -170,10 +170,8 @@ Habilite a opção: **Enabled**
 | Box | Workspace | 1 (Job) / 2 (Project) / 2 (Commercial Client) | Ativo | O painel do Box incorporado mostrado nos registros de Job, Project e Commercial Client |
 | GetParentBoxFolderId | Query | 1 | Ativa | Procura o id da pasta pai de um Deliverable, para aninhar a pasta de um job dentro do seu projeto |
 
-Origem: `[Box] [Integrations] Box - Create client folder v1 (Webhook) {Active}.json`, `[Box] [Integrations] Box - Create client folder v2 (Automation) {Active}.json`, `[Box] [Integrations] Box - Create job folder v1 (Webhook) {Active}.json`, `[Box] [Integrations] Box - Create job folder v3 (Automation) {Active}.json`, `[Box] [Integrations] Box - Create project folder v1 (Webhook) {Active}.json`, `[Box] [Integrations] Box - Create project folder v4 (Automation) {Active}.json` (exportado 3 vezes, mesmo conteúdo), `[Box] [Integrations] Box - Get access token v5 (Automation) {Active}.json`, `[Box] [Integrations] Box - Ziflow - Create temporary shared link v1 (Automation) {Active}.json`, `[Box] [Integrations] Box v1 (System Parameter) {Active}.json`, `[Box] [Integrations] Box v1 (Workspace) {Active}.json`, `[Box] [Integrations] Box v2 (Workspace) {Active}.json` (variantes de job/projeto/cliente), `[Box] [Integrations] GetParentBoxFolderId v1 (Query) {Active}.json`.
-
 :::caution A criação de pastas de cliente está desligada
-Ao contrário das automações de pastas de job e de projeto, `Box - Create client folder` (v2) é exportada com `"active": false`: o seu webhook continua Ativo e vai disparar, mas a automação que ele chama não vai criar uma pasta. Conforme exportado, os novos clientes não recebem uma pasta automática no Box; apenas os projetos e os jobs recebem.
+Ao contrário das automações de pastas de job e de projeto, `Box - Create client folder` (v2) é entregue com `"active": false`: o seu webhook continua Ativo e vai disparar, mas a automação que ele chama não vai criar uma pasta. Os novos clientes não recebem uma pasta automática no Box; apenas os projetos e os jobs recebem.
 :::
 
 ### Como Funciona {#how-it-works}
@@ -184,9 +182,5 @@ Ao contrário das automações de pastas de job e de projeto, `Box - Create clie
 
 ### Configuração {#configuration}
 
-- Parâmetro de Sistema **`Box`**: `DeveloperAccessToken`, `ClientId`, `ClientSecret`, `BoxSubjectId`, `BoxSubjectType`, `GrantType`, `RootFolder`. Os valores estão ocultados na exportação.
+- Parâmetro de Sistema **`Box`**: `DeveloperAccessToken`, `ClientId`, `ClientSecret`, `BoxSubjectId`, `BoxSubjectType`, `GrantType`, `RootFolder`. A agência fornece os valores.
 - Campo personalizado **`Box Folder`** em Job/Project/Commercial Client: armazena o id da pasta do Box.
-
-### Questões em Aberto {#open-questions}
-
-- Não é possível determinar pela exportação se o fato de a criação automática de pastas de cliente estar desativada é intencional (por exemplo, as pastas de cliente são criadas de outra forma) ou um descuido.

@@ -5,13 +5,11 @@ sidebar_label: Referência Técnica
 sidebar_position: 2
 ---
 
-
 :::info Referência técnica
 Esta página é a especificação de interface da integração Reach: formatos de ficheiro, convenções de nomenclatura e mapeamentos campo a campo. Destina-se à equipa que implementa a troca de dados.
 
 Para saber o que esta integração faz e como é configurada, consulte **[Reach](./)**.
 :::
-
 
 ### Descrição {#description}
 
@@ -23,8 +21,6 @@ O Reach (SAP SuccessFactors) e o Skills Workflow trocam dados conforme especific
 | Nome | Tipo | Versão | Estado | Função |
 | --- | --- | --- | --- | --- |
 | Reach users integration | Automação | 1 | Ativa | Job agendado que lê o CSV AD_UserAccounts a partir do SFTP e provisiona/atualiza/desativa utilizadores |
-
-Origem: `[Reach] [Integrations] Users v1 (Automation) {Active}.json`.
 
 ---
 ### Tecnologia de Transferência de Ficheiros {#file-transfer-technology}
@@ -79,7 +75,6 @@ Seguem-se exemplos de nomes de ficheiro. Os detalhes dos modelos CSV vêm a segu
 ### Modelos CSV {#csv-templates}
 
 Esta secção descreve os modelos CSV dos processos de troca atualmente conhecidos. O consumidor dos ficheiros CSV eliminará o ficheiro do servidor SFTP depois de este ser processado, independentemente do resultado do processo: sucesso, falha ou outro.
-
 
 #### User Accounts {#user-accounts}
 
@@ -201,10 +196,5 @@ A automação só envia notificações de erro (para a equipa de integrações d
 
 ### Configuração {#configuration}
 
-- Chave de configuração **`SFTP-GSPSF`**: contém `ftpHostIp`, `ftpUsername`, `ftpPassword`, `ftpPath`, `ftpToPathSuccess`, `ftpToPathFailure` e `fileNameContains`. Os seus valores não fazem parte da exportação.
+- Chave de configuração **`SFTP-GSPSF`**: contém `ftpHostIp`, `ftpUsername`, `ftpPassword`, `ftpPath`, `ftpToPathSuccess`, `ftpToPathFailure` e `fileNameContains`. A agência fornece os valores.
 - Agendador: diário, com início em 2023-11-16 04:00 UTC; as notificações de erro vão para a equipa de integrações do Skills Workflow.
-
-### Questões em Aberto {#open-questions}
-
-- O modelo CSV acima documenta `divisionid`, `administrativeResponsible`, `planningResponsible` e `leavesResponsible`, mas nenhum destes campos é lido em parte alguma da automação exportada; não é possível determinar a partir da exportação se ainda são produzidos pelo Reach ou se simplesmente não são utilizados.
-- A regra exata de correspondência que o Skills Workflow utiliza para decidir entre criar e atualizar (para além da procura por `externalId`) não é determinável a partir da exportação.

@@ -100,16 +100,14 @@ Una entrada que VBS rechaza se registra con el motivo que dio VBS, y se envía u
 
 ---
 
-### Exportación del Marketplace: Workspace de Centros de Coste {#marketplace-export-cost-centre-workspace}
+### Workspace de Centros de Coste {#marketplace-export-cost-centre-workspace}
 
-Un componente aparte del Marketplace, **`VBS Time Sheet Cost Centre`** (Workspace, v3, Active; `[VBS] [Integrations] VBS Time Sheet Cost Centre v3 (Workspace) {Active} - Workspace.json`), implementa un mecanismo distinto del envío basado en ajustes descrito más arriba: una vista de consulta dentro de la aplicación que genera una fila de exportación lista para VBS por cada entrada de timesheet, aparentemente para una entrega manual o basada en Excel y no para el envío automático por API. Su propia descripción (almacenada en el componente, en portugués) lo presenta como «Reglas de negocio para la integración de VBS por Excel».
+Un componente aparte del Marketplace, **`VBS Time Sheet Cost Centre`** (Workspace, v3), funciona de forma distinta al envío basado en ajustes descrito más arriba. Es una vista de consulta dentro de la aplicación que genera una fila lista para VBS por cada entrada de timesheet. El componente se describe a sí mismo como «Reglas de negocio para la integración de VBS por Excel».
 
 - La consulta calcula, por cada entrada de timesheet: los ids externos del usuario y del cliente, los códigos de **Company** y **Division** de destino y un **CostCenter**, usando las tablas de búsqueda `LineofBusiness` y `DestinationCostCenter`.
 - El enrutamiento por centro de coste sigue la disciplina (tipo de departamento) y la línea de negocio del proyecto, con excepciones: las divisiones marcadas como "Don't Use Line of Business" (p. ej., una división central de producción) y los clientes clasificados como `InterCompany` usan en su lugar el centro de coste y la sucursal propios del usuario; si un proyecto no tiene línea de negocio, se usa la del cliente.
 - Los usuarios de tipo freelancer quedan excluidos.
 - Solo se incluyen las horas aprobadas (`Aprovado = 'S'`), y la fila lleva un `cod_system = '24'` y un `TypeHour = 'D'` fijos.
-
-Esto parece una personalización específica de un cliente, superpuesta a la integración nativa de VBS Timesheet descrita en el resto de esta página o alternativa a ella; a partir de la exportación no es posible determinar cómo se relacionan operativamente las dos (p. ej., si este Workspace se usa en lugar del envío por API para este cliente, o como vista manual de conciliación o auditoría).
 
 ---
 

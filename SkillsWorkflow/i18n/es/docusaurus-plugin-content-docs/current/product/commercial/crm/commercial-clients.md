@@ -38,4 +38,3 @@ Para crear un nuevo cliente comercial debe ir al módulo "Mantenimiento" ya la s
 
 - [Crear un nuevo contacto de Cliente](/docs/product/commercial/crm/create-client-contact)
 - [Crear Producto Comercial](/docs/product/commercial/crm/create-commercial-product)
-- [Crear un Lead](/docs/product/commercial/crm/create-lead)

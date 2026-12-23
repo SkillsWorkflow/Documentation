@@ -141,7 +141,7 @@ from JobLookup d, brief b
 where d.Id = @Oid
 ```
 
-Devolve `Number`, `Project`, `Title`, `CreatedOn` e `Description`, um conjunto mais restrito do que os campos Status/UpdatedBy/UpdatedOn/Link mostrados no cartão de exemplo acima, pelo que o Template e o layout do cartão associados a esta query em particular só conseguiriam mostrar estes cinco campos. O Automation Workflow, o Webhook, o Template e os System Parameters que utilizam esta query não foram incluídos na exportação, pelo que não é possível determinar o resto da configuração desta instância.
+Devolve `Number`, `Project`, `Title`, `CreatedOn` e `Description`, um conjunto mais restrito do que os campos Status/UpdatedBy/UpdatedOn/Link mostrados no cartão de exemplo acima, pelo que o Template e o layout do cartão associados a esta query em particular só conseguiriam mostrar estes cinco campos.
 :::
 
 ---

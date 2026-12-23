@@ -71,8 +71,6 @@ The **Submit** control is only enabled when there is something new to submit —
 | Assets & Orders | Workspace | 43 | Active | Order-type selection and brief submission panel for a Request, backed entirely by Skills Workflow's own database |
 | Content Library | Workspace | 2 | Active | Asset search/browse/cart panel embedded in a Request |
 
-Source: `[Sitecore] [Integrations] Assets & Orders v43 (Workspace) {Active}.json`, `[Sitecore] [Integrations] Content Library v2 (Workspace) {Active}.json`.
-
 #### How It Works
 
 **Assets & Orders** — every data source is plain SQL against Skills Workflow's own tables, no external calls:
@@ -81,24 +79,20 @@ Source: `[Sitecore] [Integrations] Assets & Orders v43 (Workspace) {Active}.json
 - `publication-data` / `section-data` — publication delivery details and section specs (bleed/safety sizes, ad size) used to lay out the order.
 - `deliverable-userfields` — the allowed "Media Type" values for a Deliverable.
 
-**Content Library** — a dashboard of 12 UI components (search, filters, tile/list views, cart) whose `assets`, `filters` and `users` data sources are inline JavaScript calling three Skills Workflow integration-workflow automations by id (none included in this export):
+**Content Library** — a dashboard of 12 UI components (search, filters, tile/list views, cart) whose `assets`, `filters` and `users` data sources are inline JavaScript calling three Skills Workflow integration-workflow automations by id:
 - `integration-workflows/7f03ffb3-8a37-45b4-951a-f8369e98ad50/execute` — asset search.
 - `integration-workflows/24737319-db17-4145-b9db-a01013f1e5fa/execute` — filter list.
-- `integration-workflows/352a1423-6d00-4ac1-9045-ecf20d510763/execute` — user list; its JavaScript names the response variable `zonzaResult`.
+- `integration-workflows/352a1423-6d00-4ac1-9045-ecf20d510763/execute`: user list.
 
 Adding/removing items uses Skills Workflow's own API (`POST`/`DELETE v3/request-items`), same pattern as the [Swivle](./swivle) Content Library.
 
 #### External System Contact Points
 
-- Three Skills Workflow integration-workflow automations (ids above) are the actual bridge to the external asset library. **None are included in this export.**
+- Three Skills Workflow integration-workflow automations (ids above) connect the workspace to the external asset library. They are not part of this package.
 - Skills Workflow's own API: `POST /v3/request-items`, `DELETE /v3/request-items`.
 
 #### Configuration
 
-- Not determinable from the export — the asset library's endpoint, credentials and field mapping live inside the three referenced automations, none of which are part of this export.
-
-#### Open Questions
-
-- **This Workspace is functionally identical to the [Swivle](./swivle) `Content Library` Workspace** — both call the same automation ids `7f03ffb3-8a37-45b4-951a-f8369e98ad50` and `24737319-db17-4145-b9db-a01013f1e5fa`, and this version additionally calls `352a1423-6d00-4ac1-9045-ecf20d510763` for a user list.
-- Nothing in either exported file references the Sitecore CMS product (no `sitecore`-domain URL, API, or field). "Sitecore" here is most likely a client/tenant name rather than the CMS product; not determinable from the export.
-- The three integration-workflow automations that do the real work are not part of this export, so their authentication and the external system(s) they call are not determinable.
+- The asset library's endpoint, credentials and field mapping are set in those three automations. The agency supplies the values.
+- Workspace parameters `excludeSupportingFiles` and `useSitecore`, both delivered as `true`.
+- Each asset in the **Content Library** has a **View in Sitecore** action that opens it in the asset library.

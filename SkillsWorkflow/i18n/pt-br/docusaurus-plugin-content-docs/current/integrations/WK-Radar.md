@@ -83,15 +83,13 @@ O fluxo de faturas está totalmente construído, mas o gatilho que o dispara est
 | WKRadar-Suppliers | Automação | 2 | Ativa | Busca os fornecedores ativos alterados desde uma determinada data |
 | WKRadar-Services | Automação | 2 | Ativa | Busca os serviços no WK Radar |
 | WKRadar-IntegrateBill | Automação | 2 | Ativa | Envia uma fatura ao WK Radar como pedido de venda ("Pedido") |
-| WKRadar-BillStageChanged | Webhook | 1 | **Desativado** (`active: false`) | Dispararia `WKRadar-IntegrateBill` quando uma Bill chegasse a "Integrated"; atualmente desligado, e a sua URL aponta para um tenant `playground-dev` |
+| WKRadar-BillStageChanged | Webhook | 1 | **Desativado** (`active: false`) | Dispararia `WKRadar-IntegrateBill` quando uma Bill chegasse a "Integrated"; atualmente desligado |
 | WKRadar-IntegrateSupplierInvoice | Automação | 1 | Ativa | Envia uma fatura de fornecedor ao WK Radar como ordem de compra |
 | WKRadar-GetClient | Query | 2 | Ativa | Resolve um cliente existente para a sincronização de Clients |
 | WKRadar-GetSupplier | Query | 2 | Ativa | Resolve um fornecedor existente para a sincronização de Suppliers |
 | WKRadar-GetService | Query | 2 | Ativa | Resolve um serviço existente para a sincronização de Services |
 | WKRadar-GetBillById | Query | 3 | Ativa | Monta o payload de saída de uma fatura |
 | WKRadar-GetSupplierInvoiceById | Query | 1 | Ativa | Monta o payload de saída de uma fatura de fornecedor |
-
-Origem: `[WK Radar] [Integrations] WKRadar-ScheduledUpdate v2 (Automation) {Active}.json`, `[WK Radar] [Integrations] WKRadar-Authenticate v2 (Automation) {Active}.json`, `[WK Radar] [Integrations] WKRadar-Clients v2 (Automation) {Active}.json`, `[WK Radar] [Integrations] WKRadar-Suppliers v2 (Automation) {Active}.json`, `[WK Radar] [Integrations] WKRadar-Services v2 (Automation) {Active}.json`, `[WK Radar] [Integrations] WKRadar-IntegrateBill v2 (Automation) {Active}.json`, `[WK Radar] [Integrations] WKRadar-BillStageChanged v1 (Webhook) {Active}.json`, `[WK Radar] [Integrations] WKRadar-IntegrateSupplierInvoice v1 (Automation) {Active}.json`, e as queries nomeadas acima.
 
 #### Como Funciona {#how-it-works}
 
@@ -107,9 +105,4 @@ Origem: `[WK Radar] [Integrations] WKRadar-ScheduledUpdate v2 (Automation) {Acti
 
 #### Configuração {#configuration}
 
-- Uma chave de configuração `Config`: guarda o host e as credenciais do WK Radar. Os valores não fazem parte da exportação.
-
-#### Questões em Aberto {#open-questions}
-
-- `WKRadar-BillStageChanged` está desativado e aponta para uma URL de tenant `playground-dev`; não é possível determinar pela exportação se a integração de faturas deve ser reativada com um webhook de produção ou se foi substituída por outra coisa.
-- Nenhum webhook para `WKRadar-IntegrateSupplierInvoice` está incluído nesta exportação; não é possível determinar o que a dispara atualmente, se é que algo a dispara.
+- Uma chave de configuração `Config`: guarda o host e as credenciais do WK Radar. A agência fornece os valores.

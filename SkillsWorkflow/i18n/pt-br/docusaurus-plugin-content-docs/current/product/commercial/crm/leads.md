@@ -4,6 +4,7 @@ title: Criar um Lead
 description: "Vá para o módulo “Clientes”.  Selecione um cliente e clique no símbolo “+” para abrir uma janela pop-up para criar uma nova iniciativa."
 sidebar_label: Criar um Lead
 sidebar_position: 4
+unlisted: true
 ---
 
 :::info

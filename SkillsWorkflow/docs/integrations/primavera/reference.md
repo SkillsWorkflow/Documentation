@@ -41,6 +41,8 @@ Master data
 - Payment Conditions
 - Articles
 - Reversal Reasons
+- Employees
+- Expense Item Types
 
 ---
 
@@ -48,21 +50,12 @@ Master data
 
 Financial Documents
 
+- Bills
+- Client Credit Notes
 - Expenses
-- Invoices/Bills
 - Purchase Orders
-
----
-
-### Data Exchange (To Skills Workflow)
-
-The data is exchanged with Views available in the system.
-
-Financial Documents
-
-- Expenses
-- Invoices/Bills
-- Purchase Orders
+- Supplier Invoices
+- Supplier Notes
 
 ---
 
@@ -79,6 +72,7 @@ values={[
 {label: 'Currency', value: 'currency'},
 {label: 'Employee', value: 'employee'},
 {label: 'Expense Item Type', value: 'expenseitemtype'},
+{label: 'Payment Condition', value: 'paymentcondition'},
 {label: 'Reversal Reason', value: 'reversalreason'},
 {label: 'Supplier', value: 'supplier'},
 {label: 'VAT', value: 'vat'}
@@ -86,13 +80,16 @@ values={[
 }>
 <TabItem value="articles">
 
-#### Articles are received by Skills Workflow.
+#### Articles
+
+Articles are received by Skills Workflow.
 
 - New Articles created in Primavera are automatically created in Skills Workflow.
 - Any change in the Articles data is also synched with Skills Workflow.
-  Articles Data Exchanged
 
-#### Fields that are populated in Skills Workflow are:
+#### Articles Data Exchanged
+
+Fields that are populated in Skills Workflow:
 
 - Id
 - Name
@@ -182,7 +179,7 @@ Expense are received by Skills Workflow.
 
 #### Expense Items Data Exchanged
 
-The fields that will be populated into CETA:
+The fields that will be populated into Skills Workflow:
 
 - Id
 - Company
@@ -193,25 +190,23 @@ The fields that will be populated into CETA:
 - Action
 
 </TabItem>
-<TabItem value="expenseitemtype">
+<TabItem value="paymentcondition">
 
-#### Expense Item Type
+#### Payment Condition
 
-Expense are received by Skills Workflow.
+Payment Conditions are received by Skills Workflow.
 
-- New Expense Items created in Primavera are automatically created in Skills Workflow.
-- Any change in the Expense Items data is also synched with Skills Workflow.
+- New Payment Conditions created in Primavera are automatically created in Skills Workflow.
+- Any change in the Payment Conditions data is also synched with Skills Workflow.
 
-#### Expense Items Data Exchanged
+#### Payment Conditions Data Exchanged
 
-The fields that will be populated into CETA:
+The fields that will be populated into Skills Workflow:
 
 - Id
 - Company
 - Name
-- Value
-- Vat
-- VatDeductiblePercentage
+- Days
 - Action
 
 </TabItem>
@@ -287,7 +282,7 @@ The fields that will be populated into Skills Workflow:
 
 ---
 
-### Data Exchange (To Skills Workflow)
+### Data Exchange (From Skills Workflow) {#data-exchange-from-skills-workflow}
 
 The data is exchanged with Views available in the system.
 
@@ -297,10 +292,10 @@ defaultValue="billitem"
 values={[
 {label: 'Bill Item', value: 'billitem'},
 {label: 'Client Credit Note Item', value: 'clientcreditnoteitem'},
-{label: 'Expense Item Type', value: 'expenseitem'},
+{label: 'Expense Item', value: 'expenseitem'},
 {label: 'Purchase Order Item', value: 'purchaseorderitem'},
 {label: 'Supplier Invoice Item', value: 'supplierinvoiceitem'},
-{label: 'Supplier Note Item Reason', value: 'suppliernoteitem'}
+{label: 'Supplier Note Item', value: 'suppliernoteitem'}
 ]
 }>
 <TabItem value="billitem">

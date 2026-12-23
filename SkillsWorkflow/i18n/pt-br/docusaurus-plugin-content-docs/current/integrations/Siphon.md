@@ -64,25 +64,17 @@ Quando um Request chega à etapa **Client Approved**, é enviado o seguinte:
 | Request to create Brief shared link | Webhook | 1 | Ativo | Dispara a automação quando a etapa de um Request muda para "Client Approved" |
 | GetBriefData | Query | 1 | Ativa | Procura o id e o nome do brief, o nome do cliente, o nome da marca e o número da marca |
 
-Origem: `[Siphon] [Integrations] Swivle - Request brief shared link v1 (Automation) {Active}.json`, `[Siphon] [Integrations] Request to create Brief shared link v1 (Webhook) {Active}.json`, `[Siphon] [Integrations] GetBriefData v1 (Query) {Active}.json`.
-
 #### Como Funciona {#how-it-works}
 
 1. O webhook escuta eventos `StageUpdated` em `Skill.Module.BusinessObjects.Request` em que `toWorkflowStageName` é igual a "Client Approved" e chama a automação `Swivle - Request brief shared link` (id `9fa9842e-26ec-4807-9d1b-da1471e8020c`).
 2. A automação lê a chave de configuração `Siphon` (que guarda uma URL de destino e uma chave de autenticação) e depois executa a query `GetBriefData` (`POST /api/v3/analytics/named-query/GetBriefData/execute`) com o id do Request, retornando `briefId`, `briefName`, `clientName`, `brandName` e `brandNumber`.
 3. Ela envia esses dados por `POST`, como JSON, para a URL armazenada na chave de configuração (`Authorization: Bearer <key>`) e depois sai.
 
-O nome da automação (`Swivle - Request brief shared link`) indica que se espera que o endpoint de recebimento crie um link compartilhado no Swivle, o DAM da agência (veja a integração [Swivle](./swivle)), mas a exportação mostra apenas a chamada de saída para um destino de webhook com o nome genérico `Siphon`, e não o lado de recebimento.
-
 #### Pontos de Contato com Sistemas Externos {#external-system-contact-points}
 
-- Webhook de saída: a URL e a chave bearer são ambas lidas da chave de configuração `Siphon` em tempo de execução, e não fixas no código; o endpoint real não faz parte da exportação.
+- Webhook de saída: a URL e a chave bearer são lidas da chave de configuração `Siphon` em tempo de execução.
 - API de analytics do próprio Skills Workflow: `POST /api/v3/analytics/named-query/GetBriefData/execute`.
 
 #### Configuração {#configuration}
 
-- Chave de configuração **`Siphon`**: guarda `webhooksUrl` (o destino de saída) e `key` (token bearer). Os valores não fazem parte da exportação.
-
-#### Questões em Aberto {#open-questions}
-
-- Não é possível determinar pela exportação qual sistema de fato recebe o webhook "Siphon" nem o que ele faz com os dados do brief; o nome da automação sugere que o resultado é um link compartilhado no Swivle, mas isso não é confirmado por nenhum arquivo do lado do Swivle.
+- Chave de configuração **`Siphon`**: guarda `webhooksUrl` (o destino de saída) e `key` (token bearer). A agência fornece os valores.

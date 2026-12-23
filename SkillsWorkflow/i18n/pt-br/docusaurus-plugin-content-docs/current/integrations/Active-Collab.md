@@ -76,13 +76,11 @@ Quando um job é criado, a integração também traz os comentários que a taref
 | ActiveCollab-GetProjectByExternalId | Query | 1 | Ativa | Procura o projeto do Skills Workflow correspondente a um id de projeto do ActiveCollab |
 | ActiveCollab-GetStageByName | Query | 2 | Ativa | Resolve uma etapa de workflow pelo nome, para mudanças de lista de tarefas |
 | ActiveCollab-GetTransitionByName | Query | 2 | Ativa | Resolve uma transição de workflow pelo nome, para a criação de jobs |
-| ActiveCollab-GetUserByEmail | Query | 2 | Ativa | Procura um usuário do Skills Workflow pelo e-mail; não é chamada por nenhuma automação desta exportação |
-
-Origem: `[Active Collab] [Integrations] Process WebHook v2 (Automation) {Active}.json`, `[Active Collab] [Integrations] Create Task v3 (Automation) {Active}.json`, `[Active Collab] [Integrations] Update Task v2 (Automation) {Active}.json`, `[Active Collab] [Integrations] Task List Changed v2 (Automation) {Active}.json`, `[Active Collab] [Integrations] Comment Created v2 (Automation) {Active}.json`, `[Active Collab] [Integrations] Attachment Created v2 (Automation) {Active}.json`, `[Active Collab] [Integrations] Import Project Tasks v3 (Automation) {Active}.json`, e as queries nomeadas acima.
+| ActiveCollab-GetUserByEmail | Query | 2 | Ativa | Procura um usuário do Skills Workflow pelo e-mail |
 
 #### Como Funciona {#how-it-works}
 
-1. O ActiveCollab chama um único endpoint de webhook do Skills Workflow para cada evento; `ActiveCollab-ProcessWebHook` lê `Body.type` e enfileira a automação correspondente como trabalho em segundo plano (confirmado pela correspondência dos ids de automação): `TaskCreated` → `ActiveCollab-CreateTask` (`5ce6bf8d-...`), `TaskUpdated` → `ActiveCollab-UpdateTask` (`0e7691b1-...`), `TaskListChanged`/`TaskListChangedFromReorder` → `ActiveCollab-TaskListChanged` (`ddd8e1a9-...`), `CommentCreated` → `ActiveCollab-CommentCreated` (`e344d852-...`), `AttachmentCreated` → `ActiveCollab-AttachmentCreated` (`109f79d5-...`). Qualquer outro tipo sai sem nenhuma ação.
+1. O ActiveCollab chama um único endpoint de webhook do Skills Workflow para cada evento; `ActiveCollab-ProcessWebHook` lê `Body.type` e enfileira a automação correspondente como trabalho em segundo plano: `TaskCreated` → `ActiveCollab-CreateTask` (`5ce6bf8d-...`), `TaskUpdated` → `ActiveCollab-UpdateTask` (`0e7691b1-...`), `TaskListChanged`/`TaskListChangedFromReorder` → `ActiveCollab-TaskListChanged` (`ddd8e1a9-...`), `CommentCreated` → `ActiveCollab-CommentCreated` (`e344d852-...`), `AttachmentCreated` → `ActiveCollab-AttachmentCreated` (`109f79d5-...`). Qualquer outro tipo sai sem nenhuma ação.
 2. **Criação**: `ActiveCollab-CreateTask` busca a tarefa completa no ActiveCollab (`GET {host}/api/v1/projects/{id}/tasks/{id}`), resolve o projeto do Skills Workflow (`ActiveCollab-GetProjectByExternalId`), o usuário criador pelo e-mail, o departamento e o tipo de atribuição, depois cria o job (`POST /api/jobs`), define os campos personalizados, publica o brief (`POST /api/documentBriefs`), aplica a transição inicial (`ActiveCollab-GetTransitionByName`, `POST /api/posts`), traz os comentários existentes do ActiveCollab e adiciona as tags ao job.
 3. **Atualização**: `ActiveCollab-UpdateTask` busca a tarefa novamente, encontra o job pelo id externo, atualiza o brief, aplica um patch no job (`PATCH /api/jobs/{id}`) e reconcilia as tags (adicionando as novas, excluindo as que não estão mais presentes).
 4. **Mudança de etapa**: `ActiveCollab-TaskListChanged` busca no ActiveCollab o nome da nova lista de tarefas, resolve-o para uma etapa do Skills Workflow (`ActiveCollab-GetStageByName`), encontra o job (`ActiveCollab-GetJobByExternalId`) e define o seu estado de workflow diretamente (`PUT /api/jobs/{id}/workflowstate`).
@@ -97,11 +95,6 @@ Origem: `[Active Collab] [Integrations] Process WebHook v2 (Automation) {Active}
 
 #### Configuração {#configuration}
 
-- Uma chave de configuração `Config`: guarda o host/token do ActiveCollab. Os valores não fazem parte da exportação.
+- Uma chave de configuração `Config`: guarda o host/token do ActiveCollab. A agência fornece os valores.
 - Campo personalizado **`ActiveCollabId`** em Deliverable: liga um job ao id da sua tarefa do ActiveCollab, usado nas buscas e para detectar tarefas já importadas.
-- `Parameters.departmentName` e `Parameters.assignmentType`: usados para resolver qual departamento/tipo de atribuição os novos jobs recebem; os seus valores não fazem parte da exportação.
-
-#### Questões em Aberto {#open-questions}
-
-- `ActiveCollab-GetUserByEmail` não é chamada por nenhuma automação exportada; os outros fluxos chamam `GET /api/users/email?email=` diretamente, de modo que não é possível determinar se esta query é usada em outro lugar.
-- A forma como o ActiveCollab está configurado para enviar os seus webhooks para `ActiveCollab-ProcessWebHook` (quais eventos, quais projetos) não faz parte desta exportação.
+- `Parameters.departmentName` e `Parameters.assignmentType`: usados para resolver qual departamento/tipo de atribuição os novos jobs recebem. A agência fornece os valores.

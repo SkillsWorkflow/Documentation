@@ -63,8 +63,6 @@ Un presupuesto que ya se ha enviado **no se vuelve a enviar** si cambia de etapa
 | Publi-EstimateById | Consulta | 2 | Activa | Construye los datos completos del presupuesto con sus facturas ("orçamento") que se envían a Publi |
 | Publi-EstimateDivisionExternalId | Consulta | 1 | Activa | Busca el id externo de la división, que se usa para iniciar sesión en Publi como la "empresa" correcta |
 
-Origen: `[Publi] [Integrations] Publi-EstimateWithBills-Integrate v1 (Automation) {Active}.json`, `[Publi] [Integrations] Publi-Estimate-StageUpdated v1 (Webhook) {Active}.json`, `[Publi] [Integrations] Publi-EstimateById v2 (Query) {Active}.json`, `[Publi] [Integrations] Publi-EstimateDivisionExternalId v1 (Query) {Active}.json`.
-
 #### Cómo Funciona {#how-it-works}
 
 1. El webhook escucha `StageUpdated` en `Skill.Module.BusinessObjects.Estimate` cuando `toWorkflowStageName` es igual a "Integrado" y dispara `Publi-EstimateWithBills-Integrate` (id de automatización coincidente `ff2184c4-f71b-4640-82ff-e13a0654885e`).
@@ -80,9 +78,4 @@ Origen: `[Publi] [Integrations] Publi-EstimateWithBills-Integrate v1 (Automation
 
 #### Configuración {#configuration}
 
-- Clave de configuración **`publi-integration`**: contiene el host de Publi (`host`), el usuario (`usuario`) y la contraseña (`senha`). Los valores no forman parte de la exportación.
-
-#### Preguntas Abiertas {#open-questions}
-
-- La forma exacta y la correspondencia de campos del JSON de "orçamento" que construye `Publi-EstimateById` (más allá de las tablas que combina: facturas, líneas de factura, proveedor, cliente, contrato, moneda) no se pueden determinar por completo sin el texto SQL completo de la consulta.
-- A partir de la exportación no se puede determinar qué significa "already integrated" (`operation` distinto de `INCLUSAO`) para un cambio de etapa que se vuelve a disparar, ni si las actualizaciones se reenvían alguna vez.
+- Clave de configuración **`publi-integration`**: contiene el host de Publi (`host`), el usuario (`usuario`) y la contraseña (`senha`). La agencia proporciona los valores.

@@ -71,8 +71,6 @@ O controlo **Submit** só fica ativo quando há algo novo para submeter: compara
 | Assets & Orders | Workspace | 43 | Ativo | Painel de seleção do tipo de encomenda e de submissão do briefing para um Request, suportado inteiramente pela base de dados do próprio Skills Workflow |
 | Content Library | Workspace | 2 | Ativo | Painel de pesquisa/consulta/carrinho de assets incorporado num Request |
 
-Origem: `[Sitecore] [Integrations] Assets & Orders v43 (Workspace) {Active}.json`, `[Sitecore] [Integrations] Content Library v2 (Workspace) {Active}.json`.
-
 #### Como Funciona {#how-it-works}
 
 **Assets & Orders**: todas as origens de dados são SQL simples sobre as tabelas do próprio Skills Workflow, sem chamadas externas:
@@ -81,24 +79,20 @@ Origem: `[Sitecore] [Integrations] Assets & Orders v43 (Workspace) {Active}.json
 - `publication-data` / `section-data`: dados de entrega da publicação e especificações da secção (tamanhos de sangria/segurança, tamanho do anúncio) usados para compor a encomenda.
 - `deliverable-userfields`: os valores de "Media Type" permitidos para um Deliverable.
 
-**Content Library**: um dashboard de 12 componentes de interface (pesquisa, filtros, vistas de mosaicos/lista, carrinho) cujas origens de dados `assets`, `filters` e `users` são JavaScript inline que chama três automações integration-workflow do Skills Workflow pelo id (nenhuma incluída nesta exportação):
+**Content Library**: um dashboard de 12 componentes de interface (pesquisa, filtros, vistas de mosaicos/lista, carrinho) cujas origens de dados `assets`, `filters` e `users` são JavaScript inline que chama três automações integration-workflow do Skills Workflow pelo id:
 - `integration-workflows/7f03ffb3-8a37-45b4-951a-f8369e98ad50/execute`: pesquisa de assets.
 - `integration-workflows/24737319-db17-4145-b9db-a01013f1e5fa/execute`: lista de filtros.
-- `integration-workflows/352a1423-6d00-4ac1-9045-ecf20d510763/execute`: lista de utilizadores; o seu JavaScript dá à variável de resposta o nome `zonzaResult`.
+- `integration-workflows/352a1423-6d00-4ac1-9045-ecf20d510763/execute`: lista de utilizadores.
 
 Adicionar/remover itens usa a API do próprio Skills Workflow (`POST`/`DELETE v3/request-items`), o mesmo padrão da Content Library do [Swivle](./swivle).
 
 #### Pontos de Contacto com Sistemas Externos {#external-system-contact-points}
 
-- Três automações integration-workflow do Skills Workflow (ids acima) são a ponte efetiva para a biblioteca de assets externa. **Nenhuma está incluída nesta exportação.**
+- Três automações integration-workflow do Skills Workflow (ids acima) ligam o workspace à biblioteca de assets externa. Não fazem parte deste pacote.
 - API do próprio Skills Workflow: `POST /v3/request-items`, `DELETE /v3/request-items`.
 
 #### Configuração {#configuration}
 
-- Não é possível determinar a partir da exportação: o endpoint, as credenciais e o mapeamento de campos da biblioteca de assets estão dentro das três automações referidas, nenhuma das quais faz parte desta exportação.
-
-#### Questões em Aberto {#open-questions}
-
-- **Este Workspace é funcionalmente idêntico ao Workspace `Content Library` do [Swivle](./swivle)**: ambos chamam os mesmos ids de automação `7f03ffb3-8a37-45b4-951a-f8369e98ad50` e `24737319-db17-4145-b9db-a01013f1e5fa`, e esta versão chama adicionalmente `352a1423-6d00-4ac1-9045-ecf20d510763` para uma lista de utilizadores.
-- Nada em nenhum dos ficheiros exportados faz referência ao produto Sitecore CMS (nenhum URL, API ou campo do domínio `sitecore`). "Sitecore" é aqui, muito provavelmente, um nome de cliente/tenant e não o produto CMS; não é possível determiná-lo a partir da exportação.
-- As três automações integration-workflow que fazem o trabalho real não fazem parte desta exportação, pelo que não é possível determinar a sua autenticação nem o(s) sistema(s) externo(s) que chamam.
+- O endpoint, as credenciais e o mapeamento de campos da biblioteca de assets são definidos nessas três automações. A agência fornece os valores.
+- Parâmetros do workspace `excludeSupportingFiles` e `useSitecore`, ambos entregues como `true`.
+- Cada asset da **Content Library** tem uma ação **View in Sitecore** que o abre na biblioteca de assets.

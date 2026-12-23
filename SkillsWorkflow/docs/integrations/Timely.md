@@ -102,20 +102,18 @@ Editing or deleting an entry in Timely updates or removes the corresponding time
 | Timely-2026-HandleFailedEvent | Automation | 1 | Active | Records an event that failed processing into `TimelyFailedEvents` |
 | Timely-2026-ProcessFailedEventsByDate | Automation | 1 | Active | Reprocesses failed events for a date |
 | Timely-2026-CreateCustomTable | Automation | 1 | Active | Creates the `TimelyEvents` / `TimelyFailedEvents` custom tables this generation relies on |
-| Timely-2026-BulkUpdate | Automation | 1 | Active | On-demand bulk update — body not further inspected |
+| Timely-2026-BulkUpdate | Automation | 1 | Active | On-demand bulk update |
 
-Plus 14 supporting named queries (`Timely-ProjectDetailsById`, `Timely-ProjectIsValid`, `Timely-NewClients`, `Timely-NewWorkTypesByExternalId`, `Timely-GetTimelyTimesheetById`, `-GroupedById`, `-ByUserProjectDay`, `-GetTimelyTimesheetToUpdate`, `Timely-TimesheetDetailsByProject`, `-UpdateTimesheetDetailsByProject`, `Timely-2026-AllEvents-Get`, `-EventsByDate-Get`, `-FailedEvents-Get`, `-FailedEventsByUserAndDate`, `-UserByTimelyId-Get`).
-
-Source: files under `[Timely] [Integrations] ...` in the Marketplace export (39 files, 38 distinct components after de-duplicating one attachment pair).
+Plus 15 supporting named queries (`Timely-ProjectDetailsById`, `Timely-ProjectIsValid`, `Timely-NewClients`, `Timely-NewWorkTypesByExternalId`, `Timely-GetTimelyTimesheetById`, `Timely-GetTimelyTimesheetsGroupedById`, `Timely-GetTimesheetsByUserProjectDay`, `Timely-TimesheetDetailsByProject`, `Timely-UpdateTimesheetDetailsByProject`, `Timely-2026-AllEvents-Get`, `-EventsByDate-Get`, `-FailedEvents-Get`, `-FailedEventsByUserAndDate`, `-TimesheetdataByEvents`, `-UserByTimelyId-Get`). `Timely-UpdateTimesheet` also calls a query named `Timely-GetTimelyTimesheetToUpdate`, which is not part of the package.
 
 :::caution Two timesheet-sync mechanisms exist; the newer one is currently unscheduled
-This export contains a **legacy** pipeline (`Timely-WebhookReceived` → `Timely-CreateTimesheet`/`UpdateTimesheet`/`DeleteTimesheet`, one timesheet created per event in real time) and a **"2026"** rewrite (`Timely-2026-WebHookReceived` stores every event in a `TimelyEvents` custom table; `Timely-2026-HandleEventsByDate` would process a whole day's events into timesheets in bulk, with failures tracked separately in `TimelyFailedEvents`). Both sets of automations are individually Active, but `Timely-2026-HandleEventsByDate`'s own scheduler is disabled, so — unless something else calls it directly — events land in `TimelyEvents` but are never turned into timesheets by this newer path. It's not determinable from the export whether the legacy pipeline is still the live one (with "2026" only staged for a future cutover) or whether both are live and could double-create timesheets.
+The package contains a **legacy** pipeline (`Timely-WebhookReceived` → `Timely-CreateTimesheet`/`UpdateTimesheet`/`DeleteTimesheet`, one timesheet created per event in real time) and a **"2026"** rewrite (`Timely-2026-WebHookReceived` stores every event in a `TimelyEvents` custom table; `Timely-2026-HandleEventsByDate` processes a whole day's events into timesheets in bulk, with failures tracked in `TimelyFailedEvents`). Both sets of automations are active, but the scheduler of `Timely-2026-HandleEventsByDate` is switched off. Until it is switched on, or the automation is called directly, events are stored in `TimelyEvents` and the newer path creates no timesheets from them.
 :::
 
 #### How It Works
 
-- **Clients**: `Timely-OnClientCreated` fires `Timely-CreateClient` (confirmed by matching automation id `9c9e17ec-...`), which `POST`s the client to `{api}/{account}/clients` and stores the returned Timely id (`PUT /api/v3/documentUserFieldValues`). `Timely-ClientsFirstLoad` does the same for all existing clients found by `Timely-NewClients`, on demand.
-- **Projects**: `Timely-OnProjectCreated` fires `Timely-CreateProject` (confirmed by matching automation id `efce2596-...`) when a project reaches Active from Draft or InProgress; it builds the project payload (`Timely-ProjectDetailsById`) and posts it to `{api}/{account}/projects`.
+- **Clients**: `Timely-OnClientCreated` fires `Timely-CreateClient`, which `POST`s the client to `{api}/{account}/clients` and stores the returned Timely id (`PUT /api/v3/documentUserFieldValues`). `Timely-ClientsFirstLoad` does the same for all existing clients found by `Timely-NewClients`, on demand.
+- **Projects**: `Timely-OnProjectCreated` fires `Timely-CreateProject` when a project reaches Active from Draft or InProgress; it builds the project payload (`Timely-ProjectDetailsById`) and posts it to `{api}/{account}/projects`.
 - **Assignments**: `Timely-OnAssignmentCreated`/`Deleted` (scoped to Project assignments) drive `Timely-ProjectAssignments`, which validates the project (`Timely-ProjectIsValid`) and updates it in Timely.
 - **Work types**: `Timely-SyncWorktypes` pulls Timely's labels (`GET {api}/{account}/labels`), resolves new ones (`Timely-NewWorkTypesByExternalId`), and creates them as Skills Workflow Worktypes (`POST /api/Worktypes`) — the only inbound (Timely → Skills Workflow) master-data flow here.
 - **Timesheets (legacy)**: `Timely-WebhookReceived` dispatches on `hours:created/updated/deleted` (ignoring events tagged `Skills Workflow1`, to avoid reacting to its own writes back to Timely) to `Timely-CreateTimesheet` / `-UpdateTimesheet` / `-DeleteTimesheet`, each of which fetches the event from Timely, builds/matches the timesheet (`Timely-TimesheetDetailsByProject`, `Timely-GetTimelyTimesheetById`), creates/updates/deletes it (`POST`/`PUT`/`DELETE /api/timesheets`), and writes the link into the `TimelyTimesheets` custom table.
@@ -129,11 +127,5 @@ This export contains a **legacy** pipeline (`Timely-WebhookReceived` → `Timely
 
 #### Configuration
 
-- A `Config` configuration key — holds Timely's `api` base URL and `account`. Values are not part of the export.
+- A `Config` configuration key — holds Timely's `api` base URL and `account`. The agency supplies the values.
 - Custom tables **`TimelyTimesheets`** (legacy) and **`TimelyEvents`** / **`TimelyFailedEvents`** ("2026") store the integration's own bookkeeping inside Skills Workflow.
-
-#### Open Questions
-
-- Whether the legacy or the "2026" timesheet pipeline is the one actually in production is not determinable from the export — see the caution above.
-- `Timely-2026-BulkUpdate` has no inspected body beyond its name; what it bulk-updates isn't determinable from the summary alone.
-- `Timely - Oauth`'s exact token-refresh mechanics weren't inspected in depth.

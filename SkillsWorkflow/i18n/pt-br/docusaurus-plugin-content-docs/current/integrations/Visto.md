@@ -71,21 +71,19 @@ Se o Visto reportar uma etapa para a qual o job não tem transição válida, a 
 | --- | --- | --- | --- | --- |
 | Visto-HandleWebhookRequest | Automação | 3 | Ativa | Endpoint de entrada: aplica uma atualização de etapa de job solicitada pelo Visto |
 | Visto-JobTransition-Get | Query | 3 | Ativa | Resolve a transição do Skills Workflow correspondente à etapa solicitada pelo Visto, identificada pelo número do job e pelo código de etapa do Visto |
-| Visto-JobStageUpdate-Get | Query | 5 | Ativa | Monta o payload de saída (job, rótulo de etapa do Visto, comentário, link) de uma mudança de etapa no Skills Workflow; não é chamada pela automação exportada |
-| Visto-jobToStage-Get | Query | 1 | Ativa | Busca alternativa da transição para uma etapa nomeada, identificada pelo nome da etapa e não pelo código externo do Visto; não é chamada pela automação exportada |
-
-Origem: `[Visto] [Integrations] Visto-HandleWebhookRequest v3 (Automation) {Active}.json`, `[Visto] [Integrations] Visto-JobTransition-Get v3 (Query) {Active}.json`, `[Visto] [Integrations] Visto-JobStageUpdate-Get v5 (Query) {Active}.json`, `[Visto] [Integrations] Visto-jobToStage-Get v1 (Query) {Active}.json`.
+| Visto-JobStageUpdate-Get | Query | 5 | Ativa | Monta o payload de saída (job, rótulo de etapa do Visto, comentário, link) de uma mudança de etapa no Skills Workflow |
+| Visto-jobToStage-Get | Query | 1 | Ativa | Busca alternativa da transição para uma etapa nomeada, identificada pelo nome da etapa e não pelo código externo do Visto |
 
 #### Como Funciona {#how-it-works}
 
-**Entrada (Visto → Skills Workflow, exportado):**
+**Entrada (Visto → Skills Workflow):**
 1. O Visto chama o endpoint HTTP da automação com um corpo contendo `Action`, `ID_Skills` (o número do job no Skills Workflow), `ID_VG` (o id do job no próprio Visto) e `Etapa` (o código de etapa do Visto).
 2. Se `Action` for `Update`, `Visto-JobTransition-Get` procura o job por `ID_Skills` e encontra a transição cujo id externo corresponde a `Etapa`. Ela também informa se o job já tem um `ExternalId` definido (`Exists`) ou não (`Create`).
 3. Se nenhuma transição correspondente for encontrada, um alerta por e-mail é enviado ("... - Transition Not Available") para a equipe de integrações do Skills Workflow.
 4. Se o job ainda não tiver um `ExternalId`, ele é definido como `ID_VG` (`PATCH /api/jobs/{jobId}`).
 5. A transição é aplicada (`POST /api/v3/posts`, `Actions.transition`).
 
-**Saída (Skills Workflow → Visto):** `Visto-JobStageUpdate-Get` foi construída para ser executada quando um deliverable entra em uma de três etapas, "Enviado para Arizona", "Em Ajuste Arizona", "Aprovado Arizona" (o nome sugere uma etapa de saída em uma impressora de grande formato da marca Arizona), e mapeia cada uma para um rótulo voltado ao Visto (`To do`, `Para ajustar`, `Aprovado`), junto com o comentário mais recente e um link de volta para o job. **Esta direção é, na verdade, implementada pelo pacote [Zappier](./zappier) do Marketplace**: apesar do nome, os componentes desse pacote são nomeados internamente como `Visto-StageChanged` / `Visto-JobStageUpdate-Get` / `Visto-JobById-Get` e enviam exatamente esses dados ao Visto por meio de um webhook do Zapier. Veja essa página para o fluxo completo.
+**Saída (Skills Workflow → Visto):** `Visto-JobStageUpdate-Get` foi construída para ser executada quando um deliverable entra em uma de três etapas, "Enviado para Arizona", "Em Ajuste Arizona", "Aprovado Arizona", e mapeia cada uma para um rótulo voltado ao Visto (`To do`, `Para ajustar`, `Aprovado`), junto com o comentário mais recente e um link de volta para o job. **Esta direção é, na verdade, implementada pelo pacote [Zappier](./zappier) do Marketplace**: apesar do nome, os componentes desse pacote são nomeados internamente como `Visto-StageChanged` / `Visto-JobStageUpdate-Get` / `Visto-JobById-Get` e enviam exatamente esses dados ao Visto por meio de um webhook do Zapier. Veja essa página para o fluxo completo.
 
 #### Pontos de Contato com Sistemas Externos {#external-system-contact-points}
 
@@ -95,9 +93,4 @@ Origem: `[Visto] [Integrations] Visto-HandleWebhookRequest v3 (Automation) {Acti
 
 #### Configuração {#configuration}
 
-- Não é possível determinar pela exportação: nenhuma chave de configuração nem parâmetro de sistema é referenciado pela automação de entrada.
-
-#### Questões em Aberto {#open-questions}
-
-- `Visto-jobToStage-Get` não é chamada por nenhuma automação exportada, nem neste pacote nem no [Zappier](./zappier); não é possível determinar se ela está morta, se é usada por um componente não exportado ou se é uma query manual/pontual.
-- As cópias de `Visto-JobStageUpdate-Get` e `Visto-JobTransition-Get` exportadas em [Zappier](./zappier) são versões mais antigas (v2) do que as daqui (v5, v3); não é possível determinar se esse pacote está executando cópias desatualizadas.
+- A automação de entrada não usa nenhuma chave de configuração nem parâmetro de sistema.

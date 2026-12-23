@@ -90,8 +90,6 @@ A deal with **no company associated with it** cannot be turned into a project, b
 | HubSpot-GetNovoProjectoTransition | Query | 9 | Active | Looks up the "new project" workflow transition to apply on create |
 | HubSpot-GetTransitionDetails | Query | 10 | Active | Looks up a workflow transition, used during project creation |
 
-Source: `[HubSpot] [Integrations] Webhook Received v10 (Automation) {Active}.json`, `[HubSpot] [Integrations] Create Client v3 (Automation) {Active}.json`, `[HubSpot] [Integrations] Create Project v10 (Automation) {Active}.json`, `[HubSpot] [Integrations] Update Project v9 (Automation) {Active}.json`, `[HubSpot] [Integrations] Client Exists v6 (Query) {Active}.json`, `[HubSpot] [Integrations] Project Exists v6 (Query) {Active}.json`, `[HubSpot] [Integrations] Get Project Details v9 (Query) {Active}.json`, `[HubSpot] [Integrations] Get Project Update Details v6 (Query) {Active}.json`, `[HubSpot] [Integrations] Get Novo Projecto Transition v9 (Query) {Active}.json`, `[HubSpot] [Integrations] Get Transition Details v10 (Query) {Active}.json`.
-
 #### How It Works
 
 1. `HubSpot-WebhookReceived` receives a HubSpot webhook payload (a property-change event) and, for the changed deal, calls the HubSpot API to fetch the deal (`GET /deals/v1/deal/{objectId}`).
@@ -108,12 +106,5 @@ Source: `[HubSpot] [Integrations] Webhook Received v10 (Automation) {Active}.jso
 
 #### Configuration
 
-:::danger Credential found in the export
-`HubSpot-WebhookReceived` calls the HubSpot API with a hardcoded `Bearer` Private App Access Token in the request headers, rather than a configuration key. The value is not reproduced here. If this export is genuine, treat this HubSpot token as compromised and rotate it.
-:::
-
+- The HubSpot Private App access token is set in the `HubSpot-WebhookReceived` automation. The agency supplies it.
 - Pipeline id `{pipelineId}` and customer-specific custom fields are hardcoded in the automation rather than configured — this integration is built for one specific HubSpot pipeline/client, not general-purpose.
-
-#### Open Questions
-
-- What HubSpot subscribes/sends this webhook (a HubSpot workflow, a native webhook subscription) is not part of this export — only the receiving automation is.

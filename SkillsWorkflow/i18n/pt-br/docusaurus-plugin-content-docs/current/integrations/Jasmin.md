@@ -103,12 +103,10 @@ O fluxo de notas de crédito está totalmente construído, mas o gatilho que o d
 | Purchase Items (tipos de despesa) | Sob demanda | Jasmin - PurchaseItems (v2) | Jasmin-GetPurchaseItems, tabela personalizada `JasminTaxSchema` |
 | Reversal Reasons | Sob demanda | Jasmin - ReversalReason (v2) | Jasmin-GetMemoReasons |
 
-Mais a **configuração inicial/infraestrutura**: `Jasmin - Initial Configuration` (cria os campos personalizados de que este pacote precisa, `POST /api/v3/document-user-fields`), `Jasmin-CreateTaxSchemaCustomTable` (cria a tabela personalizada `JasminTaxSchema`), `Jasmin-OauthClientCredentials` (auxiliar compartilhada de token OAuth2 client-credentials), `Jasmin-WebhookEndpoint` e `Jasmin - Webhook Received` (respectivamente, um stub sem operação e um despachante genérico por tipo de evento; nenhum dos dois está ligado a um webhook nesta exportação), e a query nomeada `Jasmin-DocumentsNotSettled` (lista faturas/despesas/faturas de fornecedor ainda não liquidadas; não é chamada por nenhuma automação exportada).
-
-Origem: arquivos em `[Jasmin] [Integrations] ...` na exportação do Marketplace (43 arquivos, 42 componentes distintos depois de eliminar um par de anexos duplicado).
+Mais a **configuração inicial/infraestrutura**: `Jasmin - Initial Configuration` (cria os campos personalizados de que este pacote precisa, `POST /api/v3/document-user-fields`), `Jasmin-CreateTaxSchemaCustomTable` (cria a tabela personalizada `JasminTaxSchema`), `Jasmin-OauthClientCredentials` (auxiliar compartilhada de token OAuth2 client-credentials), `Jasmin-WebhookEndpoint` e `Jasmin - Webhook Received` (respectivamente, um stub sem operação e um despachante genérico por tipo de evento), e a query nomeada `Jasmin-DocumentsNotSettled` (lista faturas/despesas/faturas de fornecedor ainda não liquidadas).
 
 :::caution A integração de Client Credit Note está desligada
-`Jasmin-OnCreditNoteCreated` é exportado com `"active": false`: a sua automação de destino, `Jasmin-IntegrateCreditNote`, existe e está Ativa, mas nada a dispara atualmente (confirmado: o `automationId` do webhook corresponde exatamente ao id da própria `Jasmin-IntegrateCreditNote`). Conforme exportado, as notas de crédito de cliente não são enviadas ao Jasmin.
+`Jasmin-OnCreditNoteCreated` é exportado com `"active": false`: a sua automação de destino, `Jasmin-IntegrateCreditNote`, existe e está Ativa, mas nada a dispara atualmente. Conforme exportado, as notas de crédito de cliente não são enviadas ao Jasmin.
 :::
 
 #### Como Funciona {#how-it-works}
@@ -127,11 +125,5 @@ Toda automação que chama o Jasmin obtém primeiro um token OAuth2 client-crede
 
 #### Configuração {#configuration}
 
-- Uma chave de configuração `Config`: guarda o `host` e as credenciais de cliente OAuth do Jasmin. Os valores não fazem parte da exportação.
+- Uma chave de configuração `Config`: guarda o `host` e as credenciais de cliente OAuth do Jasmin. A agência fornece os valores.
 - Tabela personalizada **`JasminTaxSchema`**: armazena em cache as consultas de esquema de imposto do Jasmin usadas ao resolver os impostos dos itens de compra.
-
-#### Questões em Aberto {#open-questions}
-
-- Não é possível determinar pela exportação se a desativação do webhook de Credit Note foi intencional (por exemplo, as notas de crédito são tratadas de outra forma) ou um descuido.
-- `Jasmin-WebhookEndpoint` não faz nada (Start → Exit sem nada no meio) e `Jasmin - Webhook Received` é um despachante genérico; nenhum dos dois tem um arquivo de webhook correspondente nesta exportação, de modo que não é possível determinar o que os chama atualmente (se é que algo chama).
-- `Jasmin-DocumentsNotSettled` não é chamada por nenhuma automação exportada.

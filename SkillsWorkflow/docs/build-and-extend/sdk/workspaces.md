@@ -17,8 +17,7 @@ All settings directly regarding workspaces configuration properties (advanced)
 
 ### Description
 
-All the workspaces configuration functions have context as last parameter. Context is of type function and has 3 properties.
-Set, Get and Subscribe. It allows you set a context variable in workspace and access that variable in another workspace under the same routing scope.
+All the workspaces configuration functions have context as last parameter. Context is an object whose main methods are Set, Get and Subscribe; the full list is in [Workspace context](/docs/build-and-extend/workspaces/panels/workspace-context). It allows you to set a context variable in workspace and access that variable in another workspace under the same routing scope.
 
 ### Typical function
 

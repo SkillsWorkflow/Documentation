@@ -83,15 +83,13 @@ The bill flow is fully built, but the trigger that fires it is switched off in t
 | WKRadar-Suppliers | Automation | 2 | Active | Pulls active suppliers changed since a given date |
 | WKRadar-Services | Automation | 2 | Active | Pulls services from WK Radar |
 | WKRadar-IntegrateBill | Automation | 2 | Active | Sends a bill to WK Radar as a sales order ("Pedido") |
-| WKRadar-BillStageChanged | Webhook | 1 | **Disabled** (`active: false`) | Would fire `WKRadar-IntegrateBill` on a Bill reaching "Integrated" — currently off, and its URL points at a `playground-dev` tenant |
+| WKRadar-BillStageChanged | Webhook | 1 | **Disabled** (`active: false`) | Would fire `WKRadar-IntegrateBill` on a Bill reaching "Integrated" — currently off |
 | WKRadar-IntegrateSupplierInvoice | Automation | 1 | Active | Sends a supplier invoice to WK Radar as a purchase order |
 | WKRadar-GetClient | Query | 2 | Active | Resolves an existing client for the Clients sync |
 | WKRadar-GetSupplier | Query | 2 | Active | Resolves an existing supplier for the Suppliers sync |
 | WKRadar-GetService | Query | 2 | Active | Resolves an existing service for the Services sync |
 | WKRadar-GetBillById | Query | 3 | Active | Builds the outbound payload for a bill |
 | WKRadar-GetSupplierInvoiceById | Query | 1 | Active | Builds the outbound payload for a supplier invoice |
-
-Source: `[WK Radar] [Integrations] WKRadar-ScheduledUpdate v2 (Automation) {Active}.json`, `[WK Radar] [Integrations] WKRadar-Authenticate v2 (Automation) {Active}.json`, `[WK Radar] [Integrations] WKRadar-Clients v2 (Automation) {Active}.json`, `[WK Radar] [Integrations] WKRadar-Suppliers v2 (Automation) {Active}.json`, `[WK Radar] [Integrations] WKRadar-Services v2 (Automation) {Active}.json`, `[WK Radar] [Integrations] WKRadar-IntegrateBill v2 (Automation) {Active}.json`, `[WK Radar] [Integrations] WKRadar-BillStageChanged v1 (Webhook) {Active}.json`, `[WK Radar] [Integrations] WKRadar-IntegrateSupplierInvoice v1 (Automation) {Active}.json`, and the named queries above.
 
 #### How It Works
 
@@ -107,9 +105,4 @@ Source: `[WK Radar] [Integrations] WKRadar-ScheduledUpdate v2 (Automation) {Acti
 
 #### Configuration
 
-- A `Config` configuration key — holds the WK Radar host and credentials. Values are not part of the export.
-
-#### Open Questions
-
-- `WKRadar-BillStageChanged` is disabled and points at a `playground-dev` tenant URL — whether bill integration is meant to be re-enabled with a production webhook, or was replaced by something else, isn't determinable from the export.
-- No webhook for `WKRadar-IntegrateSupplierInvoice` is included in this export — what currently triggers it, if anything, is not determinable.
+- A `Config` configuration key — holds the WK Radar host and credentials. The agency supplies the values.

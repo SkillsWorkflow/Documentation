@@ -5,10 +5,6 @@ description: "O VBD é onde os jobs da agência são abertos comercialmente: um 
 sidebar_label: VBD
 ---
 
-:::caution Direção corrigida com base na exportação do Marketplace
-Esta página descrevia anteriormente o VBD como um endpoint somente leitura que o **Skills Workflow publica** para um consumidor externo buscar ("Out"). Os componentes exportados (Module `SQL Server` na exportação do Marketplace, todos com o nome `VBD - ...`) mostram o contrário: o Skills Workflow **consulta um endpoint VBD externo** a cada poucos minutos e cria clientes e projetos a partir do que ele retorna ("In"). Todas as automações exportadas leem de `{host}/vbd-skills/client-jobs?since=...&token=...` (uma chave de configuração chamada `VBD-Integration`) e gravam no Skills Workflow via `/api/v3/commercial-clients`, `/api/v3/billing-clients` e `/api/v3/projects`, nunca o contrário. A descrição anterior, "publica um endpoint protegido", não é sustentada por nada nesta exportação; ela foi substituída abaixo. Se também existir um serviço separado de publicação VBD realmente de saída, ele não fazia parte desta exportação.
-:::
-
 ### Descrição {#description}
 
 O VBD é onde os jobs da agência são abertos comercialmente: um cliente é cadastrado, um job é numerado e uma campanha é associada a ele. O Skills Workflow é onde esse job é depois planejado, alocado e entregue.
@@ -88,9 +84,7 @@ Depois de criado, o projeto é movido automaticamente para a sua primeira etapa 
 | VBD-GetClient | Query | 4 | Ativa | Verifica se já existe um commercial client para o registro recebido |
 | VBD-GetProject | Query | 4 | Ativa | Verifica se já existe um projeto para o registro recebido |
 
-Origem: `[SQL Server] [Integrations] VBD - Clients and Projects v3 (Automation) {Active}.json`, `[SQL Server] [Integrations] VBD - Create Client v3 (Automation) {Active}.json`, `[SQL Server] [Integrations] VBD - Create Project v3 (Automation) {Active}.json`, `[SQL Server] [Integrations] Daily Job Creation v2 (Automation) {Active}.json` (nome do componente `VBD - Daily Clients and Project Creation`), `[SQL Server] [Integrations] Get Client v4 (Query) {Active}.json`, `[SQL Server] [Integrations] Get Project v4 (Query) {Active}.json`.
-
-**Tanto a automação monolítica v2 quanto a divisão v3 em agendador + Create Client/Create Project estão Ativas ao mesmo tempo**, cada uma no seu próprio agendamento de poucos minutos, puxando o mesmo feed. Cada caminho verifica se já existe um cliente/projeto antes de criar um, então isso parece seguro quanto a duplicados, mas executar dois agendadores sobrepostos contra o mesmo feed externo é redundante; veja Questões em Aberto.
+Tanto a automação v2 quanto o agendador v3, com as suas automações Create Client e Create Project, estão ativos, cada um com o seu próprio agendamento, e consultam o mesmo feed. Cada um verifica se o cliente ou o projeto já existe antes de criá-lo.
 
 #### Como Funciona {#how-it-works}
 
@@ -107,9 +101,4 @@ Origem: `[SQL Server] [Integrations] VBD - Clients and Projects v3 (Automation) 
 
 #### Configuração {#configuration}
 
-- Chave de configuração **`VBD-Integration`**: contém `host` (o endpoint VBD externo) e `token`. Os valores não fazem parte da exportação.
-
-#### Questões em Aberto {#open-questions}
-
-- Dois agendadores (`VBD - Daily Clients and Project Creation` v2 e `VBD - Clients and Projects` v3, este último dividido em `Create Client`/`Create Project`) estão ambos Ativos e puxando o mesmo feed em cadências sobrepostas; não é possível determinar se a v2 deveria ter sido aposentada e simplesmente não foi desativada, ou se ambas são mantidas em execução intencionalmente.
-- Não é possível determinar, a partir desta exportação, se existe em algum lugar um serviço realmente de saída do tipo "o Skills Workflow publica um endpoint VBD" (como esta página descrevia anteriormente); nada nos arquivos exportados faz isso.
+- Chave de configuração **`VBD-Integration`**: contém `host` (o endpoint VBD externo) e `token`. A agência fornece os valores.

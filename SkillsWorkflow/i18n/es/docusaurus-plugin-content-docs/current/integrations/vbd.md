@@ -5,10 +5,6 @@ description: "VBD es donde se abren comercialmente los jobs de la agencia: se re
 sidebar_label: VBD
 ---
 
-:::caution Dirección corregida a partir de la exportación del Marketplace
-Esta página describía antes VBD como un endpoint de solo lectura que **Skills Workflow publica** para que un consumidor externo lea de él («Out»). Los componentes exportados (Module `SQL Server` en la exportación del Marketplace, todos con el nombre `VBD - ...`) muestran lo contrario: Skills Workflow **consulta periódicamente un endpoint externo de VBD** cada pocos minutos y crea clientes y proyectos a partir de lo que este devuelve («In»). Todas las automatizaciones exportadas leen de `{host}/vbd-skills/client-jobs?since=...&token=...` (una clave de configuración llamada `VBD-Integration`) y escriben en Skills Workflow mediante `/api/v3/commercial-clients`, `/api/v3/billing-clients` y `/api/v3/projects`, nunca al revés. La descripción anterior, «publica un endpoint protegido», no está respaldada por nada de esta exportación; se ha sustituido más abajo. Si también existe un servicio de publicación de VBD aparte y realmente de salida, no formaba parte de esta exportación.
-:::
-
 ### Descripción {#description}
 
 VBD es donde se abren comercialmente los jobs de la agencia: se registra un cliente, se numera un job y se le asocia una campaña. Skills Workflow es donde ese job se planifica, se dota de personal y se entrega después.
@@ -88,9 +84,7 @@ Una vez creado, el proyecto pasa automáticamente a su primera etapa disponible,
 | VBD-GetClient | Consulta | 4 | Activa | Comprueba si ya existe un commercial client para el registro entrante |
 | VBD-GetProject | Consulta | 4 | Activa | Comprueba si ya existe un proyecto para el registro entrante |
 
-Origen: `[SQL Server] [Integrations] VBD - Clients and Projects v3 (Automation) {Active}.json`, `[SQL Server] [Integrations] VBD - Create Client v3 (Automation) {Active}.json`, `[SQL Server] [Integrations] VBD - Create Project v3 (Automation) {Active}.json`, `[SQL Server] [Integrations] Daily Job Creation v2 (Automation) {Active}.json` (nombre del componente `VBD - Daily Clients and Project Creation`), `[SQL Server] [Integrations] Get Client v4 (Query) {Active}.json`, `[SQL Server] [Integrations] Get Project v4 (Query) {Active}.json`.
-
-**Tanto la automatización monolítica v2 como la división v3 en programador + Create Client/Create Project están Activas a la vez**, cada una con su propia programación de pocos minutos, leyendo el mismo feed. Cada ruta comprueba si existe un cliente o un proyecto antes de crear uno, por lo que parece seguro frente a duplicados, pero ejecutar dos programadores solapados contra el mismo feed externo es redundante; consulte Preguntas Abiertas.
+Tanto la automatización v2 como el programador v3, con sus automatizaciones Create Client y Create Project, están activos, cada uno con su propia programación, y consultan el mismo feed. Cada uno comprueba si ya existe el cliente o el proyecto antes de crearlo.
 
 #### Cómo Funciona {#how-it-works}
 
@@ -107,9 +101,4 @@ Origen: `[SQL Server] [Integrations] VBD - Clients and Projects v3 (Automation) 
 
 #### Configuración {#configuration}
 
-- Clave de configuración **`VBD-Integration`**: contiene `host` (el endpoint externo de VBD) y `token`. Los valores no forman parte de la exportación.
-
-#### Preguntas Abiertas {#open-questions}
-
-- Dos programadores (`VBD - Daily Clients and Project Creation` v2 y `VBD - Clients and Projects` v3, este último dividido en `Create Client`/`Create Project`) están ambos Activos y leen el mismo feed con cadencias solapadas; no es posible determinar si la v2 debía haberse retirado y simplemente no se desactivó, o si ambas se mantienen en ejecución de forma intencionada.
-- A partir de esta exportación no es posible determinar si existe en algún lugar un servicio realmente de salida en el que «Skills Workflow publica un endpoint de VBD» (como describía antes esta página); nada en los archivos exportados hace eso.
+- Clave de configuración **`VBD-Integration`**: contiene `host` (el endpoint externo de VBD) y `token`. La agencia proporciona los valores.

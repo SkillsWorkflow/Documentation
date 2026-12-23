@@ -82,8 +82,6 @@ Nada é criado a menos que a requisição inteira tenha sucesso, de modo que uma
 | --- | --- | --- | --- | --- |
 | Generic - Create Project | Automação | 1 | Ativa | Endpoint HTTP de entrada que autentica uma requisição e cria um projeto no Skills Workflow |
 
-Origem: `[Automations] [Integrations] Generic - Create Project v1 (Automation) {Active}.json`.
-
 #### Como Funciona {#how-it-works}
 
 A automação é exposta como um endpoint HTTP (`isApiCall: true` em todas as ações, sem agendador definido; ela é executada sob demanda quando chamada, não por temporizador).
@@ -97,15 +95,10 @@ A automação é exposta como um endpoint HTTP (`isApiCall: true` em todas as a�
 
 #### Pontos de Contato com Sistemas Externos {#external-system-contact-points}
 
-- Entrada: um endpoint HTTP nesta automação (a URL não está presente na exportação; as automações são invocadas pela sua própria URL de execução, identificada pelo id da automação).
+- Entrada: um endpoint HTTP nesta automação. As automações são invocadas pela sua própria URL de execução, identificada pelo id da automação.
 - Saída (interna): chama a API do próprio Skills Workflow: `POST /api/v3/projects`, `GET /api/workflowStateTransitions`, `POST /api/posts`.
 - Autenticação: par de cabeçalhos personalizados `X-AppId` / `X-AppSecret`, validado com a chave de configuração `Generic-Authentication`.
 
 #### Configuração {#configuration}
 
-- Chave de configuração **`Generic-Authentication`**: guarda os valores aceitos de `x-appId` e `x-appSecret`. O seu conteúdo não faz parte da exportação.
-
-#### Questões em Aberto {#open-questions}
-
-- Não é possível determinar pela exportação quais sistemas externos de fato chamam este endpoint; o componente é genérico por design e não está limitado a um terceiro específico.
-- Não é possível determinar pela exportação a URL do endpoint nem os chamadores específicos autorizados via `Generic-Authentication`.
+- Chave de configuração **`Generic-Authentication`**: guarda os valores aceitos de `x-appId` e `x-appSecret`. A agência fornece os valores.

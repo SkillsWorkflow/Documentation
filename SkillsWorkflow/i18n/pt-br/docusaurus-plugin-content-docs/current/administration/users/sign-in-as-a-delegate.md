@@ -9,7 +9,7 @@ Um delegado é um usuário autorizado a fazer login em nome de outro usuário. O
 
 ## Pré-requisitos {#prerequisites}
 
-- Você é um dos delegados do usuário que representa. Adicionar um delegado a um usuário requer o role `UserCreate`, e removê-lo requer `UserWrite`.
+- Você é um dos delegados do usuário que representa, ou é administrador do sistema. Um administrador do sistema pode fazer login como qualquer usuário ativo sem ser um dos delegados dele.
 - O usuário que você representa está ativo.
 
 ## Como usar {#how-to-use}
@@ -21,11 +21,24 @@ Um delegado é um usuário autorizado a fazer login em nome de outro usuário. O
 
 ## Regras e comportamento {#rules-and-behaviour}
 
-- **Entre como delegado** é oferecido aos usuários que são delegados de pelo menos um usuário.
+- **Entre como delegado** é oferecido aos usuários que são delegados de pelo menos um usuário e aos administradores do sistema.
 - Durante a sessão você trabalha como o usuário que representa, com os roles e permissões desse usuário.
 - As timesheets alteradas durante a sessão guardam um registro do delegado que as alterou.
-- O login falha quando o usuário informado em **Usuário Delegado** não existe ou está inativo, ou quando você não é um dos delegados desse usuário.
+- O login falha quando o usuário informado em **Usuário Delegado** não existe ou está inativo, ou quando você não é um dos delegados desse usuário nem administrador do sistema.
 - Com **Entre como delegado** desmarcado, ou **Usuário Delegado** vazio, você faz login como você mesmo.
+
+## Configuração {#configuration}
+
+Os delegados são atribuídos no diálogo de edição em massa de uma lista de usuários:
+
+1. Selecione o usuário, ou os usuários, que serão representados.
+2. Abra a ação em massa.
+3. Em **Campo**, escolha **Adicionar Delegado**. Em **Valor**, escolha o usuário que passa a ser o delegado.
+4. Clique em **Aplicar**.
+
+Para retirar um delegado, escolha **Remover Delegado** em **Campo** e siga os mesmos passos.
+
+Adicionar um delegado requer o role `UserCreate`, e removê-lo requer `UserWrite`.
 
 ## Artigos relacionados {#related-articles}
 

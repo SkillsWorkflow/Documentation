@@ -42,7 +42,7 @@ The result is that the file is in one place, once, with one set of permissions �
 
 - **Permissions come from Box.** Skills Workflow does not grant access to files; a user sees what their Box account allows.
 - **Each record stores its Box folder reference**, which is what links the two — see the *Box Folder* field below.
-- **Client folder creation is currently switched off** in this configuration; project and job folders are unaffected. See the export reference at the end of this page.
+- **Client folder creation is currently switched off** in this configuration; project and job folders are unaffected. See the reference at the end of this page.
 
 ---
 
@@ -159,7 +159,7 @@ Enable the option: **Enabled**
 | Name | Type | Version | Stage | Role |
 | --- | --- | --- | --- | --- |
 | Box - Create client folder | Webhook | 1 | Active | Fires on Commercial Client creation |
-| Box - Create client folder | Automation | 2 | **Disabled** (`active: false` in the export) | Would create the client's Box folder — currently switched off |
+| Box - Create client folder | Automation | 2 | **Disabled** (`active: false`) | Would create the client's Box folder — currently switched off |
 | Box - Create job folder | Webhook | 1 | Active | Fires on Deliverable (job) creation |
 | Box - Create job folder | Automation | 3 | Active | Creates the job's Box folder |
 | Box - Create project folder | Webhook | 1 | Active | Fires on Project creation |
@@ -170,10 +170,8 @@ Enable the option: **Enabled**
 | Box | Workspace | 1 (Job) / 2 (Project) / 2 (Commercial Client) | Active | The embedded Box panel shown on Job, Project and Commercial Client records |
 | GetParentBoxFolderId | Query | 1 | Active | Looks up a Deliverable's parent folder id, to nest a job folder under its project |
 
-Source: `[Box] [Integrations] Box - Create client folder v1 (Webhook) {Active}.json`, `[Box] [Integrations] Box - Create client folder v2 (Automation) {Active}.json`, `[Box] [Integrations] Box - Create job folder v1 (Webhook) {Active}.json`, `[Box] [Integrations] Box - Create job folder v3 (Automation) {Active}.json`, `[Box] [Integrations] Box - Create project folder v1 (Webhook) {Active}.json`, `[Box] [Integrations] Box - Create project folder v4 (Automation) {Active}.json` (exported 3 times, same content), `[Box] [Integrations] Box - Get access token v5 (Automation) {Active}.json`, `[Box] [Integrations] Box - Ziflow - Create temporary shared link v1 (Automation) {Active}.json`, `[Box] [Integrations] Box v1 (System Parameter) {Active}.json`, `[Box] [Integrations] Box v1 (Workspace) {Active}.json`, `[Box] [Integrations] Box v2 (Workspace) {Active}.json` (job/project/client variants), `[Box] [Integrations] GetParentBoxFolderId v1 (Query) {Active}.json`.
-
 :::caution Client folder creation is switched off
-Unlike the job and project folder automations, `Box - Create client folder` (v2) is exported with `"active": false` — its webhook is still Active and will fire, but the automation it calls will not create a folder. As exported, new clients do not get an automatic Box folder; only projects and jobs do.
+Unlike the job and project folder automations, `Box - Create client folder` (v2) is delivered with `"active": false` — its webhook is still Active and will fire, but the automation it calls will not create a folder. New clients do not get an automatic Box folder; only projects and jobs do.
 :::
 
 ### How It Works
@@ -184,9 +182,5 @@ Unlike the job and project folder automations, `Box - Create client folder` (v2)
 
 ### Configuration
 
-- System Parameter **`Box`** — `DeveloperAccessToken`, `ClientId`, `ClientSecret`, `BoxSubjectId`, `BoxSubjectType`, `GrantType`, `RootFolder`. Values are redacted in the export.
+- System Parameter **`Box`** — `DeveloperAccessToken`, `ClientId`, `ClientSecret`, `BoxSubjectId`, `BoxSubjectType`, `GrantType`, `RootFolder`. The agency supplies the values.
 - Custom field **`Box Folder`** on Job/Project/Commercial Client — stores the Box folder id.
-
-### Open Questions
-
-- Whether client-folder auto-creation being disabled is intentional (e.g. client folders are created some other way) or an oversight is not determinable from the export.

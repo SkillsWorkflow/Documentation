@@ -16,17 +16,6 @@ em uma nova aba: um deep link, não uma troca de dados.
 O conteúdo abaixo foi copiado da página HR-Link e descreve um feed de funcionários que esta
 integração não fornece. Ele é mantido apenas para histórico. Substitua-o pelo comportamento
 real ou exclua o arquivo.
-
-**Nova pista (2026-08-11):** os Workspaces `Sitecore` e `Swivle` exportados do Marketplace (`Content Library`,
-`[Sitecore] [Integrations] Content Library v2 (Workspace) {Active}.json` e
-`[Swivle] [Integrations] Content Library v3 (Workspace) {Active}.json`) chamam ambos, pelo id, as mesmas três automações
-de integration-workflow do Skills Workflow (`7f03ffb3-8a37-45b4-951a-f8369e98ad50`,
-`24737319-db17-4145-b9db-a01013f1e5fa` e, apenas na versão Sitecore, `352a1423-6d00-4ac1-9045-ecf20d510763`)
-para pesquisar em um DAM, listar filtros e listar usuários. O JavaScript de lista de usuários da versão Sitecore dá à sua variável
-de resposta o nome `zonzaResult`, e os dois workspaces consultam custom fields chamados `Zonza Reference` / `Zonza 4 ID` / `Zonza 5 ID`.
-Nenhuma das três automações foi incluída nessa exportação, então isso não confirma o que elas chamam, mas é
-uma pista concreta de que existe uma conexão Zonza real por trás desses Workspaces, contradizendo "nenhuma integração
-Zonza foi encontrada". Consulte [Sitecore](./sitecore) e [Swivle](./swivle) para ver o que foi exportado.
 :::
 
 ### Descrição {#description}
@@ -46,7 +35,6 @@ O escopo dos dados trocados nesta integração são os Dados do Usuário.
 ### Troca de Dados (Para o Skills Workflow) {#data-exchange-to-skills-workflow}
 
 Os dados são trocados por meio de Views disponíveis no sistema.
-
 
 **Os seguintes campos de Employee podem ser mapeados:** <br />
 

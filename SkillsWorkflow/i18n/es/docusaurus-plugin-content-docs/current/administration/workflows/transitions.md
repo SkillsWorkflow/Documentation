@@ -131,7 +131,7 @@ Estas acciones ejecutan una consulta y usan los resultados para realizar operaci
 
 Bloquea o desbloquea una lista de documentos devuelta por una consulta.
 
-**Action Types:** `BlockDocuments`, `UnblockDocuments`, `Block`, `Unblock`, `BlockChildren`, `UnblockChildren`
+**Action Types:** `BlockDocuments`, `UnblockDocuments`
 
 | Parámetro de la consulta | Tipo | Descripción |
 |----------------|------|-------------|
@@ -143,7 +143,7 @@ Bloquea o desbloquea una lista de documentos devuelta por una consulta.
 
 Cambia la etapa de los documentos devueltos por una consulta a una etapa de destino especificada.
 
-**Action Types:** `ChangeDocumentsStage`, `ChangeChildTaskStage`, `ChangeJobsStage`, `ChangeProjectStage`, `ChangeProjectsStage`, `ChangeEstimatesStage`, `ChangePurchaseOrderStage`, `ChangeBillStage`, `ChangeRelatedEstimateStage`, `SetChildrenStage`, `SetParentStage`, `UpdateParentStage`
+**Action Types:** `ChangeDocumentsStage`
 
 La consulta debe devolver estas columnas:
 
@@ -178,7 +178,7 @@ WHERE  d.Oid = @CurrentDocumentId
 
 Asigna usuarios a equipos en el documento actual en función de los resultados de una consulta.
 
-**Action Types:** `AssignTeam`, `Assign`, `RequiredAssign`, `AssignDepartmentTeam`, `AssignJobTypeTeam`, `AssignCreatedByTeam`, `AssignCommercialClientProjectManagerTeam`, `AssignTeamFromClientMarkets`, `AssignTeamFromClientBrands`, `AssignAdminResponsible`
+**Action Types:** `AssignTeam`, `AssignDepartmentTeam`, `AssignJobTypeTeam`, `AssignCreatedByTeam`, `AssignCommercialClientProjectManagerTeam`
 
 | Parámetro de la consulta | Tipo | Obligatorio | Descripción |
 |----------------|------|----------|-------------|
@@ -208,107 +208,105 @@ A continuación figura la lista completa de los tipos de acción disponibles par
 
 | Action Type | Descripción | Options |
 |-------------|-------------|---------|
-| `CompleteState` | Marca el estado actual como completado. | — |
-| `ChangeDependentTaskStatusTo` | Cambia el estado de las tareas dependientes. | `StageName`: nombre de la etapa de destino. El valor predeterminado es `Ready` si está vacío. |
-| `ChangeChildTaskStage` | Cambia la etapa de las tareas hijas. | — (usa la etapa de destino de la transición) |
-| `ChangeJobsStage` | Cambia la etapa de los trabajos relacionados. | `ToStageName;IgnoreStage1;IgnoreStage2;...`: el primer valor es la etapa de destino; los valores restantes son etapas que se omiten. **Obligatorio.** |
-| `ChangeProjectStage` | Cambia la etapa del proyecto padre. | `StageName`: etapa de destino del proyecto. |
-| `ChangeProjectsStage` | Cambia la etapa de varios proyectos. | `ToStageName;IgnoreStage1;IgnoreStage2;...`: mismo patrón que ChangeJobsStage. |
-| `ChangeEstimatesStage` | Cambia la etapa de los presupuestos relacionados. | `ToStageName;IgnoreStage1;IgnoreStage2;...`: mismo patrón que ChangeJobsStage. |
-| `ChangePurchaseOrderStage` | Cambia la etapa de las órdenes de compra relacionadas. | `ToStageName;IgnoreStage1;IgnoreStage2;...`: mismo patrón que ChangeJobsStage. |
-| `ChangeBillStage` | Cambia la etapa de las facturas relacionadas. | `ToStageName;IgnoreStage1;IgnoreStage2;...`: mismo patrón que ChangeJobsStage. **Obligatorio.** |
-| `UpdateParentStage` | Actualiza la etapa del documento padre. | `ToStageName;IgnoreStage1;IgnoreStage2;...`: mismo patrón que ChangeJobsStage. **Obligatorio.** |
-| `ChildrenStageIn` | **Solo validación**: bloquea la transición si algún hijo NO está en una de las etapas indicadas. | `StageName1;StageName2;...`: nombres de las etapas permitidas. **Obligatorio.** |
-| `SetChildrenStage` | Pone todos los hijos en una etapa concreta. | `ToStageName;IgnoreStage1;IgnoreStage2;...`: mismo patrón que ChangeJobsStage. **Obligatorio.** |
-| `SetParentStage` | Pone el documento padre en una etapa concreta. | `ToStageName;IgnoreStage1;IgnoreStage2;...`: mismo patrón que ChangeJobsStage. |
-| `ChangeDocumentsStage` | Cambia la etapa de los documentos devueltos por una consulta. | `QueryName1;QueryName2;...`: nombres de consultas separados por punto y coma. Cada consulta debe devolver `DocumentTypeName`, `DocumentId`, `ToWorkflowStageName`. |
-| `ChangeRelatedEstimateStage` | Cambia la etapa del presupuesto relacionado. | `ExternalId`: el ExternalId de la transición de etapa con el que hay que coincidir. |
-| `ChangeRelatedQuoteStatus` | Cambia el estado de las cotizaciones relacionadas. | `true` o `false`: `true` aprueba y `false` desaprueba los elementos de la cotización. |
-| `ChangeEstimateExternalStatusTo` | Actualiza el estado externo de un presupuesto. | `StatusValue`: el valor de estado externo que se establece. |
-| `ChangeDeliverableExternalStatusTo` | Actualiza el estado externo de un deliverable. | `StatusValue`: el valor de estado externo que se establece. |
-| `ChangeDeliverableOrEstimateExternalStatusTo` | Actualiza el estado externo de un deliverable o de un presupuesto. | `StatusValue`: el valor de estado externo que se establece. |
+| `ChangeDependentTaskStatusTo` | En un trabajo, mueve los trabajos que dependen de él a la etapa indicada en el valor (`Ready` si el valor está vacío), cuando su workflow tiene una transición a esa etapa. | `StageName`: nombre de la etapa de destino. El valor predeterminado es `Ready` si está vacío. |
+| `ChangeChildTaskStage` | En un trabajo, mueve sus trabajos hijos no cancelados a la etapa en la que entra el trabajo, cuando su workflow tiene una transición a esa etapa. | — (usa la etapa de destino de la transición) |
+| `ChangeJobsStage` | En un proyecto, pone sus trabajos no cancelados en la primera etapa indicada en el valor. En un presupuesto, hace lo mismo con los trabajos vinculados a sus líneas. | `ToStageName;StopStage1;StopStage2;...`: el primer valor es la etapa de destino. La acción se detiene en el primer trabajo que encuentra en una de las etapas restantes, y los trabajos siguientes no se cambian. **Obligatorio.** |
+| `ChangeProjectStage` | En un trabajo o un presupuesto, mueve su proyecto a la etapa indicada en el valor. No se ejecuta cuando la misma transición tiene ChangeJobsStage. | `StageName`: etapa de destino del proyecto. |
+| `ChangeProjectsStage` | En un contrato, mueve sus proyectos no cancelados a la etapa indicada en el valor. | `StageName`: la etapa de destino de los proyectos. |
+| `ChangeEstimatesStage` | En un proyecto o un trabajo, mueve sus presupuestos no cancelados a la primera etapa indicada en el valor. | `ToStageName;StopStage1;StopStage2;...`: mismo patrón que ChangeJobsStage. |
+| `ChangePurchaseOrderStage` | En un presupuesto, o en un trabajo vinculado a una línea de presupuesto, mueve las órdenes de compra relacionadas a la primera etapa indicada en el valor. | `ToStageName;StopStage1;StopStage2;...`: mismo patrón que ChangeJobsStage. El valor debe contener un punto y coma, también cuando solo tiene la etapa de destino (`ToStageName;`). |
+| `ChangeBillStage` | En un presupuesto, o en un trabajo vinculado a una línea de presupuesto, mueve las facturas relacionadas a la primera etapa indicada en el valor. | `ToStageName;StopStage1;StopStage2;...`: mismo patrón que ChangeJobsStage. El valor debe contener un punto y coma, también cuando solo tiene la etapa de destino (`ToStageName;`). **Obligatorio.** |
+| `UpdateParentStage` | En un trabajo, mueve su trabajo padre a la primera etapa indicada en el valor. Un trabajo sin trabajo padre mueve su proyecto, y un trabajo sin proyecto mueve su presupuesto vinculado. | `ToStageName;IgnoreStage1;IgnoreStage2;...`: el primer valor es la etapa de destino. El padre no se cambia cuando está en una de las etapas restantes. **Obligatorio.** |
+| `ChildrenStageIn` | En un trabajo, bloquea la transición cuando uno de sus trabajos hijos directos está en una etapa que no figura en el valor. No cambia nada. | `StageName1;StageName2;...`: nombres de las etapas permitidas. **Obligatorio.** |
+| `SetChildrenStage` | En un trabajo o un presupuesto, pone sus trabajos hijos o presupuestos hijos en la primera etapa indicada en el valor, excepto los cancelados o los que están en una de las otras etapas indicadas. | `ToStageName;IgnoreStage1;IgnoreStage2;...`: el primer valor es la etapa de destino. Los hijos que están en una de las etapas restantes no se cambian. **Obligatorio.** |
+| `SetParentStage` | En un trabajo o un presupuesto, pone su trabajo padre o presupuesto padre en la primera etapa indicada en el valor, salvo que el padre esté cancelado o en una de las otras etapas indicadas. | `ToStageName;IgnoreStage1;IgnoreStage2;...`: el primer valor es la etapa de destino. El padre no se cambia cuando está en una de las etapas restantes. |
+| `ChangeDocumentsStage` | Ejecuta las consultas indicadas en el valor y mueve cada documento que devuelven a la etapa que la consulta indica para él. | `QueryName1;QueryName2;...`: nombres de consulta separados por punto y coma. Cada consulta debe devolver `DocumentTypeName`, `DocumentId`, `WorkflowStageId`. |
+| `ChangeRelatedEstimateStage` | En un presupuesto o una orden de compra, ejecuta en los presupuestos relacionados la transición cuyo **Id en el otro sistema** es igual al valor. | `ExternalId`: el ExternalId de la transición de etapa con el que hay que coincidir. |
+| `ChangeRelatedQuoteStatus` | En una orden de compra, marca las líneas correspondientes del presupuesto relacionado como aprobadas cuando el valor es `true`, y como no aprobadas en caso contrario. | `true` o `false`: `true` aprueba y `false` desaprueba los elementos de la cotización. |
+| `ChangeEstimateExternalStatusTo` | En un presupuesto, o en un trabajo con presupuesto vinculado, pone en cola una solicitud para cambiar el estado del presupuesto en el sistema integrado al estado indicado en el valor. El presupuesto necesita un Id en el otro sistema. | `StatusValue`: el valor de estado externo que se establece. |
+| `ChangeDeliverableExternalStatusTo` | En un trabajo que tiene un Id en el otro sistema, pone en cola una solicitud para cambiar el estado del trabajo en el sistema integrado al estado indicado en el valor. | `StatusValue`: el valor de estado externo que se establece. |
+| `ChangeDeliverableOrEstimateExternalStatusTo` | Pone en cola una solicitud para cambiar el estado en el sistema integrado al estado indicado en el valor: para el presupuesto cuando el documento es un presupuesto o un trabajo con presupuesto vinculado, y para el trabajo en caso contrario. | `StatusValue`: el valor de estado externo que se establece. |
 
 #### Equipo y asignación {#team--assignment}
 
 | Action Type | Descripción | Options |
 |-------------|-------------|---------|
-| `Assign` | Asigna usuarios a equipos (se gestiona en la interfaz). | — |
-| `RequiredAssign` | Valida que existan asignaciones de equipo; si no, bloquea la transición. | — |
-| `AssignAdminResponsible` | Asigna el usuario responsable administrativo. | `TeamName1;TeamName2;...`: equipos en los que se asignan los responsables administrativos. |
-| `UpdateProjectAssignments` | Sincroniza las asignaciones de equipo del proyecto. | — |
-| `CopyTeamFromRequest` | Copia el equipo de la solicitud vinculada. | `TeamName1;TeamName2;...`: nombres de los equipos que se copian. **Obligatorio.** |
-| `CopyTeamFromParent` | Copia el equipo del documento padre. | `TeamName1;TeamName2;...`: nombres de los equipos que se copian. **Obligatorio.** |
-| `AssignTeamFromClientMarkets` | Asigna equipos según la configuración de mercados del cliente. | `ColumnName;TeamName1;TeamName2;...`: el primer valor es el nombre de la columna en la tabla de mercados del cliente; los restantes son nombres de equipos. **Obligatorio.** |
-| `CopyFromTeamToTeam` | Copia miembros de un equipo a otro. | `FromTeam;ToTeam;RemoveFrom;RemoveTo`: los dos primeros son **obligatorios**; `RemoveFrom` / `RemoveTo` son booleanos opcionales (`true`/`false`). |
-| `MoveFromTeamToTeam` | Mueve miembros de un equipo a otro. | `FromTeam;ToTeam`: ambos **obligatorios**. |
-| `RemoveTeam` | Quita todos los miembros de un equipo. | `TeamName`: el equipo que se vacía. **Obligatorio.** |
-| `CopyTeamToFinancialCreatedDocuments` | Copia el equipo a los documentos financieros recién creados. | `FromTeam;ToTeam`: se usa como complemento de Invoice/InvoiceJob. |
-| `CopyTeamToCreatedPurchaseOrders` | Copia el equipo a las órdenes de compra recién creadas. | `FromTeam;ToTeam`: se usa como complemento de Buy. |
-| `AssignTeamFromClientBrands` | Asigna equipos según la configuración de marcas del cliente. | `ColumnName;TeamName1;TeamName2;...`: mismo patrón que AssignTeamFromClientMarkets. **Obligatorio.** |
-| `AssignTeam` | Asigna usuarios a equipos mediante una consulta (acción de origen de datos). | `QueryName1;QueryName2;...`: las consultas deben devolver `UserId`, `TeamId`. |
-| `CopyFromTeamToTeamByQuery` | Copia miembros de equipo usando una consulta para determinar el origen y el destino. | `QueryName;FromTeam;ToTeam;RemoveFrom;RemoveTo`: QueryName y FromTeam son **obligatorios**; ToTeam, RemoveFrom (bool) y RemoveTo (bool) son opcionales. |
-| `AssignDepartmentTeam` | Asigna automáticamente el equipo predeterminado del departamento. | `QueryName;TeamName1;TeamName2;...`: consulta que devuelve `UserId`, `TeamId`, más nombres de equipos opcionales. |
-| `AssignJobTypeTeam` | Asigna automáticamente el equipo predeterminado del tipo de trabajo. | `QueryName;TeamName1;TeamName2;...`: igual que AssignDepartmentTeam. |
-| `AssignCreatedByTeam` | Asigna el creador del documento a un equipo. | `QueryName;TeamName1;TeamName2;...`: igual que AssignDepartmentTeam. |
-| `AssignCommercialClientProjectManagerTeam` | Asigna el gestor de proyecto del cliente comercial. | `QueryName;TeamName1;TeamName2;...`: igual que AssignDepartmentTeam. |
+| `Assign` | Sugiere asignar personas en la publicación que mueve el documento. | — |
+| `RequiredAssign` | Bloquea la transición salvo que la publicación que mueve el documento asigne también al menos a una persona. | — |
+| `AssignAdminResponsible` | En un gasto, asigna a los responsables administrativos activos de la persona que lo creó, en cada equipo indicado en el valor. | `TeamName1;TeamName2;...`: equipos en los que se asignan los responsables administrativos. |
+| `UpdateProjectAssignments` | Alinea el equipo del proyecto con sus documentos: añade las personas asignadas en sus trabajos, presupuestos, órdenes de compra, facturas y notas de crédito, y quita las asignaciones no protegidas del proyecto que no están en ninguno de ellos. | — |
+| `CopyTeamFromRequest` | En un proyecto creado a partir de una solicitud, copia al proyecto las personas asignadas en la solicitud, para cada equipo indicado en el valor. | `TeamName1;TeamName2;...`: nombres de los equipos que se copian. **Obligatorio.** |
+| `CopyTeamFromParent` | En un trabajo o un presupuesto, copia las personas asignadas en su trabajo padre o presupuesto padre, para cada equipo indicado en el valor. | `TeamName1;TeamName2;...`: nombres de los equipos que se copian. **Obligatorio.** |
+| `AssignTeamFromClientMarkets` | En una solicitud, asigna en los equipos indicados en el valor a los usuarios activos del cliente cuyo campo de usuario contiene uno de los mercados de la solicitud. El valor empieza por el nombre de columna de ese campo. | `ColumnName;TeamName1;TeamName2;...`: el primer valor es el nombre de la columna en la tabla de mercados del cliente; los restantes son nombres de equipos. **Obligatorio.** |
+| `CopyFromTeamToTeam` | Copia las personas del documento del primer equipo indicado en el valor al segundo. | `FromTeam;ToTeam;RemoveFrom;RemoveTo`: los dos primeros son **obligatorios**; `RemoveFrom` / `RemoveTo` son booleanos opcionales (`true`/`false`). |
+| `MoveFromTeamToTeam` | Mueve las personas del documento del primer equipo indicado en el valor al segundo: se añaden al segundo equipo y se quitan del primero. | `FromTeam;ToTeam`: ambos **obligatorios**. |
+| `RemoveTeam` | Quita del documento a todas las personas asignadas en el equipo indicado en el valor. | `TeamName`: el equipo que se vacía. **Obligatorio.** |
+| `CopyTeamToFinancialCreatedDocuments` | Solo funciona con Invoice o InvoiceJob en la misma transición: copia las personas del presupuesto del primer equipo indicado en el valor al segundo equipo en las facturas y notas de crédito de cliente que crean esas acciones. | `FromTeam;ToTeam`: se usa como complemento de Invoice/InvoiceJob. |
+| `CopyTeamToCreatedPurchaseOrders` | Solo funciona con Buy en la misma transición: copia las personas del presupuesto del primer equipo indicado en el valor al segundo equipo en las órdenes de compra que crea Buy. | `FromTeam;ToTeam`: se usa como complemento de Buy. |
+| `AssignTeamFromClientBrands` | En una solicitud, asigna en los equipos indicados en el valor a los usuarios activos del cliente cuyo campo de usuario contiene la marca de la solicitud. El valor empieza por el nombre de columna de ese campo. | `ColumnName;TeamName1;TeamName2;...`: mismo patrón que AssignTeamFromClientMarkets. **Obligatorio.** |
+| `AssignTeam` | Asigna al documento las personas devueltas por las consultas indicadas en el valor. Cada fila indica un usuario y el equipo en el que se le coloca. | `QueryName1;QueryName2;...`: las consultas deben devolver `UserId`, `TeamId`. |
+| `CopyFromTeamToTeamByQuery` | Asigna al equipo de destino los usuarios devueltos por una consulta. El valor es el nombre de la consulta, el equipo de origen y el equipo de destino. | `QueryName;FromTeam;ToTeam;RemoveFrom;RemoveTo`: QueryName y FromTeam son **obligatorios**; ToTeam, RemoveFrom (bool) y RemoveTo (bool) son opcionales. |
+| `AssignDepartmentTeam` | Asigna al documento los usuarios y equipos devueltos por una consulta. El valor es el nombre de la consulta seguido de los nombres de equipo que se pasan a la consulta. | `QueryName;TeamName1;TeamName2;...`: consulta que devuelve `UserId`, `TeamId`, más nombres de equipos opcionales. |
+| `AssignJobTypeTeam` | Funciona como AssignDepartmentTeam. La consulta indicada en el valor decide a quién se asigna. | `QueryName;TeamName1;TeamName2;...`: igual que AssignDepartmentTeam. |
+| `AssignCreatedByTeam` | Funciona como AssignDepartmentTeam. La consulta indicada en el valor decide a quién se asigna. | `QueryName;TeamName1;TeamName2;...`: igual que AssignDepartmentTeam. |
+| `AssignCommercialClientProjectManagerTeam` | Funciona como AssignDepartmentTeam. La consulta indicada en el valor decide a quién se asigna. | `QueryName;TeamName1;TeamName2;...`: igual que AssignDepartmentTeam. |
 
 #### Bloquear y desbloquear {#block--unblock}
 
 | Action Type | Descripción | Options |
 |-------------|-------------|---------|
-| `Block` | Bloquea el documento actual. | `type1;type2;...`: tipos de bloqueo: `document`, `team`, `workflow`, `comment`. El valor predeterminado es `document` si está vacío. |
-| `Unblock` | Desbloquea el documento actual. | `type1;type2;...`: igual que Block. |
-| `BlockChildren` | Bloquea todos los documentos hijos. | `type1;type2;...`: igual que Block. |
-| `UnblockChildren` | Desbloquea todos los documentos hijos. | `type1;type2;...`: igual que Block. |
-| `BlockDocuments` | Bloquea los documentos devueltos por una consulta. | `QueryName;type1;type2;...`: el primer valor es el nombre de la consulta; los restantes son tipos de bloqueo. El valor predeterminado es `document` si no se especifica ningún tipo. |
-| `UnblockDocuments` | Desbloquea los documentos devueltos por una consulta. | `QueryName;type1;type2;...`: igual que BlockDocuments. |
+| `Block` | Bloquea el documento actual. El valor indica qué se bloquea: `document`, `team`, `workflow`, `comment`, `description`. Un valor vacío bloquea `document`. | `type1;type2;...`: lo que se bloquea: `document`, `team`, `workflow`, `comment`, `description`. El valor predeterminado es `document` si está vacío. |
+| `Unblock` | Quita bloqueos del documento actual. El valor indica qué se desbloquea, con las mismas palabras que Block. Un valor vacío desbloquea `document`. | `type1;type2;...`: igual que Block. |
+| `BlockChildren` | Bloquea los hijos del documento actual: los trabajos y presupuestos de un proyecto, los trabajos hijos directos de un trabajo, o los trabajos y presupuestos hijos de un presupuesto. El valor indica qué se bloquea: `document`, `team`, `workflow`, `description`. | `type1;type2;...`: lo que se bloquea: `document`, `team`, `workflow`, `description`. El valor predeterminado es `document` si está vacío. |
+| `UnblockChildren` | Quita bloqueos de los mismos hijos que BlockChildren. El valor indica qué se desbloquea: `document`, `team`, `workflow`, `comment`, `description`. | `type1;type2;...`: igual que Block. |
+| `BlockDocuments` | Bloquea los documentos devueltos por una consulta. El valor es el nombre de la consulta seguido de lo que se bloquea. | `QueryName;type1;type2;...`: el nombre de la consulta y después lo que se bloquea, con las mismas palabras que Block. Se requiere al menos una: el nombre de la consulta por sí solo no bloquea nada. La consulta debe devolver `DocumentId` y `DocumentTypeName`. |
+| `UnblockDocuments` | Quita bloqueos de los documentos devueltos por una consulta. El valor es el nombre de la consulta seguido de lo que se desbloquea. | `QueryName;type1;type2;...`: igual que BlockDocuments. |
 
 #### Presupuestos y finanzas {#estimates--financial}
 
 | Action Type | Descripción | Options |
 |-------------|-------------|---------|
-| `CreateEstimate` | Crea un presupuesto a partir del documento actual. | — |
-| `Buy` | Desencadena una operación de compra. | `CancelWorkflowStageName`: nombre de la etapa para cancelar las órdenes de compra existentes antes de volver a comprar. Opcional. |
-| `Invoice` | Desencadena la generación de una factura. | — |
-| `InvoiceJob` | Genera una factura para un trabajo concreto. | `CanInvoiceQueryName;InvoiceSeveral`: nombre de consulta opcional para validar; `InvoiceSeveral` es un booleano que permite varias facturas. |
-| `Credit` | Crea una nota de crédito. | — |
-| `ApproveItems` | Aprueba las líneas del presupuesto. | — |
-| `DisapproveItems` | Rechaza (desaprueba) las líneas del presupuesto. | — |
-| `SynchronizeEstimateStageAndHistory` | Sincroniza la etapa del presupuesto con su historial. | — |
-| `CreateEstimateVersion` | Crea una nueva versión del presupuesto. | — |
-| `CloseProjectEstimates` | Cierra todos los presupuestos del proyecto. | — |
-| `EstimateMerge` | Combina varios presupuestos. | `DeleteOnCancel;IgnoreStage1;...`: el primer elemento puede ser `DeleteOnCancel` (sin distinguir mayúsculas de minúsculas) o un nombre de etapa; los restantes son etapas que se ignoran. Opcional. |
-| `EstimateUnmerge` | Revierte una combinación de presupuestos. | — |
-| `CreateEstimatesFromRequest` | Crea presupuestos a partir de un documento de solicitud. | `QueryName;UpdateValuesQueryName`: primero = nombre de la consulta (el valor predeterminado es `CreateEstimatesFromRequest`); segundo = consulta opcional para actualizar valores de campos. |
-| `ExceedsBudget` | Comprueba si el documento supera el presupuesto. | `QueryName;RoleName`: consulta que devuelve un booleano + un mensaje de error; nombre de rol opcional para omitir el permiso. |
-| `UpdateRealPlannedCost` | Recalcula los costes reales frente a los planificados. | — |
+| `Buy` | En un presupuesto, crea órdenes de compra a partir de las líneas de coste de proveedor que aún están por comprar. El valor opcional indica la etapa de orden de compra a la que se mueven antes las órdenes existentes de esas líneas. | `CancelWorkflowStageName`: nombre de la etapa para cancelar las órdenes de compra existentes antes de volver a comprar. Opcional. |
+| `Invoice` | En un presupuesto, crea facturas de cliente a partir de sus líneas aprobadas y condiciones de facturación, y notas de crédito de cliente por los importes facturados de más. En una orden de compra, crea facturas de proveedor y notas de proveedor. | `FieldName`: opcional. Un campo adicional de las líneas del presupuesto. Las facturas se separan por su valor. |
+| `InvoiceJob` | En un trabajo vinculado a una línea de presupuesto, o en un presupuesto, crea facturas de cliente a partir de las condiciones de facturación del presupuesto cuando el tipo de esas condiciones lo permite. | `CanInvoiceQueryName;InvoiceSeveral`: nombre de consulta opcional para validar; `InvoiceSeveral` es un booleano que permite varias facturas. |
+| `Credit` | En una factura de cliente, crea una nota de crédito de cliente a partir de esa factura. La transición falla cuando el usuario no puede crear notas de crédito de cliente o la factura está cancelada. | — |
+| `ApproveItems` | En un presupuesto, marca todas las líneas como aprobadas. En un gasto, pone todos los elementos de gasto como aprobados y mueve cada uno a su etapa aprobada cuando existe una transición. | — |
+| `DisapproveItems` | En un gasto, pone todos los elementos de gasto como no aprobados y mueve cada uno a su etapa no aprobada cuando existe una transición. | — |
+| `SynchronizeEstimateStageAndHistory` | En un trabajo, mueve el presupuesto no cancelado más reciente del trabajo a la etapa de presupuesto con el mismo nombre que la nueva etapa del trabajo. | — |
+| `CreateEstimateVersion` | En un trabajo, crea una nueva versión del presupuesto vinculado al trabajo, cuando el trabajo tiene exactamente un presupuesto no cancelado y su empresa tiene una integración configurada. | — |
+| `CloseProjectEstimates` | En un proyecto, mueve a la etapa cancelada los presupuestos del proyecto que siguen en una etapa de tipo New. | — |
+| `EstimateMerge` | En un presupuesto con presupuesto padre, copia sus líneas al presupuesto padre, actualiza las líneas copiadas anteriormente y recalcula el padre. | `DeleteOnCancel;IgnoreStage1;...`: el primer elemento puede ser `DeleteOnCancel` (sin distinguir mayúsculas de minúsculas) o un nombre de etapa; los restantes son etapas que se ignoran. Opcional. |
+| `EstimateUnmerge` | En un presupuesto con presupuesto padre, marca como no aprobadas las líneas del padre que se copiaron de él y recalcula los totales del padre. Las líneas se mantienen. | — |
+| `CreateEstimatesFromRequest` | En un presupuesto, crea un presupuesto hijo en borrador por cada tipo de trabajo devuelto por una consulta, con una línea por cada detalle de la solicitud. El valor es el nombre de la consulta (`CreateEstimatesFromRequest` si está vacío) y, opcionalmente, una segunda consulta que define campos en los presupuestos nuevos. | `QueryName;UpdateValuesQueryName`: primero = nombre de la consulta (el valor predeterminado es `CreateEstimatesFromRequest`); segundo = consulta opcional para actualizar valores de campos. |
+| `ExceedsBudget` | En un presupuesto, bloquea la transición cuando el coste total del presupuesto supera el presupuesto de su proyecto, o cuando la consulta indicada en el valor así lo indica. Los usuarios con el rol indicado en segundo lugar en el valor no quedan bloqueados. | `QueryName;RoleName`: consulta que devuelve un booleano + un mensaje de error; nombre de rol opcional para omitir el permiso. |
+| `UpdateRealPlannedCost` | En una orden de compra con proyecto, crea o actualiza los registros de costes planificados del proyecto con el coste real de las líneas de coste de proveedor y de gasto del presupuesto vinculado. | — |
 
 #### Tiempo planificado y cargas de trabajo {#planned-time--workloads}
 
 | Action Type | Descripción | Options |
 |-------------|-------------|---------|
-| `CreatePlannedHoursFromEstimateItemDetails` | Crea horas planificadas a partir de los elementos del presupuesto. | — |
-| `DeletePlannedHoursFromEstimateItemDetails` | Quita las horas planificadas de los elementos del presupuesto. | — |
-| `CreatePlannedCostsFromEstimateItemDetails` | Crea costes planificados a partir de los elementos del presupuesto. | — |
-| `DeletePlannedCostsFromEstimateItemDetails` | Quita los costes planificados de los elementos del presupuesto. | — |
-| `CreatePlannedDeliverables` | Crea deliverables planificados a partir del presupuesto. | `JobSubjectAs`: controla el formato del asunto del trabajo. El valor predeterminado es `EstimateItemDescription` si está vacío. |
-| `AddHoursToTimesheet` | Añade horas a la hoja de tiempo del usuario. | `FromWorkflowStateName`: el nombre de la etapa del workflow a partir de la cual se calculan las horas. **Obligatorio.** |
-| `CreatePlannedHoursDeliverableFromEstimateItemDetails` | Crea horas planificadas a nivel de deliverable. | — |
-| `DeletePlannedHoursDeliverableFromEstimateItemDetails` | Quita las horas planificadas a nivel de deliverable. | — |
-| `DeleteDailyWorkloads` | Elimina las entradas de carga de trabajo diaria. | — |
-| `CreateJobPlannedHoursFromEstimateItemDetails` | Crea horas planificadas a nivel de trabajo a partir de los elementos del presupuesto. | — |
-| `DeleteJobPlannedHoursFromEstimateItemDetails` | Quita las horas planificadas a nivel de trabajo de los elementos del presupuesto. | — |
+| `CreatePlannedHoursFromEstimateItemDetails` | En un presupuesto con proyecto, añade las horas de las líneas del presupuesto a las horas contratadas y planificadas del proyecto, y al trabajo del presupuesto cuando lo tiene. | — |
+| `DeletePlannedHoursFromEstimateItemDetails` | En un presupuesto, resta las horas de sus líneas de las horas contratadas de su proyecto y trabajo, y elimina las líneas de horas que quedan sin horas planificadas. | — |
+| `CreatePlannedCostsFromEstimateItemDetails` | En un presupuesto con proyecto, crea o actualiza una línea de coste planificado en el proyecto por cada línea de coste de proveedor y cada línea de gasto del presupuesto. | — |
+| `DeletePlannedCostsFromEstimateItemDetails` | En un presupuesto con proyecto, pone a cero el coste planificado de las líneas creadas a partir del presupuesto. Las líneas se mantienen. | — |
+| `CreatePlannedDeliverables` | En un presupuesto con proyecto, crea un trabajo en borrador por cada línea aprobada cuyo servicio corresponde a un tipo de trabajo, y actualiza las horas contratadas del proyecto. El valor define el asunto del trabajo: `EstimateItemDescription` (por defecto) o `EstimateItemName`. | `JobSubjectAs`: controla el formato del asunto del trabajo. El valor predeterminado es `EstimateItemDescription` si está vacío. |
+| `AddHoursToTimesheet` | En un presupuesto, trabajo, proyecto o cliente comercial, registra horas en la hoja de tiempo del usuario actual por el tiempo de trabajo transcurrido desde que el documento entró por última vez en la etapa indicada en el valor. El valor es obligatorio. | `FromWorkflowStateName`: el nombre de la etapa del workflow a partir de la cual se calculan las horas. **Obligatorio.** |
+| `CreatePlannedHoursDeliverableFromEstimateItemDetails` | En un presupuesto con proyecto, crea o actualiza una línea por cada línea del presupuesto en las horas planificadas por entregable del proyecto, con las horas de la línea repartidas por mes. | — |
+| `DeletePlannedHoursDeliverableFromEstimateItemDetails` | En un presupuesto, pone a cero las horas contratadas de sus líneas en las horas planificadas por entregable del proyecto, y elimina las líneas sin horas planificadas. | — |
+| `DeleteDailyWorkloads` | Elimina todos los registros de workload diario del documento. | — |
+| `CreateJobPlannedHoursFromEstimateItemDetails` | En un presupuesto, añade las horas de cada línea a las horas contratadas y planificadas de los trabajos creados a partir de esa línea. | — |
+| `DeleteJobPlannedHoursFromEstimateItemDetails` | En un presupuesto, resta las horas de cada línea de las horas contratadas de los trabajos creados a partir de esa línea, y elimina las líneas de horas que quedan sin horas planificadas. | — |
 
 #### Interacción con el usuario y ventanas emergentes {#user-interaction--popups}
 
 | Action Type | Descripción | Options |
 |-------------|-------------|---------|
-| `RequestMotive` | Muestra una ventana emergente de selección de motivo. | `MotiveId1;MotiveId2;...`: (opcional) restringe los motivos seleccionables a los ID indicados. Si está vacío, todos los motivos están disponibles. |
-| `RequestReference` | Pide al usuario que introduzca una referencia. | — |
-| `RequestMotiveWithRequestedDate` | Muestra una ventana emergente de motivo que también pide una fecha solicitada. | — |
-| `RequestComment` | Pide al usuario que introduzca un comentario. | — |
-| `RequestFlaggedAssignment` | Pide la selección de una asignación marcada. | `AssignmentType1;AssignmentType2;...`: (opcional) restringe los tipos de asignación seleccionables. |
-| `RemoveFlaggedAssignments` | Quita las asignaciones marcadas existentes. | — |
+| `RequestMotive` | Pide al usuario que elija un motivo en la publicación que mueve el documento. En un gasto, el motivo elegido se guarda también como motivo de no aprobación del gasto. | — |
+| `RequestReference` | En un presupuesto, o en un trabajo con presupuesto, escribe la referencia enviada con el movimiento en las condiciones de facturación del presupuesto. La transición falla cuando no se envía ninguna referencia. | — |
+| `RequestMotiveWithRequestedDate` | Pide al usuario un motivo y una fecha en la publicación que mueve el documento. En un trabajo, esa fecha pasa a ser la fecha solicitada y la fecha acordada del trabajo. | — |
+| `RequestComment` | Sugiere añadir un comentario en la publicación que mueve el documento. | — |
+| `RequestFlaggedAssignment` | Envía un correo electrónico con los archivos del documento a las personas con una asignación marcada en el equipo llamado Responsible. | — |
+| `RemoveFlaggedAssignments` | Quita del documento las asignaciones marcadas del equipo llamado Responsible. La asignación del creador se mantiene cuando es la única que tiene en ese equipo. | — |
 | `RequestClientUserFields` | Muestra una ventana emergente con los campos de usuario del documento, donde los obligatorios los define el cliente del documento. | `ColumnName1;ColumnName2;...`: (opcional) limita la ventana emergente a los campos indicados. Si está vacío, se muestran todos los campos. Este valor no hace obligatorio un campo: un campo es obligatorio cuando el cliente tiene un campo adicional de sí/no con el mismo nombre de columna establecido en sí. Vea [Campos adicionales en una transición](/docs/administration/workflows/workflow-management#additional-fields-on-a-transition). |
 | `RequestUserFields` | Muestra una ventana emergente con los campos de usuario del documento. El movimiento se marca como **Required** solo cuando un campo de la ventana emergente es obligatorio; en caso contrario es **Suggested**. | `ColumnName1;ColumnName2;...`: (opcional) limita la ventana emergente a los campos indicados. Si está vacío, se muestran todos los campos. Este valor no hace obligatorio un campo: eso lo determina la opción **Required** del propio campo en Maintenance > Additional Information. Vea [Campos adicionales en una transición](/docs/administration/workflows/workflow-management#additional-fields-on-a-transition). |
 
@@ -316,52 +314,50 @@ A continuación figura la lista completa de los tipos de acción disponibles par
 
 | Action Type | Descripción | Options |
 |-------------|-------------|---------|
-| `CreateVersion` | Crea una nueva versión del documento. | `IncrementParent`: si se establece en `IncrementParent` en presupuestos, versiona el presupuesto padre en su lugar. Opcional. |
-| `FileUpload` | Abre un cuadro de diálogo de subida de archivos. | — |
-| `Returned` | Marca el documento como devuelto. | — |
-| `Request` | Crea una solicitud a partir del documento actual. | — |
-| `ActivateDocument` | Activa un documento desactivado. | — |
-| `Canceled` | Marca el documento como cancelado. | — |
-| `ResetUserFields` | Restablece todos los campos definidos por el usuario a sus valores predeterminados. | — |
-| `ChangeClassification` | Cambia la clasificación del documento. | `ClassificationName`: el nombre de la clasificación de destino. **Obligatorio.** |
-| `SyncApprovalStatus` | Sincroniza el estado de aprobación. | — |
-| `ChangeEndDateToCurrentDay` | Establece la fecha de fin del documento en el día de hoy. | — |
-| `IncreaseVersionDigit` | Incrementa el número de versión. | `Digit;UserFieldColumnName`: `Digit` es la posición empezando en 1; `UserFieldColumnName` es el campo de usuario que se actualiza (p. ej. `uf_version`). **Obligatorio.** |
-| `DecreaseVersionDigit` | Decrementa el número de versión. | `Digit;UserFieldColumnName`: igual que IncreaseVersionDigit. **Obligatorio.** |
-| `UnlinkRequest` | Quita el vínculo con la solicitud de origen. | — |
-| `CustomTableWrite` | Escribe datos en una tabla personalizada. | `CustomTableName;QueryName`: ambos **obligatorios**. Primero = nombre de la tabla personalizada; segundo = consulta que devuelve las filas que se escriben. |
-| `UpdateUserFields` | Actualiza los campos definidos por el usuario mediante una consulta. | `QueryName1;QueryName2;...`: las consultas deben devolver `ColumnName`, `Value`, `DataTypeId` y, opcionalmente, `DocumentId` + `DocumentTypeName`. |
-| `UpdateFields` | Actualiza los campos del documento mediante una consulta. | `QueryName`: la consulta debe devolver `DocumentId`, `DocumentTypeName`, `FieldName`, `FieldValue`. |
-| `UpdateFieldsValues` | Actualiza valores de campos concretos. | `QueryName1;QueryName2;...`: las consultas deben devolver nombres de columna, valores, `ActionType` y `DocumentTypeName`. |
+| `CreateVersion` | En un trabajo, presupuesto o solicitud, guarda el documento como una versión y aumenta su número de versión. En un presupuesto, el valor `IncrementParent` versiona el presupuesto padre. | `IncrementParent`: si se establece en `IncrementParent` en presupuestos, versiona el presupuesto padre en su lugar. Opcional. |
+| `FileUpload` | Sugiere adjuntar archivos en la publicación que mueve el documento. | — |
+| `Request` | En un presupuesto con líneas de coste suministradas por otra empresa del grupo, crea o actualiza un presupuesto relacionado en borrador en esa empresa y bloquea esas líneas. En el presupuesto relacionado, escribe sus precios en el presupuesto original como costes. | — |
+| `ActivateDocument` | Convierte un documento en borrador en un documento activo: lo valida y le asigna su número de documento cuando el tipo de documento está numerado. La transición falla cuando falla la validación. | — |
+| `ResetUserFields` | Rellena los campos adicionales de tipo lookup del documento que están vacíos y tienen una regla de valor por defecto con el valor que da esa regla. | — |
+| `ChangeClassification` | En un proyecto o un trabajo, define la clasificación con la indicada en el valor. | `ClassificationName`: el nombre de la clasificación de destino. **Obligatorio.** |
+| `SyncApprovalStatus` | En un elemento de gasto, define su estado de aprobación según el tipo de la etapa en la que entra, y mueve el gasto al que pertenece a la etapa correspondiente cuando existe una transición. | — |
+| `ChangeEndDateToCurrentDay` | En un trabajo, define la fecha acordada con la fecha y hora actuales. | — |
+| `IncreaseVersionDigit` | Suma 1 a una parte de un número de versión como 1.0.0 guardado en un campo adicional del documento. El valor es la posición de la parte y el nombre de columna del campo. | `Digit;UserFieldColumnName`: `Digit` es la posición empezando en 1; `UserFieldColumnName` es el campo de usuario que se actualiza (p. ej. `uf_version`). **Obligatorio.** |
+| `DecreaseVersionDigit` | Resta 1 a una parte de un número de versión guardado en un campo adicional del documento. El valor es la posición de la parte y el nombre de columna del campo. | `Digit;UserFieldColumnName`: igual que IncreaseVersionDigit. **Obligatorio.** |
+| `UnlinkRequest` | En un presupuesto con un presupuesto relacionado, quita el vínculo entre ambos. | — |
+| `CustomTableWrite` | Inserta o actualiza filas en una tabla personalizada a partir de las filas de una consulta. El valor es el nombre de la tabla personalizada y el nombre de la consulta. | `CustomTableName;QueryName`: ambos **obligatorios**. Primero = nombre de la tabla personalizada; segundo = consulta que devuelve las filas que se escriben. |
+| `UpdateUserFields` | Actualiza valores de campos adicionales en los documentos devueltos por las consultas indicadas en el valor. Cada fila indica el documento, el campo y el valor. | `QueryName1;QueryName2;...`: las consultas deben devolver `ColumnName`, `Value`, `DataTypeId` y, opcionalmente, `DocumentId` + `DocumentTypeName`. |
+| `UpdateFields` | Actualiza campos estándar en los documentos devueltos por la consulta indicada en el valor. Cada fila indica el documento, el campo y el valor. | `QueryName`: la consulta debe devolver `DocumentId`, `DocumentTypeName`, `FieldName`, `FieldValue`. |
+| `UpdateFieldsValues` | Inserta, actualiza o elimina registros según indiquen las filas de las consultas indicadas en el valor. La transición falla cuando falla uno de los cambios. | `QueryName1;QueryName2;...`: las consultas deben devolver nombres de columna, valores, `ActionType` y `DocumentTypeName`. |
 
 #### Creación de documentos y automatización {#document-creation--automation}
 
 | Action Type | Descripción | Options |
 |-------------|-------------|---------|
-| `CreateJobsFromEstimateDeliverableQuantity` | Crea trabajos según las cantidades de deliverables del presupuesto. | `FromTeam;ToTeam;UpdateValuesQueryName`: opcional. FromTeam/ToTeam para copiar asignaciones; nombre de consulta para actualizar valores de campos en los trabajos creados. |
-| `CreateTasksFromJobType` | Crea tareas según la plantilla del tipo de trabajo. | `TemplateName;FromTeam;ToTeam;CheckQuery;CreateQuery`: el primer valor es el nombre de la plantilla (**obligatorio**); los restantes son opcionales. |
-| `CreateDeliverablesFromRequest` | Crea deliverables a partir de una solicitud. | `QueryName`: el valor predeterminado es `CreateDeliverablesFromRequest` si está vacío. |
-| `CreateProjectFrom` | Crea un proyecto a partir del documento actual. | `QueryName`: el valor predeterminado es `CreateProjectFromRequestWorkflowAction` si está vacío. |
-| `CopyDescriptionFrom` | Copia la descripción de un documento relacionado. | `QueryName`: la consulta debe devolver `DocumentId`, `DocumentTypeName`. **Obligatorio.** |
-| `Automation` | Ejecuta una regla de automatización. | `AutomationId;QueryName`: primero = GUID de la automatización (**obligatorio**); segundo = nombre de consulta opcional que proporciona el JSON del payload. |
-| `SetCompanies` | Establece las empresas del documento. | `QueryName`: consulta que devuelve filas de `CompanyId`. |
+| `CreateJobsFromEstimateDeliverableQuantity` | En un presupuesto, crea un trabajo por cada unidad de la cantidad de cada línea, con el tipo de trabajo de la línea. Las unidades que ya tienen un trabajo activo se omiten. | `FromTeam;ToTeam;UpdateValuesQueryName`: opcional. FromTeam/ToTeam para copiar asignaciones; nombre de consulta para actualizar valores de campos en los trabajos creados. |
+| `CreateTasksFromJobType` | En un trabajo, crea trabajos hijos a partir de la plantilla de tareas indicada en primer lugar en el valor para el tipo de trabajo del trabajo. | `TemplateName;FromTeam;ToTeam;CheckQuery;CreateQuery`: el primer valor es el nombre de la plantilla (**obligatorio**); los restantes son opcionales. |
+| `CreateDeliverablesFromRequest` | En un presupuesto, añade una línea por cada detalle de la solicitud y servicio devueltos por una consulta, y elimina las líneas sin detalle de solicitud, cancelando sus trabajos. El valor es el nombre de la consulta (`CreateDeliverablesFromRequest` si está vacío). | `QueryName`: el valor predeterminado es `CreateDeliverablesFromRequest` si está vacío. |
+| `CreateProjectFrom` | En una solicitud, crea un proyecto a partir de la solicitud, copia su descripción y mueve el proyecto por su primera transición. El valor es un nombre de consulta (`CreateProjectFromRequestWorkflowAction` si está vacío). | `QueryName`: el valor predeterminado es `CreateProjectFromRequestWorkflowAction` si está vacío. |
+| `CopyDescriptionFrom` | Copia la última descripción del documento devuelto por la consulta indicada en el valor al documento actual, como una nueva versión de la descripción. | `QueryName`: la consulta debe devolver `DocumentId`, `DocumentTypeName`. **Obligatorio.** |
+| `Automation` | Ejecuta la automatización cuyo ID es la primera parte del valor. La segunda parte, opcional, indica una consulta cuyo resultado se envía a la automatización. La transición falla cuando la automatización devuelve un error. | `AutomationId;QueryName`: primero = GUID de la automatización (**obligatorio**); segundo = nombre de consulta opcional que proporciona el JSON del payload. |
+| `SetCompanies` | En un proyecto, hace que las empresas del proyecto coincidan con las empresas devueltas por la consulta indicada en el valor. La transición falla cuando la consulta no devuelve ninguna. | `QueryName`: consulta que devuelve filas de `CompanyId`. |
 
 #### Integración externa {#external-integration}
 
 | Action Type | Descripción | Options |
 |-------------|-------------|---------|
-| `SendToExternal` | Envía datos a una integración externa. | — |
-| `ToIntegrate` | Marca el documento para el procesamiento de integración. | — |
-| `SendToExternalKeepOnError` | Envía a la integración externa, pero conserva el documento en caso de error (no revierte). | — |
+| `SendToExternal` | Pone el documento en cola para enviarlo al sistema integrado. No se añade nada cuando el documento ya está en la cola. | — |
+| `ToIntegrate` | En un trabajo, marca el trabajo como por integrar. Las integraciones usan esta marca para seleccionar los trabajos que envían. | — |
+| `SendToExternalKeepOnError` | Funciona como SendToExternal, y marca el documento en cola para que permanezca en su nueva etapa cuando la integración falla. | — |
 
 #### Integración con SAP {#sap-integration}
 
 | Action Type | Descripción | Options |
 |-------------|-------------|---------|
-| `SendToSap` | Envía el documento a SAP. | — |
-| `ApproveOnSap` | Aprueba el documento en SAP. | — |
-| `RejectOnSap` | Rechaza el documento en SAP. | — |
-| `SendApproveOnSap` | Envía y aprueba en SAP en un solo paso. | — |
-| `ApproveProductionOnSap` | Aprueba la producción en SAP. | — |
-| `CancelOnSap` | Cancela el documento en SAP. | — |
-| `ActivateOnSap` | Activa el documento en SAP. | — |
+| `SendToSap` | Funciona como SendToExternal. | — |
+| `ApproveOnSap` | En un presupuesto, o en un trabajo con presupuesto vinculado, pone en cola una solicitud para aprobar el presupuesto en el sistema integrado. | — |
+| `RejectOnSap` | En un presupuesto, o en un trabajo con presupuesto vinculado, pone en cola una solicitud para rechazar el presupuesto en el sistema integrado. | — |
+| `SendApproveOnSap` | En un presupuesto, o en un trabajo con presupuesto vinculado, pone en cola la solicitud `EstimateSendApprove` del presupuesto para el sistema integrado. | — |
+| `ApproveProductionOnSap` | En un presupuesto, o en un trabajo con presupuesto vinculado, pone en cola una solicitud para aprobar el presupuesto para producción en el sistema integrado. | — |
+| `CancelOnSap` | Pone en cola una solicitud para cancelar el presupuesto, o el presupuesto vinculado al trabajo, en el sistema integrado. Un trabajo sin presupuesto se cancela él mismo, cuando ya tiene un Id en el otro sistema. | — |
+| `ActivateOnSap` | Pone en cola una solicitud para activar el presupuesto, o el presupuesto vinculado al trabajo, en el sistema integrado. Un trabajo sin presupuesto se activa él mismo, cuando ya tiene un Id en el otro sistema. | — |

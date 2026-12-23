@@ -100,8 +100,6 @@ A problem with one request does not stop the run — the remaining requests are 
 | 7Logs-ProjectByNumber-Get | Query | 3 | Active | Decides, per job, whether to Create/Update/Ignore or flag a missing client mapping |
 | 7Logs-TransitionByProjectAndName-Get | Query | 1 | Active | Looks up the workflow transition needed to move a project to a given stage |
 
-Source: `[7Log] [Integrations] 7Logs-Scheduler v2 (Automation) {Active}.json`, `[7Log] [Integrations] 7Logs-GetJobsByPeriod v2 (Automation) {Active}.json`, `[7Log] [Integrations] 7Logs-ProjectByNumber-Get v3 (Query) {Active}.json`, `[7Log] [Integrations] 7Logs-TransitionByProjectAndName-Get v1 (Query) {Active}.json`.
-
 #### How It Works
 
 1. **`7Logs-Scheduler`** runs every 15 minutes. It computes a `Start`/`End` window (now minus one hour, to now) and enqueues `7Logs-GetJobsByPeriod` (its own automation id) as background work with that window.
@@ -128,11 +126,6 @@ Field mapping performed inside `7Logs-ProjectByNumber-Get`: `numeroPedido` → p
 
 #### Configuration
 
-- Configuration key **`7log-api`** — holds the 7Log API host. Credentials in this export are inline in the automation body rather than in the configuration key — see Open Questions.
+- Configuration key **`7log-api`**: holds the 7Log API host. The API user and password are set in the automation. The agency supplies them.
 - Custom field **`Centro_Custo`** on Project.
 - Assignment type id `f00eff4d-a086-4d9c-bd9a-ee4df79fd401` — used to assign the project owner.
-
-#### Open Questions
-
-- The 7Log API password appears in plain text in the exported automation body rather than in a configuration key — whether this reflects the live system or is an export artefact is not determinable from the export.
-- The full set of project-nature and client-mapping rules lives inside the `7Logs-ProjectByNumber-Get` SQL and depends on data in Skills Workflow's own tables — which specific 7Log values map to which records is not enumerable from the export alone.

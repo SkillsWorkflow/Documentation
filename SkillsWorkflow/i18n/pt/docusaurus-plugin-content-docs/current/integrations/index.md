@@ -80,7 +80,7 @@ Esta página lista todas as integrações disponíveis, o que cada uma abrange e
 
 | Integração | O que abrange | Direção |
 | --- | --- | --- |
-| [VBS Timesheet](vbs-timesheet) | Saída de tempo e ausências para o VBS, com o estado lido de volta; inclui também uma vista de exportação de centros de custo específica de um cliente | Ambos |
+| [VBS Timesheet](vbs-timesheet) | Saída de tempo e ausências para o VBS, com o estado lido de volta; inclui também uma vista de exportação de centros de custo | Ambos |
 | [GSP Timesheet Importer](gsp-dynamic-timesheet-importer) | Relatório de timesheets do Dynamics carregado para reporting | Entrada |
 | [Timely](./timely) | Clientes/projetos/atribuições/tipos de trabalho sincronizados com o Timely; as horas registadas no Timely tornam-se timesheets (existem dois mecanismos de sincronização paralelos; consulte a página) | Ambos |
 
@@ -95,7 +95,7 @@ Esta página lista todas as integrações disponíveis, o que cada uma abrange e
 | [Cloud Storage](cloud-storage/box) | Box, Google Drive e SharePoint: pastas, carregamentos e pré-visualizações (criação automática de pastas de cliente atualmente desativada) | Ambos |
 | [Sitecore](./sitecore) | Painel de submissão de order briefs e um painel de biblioteca de assets estreitamente relacionado com o [Swivle](./swivle) | Ambos |
 | [Swivle](./swivle) | Painel de pesquisa/navegação/carrinho da biblioteca de assets incorporado num Request | Entrada |
-| [Siphon](./siphon) | Encaminha os dados de um brief aprovado para um webhook externo, provavelmente para criar uma ligação partilhada do Swivle | Saída |
+| [Siphon](./siphon) | Encaminha os dados de um brief aprovado para um webhook externo | Saída |
 
 ---
 
@@ -128,9 +128,9 @@ Alguns componentes e ligações abrangem mais do que uma página de integração
 | Módulo `Client and Agencies (Agency)` ↔ módulo `Client and Agencies (Client)` | [Client and Agencies](./client-and-agencies) | Dois tenants Skills Workflow (o de uma agência e o do seu cliente) que chamam os endpoints de integration-workflow um do outro para manter jobs/projetos/comentários sincronizados. Entregues como dois pacotes do Marketplace, documentados como uma única integração. |
 | Módulo `WMS (Server)` ↔ módulo `WMS (Client)` | [WMS](./wms) | Duas metades de uma ponte para um Work Management System, que partilham a mesma credencial de webhook `x-shared-secret`. Entregues como dois pacotes do Marketplace, documentados como uma única integração. |
 | Módulo `Visto` ↔ módulo `Zappier` | [Visto](./visto), [Zappier](./zappier) | Os componentes do pacote `Zappier` do Marketplace têm os nomes internos `Visto-StageChanged` / `Visto-JobStageUpdate-Get` / `Visto-JobById-Get`; apesar do nome do pacote, é a metade de saída da integração Visto, que entrega dados de jobs/fases ao Visto através de um catch-hook do Zapier. |
-| Módulo `Sitecore` ↔ módulo `Swivle` | [Sitecore](./sitecore), [Swivle](./swivle) | Os Workspaces `Content Library` de ambos os módulos chamam as mesmas automações de integration-workflow subjacentes (pesquisa de assets, filtros) para o que parece ser o mesmo DAM. |
+| Módulo `Sitecore` ↔ módulo `Swivle` | [Sitecore](./sitecore), [Swivle](./swivle) | Os Workspaces `Content Library` de ambos os módulos chamam as mesmas automações de integration-workflow (pesquisa de assets, filtros). |
 | Módulo `Box` ↔ módulo `Ziflow` | [Cloud Storage: Box](cloud-storage/box), [ZiFlow](ziflow) | A `Box - Ziflow - Create temporary shared link` cria ligações temporárias a ficheiros do Box, utilizadas para alimentar pré-visualizações nos proofs do ZiFlow. |
-| Módulo `SQL Server` | [VBD](vbd) | Todos os componentes do módulo `SQL Server` da exportação do Marketplace têm o nome interno `VBD - ...`; está documentado na página VBD existente, cuja direção foi corrigida de "o Skills Workflow publica" para "o Skills Workflow consulta um feed VBD externo" com base na exportação. |
+| Módulo `SQL Server` | [VBD](vbd) | Todos os componentes do módulo `SQL Server` do Marketplace têm o nome `VBD - ...` e estão documentados na página VBD. |
 | `AdSolutions` vs `AdnNet` | [AdSolutions](./adsolutions), [AdnNet](adnet) | **Não são a mesma integração**, apesar do nome semelhante: a `AdSolutions` liga-se ao "AdIntegra" (um sistema externo diferente); é referido aqui apenas para evitar que as duas sejam confundidas. |
 
 ---

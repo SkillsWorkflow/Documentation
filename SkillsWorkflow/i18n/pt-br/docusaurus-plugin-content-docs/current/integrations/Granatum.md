@@ -85,15 +85,13 @@ O mesmo mecanismo atende aos dois tipos de documento, de modo que o dinheiro dev
 | Granatum-Supplier | Query | 1 | Ativa | Resolve um fornecedor existente para a sincronização de Suppliers |
 | Granatum-CentroCustosLucro | Query | 1 | Ativa | Lista os códigos de centro de custo/lucro dos clientes para resolvê-los no Granatum |
 | Granatum-GetLancamentoById | Query | 1 | Ativa | Monta o payload do lançamento financeiro de uma Bill ou Purchase Order |
-| Granatum-GetBillItemById | Query | 1 | Ativa | Resolve os dados de um item de fatura (artigo, IVA); não é chamada por nenhuma automação desta exportação |
-
-Origem: `[Granatum] [Integrations] Lancamentos v1 (Automation) {Active}.json`, `[Granatum] [Integrations] Bill Stage v1 (Webhook) {Active}.json`, `[Granatum] [Integrations] Purchase Order Stage v1 (Webhook) {Active}.json`, `[Granatum] [Integrations] Clients v1 (Automation) {Active}.json`, `[Granatum] [Integrations] Suppliers v1 (Automation) {Active}.json`, `[Granatum] [Integrations] Products v1 (Automation) {Active}.json`, e as queries nomeadas acima.
+| Granatum-GetBillItemById | Query | 1 | Ativa | Resolve os dados de um item de fatura (artigo, IVA) |
 
 #### Como Funciona {#how-it-works}
 
 **Lançamento de um lançamento financeiro** (disparado por webhook, confirmado pela correspondência do id de automação `60d2e209-40d5-4309-a7e2-286c93628daf`): qualquer um dos webhooks dispara `Granatum-Lancamentos` em um evento `StageUpdated` de uma `Bill` ou `PurchaseOrder`. A automação executa `Granatum-GetLancamentoById` para montar o lançamento, envia-o por `POST` ao Granatum (`{host}/v1/lancamentos?access_token=...`) e aplica um patch no documento de origem com o resultado (`PATCH /api/bill/{id}` ou `PATCH /api/purchase-orders/{id}`, dependendo de qual o disparou).
 
-**Sincronização dos dados mestres** (todas sob demanda; nenhum agendador e nenhum webhook desta exportação as dispara):
+**Sincronização dos dados mestres** (todas sob demanda):
 - `Granatum-Clients`: `GET {host}/v1/clientes` do Granatum, resolve cada um com `Granatum-Client` e cria/atualiza o cliente comercial, o cliente de faturamento e a ligação com a empresa (`POST /api/v3/commercial-clients`, `POST /api/v3/billing-clients`, `POST /api/v3/commercial-client-companies`, ou os `PATCH` correspondentes na atualização).
 - `Granatum-Suppliers`: `GET {host}/v1/fornecedores`, resolvidos com `Granatum-Supplier`, `POST /api/v3/suppliers`.
 - `Granatum-Products`: resolve o código de centro de custo/lucro de cada cliente (`Granatum-CentroCustosLucro`), busca-o no Granatum (`GET {host}/v1/centros_custo_lucro/{code}`) e o cria como um produto comercial (`POST /api/v3/commercial-products`).
@@ -105,9 +103,4 @@ Origem: `[Granatum] [Integrations] Lancamentos v1 (Automation) {Active}.json`, `
 
 #### Configuração {#configuration}
 
-- Uma chave de configuração `Config` (nome exato não confirmado além do alias `Config` usado nas automações): guarda o `host` e o `access_token` do Granatum. Os valores não fazem parte da exportação.
-
-#### Questões em Aberto {#open-questions}
-
-- Não é possível determinar pela exportação o que dispara `Granatum-Clients`, `Granatum-Suppliers` e `Granatum-Products` (um agendamento configurado fora do JSON exportado ou uma ação manual).
-- `Granatum-GetBillItemById` não é chamada por nenhuma automação exportada; não é possível determinar se ela é usada por um componente fora desta exportação ou se não é usada.
+- Uma chave de configuração `Config`: guarda o `host` e o `access_token` do Granatum. A agência fornece os valores.

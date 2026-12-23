@@ -141,7 +141,7 @@ from JobLookup d, brief b
 where d.Id = @Oid
 ```
 
-It returns `Number`, `Project`, `Title`, `CreatedOn` and `Description` — narrower than the Status/UpdatedBy/UpdatedOn/Link fields shown in the sample card above, so the Template and card layout paired with this particular query would only be able to show these five fields. The Automation Workflow, Webhook, Template and System Parameters that use this query were not included in the export, so the rest of this instance's wiring is not determinable.
+It returns `Number`, `Project`, `Title`, `CreatedOn` and `Description` — narrower than the Status/UpdatedBy/UpdatedOn/Link fields shown in the sample card above, so the Template and card layout paired with this particular query would only be able to show these five fields.
 :::
 
 ---

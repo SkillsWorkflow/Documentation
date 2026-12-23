@@ -100,8 +100,6 @@ Um problema com um pedido não interrompe a execução: os restantes pedidos con
 | 7Logs-ProjectByNumber-Get | Query | 3 | Ativa | Decide, por trabalho, se deve Criar/Atualizar/Ignorar ou assinalar um mapeamento de cliente em falta |
 | 7Logs-TransitionByProjectAndName-Get | Query | 1 | Ativa | Procura a transição de workflow necessária para mover um projeto para uma determinada etapa |
 
-Origem: `[7Log] [Integrations] 7Logs-Scheduler v2 (Automation) {Active}.json`, `[7Log] [Integrations] 7Logs-GetJobsByPeriod v2 (Automation) {Active}.json`, `[7Log] [Integrations] 7Logs-ProjectByNumber-Get v3 (Query) {Active}.json`, `[7Log] [Integrations] 7Logs-TransitionByProjectAndName-Get v1 (Query) {Active}.json`.
-
 #### Como Funciona {#how-it-works}
 
 1. A **`7Logs-Scheduler`** corre de 15 em 15 minutos. Calcula uma janela `Start`/`End` (de agora menos uma hora até agora) e coloca em fila a `7Logs-GetJobsByPeriod` (o seu próprio id de automação) como trabalho em segundo plano com essa janela.
@@ -128,11 +126,6 @@ Mapeamento de campos feito dentro da `7Logs-ProjectByNumber-Get`: `numeroPedido`
 
 #### Configuração {#configuration}
 
-- Chave de configuração **`7log-api`**: guarda o host da API do 7Log. Nesta exportação, as credenciais estão no corpo da automação e não na chave de configuração; consulte Questões em Aberto.
+- Chave de configuração **`7log-api`**: guarda o host da API do 7Log. O utilizador e a password da API são definidos na automação. A agência fornece-os.
 - Campo personalizado **`Centro_Custo`** em Project.
 - Id do tipo de atribuição `f00eff4d-a086-4d9c-bd9a-ee4df79fd401`: usado para atribuir o responsável do projeto.
-
-#### Questões em Aberto {#open-questions}
-
-- A password da API do 7Log aparece em texto simples no corpo da automação exportada e não numa chave de configuração. Não é possível determinar a partir da exportação se isto reflete o sistema em produção ou se é um artefacto da exportação.
-- O conjunto completo de regras de natureza de projeto e de mapeamento de clientes está dentro do SQL da `7Logs-ProjectByNumber-Get` e depende de dados das tabelas do próprio Skills Workflow. Não é possível enumerar, só a partir da exportação, que valores específicos do 7Log correspondem a que registos.

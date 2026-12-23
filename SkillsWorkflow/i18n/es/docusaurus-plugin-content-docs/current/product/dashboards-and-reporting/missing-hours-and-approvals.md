@@ -1,14 +1,14 @@
 ---
 id: timesheet-approvals-dashboard
-title: Horas de Tiempo en Falta y Aprobaciones Workspace
+title: Workspace Missing Timesheet Hours and Approvals
 description: "Información en tiempo real sobre los usuarios bloqueados por horas faltantes o por aprobaciones faltantes de las hojas de tiempo de sus subordinados."
-sidebar_label: Horas de Tiempo en Falta y Aprobaciones Workspace
+sidebar_label: Workspace Missing Timesheet Hours and Approvals
 sidebar_position: 8
 ---
 
 Este workspace proporciona información en tiempo real sobre los usuarios bloqueados debido a horas faltantes y/o aprobaciones faltantes de las hojas de tiempo de sus subordinados.
 
-Para acceder, seleccione "Horas de Tiempo en Falta y Aprobaciones" en el menú del  Timesheet.
+Para acceder, seleccione "Missing Timesheet Hours and Approvals" en el menú Timesheet.
 
 <figure>
 
@@ -16,27 +16,31 @@ Para acceder, seleccione "Horas de Tiempo en Falta y Aprobaciones" en el menú d
 <figcaption>Workspace Missing Timesheet Hours and Approvals con los gráficos y la lista Blocked and Delinquent Users</figcaption>
 </figure>
 
-El workspace tiene 2 secciones que muestran lo siguiente:
+El workspace tiene gráficos en la parte superior y dos listas debajo.
 
-Gráficos
+## Gráficos
 
-1. Usuarios bloqueados: un gráfico de barras que muestra la cantidad de usuarios bloqueados por horas faltantes y aprobaciones faltantes. Al pasar el cursor sobre la barra se mostrará el número de usuarios.
-2. Usuarios bloqueados por departamento: un gráfico circular que muestra el desglose porcentual por departamento en la cantidad de usuarios bloqueados. Al pasar el cursor sobre el gráfico, se mostrará la cantidad de usuarios bloqueados en el departamento.
-3. Total Horas de tiempo en falta- Un gráfico de barras que muestra el número de horas en mora para Horas faltantes y Aprobaciones faltantes. Al pasar el cursor sobre la barra se mostrará el número de horas de mora.
-4. Horas faltantes por departamento: un gráfico circular que muestra el desglose porcentual por departamento en la cantidad de horas atrasadas. Al pasar el cursor sobre el gráfico, se mostrará el número de horas de morosidad en el departamento.
+1. **Delinquent Users**: un gráfico de barras que muestra la cantidad de usuarios bloqueados por horas faltantes y aprobaciones faltantes. Al pasar el cursor sobre la barra se muestra el número de usuarios.
+2. **Delinquent Users by Department**: un gráfico circular que muestra el porcentaje de esos usuarios en cada departamento. Al pasar el cursor sobre el gráfico se muestra el número de usuarios del departamento.
+3. **Total Hours**: un gráfico de barras que muestra el número de horas atrasadas por horas faltantes y aprobaciones faltantes. Al pasar el cursor sobre la barra se muestra el número de horas.
+4. **Total Hours by Department**: un gráfico circular que muestra el porcentaje de esas horas en cada departamento. Al pasar el cursor sobre el gráfico se muestra el número de horas del departamento.
 
-Lista de usuarios bloqueados y Horas de tiempo en Falta
+## Blocked and Delinquent Users
 
-Una lista que muestra los usuarios bloqueados en cada departamento con las siguientes columnas:
+Una lista de los usuarios, agrupados por departamento, con las siguientes columnas:
 
-- Nombre de usuario –Skills User Nombre bloqueado
-- Nombre de usuario de AD: nombre de usuario de Active Directory del usuario bloqueado
-- Timesheet Required – Casilla de verificación para indicar si se requiere que el usuario bloqueado con timesheets
-- Bloqueado en el sistema: casilla de verificación que muestra que el usuario está bloqueado en Skills
-- Bloqueado en AD: casilla de verificación que muestra que el AD del usuario está bloqueado
-- Razón de Bloqueo – Razón de Morosidad ya sea  Horas de tiempo en falta y aprobaciones
-- Horas faltantes: total de horas en mora hasta la fecha
-- Días que faltan: haga clic en la barra de visualización y aparecerá una ventana que muestra los días que faltan
+- **User**: nombre del usuario.
+- **AD Username**: nombre de usuario de Active Directory del usuario.
+- **Timesheet Required**: casilla que indica si el usuario está obligado a rellenar hojas de tiempo.
+- **Blocked in SW**: casilla que indica que el usuario está bloqueado en Skills Workflow.
+- **Blocked in AD**: casilla que indica que el usuario está bloqueado en Active Directory.
+- **Blocking Reason**: por qué aparece el usuario: horas faltantes o aprobaciones faltantes.
+- **Missing Hours**: total de horas atrasadas hasta la fecha.
+- **Missing Days**: haga clic en **View** para abrir una ventana con los días que faltan.
+
+## Log of Blocking and Unblocking
+
+Una lista de los bloqueos y desbloqueos, con las columnas **User**, **Type**, **Date**, **Time** y **Processed**.
 
 <figure>
 

@@ -256,7 +256,10 @@ module.exports = {
             '/search',
             '**/to-review/**',
             '**/docs/integrations/zonza',
-            '**/docs/integrations/bamboo'
+            '**/docs/integrations/bamboo',
+            '**/docs/product/commercial/crm/create-lead',
+            '**/docs/product/commercial/crm/create-activity',
+            '**/docs/product/commercial/crm/create-estimate'
           ],
           filename: 'sitemap.xml'
         }
@@ -337,7 +340,10 @@ module.exports = {
         // /search-doc.json — can quote stale material back as current documentation.
         excludeRoutes: [
           '**/docs/integrations/zonza',
-          '**/docs/integrations/bamboo'
+          '**/docs/integrations/bamboo',
+            '**/docs/product/commercial/crm/create-lead',
+            '**/docs/product/commercial/crm/create-activity',
+            '**/docs/product/commercial/crm/create-estimate'
         ]
       }
     ]

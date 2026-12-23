@@ -42,7 +42,7 @@ El resultado es que el archivo está en un solo lugar, una sola vez, con un solo
 
 - **Los permisos vienen de Box.** Skills Workflow no concede acceso a los archivos; un usuario ve lo que permite su cuenta de Box.
 - **Cada registro guarda la referencia de su carpeta de Box**, que es lo que enlaza los dos; consulte el campo *Box Folder* más abajo.
-- **La creación de carpetas de cliente está actualmente desactivada** en esta configuración; las carpetas de proyecto y de job no se ven afectadas. Consulte la referencia de la exportación al final de esta página.
+- **La creación de carpetas de cliente está actualmente desactivada** en esta configuración; las carpetas de proyecto y de job no se ven afectadas. Consulte la referencia al final de esta página.
 
 ---
 
@@ -159,7 +159,7 @@ Active la opción: **Enabled**
 | Nombre | Tipo | Versión | Estado | Función |
 | --- | --- | --- | --- | --- |
 | Box - Create client folder | Webhook | 1 | Activo | Se dispara al crearse un Commercial Client |
-| Box - Create client folder | Automatización | 2 | **Desactivada** (`active: false` en la exportación) | Crearía la carpeta de Box del cliente; actualmente está apagada |
+| Box - Create client folder | Automatización | 2 | **Desactivada** (`active: false`) | Crearía la carpeta de Box del cliente; actualmente está apagada |
 | Box - Create job folder | Webhook | 1 | Activo | Se dispara al crearse un Deliverable (job) |
 | Box - Create job folder | Automatización | 3 | Activa | Crea la carpeta de Box del job |
 | Box - Create project folder | Webhook | 1 | Activo | Se dispara al crearse un Project |
@@ -170,10 +170,8 @@ Active la opción: **Enabled**
 | Box | Workspace | 1 (Job) / 2 (Project) / 2 (Commercial Client) | Activo | El panel de Box integrado que se muestra en los registros de Job, Project y Commercial Client |
 | GetParentBoxFolderId | Consulta | 1 | Activa | Busca el id de la carpeta superior de un Deliverable, para anidar la carpeta de un job dentro de la de su proyecto |
 
-Origen: `[Box] [Integrations] Box - Create client folder v1 (Webhook) {Active}.json`, `[Box] [Integrations] Box - Create client folder v2 (Automation) {Active}.json`, `[Box] [Integrations] Box - Create job folder v1 (Webhook) {Active}.json`, `[Box] [Integrations] Box - Create job folder v3 (Automation) {Active}.json`, `[Box] [Integrations] Box - Create project folder v1 (Webhook) {Active}.json`, `[Box] [Integrations] Box - Create project folder v4 (Automation) {Active}.json` (exportado 3 veces, con el mismo contenido), `[Box] [Integrations] Box - Get access token v5 (Automation) {Active}.json`, `[Box] [Integrations] Box - Ziflow - Create temporary shared link v1 (Automation) {Active}.json`, `[Box] [Integrations] Box v1 (System Parameter) {Active}.json`, `[Box] [Integrations] Box v1 (Workspace) {Active}.json`, `[Box] [Integrations] Box v2 (Workspace) {Active}.json` (variantes de job, proyecto y cliente), `[Box] [Integrations] GetParentBoxFolderId v1 (Query) {Active}.json`.
-
 :::caution La creación de carpetas de cliente está desactivada
-A diferencia de las automatizaciones de carpetas de job y de proyecto, `Box - Create client folder` (v2) se exporta con `"active": false`: su webhook sigue Activo y se disparará, pero la automatización a la que llama no creará ninguna carpeta. Tal como se exportó, los nuevos clientes no reciben una carpeta de Box automática; solo los proyectos y los jobs.
+A diferencia de las automatizaciones de carpetas de job y de proyecto, `Box - Create client folder` (v2) se entrega con `"active": false`: su webhook sigue Activo y se disparará, pero la automatización a la que llama no creará ninguna carpeta. Los nuevos clientes no reciben una carpeta de Box automática; solo los proyectos y los jobs.
 :::
 
 ### Cómo Funciona {#how-it-works}
@@ -184,9 +182,5 @@ A diferencia de las automatizaciones de carpetas de job y de proyecto, `Box - Cr
 
 ### Configuración {#configuration}
 
-- Parámetro de Sistema **`Box`**: `DeveloperAccessToken`, `ClientId`, `ClientSecret`, `BoxSubjectId`, `BoxSubjectType`, `GrantType`, `RootFolder`. Los valores están ocultos en la exportación.
+- Parámetro de Sistema **`Box`**: `DeveloperAccessToken`, `ClientId`, `ClientSecret`, `BoxSubjectId`, `BoxSubjectType`, `GrantType`, `RootFolder`. La agencia proporciona los valores.
 - Campo personalizado **`Box Folder`** en Job/Project/Commercial Client: guarda el id de la carpeta de Box.
-
-### Preguntas Abiertas {#open-questions}
-
-- A partir de la exportación no se puede determinar si es intencionado que la creación automática de carpetas de cliente esté desactivada (por ejemplo, porque las carpetas de cliente se crean de otra forma) o si es un descuido.

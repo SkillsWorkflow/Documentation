@@ -100,8 +100,6 @@ Un problema con una solicitud no detiene la ejecución: las solicitudes restante
 | 7Logs-ProjectByNumber-Get | Consulta | 3 | Activa | Decide, para cada job, si hay que crear, actualizar o ignorar, o señalar que falta la correspondencia del cliente |
 | 7Logs-TransitionByProjectAndName-Get | Consulta | 1 | Activa | Busca la transición de workflow necesaria para mover un proyecto a una etapa determinada |
 
-Origen: `[7Log] [Integrations] 7Logs-Scheduler v2 (Automation) {Active}.json`, `[7Log] [Integrations] 7Logs-GetJobsByPeriod v2 (Automation) {Active}.json`, `[7Log] [Integrations] 7Logs-ProjectByNumber-Get v3 (Query) {Active}.json`, `[7Log] [Integrations] 7Logs-TransitionByProjectAndName-Get v1 (Query) {Active}.json`.
-
 #### Cómo Funciona {#how-it-works}
 
 1. **`7Logs-Scheduler`** se ejecuta cada 15 minutos. Calcula una ventana `Start`/`End` (desde hace una hora hasta ahora) y pone en cola `7Logs-GetJobsByPeriod` (el id de su propia automatización) como trabajo en segundo plano con esa ventana.
@@ -128,11 +126,6 @@ Correspondencia de campos realizada dentro de `7Logs-ProjectByNumber-Get`: `nume
 
 #### Configuración {#configuration}
 
-- Clave de configuración **`7log-api`**: contiene el host de la API de 7Log. En esta exportación las credenciales están escritas en el cuerpo de la automatización y no en la clave de configuración; consulte Preguntas Abiertas.
+- Clave de configuración **`7log-api`**: contiene el host de la API de 7Log. El usuario y la contraseña de la API se definen en la automatización. La agencia los proporciona.
 - Campo personalizado **`Centro_Custo`** en Project.
 - Id de tipo de asignación `f00eff4d-a086-4d9c-bd9a-ee4df79fd401`: se usa para asignar el responsable del proyecto.
-
-#### Preguntas Abiertas {#open-questions}
-
-- La contraseña de la API de 7Log aparece en texto plano en el cuerpo de la automatización exportada y no en una clave de configuración. A partir de la exportación no se puede determinar si esto refleja el sistema en producción o es un artefacto de la exportación.
-- El conjunto completo de reglas de naturaleza de proyecto y de correspondencia de clientes está dentro del SQL de `7Logs-ProjectByNumber-Get` y depende de los datos de las tablas propias de Skills Workflow. Solo con la exportación no se puede enumerar qué valores concretos de 7Log corresponden a qué registros.

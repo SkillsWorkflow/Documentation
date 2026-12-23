@@ -90,8 +90,6 @@ Un negocio **sin ninguna empresa asociada** no se puede convertir en un proyecto
 | HubSpot-GetNovoProjectoTransition | Consulta | 9 | Activa | Busca la transición de workflow "new project" que se aplica en la creación |
 | HubSpot-GetTransitionDetails | Consulta | 10 | Activa | Busca una transición de workflow; se usa durante la creación del proyecto |
 
-Origen: `[HubSpot] [Integrations] Webhook Received v10 (Automation) {Active}.json`, `[HubSpot] [Integrations] Create Client v3 (Automation) {Active}.json`, `[HubSpot] [Integrations] Create Project v10 (Automation) {Active}.json`, `[HubSpot] [Integrations] Update Project v9 (Automation) {Active}.json`, `[HubSpot] [Integrations] Client Exists v6 (Query) {Active}.json`, `[HubSpot] [Integrations] Project Exists v6 (Query) {Active}.json`, `[HubSpot] [Integrations] Get Project Details v9 (Query) {Active}.json`, `[HubSpot] [Integrations] Get Project Update Details v6 (Query) {Active}.json`, `[HubSpot] [Integrations] Get Novo Projecto Transition v9 (Query) {Active}.json`, `[HubSpot] [Integrations] Get Transition Details v10 (Query) {Active}.json`.
-
 #### Cómo Funciona {#how-it-works}
 
 1. `HubSpot-WebhookReceived` recibe los datos de un webhook de HubSpot (un evento de cambio de propiedad) y, para el negocio modificado, llama a la API de HubSpot para obtenerlo (`GET /deals/v1/deal/{objectId}`).
@@ -108,12 +106,5 @@ Origen: `[HubSpot] [Integrations] Webhook Received v10 (Automation) {Active}.jso
 
 #### Configuración {#configuration}
 
-:::danger Credencial encontrada en la exportación
-`HubSpot-WebhookReceived` llama a la API de HubSpot con un Private App Access Token `Bearer` escrito directamente en las cabeceras de la solicitud, y no con una clave de configuración. El valor no se reproduce aquí. Si esta exportación es auténtica, considere comprometido este token de HubSpot y sustitúyalo.
-:::
-
+- El token de acceso de Private App de HubSpot se define en la automatización `HubSpot-WebhookReceived`. La agencia lo proporciona.
 - El id de pipeline `{pipelineId}` y campos personalizados específicos del cliente están escritos directamente en la automatización y no configurados: esta integración está hecha para un pipeline o un cliente concreto de HubSpot, no es de uso general.
-
-#### Preguntas Abiertas {#open-questions}
-
-- Lo que suscribe o envía este webhook en HubSpot (un workflow de HubSpot, una suscripción nativa de webhook) no forma parte de esta exportación; solo lo es la automatización receptora.

@@ -68,16 +68,16 @@ Specifies which Users to show in each Team.
 
 ```sql
 select u.Oid as UserId,
-           u.Name as Username,
+           u.Name as UserName,
            u.[Name] as [Name],
-           u.HasImage as UserhasImage,
+           u.HasImage as UserHasImage,
            uty.Name as TypologyName,
            dep.Name as DepartmentName
 from   [User] u
-                left join UserTypology uty on u.Typology = uty. [0id]
-                left join Department dep on .Department = dep. [Oid]
+                left join UserTypology uty on u.Typology = uty.[Oid]
+                left join Department dep on u.Department = dep.[Oid]
 where  u.[Name] like concat('%', @SearchValue, '%') or @SearchValue = ''
-order bY u.[Name]
+order by u.[Name]
 
 ```
 

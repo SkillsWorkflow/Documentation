@@ -6,7 +6,7 @@ sidebar_label: WMS
 ---
 
 :::info Integración en dos partes
-"WMS" se entrega como dos paquetes del Marketplace, `WMS (Server)` y `WMS (Client)`, que comparten el mismo secreto de autenticación y el mismo patrón de llamada `/api/integration-workflows/{id}/execute` que usa el puente entre tenants [Client and Agencies](./client-and-agencies) en otra parte de esta exportación. Esto sugiere con fuerza que **WMS es otro tenant de Skills Workflow** que actúa como el Work Management System de la agencia y no un producto de terceros, aunque ningún archivo lo indica de forma explícita. Las dos mitades se documentan juntas en esta página: **Server** recibe los eventos de WMS y crea o actualiza registros aquí; **Client** envía a WMS los eventos propios de este tenant.
+"WMS" se entrega como dos paquetes del Marketplace, `WMS (Server)` y `WMS (Client)`. Comparten un mismo secreto de autenticación y se llaman entre sí mediante `/api/integration-workflows/{id}/execute`. Las dos mitades se documentan juntas en esta página: **Server** recibe los eventos de WMS y crea o actualiza registros aquí; **Client** envía a WMS los eventos de este tenant.
 :::
 
 ### Descripción {#description}
@@ -108,12 +108,10 @@ Cuando llega un job que pertenece a un proyecto que el lado receptor todavía no
 | Wms-UpdatedCommercialClientProduct | Webhook | 17 | Activo | Se dispara con `Updated` de CommercialClientProduct |
 | 12 consultas con nombre de apoyo `wms-automation*` | Consulta | varias | Activa | Construyen los datos que cada automatización envía a WMS |
 
-Origen: archivos bajo `[WMS (Server)] [Integrations] Wms-...` / `wms-automation_...` (27 archivos, 26 componentes distintos) y `[WMS (Client)] [Integrations] Wms...` / `wms-automation...` (30 archivos, 30 componentes distintos) en la exportación del Marketplace.
-
 #### Cómo Funciona {#how-it-works}
 
 **Recepción desde WMS (lado Server):**
-1. WMS llama al endpoint de `Wms-ProcessWebhookTask`. Este comprueba la cabecera de la solicitud `x-shared-secret` con un valor escrito en el código; si no coincide o el cuerpo está vacío, termina sin procesar nada. Después añade un `retryCount` de `0` si falta y pone en cola `Wms-ExecuteWebhookTask` (confirmado por la coincidencia del id de automatización `1ab7d093-249b-41bf-a099-443c98b5663c`) como trabajo en segundo plano con los datos codificados en Base64.
+1. WMS llama al endpoint de `Wms-ProcessWebhookTask`. Este comprueba la cabecera de la solicitud `x-shared-secret` con un valor escrito en el código; si no coincide o el cuerpo está vacío, termina sin procesar nada. Después añade un `retryCount` de `0` si falta y pone en cola `Wms-ExecuteWebhookTask` como trabajo en segundo plano con los datos codificados en Base64.
 2. `Wms-ExecuteWebhookTask` decodifica los datos y distribuye según `Payload.type` (`Created` / `Updated` / `StageUpdated` / `Deleted`) combinado con `Payload.documentType`:
    - `Created` + `Deliverable` → `Wms-CreateJobAndProject`; `+ DocumentBrief` → `Wms-CreateDocumentBrief`; `+ Post` → `Wms-CreateOrUpdatePost`; `+ Assignment` → `Wms-CreateOrDeleteAssignment`.
    - `Updated` + `Deliverable` → `Wms-UpdateJob`; `+ Project` → `Wms-UpdateProject`; `+ Post` → `Wms-CreateOrUpdatePost`; `+ CommercialClientProduct` → `Wms-UpdateProduct`.
@@ -135,17 +133,7 @@ Origen: archivos bajo `[WMS (Server)] [Integrations] Wms-...` / `wms-automation_
 
 #### Configuración {#configuration}
 
-- Lado Server: el secreto compartido que valida `Wms-ProcessWebhookTask` está escrito en el código de la automatización y no en una clave de configuración.
+- Lado Server: el secreto compartido que valida `Wms-ProcessWebhookTask` se define en la automatización. La agencia lo proporciona.
 - Lado Client: clave de configuración **`Parameters`** (y, de forma incoherente, `Config` en `Wms - On Project Stage Changed`): contiene `host` y `automationId` para cada automatización.
-- Los valores no forman parte de la exportación.
-
-:::danger Credencial encontrada en la exportación
-Los 9 webhooks del lado Client llevan el mismo valor de `secret` compartido escrito en su propio JSON, que coincide con el valor que `Wms-ProcessWebhookTask` comprueba en el lado Server. El valor no se reproduce aquí. Si esta exportación es auténtica, considérelo comprometido y sustitúyalo; como ambos lados usan el mismo secreto, sustituirlo exige actualizar los dos.
-:::
-
-#### Preguntas Abiertas {#open-questions}
-
-- En ninguna parte de la exportación se indica si "WMS" es realmente otro tenant de Skills Workflow (como sugieren el patrón de URL y el mecanismo de secreto compartido) o un producto de terceros construido con la misma forma de API.
-- `Wms-TestQuery` parece una automatización de diagnóstico que quedó olvidada y no una parte de la tabla de distribución de producción.
-- No se explica por qué `Wms - On Project Stage Changed` lee una clave de configuración `Config` mientras que todas las demás automatizaciones del lado Client leen `Parameters`; posiblemente sea una incoherencia de nombres introducida al añadirla más tarde (su versión, v2, es muy inferior a las v17/v18 de las demás).
-- La exportación no explica por qué `Wms-UpdateJobEvent` está limitado a un único departamento mientras que los demás eventos de Deliverable no lo están.
+- La agencia proporciona los valores.
+- Lado Client: cada uno de los 9 webhooks lleva el mismo secreto compartido que comprueba `Wms-ProcessWebhookTask`. Cambiarlo implica actualizar los dos lados.

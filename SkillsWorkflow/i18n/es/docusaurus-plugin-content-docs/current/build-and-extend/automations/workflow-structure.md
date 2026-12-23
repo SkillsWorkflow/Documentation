@@ -46,7 +46,7 @@ Cada acción lleva un `actionType` y un `name`, y el `name` es la forma en que e
 { "actionType": "Result", "name": "Exit" }
 ```
 
-La bifurcación funciona de otra manera: [`Case`](/docs/build-and-extend/automations/actions#case) sustituye `next` por `nextActions`, una lista de ramas candidatas, y una de ellas puede marcarse con `{ "default": true }`.
+La bifurcación funciona de otra manera: [`Case`](/docs/build-and-extend/automations/actions#case) sustituye `next` por `nextActions`, una lista de ramas candidatas, y exactamente una de ellas debe marcarse con `{ "default": true }`.
 
 ## Reglas que un workflow debe cumplir {#rules-a-workflow-must-satisfy}
 
@@ -56,8 +56,7 @@ Se comprueban cuando se guarda el workflow. Un workflow que incumple alguna de e
 - Al menos una acción `Result`.
 - Los nombres de las acciones son únicos dentro del workflow y dentro de cada sub-workflow.
 - Cada `next` nombra una acción que existe.
-- `Result` no debe llevar `next`.
-- Ningún ciclo sin salida.
+- Sin ciclos: una acción no puede llevar de vuelta a una acción que ya está en su camino.
 
 Los workflows programados añaden sus propias reglas, que se enumeran en [Programaciones](/docs/build-and-extend/automations/triggers#schedules).
 
@@ -91,15 +90,15 @@ Recurra a uno cuando las mismas pocas acciones se repitan, y siempre que necesit
 
 ## Cuando una acción falla {#when-an-action-fails}
 
-Algunas acciones aceptan `nextOnError` junto a `next`. Cuando la acción falla, la cadena continúa en la acción que nombra `nextOnError` en lugar de detenerse. Úselo para los fallos de los que puede recuperarse: recurrir a un valor predeterminado, registrar y continuar, o devolver desde `Result` un error bien pensado.
+Una acción que falla termina la ejecución. `nextOnError` no es una ruta de error general: solo lo usa [`ValidateJson`](/docs/build-and-extend/automations/actions#jsonvalidation). Cuando al payload que comprueba le falta una propiedad obligatoria, la cadena continúa en la acción que nombra `nextOnError`, y la lista de problemas se guarda con el nombre de la acción.
 
-Sin `nextOnError`, una acción que falla termina la ejecución.
+Para tratar usted mismo una llamada fallida, deje `ensureSuccessStatusCode` desactivado en la acción `Rest` y bifurque según su código de estado con `Case`.
 
 ## Prácticas que conviene mantener {#practices-worth-keeping}
 
 Conserve solo los campos que una acción necesita y quite los que quedan en null. Un workflow exportado lleno de propiedades sin usar es difícil de leer y oculta los campos que importan.
 
-Dé a `Case` una rama predeterminada. Sin ella, una prueba que no coincide es un callejón sin salida.
+Dirija la rama predeterminada de `Case` a una acción que trate lo inesperado. Un `Case` sin rama predeterminada se rechaza al guardar el workflow.
 
 Nombre las acciones por lo que hacen y no por lo que son. `FetchSuppliers` le dice más al siguiente lector que `Rest1`, y el nombre es lo que citarán todas las expresiones posteriores.
 

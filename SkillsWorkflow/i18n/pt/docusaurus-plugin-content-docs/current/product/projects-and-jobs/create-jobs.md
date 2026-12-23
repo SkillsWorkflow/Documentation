@@ -1,83 +1,73 @@
 ---
 id:  create-jobs
-title: Como criar atividades
-description: "Para criar uma nova atividade, navegue até ao módulo “Projetos”."
-sidebar_label: Criar Atividades
+title: Criar Jobs
+description: "Para criar um novo job, navegue até ao módulo “Projetos”."
+sidebar_label: Criar Jobs
 sidebar_position: 2
 ---
 
-1. Para criar uma nova atividade, navegue até ao módulo "Projetos".
-
-2. Selecione o projeto onde deseja criar o novo job e clique no "+" no canto superior direito
-
-3. Se quiser criar uma atividade dentro de outra atividade, pode ir a tab Atividades dentro do Projeto, selecionar uma delas e clicar no "+"
-
-4. Preencher o formulário de criação
-
-- Título - Nome que gostará de atribuir á atividade.
-- Departamento - Departamento/Disciplina a que a sua atividade pertence.
-- Tipo - Tipo de trabalho que pretende criar (ex. TVC, Radio, Imprensa, etc.)
-- Início/ Fim - Selecione quando a atividade se inicia e acaba.
-
+1. Para criar um novo job, navegue até ao módulo "Projetos".
+2. Selecione o projeto ativo no qual quer incluir o novo job e clique no "+" no canto superior direito.
+3. Se quiser criar um job dentro de outro job, vá ao separador Entregas na página do projeto, selecione um job e clique na opção "+".
+4. Preencha o formulário do popup de criação do job.
+   - **Título** - Nome que quer dar ao job.
+   - **Departamento** - Departamento/Centro de custo a que o job pertence.
+   - **Tipo** - Tipo de job que quer criar (ex.: TVC, Imprensa, etc.)
+   - **Início/Fim** - Escolha quando o job começa e quando termina.
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-1.png)
-<figcaption>Popup de criação de atividade com os campos Título, Departamento, Tipo e datas de início e de fim</figcaption>
+<figcaption>Popup de criação de job com os campos Título, Departamento, Tipo e datas de início e de fim</figcaption>
 </figure>
 
-### Adicionar briefing
+5. Depois de preencher todos os campos, clique na opção de confirmação (o visto).
 
-1. Você pode escrever um resumo com toda a informação e requisitos do cliente.
-2. Adicione toda a informação necessária dentro do novo popup de criação de actividade
+### Adicionar briefing e carregar ficheiros
 
-### Adicionar ficheiros
-
-1. Você pode também adicionar ficheiros à descrição da atividade simplesmente arrastando dentro do popup, ou clicando no quadrado tracejado.
-2. Será útil para adicionar documentos de briefing ou apresentações. Em qualquer formato. (Word, PPT, Excel, PDF, etc.)
+1. Escreva toda a informação na descrição, dentro do popup de criação do novo job.
+2. Pode alterar o briefing em qualquer altura. Para isso, clique na opção "Editar".
+3. Também pode anexar ficheiros, como briefings, imagens e e-mails, arrastando-os ou clicando no quadrado tracejado.
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-2.png)
-<figcaption>Popup de criação de atividade com o briefing escrito e um ficheiro anexado</figcaption>
+<figcaption>Popup de criação de job com o briefing escrito e um ficheiro anexado</figcaption>
 </figure>
 
-### Ativar a Atividade
+:::info
+Depois de preencher toda a informação, tem de ativar o job
+:::
 
-Depois de preencher todos os campos, verifique que ativa a atividade
+### Ativar o job
 
-1. Para ativar a atividade e gerar um número, pressione a pequena seta azul para avançar.
-2. Irá aparecer uma janela com a mensagem que a atividade foi corretamente criada.
-
+1. Para ativar o job e gerar o respetivo número, feche o formulário clicando no visto e depois, no canto inferior direito do popup, clique na pequena seta azul.
+2. Aparece um aviso a dizer que o job foi criado com sucesso. Clique nessa mensagem para ir diretamente para o job.
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-3.png)
-<figcaption>Popup de criação de atividade com a seta no canto inferior direito que ativa a atividade</figcaption>
+<figcaption>Popup de criação de job com a seta no canto inferior direito que ativa o job</figcaption>
 </figure>
 
 
-### Altere a etapa da Atividade
+### Alterar a etapa do job
 
-1. Certifique-se que depois de criar sua Atividade avança no processo, alterando a etapa da Atividade.
-
-2. Para isso basta selecionar a opção ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-2.png) e selecionar uma das opções disponíveis.
+1. Depois de ativar o job, tem de continuar a fazê-lo avançar, alterando a etapa do job.
+2. Para isso, clique no símbolo ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-2.png) e selecione uma das opções disponíveis.
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-4.png)
-<figcaption>Opções de etapa da atividade, com "Send to PM"</figcaption>
+<figcaption>Opções de etapa do job, com "Send to PM"</figcaption>
 </figure>
 
-### Atribuir uma equipe responsável pelo trabalho
+### Adicionar pessoas à equipa do job
 
-1. Você pode escolher quem é responsável pela atividade, os executores e outros funcionários associados à atividade, clicando no lápis da opção existente na caixa "Equipe". Esta opção depende do perfil que cada usuário tem.
-
-2. Adicione ou remova funcionários pressionando o símbolo do lápis.
-
-3. Confirme a caixa com a lista dos usuários.
-
-4. Selecione os usuários que busca e os adicione na equipe.
+1. Se tiver acesso para alterar a equipa, vê o símbolo Add Assignment por baixo da secção do briefing.
+2. Adicione ou remova pessoas em cada um dos grupos clicando no lápis.
+3. Aparece uma lista pendente com os utilizadores.
+4. Selecione os utilizadores que pretende e clique no visto para os adicionar à equipa.
 
 <figure>
 
@@ -86,29 +76,26 @@ Depois de preencher todos os campos, verifique que ativa a atividade
 </figure>
 
 
-### Adicione novo ficheiro na sua Atividade
+### Adicionar um novo ficheiro ao job
 
-1. Para adicionar novo ficheiro terá de selecionar a opção ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-1.png) e submeter seu post.
-
-2. O ficheiro irá aparecer automaticamente no feed da Atividade, permitindo baixar o mesmo facilmente.
-
-3. Verifique todos os ficheiros na aba "Ficheiros".
+1. Para adicionar um novo ficheiro ao job, clique no símbolo ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-1.png) e submeta a publicação.
+2. O ficheiro aparece automaticamente no feed do job, onde o pode descarregar facilmente.
+3. Também pode consultar todos os ficheiros relacionados com o job no separador "Ficheiros".
 
 <figure>
 
 ![img-box-shadow](/img/university/project-management/project-management-lesson2-6.png)
-<figcaption>Feed da atividade com um ficheiro carregado, que também aparece no painel FILES</figcaption>
+<figcaption>Feed do job com um ficheiro carregado, que também aparece no painel FILES</figcaption>
 </figure>
 
 :::info
-Para notificar um usuário da equipe sobre um novo comentário, ou outros temas relacionados com a Atividade, use a opção "Notificações".
+Para notificar alguém da sua equipa sobre uma nova publicação ou sobre assuntos relacionados com o job, pode usar a opção "Notificações".
 :::
 
-### Notifications
+### Notificações {#notifications}
 
-1. Pressione a opção ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-3.png) e selecione os usuários que pretende notificar.
-
-2. O usuário será marcados nesse comentário e será enviada uma notificação.
+1. Para isso, clique no símbolo ![img-symbol-box-shadow](/img/university/project-management/project-management-lesson2-symbol-3.png) e selecione os utilizadores que quer notificar.
+2. O utilizador é identificado nesse comentário e é enviada uma notificação.
 
 <figure>
 
@@ -116,19 +103,14 @@ Para notificar um usuário da equipe sobre um novo comentário, ou outros temas 
 <figcaption>Publicação que marca um utilizador a notificar, com um comentário</figcaption>
 </figure>
 
-:::info
-At the top of the page you will be able to find various tabs with information about this Job.
-:::
+### No topo da página encontra vários separadores com informação sobre este job.
 
-- **Feed** - Ações e comentários da atividade.
-
-- **Atividades** -  Lista de atividades relacionados com a sua atividade principal.
-
-- **Arquivos** - P Todos os arquivos subidos na atividade.
-
-- **História** - Lista de todas as alterações às etapas. Verifique por exemplo quem criou a atividade e quando
-
-- **Outros** - Poderá encontrar outras opções do sistema dependendo dos seus acessos.
+- **Feed** - Atividade e comentários relacionados com o job.
+- **Entregas** - Lista dos jobs que pertencem a este job.
+- **Ficheiros** - Todos os ficheiros carregados neste projeto aparecem neste separador.
+- **Histórico** - Registo das alterações de etapa. Pode ver, por exemplo, quem criou o projeto e quando.
+- **Informação Adicional** - Todos os campos não standard do job.
+- **Outros** - Pode encontrar outros separadores, dependendo dos módulos do sistema a que tem acesso.
 
 ## Artigos relacionados
 

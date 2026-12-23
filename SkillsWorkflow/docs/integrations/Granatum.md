@@ -85,15 +85,13 @@ The same mechanism serves both document types, so money owed to the agency and m
 | Granatum-Supplier | Query | 1 | Active | Resolves an existing supplier for the Suppliers sync |
 | Granatum-CentroCustosLucro | Query | 1 | Active | Lists clients' cost/profit-center codes to resolve against Granatum |
 | Granatum-GetLancamentoById | Query | 1 | Active | Builds the financial-entry payload for a Bill or Purchase Order |
-| Granatum-GetBillItemById | Query | 1 | Active | Resolves a bill item's data (article, VAT) — not called by any automation in this export |
-
-Source: `[Granatum] [Integrations] Lancamentos v1 (Automation) {Active}.json`, `[Granatum] [Integrations] Bill Stage v1 (Webhook) {Active}.json`, `[Granatum] [Integrations] Purchase Order Stage v1 (Webhook) {Active}.json`, `[Granatum] [Integrations] Clients v1 (Automation) {Active}.json`, `[Granatum] [Integrations] Suppliers v1 (Automation) {Active}.json`, `[Granatum] [Integrations] Products v1 (Automation) {Active}.json`, and the named queries above.
+| Granatum-GetBillItemById | Query | 1 | Active | Resolves a bill item's data (article, VAT) |
 
 #### How It Works
 
 **Posting a financial entry** (webhook-triggered, confirmed by matching automation id `60d2e209-40d5-4309-a7e2-286c93628daf`): either webhook fires `Granatum-Lancamentos` on a `StageUpdated` event for a `Bill` or `PurchaseOrder`. The automation runs `Granatum-GetLancamentoById` to build the entry, `POST`s it to Granatum (`{host}/v1/lancamentos?access_token=...`), and patches the source document with the result (`PATCH /api/bill/{id}` or `PATCH /api/purchase-orders/{id}` depending on which fired it).
 
-**Syncing master data** (all on-demand — no scheduler and no webhook in this export triggers them):
+**Syncing master data** (all on demand):
 - `Granatum-Clients`: `GET {host}/v1/clientes` from Granatum, resolves each against `Granatum-Client`, and creates/updates the commercial client, billing client and their company link (`POST /api/v3/commercial-clients`, `POST /api/v3/billing-clients`, `POST /api/v3/commercial-client-companies`, or the matching `PATCH`es on update).
 - `Granatum-Suppliers`: `GET {host}/v1/fornecedores`, resolved against `Granatum-Supplier`, `POST /api/v3/suppliers`.
 - `Granatum-Products`: resolves each client's cost/profit-center code (`Granatum-CentroCustosLucro`), fetches it from Granatum (`GET {host}/v1/centros_custo_lucro/{code}`), and creates it as a commercial product (`POST /api/v3/commercial-products`).
@@ -105,9 +103,4 @@ Source: `[Granatum] [Integrations] Lancamentos v1 (Automation) {Active}.json`, `
 
 #### Configuration
 
-- A `Config` configuration key (exact name not confirmed beyond the `Config` alias used in the automations) — holds Granatum's `host` and `access_token`. Values are not part of the export.
-
-#### Open Questions
-
-- What triggers `Granatum-Clients`, `Granatum-Suppliers` and `Granatum-Products` (a schedule configured outside the exported JSON, or a manual action) is not determinable from the export.
-- `Granatum-GetBillItemById` isn't called by any exported automation — whether it's used by a component outside this export or is unused isn't determinable.
+- A `Config` configuration key — holds Granatum's `host` and `access_token`. The agency supplies the values.

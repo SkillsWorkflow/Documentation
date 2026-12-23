@@ -19,8 +19,6 @@ For what this integration does and how it is configured, see **[Banco Central do
 
 The automation has one sub-workflow, `UpdateCurrencyRateSW`, run once for each matched currency.
 
-Source: `BancoCentralBrazil-ExchangeRates - (Automation v4).json`.
-
 ---
 
 ### How It Works

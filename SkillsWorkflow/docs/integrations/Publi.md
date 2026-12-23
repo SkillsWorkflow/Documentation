@@ -63,8 +63,6 @@ An estimate that has already been sent is **not sent again** if it changes stage
 | Publi-EstimateById | Query | 2 | Active | Builds the full estimate+bills payload ("orçamento") sent to Publi |
 | Publi-EstimateDivisionExternalId | Query | 1 | Active | Looks up the division's external id, used to log into Publi as the right "empresa" |
 
-Source: `[Publi] [Integrations] Publi-EstimateWithBills-Integrate v1 (Automation) {Active}.json`, `[Publi] [Integrations] Publi-Estimate-StageUpdated v1 (Webhook) {Active}.json`, `[Publi] [Integrations] Publi-EstimateById v2 (Query) {Active}.json`, `[Publi] [Integrations] Publi-EstimateDivisionExternalId v1 (Query) {Active}.json`.
-
 #### How It Works
 
 1. The webhook listens for `StageUpdated` on `Skill.Module.BusinessObjects.Estimate` where `toWorkflowStageName` equals "Integrado", and fires `Publi-EstimateWithBills-Integrate` (matching automation id `ff2184c4-f71b-4640-82ff-e13a0654885e`).
@@ -80,9 +78,4 @@ Source: `[Publi] [Integrations] Publi-EstimateWithBills-Integrate v1 (Automation
 
 #### Configuration
 
-- Configuration key **`publi-integration`** — holds the Publi host (`host`), login (`usuario`), and password (`senha`). Values are not part of the export.
-
-#### Open Questions
-
-- The exact shape and field mapping of the "orçamento" JSON built by `Publi-EstimateById` (beyond the tables it joins — bills, bill items, supplier, client, contract, currency) is not fully determinable without the query's full SQL text.
-- What "already integrated" (`operation` other than `INCLUSAO`) means for a re-triggered stage change, and whether updates are ever resent, is not determinable from the export.
+- Configuration key **`publi-integration`** — holds the Publi host (`host`), login (`usuario`), and password (`senha`). The agency supplies the values.

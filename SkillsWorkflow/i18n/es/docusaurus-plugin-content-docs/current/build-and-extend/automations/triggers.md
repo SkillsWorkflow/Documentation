@@ -25,7 +25,7 @@ Un [webhook](/docs/build-and-extend/api/webhooks) puede nombrar un Automation Wo
   "Path": "/api/tenants/{tenantId}/integration-workflows/{AutomationId}/execute",
   "Method": "POST",
   "Query": {
-    "TenantName": ["playground-dev"]
+    "TenantName": ["example"]
   },
   "Headers": {
     "Accept": ["application/json"]
@@ -50,8 +50,8 @@ Un workflow puede llevar un bloque `scheduler` y ejecutarse con una cadencia, si
 
 | Campo | Significado |
 |---|---|
-| `unit` | Cuántos periodos hay entre ejecuciones. Debe ser mayor que cero. |
-| `periodicity` | `Minutes`, `Hours`, `Days`, `Weeks` o `Months`. |
+| `unit` | Cuántos periodos hay entre ejecuciones. No puede ser cero. |
+| `periodicity` | `Minutely`, `Hourly`, `Daily`, `Weekly` o `Monthly`. |
 | `startDateUtc` | Cuándo empieza la programación. No se puede dejar en su valor predeterminado. |
 | `userId` | El usuario con el que se ejecuta. No puede ser un GUID vacío. |
 | `isActive` | Si la programación está actualmente en ejecución. |
@@ -65,7 +65,7 @@ Un workflow puede llevar un bloque `scheduler` y ejecutarse con una cadencia, si
   "requiresAuthentication": false,
   "scheduler": {
     "unit": 6,
-    "periodicity": "Hours",
+    "periodicity": "Hourly",
     "startDateUtc": "2026-01-05T02:00:00Z",
     "userId": "0f3b9c21-6d0e-4a55-9d6c-0b1f8b7d2a44",
     "isActive": true

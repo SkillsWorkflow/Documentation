@@ -13,13 +13,15 @@ Can have access in two ways:
 
 2. If a function already exists and the context parameter isn't declared, it could be added manually.
 
-WorkspaceContext is a function that has three main properties:
+WorkspaceContext is an object with seven properties:
 
-- Set
-- Get
-- Subscribe
-- Definition
-- ComponentDefinition
+- `set` - stores a value in a context variable
+- `get` - reads a context variable
+- `subscribe` - listens for changes to a context variable
+- `unsubscribe` - stops listening to a context variable
+- `definition` - the definition of the current workspace
+- `componentDefinition` - the definition of the component the function belongs to
+- `currentDocument` - the document currently open
 
 :::note
 It allows you to set a context variable in a workspace and access that variable in another workspace under the same routing scope.
@@ -129,7 +131,7 @@ Subscribe the context's variable you want to listen
     <tbody>
         <tr className="selected">
             <td><code>callBack</code></td>
-            <td>String</td>
+            <td>Function</td>
             <td>true</td>
             <td>A callBack function</td>
         </tr>
@@ -139,7 +141,7 @@ Subscribe the context's variable you want to listen
 #
 
 ```js
- workspaceContext.get('name', callBack function(){});
+workspaceContext.subscribe("name", function (value) {});
 ```
 
 ![img-box-shadow](/img/responses/context_subscribe_usage.png)

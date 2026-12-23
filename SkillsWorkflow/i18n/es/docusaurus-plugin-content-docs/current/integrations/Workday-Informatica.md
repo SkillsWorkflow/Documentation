@@ -90,8 +90,6 @@ En cada caso ocurren dos cosas: se envía una **notificación por correo electr�
 | Workday-CCWAbsence-Validate-Get | Consulta | 3 | Activa | La misma validación para los registros de periodos de ausencia (CCW) |
 | Workday-Companies-Get | Consulta | 2 | Activa | Lista las empresas (por un filtro de nombre de empresa, excluidas algunas) a las que se aplica esta integración |
 
-Origen: `[Workday Informatica] [Integrations] Workday - Absence v3 (Automation) {Active}.json`, `[Workday Informatica] [Integrations] Workday - CCW v2 (Automation) {Active}.json`, `[Workday Informatica] [Integrations] Workday-Absence-Validate-Get v3 (Query) {Active}.json`, `[Workday Informatica] [Integrations] Workday-CCWAbsence-Validate-Get v3 (Query) {Active}.json`, `[Workday Informatica] [Integrations] Workday-Companies-Get v2 (Query) {Active}.json`.
-
 #### Cómo Funciona {#how-it-works}
 
 Las dos automatizaciones siguen la misma forma y llaman a los endpoints de integración de Workday alojados en Informatica:
@@ -117,11 +115,6 @@ Las dos automatizaciones siguen la misma forma y llaman a los endpoints de integ
 
 #### Configuración {#configuration}
 
-- Clave de configuración **`workday-informatica`**: contiene `AuthUrl`, `AuthorizationHeader` (credenciales de autenticación Basic) y `BaseUrl`. Los valores no forman parte de la exportación.
+- Clave de configuración **`workday-informatica`**: contiene `AuthUrl`, `AuthorizationHeader` (credenciales de autenticación Basic) y `BaseUrl`. La agencia proporciona los valores.
 - Programador: Absence se ejecuta a diario; CCW se ejecuta cada 6 horas.
-- Los destinatarios de los errores y las notificaciones están escritos en el cuerpo de las automatizaciones (el equipo de integraciones de Skills Workflow y un buzón del cliente) y no configurados.
-
-#### Preguntas Abiertas {#open-questions}
-
-- "CCW" no se explica en ninguna parte de la exportación; su significado exacto (una categoría de periodo de ausencia de Workday) no se puede determinar.
-- Las reglas de validación precisas de `Workday-Absence-Validate-Get` / `Workday-CCWAbsence-Validate-Get` (cómo se producen los errores `vacationType`, `year` y `delete-missing`) dependen de su SQL completo, que combina varias tablas internas de vacaciones y tipologías que aquí no se han explorado por completo.
+- Los destinatarios de errores y notificaciones se definen en las automatizaciones.

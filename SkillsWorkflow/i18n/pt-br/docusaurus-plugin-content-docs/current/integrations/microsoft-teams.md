@@ -141,7 +141,7 @@ from JobLookup d, brief b
 where d.Id = @Oid
 ```
 
-Ela retorna `Number`, `Project`, `Title`, `CreatedOn` e `Description`, um conjunto mais restrito do que os campos Status/UpdatedBy/UpdatedOn/Link mostrados no cartão de exemplo acima, de modo que o Template e o layout do cartão usados com esta query em particular só conseguiriam mostrar estes cinco campos. O Automation Workflow, o Webhook, o Template e os System Parameters que usam esta query não foram incluídos na exportação, então o restante da ligação desta instância não pode ser determinado.
+Ela retorna `Number`, `Project`, `Title`, `CreatedOn` e `Description`, um conjunto mais restrito do que os campos Status/UpdatedBy/UpdatedOn/Link mostrados no cartão de exemplo acima, de modo que o Template e o layout do cartão usados com esta query em particular só conseguiriam mostrar estes cinco campos.
 :::
 
 ---

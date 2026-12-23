@@ -73,9 +73,7 @@ Sending the fuller record only on first entry keeps the ongoing traffic light wh
 | Visto-StageChanged (package name `Zappier-OnJobStageUpdated`) | Webhook | 3 | Active | Fires the automation on Deliverable stage changes |
 | Visto-JobById-Get (package name `Zappier-GetJobById`) | Query | 5 | Active | Builds the full job payload, used the first time a job enters the flow |
 | Visto-JobStageUpdate-Get | Query | 2 | Active | Builds a lighter stage-update payload, used for subsequent stage changes |
-| Visto-JobTransition-Get | Query | 2 | Active | Present in this package but not called by the exported automation |
-
-Source: `[Zappier] [Integrations] Zappier-CreateJob v3 (Automation) {Active}.json`, `[Zappier] [Integrations] Zappier-OnJobStageUpdated v3 (Webhook) {Active}.json`, `[Zappier] [Integrations] Zappier-GetJobById v5 (Query) {Active}.json`, `[Zappier] [Integrations] Visto-JobStageUpdate-Get v2 (Query) {Active}.json`, `[Zappier] [Integrations] Visto-JobTransition-Get v2 (Query) {Active}.json`.
+| Visto-JobTransition-Get | Query | 2 | Active | Present in this package but not called by its automation |
 
 #### How It Works
 
@@ -84,9 +82,7 @@ Source: `[Zappier] [Integrations] Zappier-CreateJob v3 (Automation) {Active}.jso
    - "Enviado para Arizona" **and** the job came **from** "Devolvido Arizona" → treated as a stage update (`Visto-JobStageUpdate-Get`).
    - "Enviado para Arizona" from any other stage → treated as a new job entering the flow (`Visto-JobById-Get`, the fuller payload).
    - "Em Ajuste Arizona", "Em aprovação Arizona" or "Aprovado Arizona" → always a stage update (`Visto-JobStageUpdate-Get`).
-3. Either way, the resulting payload is `POST`ed as JSON to a Zapier "catch hook" URL (`https://hooks.zapier.com/hooks/catch/<account>/<hook>/`) — Zapier then presumably relays it into Visto, though what Zapier does with it isn't part of this export.
-
-This lines up with the `Visto-JobStageUpdate-Get` query documented on the [Visto](./visto) page as "referenced but not exported" — it's exported here, under this differently-named package, and resolves that page's open question about what sends stage updates to Visto.
+3. Either way, the resulting payload is `POST`ed as JSON to a Zapier "catch hook" URL (`https://hooks.zapier.com/hooks/catch/<account>/<hook>/`).
 
 #### External System Contact Points
 
@@ -95,9 +91,4 @@ This lines up with the `Visto-JobStageUpdate-Get` query documented on the [Visto
 
 #### Configuration
 
-- The Zapier catch-hook URL is hardcoded in the automation rather than configured via a configuration key.
-
-#### Open Questions
-
-- What the Zapier "Zap" behind that catch-hook URL actually does with the payload (forward to Visto, transform it, etc.) is entirely outside this export.
-- The query versions here (`Visto-JobStageUpdate-Get` v2, `Visto-JobTransition-Get` v2) are older than the versions exported under the `Visto` module (v5, v3) with the same names — whether this package is running stale copies or the two are meant to diverge is not determinable.
+- The Zapier catch-hook URL is set in the automation. The agency supplies it.

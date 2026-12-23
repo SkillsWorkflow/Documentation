@@ -90,8 +90,6 @@ In each case two things happen: an **e-mail notification** is sent, and the atte
 | Workday-CCWAbsence-Validate-Get | Query | 3 | Active | Same validation for leave-period (CCW) records |
 | Workday-Companies-Get | Query | 2 | Active | Lists the companies (by a company-name filter, excluding some) this integration applies to |
 
-Source: `[Workday Informatica] [Integrations] Workday - Absence v3 (Automation) {Active}.json`, `[Workday Informatica] [Integrations] Workday - CCW v2 (Automation) {Active}.json`, `[Workday Informatica] [Integrations] Workday-Absence-Validate-Get v3 (Query) {Active}.json`, `[Workday Informatica] [Integrations] Workday-CCWAbsence-Validate-Get v3 (Query) {Active}.json`, `[Workday Informatica] [Integrations] Workday-Companies-Get v2 (Query) {Active}.json`.
-
 #### How It Works
 
 Both automations follow the same shape, calling Workday's Informatica-hosted integration endpoints:
@@ -117,11 +115,6 @@ Both automations follow the same shape, calling Workday's Informatica-hosted int
 
 #### Configuration
 
-- Configuration key **`workday-informatica`** — holds `AuthUrl`, `AuthorizationHeader` (Basic auth credentials) and `BaseUrl`. Values are not part of the export.
+- Configuration key **`workday-informatica`** — holds `AuthUrl`, `AuthorizationHeader` (Basic auth credentials) and `BaseUrl`. The agency supplies the values.
 - Scheduler: Absence runs daily; CCW runs every 6 hours.
-- Error/notification recipients are hard-coded in the automation bodies (the Skills Workflow integration team and a client mailbox) rather than configured.
-
-#### Open Questions
-
-- "CCW" is not spelled out anywhere in the export — its exact meaning (a Workday leave-period category) is not determinable.
-- The precise validation rules inside `Workday-Absence-Validate-Get` / `Workday-CCWAbsence-Validate-Get` (how `vacationType`, `year` and `delete-missing` errors are triggered) depend on their full SQL, which joins several internal vacation/typology tables not fully explored here.
+- Error and notification recipients are set in the automations.

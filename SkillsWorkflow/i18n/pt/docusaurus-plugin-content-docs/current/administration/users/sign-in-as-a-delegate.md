@@ -9,7 +9,7 @@ Um delegado é um utilizador autorizado a iniciar sessão em nome de outro utili
 
 ## Pré-requisitos {#prerequisites}
 
-- É um dos delegados do utilizador que representa. Adicionar um delegado a um utilizador requer o role `UserCreate`, e removê-lo requer `UserWrite`.
+- É um dos delegados do utilizador que representa, ou é administrador do sistema. Um administrador do sistema pode iniciar sessão como qualquer utilizador ativo sem ser um dos seus delegados.
 - O utilizador que representa está ativo.
 
 ## Como utilizar {#how-to-use}
@@ -21,11 +21,24 @@ Um delegado é um utilizador autorizado a iniciar sessão em nome de outro utili
 
 ## Regras e comportamento {#rules-and-behaviour}
 
-- **Entre como delegado** é oferecido aos utilizadores que são delegados de pelo menos um utilizador.
+- **Entre como delegado** é oferecido aos utilizadores que são delegados de pelo menos um utilizador e aos administradores do sistema.
 - Durante a sessão trabalha como o utilizador que representa, com os roles e permissões desse utilizador.
 - As folhas de horas alteradas durante a sessão guardam um registo do delegado que as alterou.
-- O início de sessão falha quando o utilizador indicado em **Utilizador Delegado** não existe ou está inativo, ou quando não é um dos delegados desse utilizador.
+- O início de sessão falha quando o utilizador indicado em **Utilizador Delegado** não existe ou está inativo, ou quando não é um dos delegados desse utilizador nem administrador do sistema.
 - Com **Entre como delegado** por assinalar, ou **Utilizador Delegado** vazio, inicia sessão como o próprio.
+
+## Configuração {#configuration}
+
+Os delegados são atribuídos no diálogo de edição em massa de uma lista de utilizadores:
+
+1. Selecione o utilizador, ou os utilizadores, que vão ser representados.
+2. Abra a ação em massa.
+3. Em **Campo**, escolha **Adicionar Delegado**. Em **Valor**, escolha o utilizador que passa a ser o delegado.
+4. Clique em **Aplicar**.
+
+Para retirar um delegado, escolha **Remover Delegado** em **Campo** e siga os mesmos passos.
+
+Adicionar um delegado requer o role `UserCreate`, e removê-lo requer `UserWrite`.
 
 ## Artigos relacionados {#related-articles}
 

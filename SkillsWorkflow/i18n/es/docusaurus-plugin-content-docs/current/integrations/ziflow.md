@@ -5,10 +5,6 @@ description: "ZiFlow es la herramienta de revisión online donde se revisa y apr
 sidebar_label: ZiFlow
 ---
 
-:::caution Alcance corregido a partir de la exportación del Marketplace
-Esta página describía solo el webhook de entrada «la decisión sobre la prueba mueve la etapa del job». El paquete exportado (Module `Ziflow`, 21 componentes tras eliminar los adjuntos repetidos) es considerablemente mayor: incluye también un **workspace Create/Edit Proof** completo integrado en el registro del Job, un panel **My Pending Proofs** / **Proofing** para revisar pruebas desde Skills Workflow, y un conjunto de automatizaciones envoltorio de REST para crear pruebas, gestionar revisores y obtener enlaces de revisión de un solo uso. La descripción de la sincronización de etapas que aparece más abajo es correcta y no ha cambiado; «Contenido del Paquete» y una sección nueva más abajo reflejan ahora la exportación completa.
-:::
-
 ### Descripción {#description}
 
 ZiFlow es la herramienta de revisión online donde se revisa y aprueba el trabajo creativo. Esta integración cierra el círculo entre la revisión y el job: cuando una prueba avanza en ZiFlow, el entregable correspondiente avanza en Skills Workflow, automáticamente.
@@ -62,7 +58,7 @@ Esa propiedad es lo que usa la automatización para encontrar el job correcto. U
 
 ### Contenido del Paquete {#package-contents}
 
-El paquete del Marketplace es más que una sola automatización. Tal como se exportó, incluye:
+El paquete del Marketplace es más que una sola automatización. Incluye:
 
 | Nombre | Tipo | Función |
 | --- | --- | --- |
@@ -82,8 +78,6 @@ El paquete del Marketplace es más que una sola automatización. Tal como se exp
 | Proofing Viewer | Workspace (v2) | Integra el visor de pruebas de ZiFlow directamente en Skills Workflow |
 | Proofing | Workspace (v1 job / v12 job / v5 project) | Panel de lista de pruebas, mostrado en los registros de Job y de Project |
 | Ziflow | System Parameter | Contiene el `token` de la API de ZiFlow, la `url` y los `expirationDays` de la URL de un solo uso |
-
-Origen: archivos bajo `[Ziflow] [Integrations] ...` en la exportación del Marketplace, listados en la Referencia Técnica más abajo.
 
 ---
 
@@ -105,12 +99,6 @@ Más allá de la sincronización de etapas de entrada, este paquete permite inic
 - **Plantillas de workflow y mapeo de equipos**: `Ziflow - Get workflow templates` lista las plantillas disponibles al iniciar una prueba; `Ziflow - Job team mappings` resuelve qué equipo de Skills Workflow debe asignarse para revisarla.
 
 **Referencia cruzada:** la integración con [Box](cloud-storage/box) incluye `Box - Ziflow - Create temporary shared link`, que crea enlaces compartidos temporales de Box para archivos; se usan para llevar vistas previas de archivos a estas pruebas de ZiFlow.
-
-Origen: `[Ziflow] [Integrations] Ziflow - Enqueue - Update proof status v3 (Automation) {Active}.json`, `[Ziflow] [Integrations] Ziflow - Execute - Update proof status v1 (Automation) {Active}.json`, `[Ziflow] [Integrations] Ziflow - Create Proof v3 (Automation) {Active}.json`, `[Ziflow] [Integrations] Ziflow - Delete Proof v1 (Automation) {Active}.json`, `[Ziflow] [Integrations] Ziflow - Add Reviewer to Stage v1 (Automation) {Active}.json`, `[Ziflow] [Integrations] Ziflow - Delete Reviewer from Stage v1 (Automation) {Active}.json`, `[Ziflow] [Integrations] Ziflow - Update Reviewer by Id v1 (Automation) {Active}.json`, `[Ziflow] [Integrations] Ziflow - Get One Time Url v2 (Automation) {Active}.json`, `[Ziflow] [Integrations] Ziflow - Get Proof by Proof Id v2 (Automation) {Active}.json`, `[Ziflow] [Integrations] Ziflow - Get Proofs by document id v1 (Automation) {Active}.json`, `[Ziflow] [Integrations] Ziflow - Get workflow templates v1 (Automation) {Active}.json`, `[Ziflow] [Integrations] Ziflow - Job team mappings v1 (Automation) {Active} - Automation.json`, `[Ziflow] [Integrations] GetClientJobZiflowFolder v2 (Query) {Active}.json`, `[Ziflow] [Integrations] Create Proof v15 (Workspace) {Active}.json`, `[Ziflow] [Integrations] Edit Proof v4 (Workspace) {Active} - Workspace.json`, `[Ziflow] [Integrations] My Pending Proofs v2 (Workspace) {Active}.json`, `[Ziflow] [Integrations] Proofing Viewer v2 (Workspace) {Active}.json`, `[Ziflow] [Integrations] Proofing v1 (Workspace) {Active} - Workspace.json`, `[Ziflow] [Integrations] Proofing v12 (Workspace) {Active}.json`, `[Ziflow] [Integrations] Proofing v5 (Workspace) {Active}.json`, `[Ziflow] [Integrations] Ziflow v1 (System Parameter) {Active}.json`.
-
-#### Preguntas Abiertas {#open-questions}
-
-- Dos exportaciones casi duplicadas de `Ziflow - Job team mappings` difieren solo en una `/` que falta en la plantilla de la URL de ZiFlow (`{{url}}{{proofId}}` frente a `{{url}}/{{proofId}}`); a partir de la exportación no es posible determinar cuál está realmente en uso.
 
 ---
 

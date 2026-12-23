@@ -38,7 +38,7 @@ We apply strong safeguards to protect all personal and business-critical data.
   All data is encrypted in transit using TLS 1.2+ and at rest with AES-256.
 
 - **Data Residency:**  
-  All data is hosted in secure, enterprise-grade data centers within [European Union / United States].
+  Data is hosted in Microsoft Azure data centers. Production environments run in three Azure regions: West Europe, East US and Brazil South.
 
 - **Privacy:**  
   We comply with GDPR and offer full access, portability and deletion tools to users.  

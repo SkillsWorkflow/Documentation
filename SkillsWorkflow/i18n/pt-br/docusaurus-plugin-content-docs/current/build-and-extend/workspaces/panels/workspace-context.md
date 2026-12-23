@@ -13,13 +13,15 @@ Todos os workspaces têm a possibilidade de acessar o contexto, onde é possíve
 
 2. Se já existir uma função e o parâmetro de contexto não estiver declarado, ele pode ser adicionado manualmente.
 
-WorkspaceContext é uma função que tem três propriedades principais:
+WorkspaceContext é um objeto com sete propriedades:
 
-- Set
-- Get
-- Subscribe
-- Definition
-- ComponentDefinition
+- `set` - armazena um valor em uma variável de contexto
+- `get` - lê uma variável de contexto
+- `subscribe` - escuta as alterações de uma variável de contexto
+- `unsubscribe` - deixa de escutar uma variável de contexto
+- `definition` - a definição do workspace atual
+- `componentDefinition` - a definição do componente ao qual a função pertence
+- `currentDocument` - o documento aberto no momento
 
 :::note
 Permite definir uma variável de contexto em um workspace e acessar essa variável em outro workspace dentro do mesmo escopo de roteamento.
@@ -129,7 +131,7 @@ Assine a variável do contexto que você quer escutar
     <tbody>
         <tr className="selected">
             <td><code>callBack</code></td>
-            <td>String</td>
+            <td>Function</td>
             <td>true</td>
             <td>Uma função callBack</td>
         </tr>
@@ -139,7 +141,7 @@ Assine a variável do contexto que você quer escutar
 #
 
 ```js
- workspaceContext.get('name', callBack function(){});
+workspaceContext.subscribe("name", function (value) {});
 ```
 
 ![img-box-shadow](/img/responses/context_subscribe_usage.png)

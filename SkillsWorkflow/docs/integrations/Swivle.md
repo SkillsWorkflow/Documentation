@@ -57,8 +57,6 @@ Supporting files are hidden by default, so the results show the assets people ac
 | --- | --- | --- | --- | --- |
 | Content Library | Workspace | 3 | Active | Dashboard panel embedded in a Request: search/browse Swivle assets and add them as request items |
 
-Source: `[Swivle] [Integrations] Content Library v3 (Workspace) {Active}.json`.
-
 #### How It Works
 
 The Workspace is a dashboard of 12 UI components (search box, filters, tile/list views, cart, sorter, pagination, etc.) bound to a `DataSourceConfiguration` with five data sources:
@@ -71,14 +69,9 @@ The Workspace is a dashboard of 12 UI components (search box, filters, tile/list
 
 #### External System Contact Points
 
-- Two Skills Workflow **integration-workflow automations** (ids `7f03ffb3-8a37-45b4-951a-f8369e98ad50` for asset search and `24737319-db17-4145-b9db-a01013f1e5fa` for filters) are the actual bridge to Swivle. **Neither is included in this export** — this Workspace file only shows that the dashboard calls them by id; how they authenticate to Swivle and shape the request is not determinable from the export.
+- Two Skills Workflow **integration-workflow automations** (ids `7f03ffb3-8a37-45b4-951a-f8369e98ad50` for asset search and `24737319-db17-4145-b9db-a01013f1e5fa` for filters) connect the workspace to the asset library. They are not part of this package.
 - Skills Workflow's own API: `POST /v3/request-items`, `DELETE /v3/request-items`.
 
 #### Configuration
 
-- Not determinable from the export — the DAM endpoint, credentials and asset-field mapping all live inside the two referenced automations, which aren't part of this export.
-
-#### Open Questions
-
-- The two automations the Workspace depends on (`7f03ffb3-8a37-45b4-951a-f8369e98ad50`, `24737319-db17-4145-b9db-a01013f1e5fa`) were not part of this export, so the actual Swivle API calls, authentication and error handling are not determinable.
-- **This Workspace is functionally identical to the [Sitecore](./sitecore) `Content Library` Workspace** — both call the same two automation ids above. The Sitecore version additionally calls a third automation (`352a1423-6d00-4ac1-9045-ecf20d510763`).
+- The DAM endpoint, credentials and asset-field mapping are set in those two automations. The agency supplies the values.

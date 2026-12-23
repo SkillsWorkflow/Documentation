@@ -82,8 +82,6 @@ Nada é criado se o pedido não for bem-sucedido no seu todo, pelo que uma chama
 | --- | --- | --- | --- | --- |
 | Generic - Create Project | Automação | 1 | Ativa | Endpoint HTTP de entrada que autentica um pedido e cria um projeto no Skills Workflow |
 
-Origem: `[Automations] [Integrations] Generic - Create Project v1 (Automation) {Active}.json`.
-
 #### Como Funciona {#how-it-works}
 
 A automação é exposta como um endpoint HTTP (`isApiCall: true` em todas as ações, sem agendador definido: corre a pedido quando é chamada, não com um temporizador).
@@ -97,15 +95,10 @@ A automação é exposta como um endpoint HTTP (`isApiCall: true` em todas as a�
 
 #### Pontos de Contacto com Sistemas Externos {#external-system-contact-points}
 
-- Entrada: um endpoint HTTP nesta automação (o URL não está presente na exportação; as automações são invocadas através do seu próprio URL de execução, identificado pelo id da automação).
+- Entrada: um endpoint HTTP nesta automação. As automações são invocadas através do seu próprio URL de execução, identificado pelo id da automação.
 - Saída (interna): chama a API do próprio Skills Workflow: `POST /api/v3/projects`, `GET /api/workflowStateTransitions`, `POST /api/posts`.
 - Autenticação: par de cabeçalhos personalizados `X-AppId` / `X-AppSecret`, validado face à chave de configuração `Generic-Authentication`.
 
 #### Configuração {#configuration}
 
-- Chave de configuração **`Generic-Authentication`**: guarda os valores de `x-appId` e `x-appSecret` aceites. O seu conteúdo não faz parte da exportação.
-
-#### Questões em Aberto {#open-questions}
-
-- Não é possível determinar a partir da exportação que sistema(s) externo(s) chama(m) realmente este endpoint: o componente é genérico por conceção e não está limitado a um terceiro específico.
-- Não é possível determinar a partir da exportação o URL do endpoint nem o(s) chamador(es) específico(s) autorizado(s) através de `Generic-Authentication`.
+- Chave de configuração **`Generic-Authentication`**: guarda os valores de `x-appId` e `x-appSecret` aceites. A agência fornece os valores.

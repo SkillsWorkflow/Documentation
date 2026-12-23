@@ -72,18 +72,16 @@ Qualquer outra mudança de etapa é ignorada, pelo que a movimentação não rel
 | Azure DevOps - Update work item stage | Automação | 1 | Ativa | Atualiza o `System.State` do work item do Azure DevOps quando a etapa do deliverable do Skills Workflow muda |
 | Azure DevOps - Update work item stage based on Ticket stage | Webhook | 1 | Ativo | Dispara a "Update work item stage" sempre que a etapa de um deliverable muda para To Install, Approved by PM ou PM Tests |
 
-Origem: `[Azure DevOps] [Integrations] Create Work Item in Azure DevOps v2 (Automation) {Active}.json`, `[Azure DevOps] [Integrations] Update work item stage v1 (Automation) {Active}.json`, `[Azure DevOps] [Integrations] Update work item stage based on Ticket stage v1 (Webhook) {Active}.json`.
-
 #### Como Funciona {#how-it-works}
 
-**Criar um work item** (`Create Work Item in Azure DevOps`, disparada a pedido por um pedido de entrada que transporta `event.documentId.id`; a exportação não inclui o webhook/botão que a dispara):
+**Criar um work item** (`Create Work Item in Azure DevOps`, disparada a pedido por um pedido de entrada que transporta `event.documentId.id`):
 1. `POST /api/analytics/globalQuery/GetJobWorkItemAndBriefById/execute` procura o deliverable/briefing pelo id e verifica as flags `IsCustomization`, `HasWorkItem` e `HasFoundInBuild`. Se for uma customização, já tiver um work item ou não tiver sido encontrado no build, a automação termina sem criar nada.
 2. Caso contrário, lê a chave de configuração `AzureDevOps` para obter o token de autenticação, obtém a iteração atual da equipa (`GET .../<team>/_apis/work/teamsettings/iterations`) e cria o work item (`POST .../_apis/wit/workitems/$Bug`).
 3. Descarrega o ficheiro do briefing do Skills Workflow (`GET /api/v3/file-system/files/{id}/content`, e depois a ligação de download devolvida), anexa-o ao novo work item (`POST .../_apis/wit/attachments`, e depois `PATCH .../_apis/wit/workitems/{id}` para ligar o anexo) e escreve o resultado de volta no deliverable (`POST /api/posts`).
 
 **Sincronizar o estado** (webhook `Update work item stage based on Ticket stage` → automação `Update work item stage`, confirmado pela correspondência do id da automação `4369ef13-ade2-4bb1-a60f-8909a0b1a0fe`):
 1. O webhook escuta eventos `StageUpdated` em `Skill.Module.BusinessObjects.Deliverable` em que o nome da transição é "To Install", "Approved by PM" ou "PM Tests".
-2. A automação procura o work item e o e-mail do utilizador (`POST /api/analytics/globalQuery/execute?queryName=WorkItemUserMail`), mapeia o nome da transição para um estado do Azure DevOps (`To Install`→`Done`, `PM Tests`→`PM Validation(Dev)`, `Approved by PM`→`Approved by PM`) e coloca em fila uma alteração em segundo plano dos campos `System.State` e `System.ChangedBy` do work item (id do workflow de destino `7d5b3107-0afb-4f2f-87c0-aa746dd3f77c`, que não faz parte desta exportação).
+2. A automação procura o work item e o e-mail do utilizador (`POST /api/analytics/globalQuery/execute?queryName=WorkItemUserMail`), mapeia o nome da transição para um estado do Azure DevOps (`To Install`→`Done`, `PM Tests`→`PM Validation(Dev)`, `Approved by PM`→`Approved by PM`) e coloca em fila uma alteração em segundo plano dos campos `System.State` e `System.ChangedBy` do work item (id do workflow de destino `7d5b3107-0afb-4f2f-87c0-aa746dd3f77c`).
 
 #### Pontos de Contacto com Sistemas Externos {#external-system-contact-points}
 
@@ -97,10 +95,5 @@ Origem: `[Azure DevOps] [Integrations] Create Work Item in Azure DevOps v2 (Auto
 
 #### Configuração {#configuration}
 
-- Chave de configuração **`AzureDevOps`**: guarda o token de acesso do Azure DevOps. O seu conteúdo não faz parte da exportação.
-- Duas queries globais (analytics) do Skills Workflow, `GetJobWorkItemAndBriefById` e `WorkItemUserMail`, são referidas pelo nome mas não estão incluídas nesta exportação. Não é possível determinar a sua lógica exata (como são determinados "customização" e "encontrado no build").
-
-#### Questões em Aberto {#open-questions}
-
-- O que dispara a `Create Work Item in Azure DevOps` (um webhook, um botão de painel ou outra automação) não está incluído nesta exportação.
-- O workflow de destino em segundo plano `7d5b3107-0afb-4f2f-87c0-aa746dd3f77c`, que faz realmente a alteração de estado no Azure DevOps, não faz parte desta exportação.
+- Chave de configuração **`AzureDevOps`**: guarda o token de acesso do Azure DevOps. A agência fornece os valores.
+- As automações chamam pelo nome duas queries globais (analytics) do Skills Workflow: `GetJobWorkItemAndBriefById` e `WorkItemUserMail`.

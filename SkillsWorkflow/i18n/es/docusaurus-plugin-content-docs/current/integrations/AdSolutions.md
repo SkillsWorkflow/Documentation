@@ -6,7 +6,7 @@ sidebar_label: AdSolutions
 ---
 
 :::info No es lo mismo que "AdnNet"
-A pesar de que el nombre suena parecido, esta integración no tiene relación con la integración [AdnNet](adnet) ya documentada en este sitio: las dos se conectan a sistemas externos distintos (esta a "AdIntegra", un servicio web SOAP/ASMX, según el prefijo `AdIntegraSkillsWS-` y el endpoint `AdIntegraSkills.asmx` de todos los componentes exportados).
+A pesar del nombre parecido, esta integración no tiene relación con la integración [AdnNet](adnet). Las dos se conectan a sistemas externos distintos. Esta se conecta a AdIntegra, un servicio web SOAP/ASMX.
 :::
 
 ### Descripción {#description}
@@ -94,17 +94,15 @@ En ambos casos, la referencia que devuelve AdIntegra se guarda en el registro de
 | AdIntegraSkillsWS-Parameters | Parámetro de Sistema | 2 | Activo | Contiene el acceso a AdIntegra (`usuario`, `senha`), los departamentos incluidos en el alcance y el nombre de la etapa "client is clear" |
 | AdIntegraSkillsWS-BillingClient-Get, -BillingProduct-Get, -Client-Get, -ClientesCompany-Filter, -CompaniesAndDates-Get, -Product-Get, -Service-Get, -Supplier-Get, -Job-Get, -Project-Get | Consulta | varias | Activa | Resuelven y construyen los datos que envían las automatizaciones anteriores |
 
-Origen: archivos bajo `[AdSolutions] [Integrations] AdIntegraSkillsWS-...` en la exportación del Marketplace (26 archivos, 22 componentes distintos tras eliminar los duplicados de archivos adjuntos y del historial de versiones).
-
 :::caution La sincronización periódica de datos maestros no tiene disparador activo
-`AdIntegraSkillsWS-ScheduleTask` se exporta en dos versiones (v1 y v2) y **ambas tienen el programador con `isActive: false`**. Su función es poner en cola `AdIntegraSkillsWS-BillingClients`, `-Suppliers` y `-Services` (confirmado por la coincidencia de los ids de las automatizaciones de destino). Sin un programador activo que la llame, ninguna de esas tres extracciones de datos maestros se ejecuta actualmente por sí sola. Solo sigue activo el envío a AdIntegra de jobs y proyectos disparado por webhook.
+`AdIntegraSkillsWS-ScheduleTask` se exporta en dos versiones (v1 y v2) y **ambas tienen el programador con `isActive: false`**. Su función es poner en cola `AdIntegraSkillsWS-BillingClients`, `-Suppliers` y `-Services`. Sin un programador activo que la llame, ninguna de esas tres extracciones de datos maestros se ejecuta actualmente por sí sola. Solo sigue activo el envío a AdIntegra de jobs y proyectos disparado por webhook.
 :::
 
 #### Cómo Funciona {#how-it-works}
 
 **Datos maestros periódicos** (actualmente sin disparador; véase más arriba): `AdIntegraSkillsWS-ScheduleTask` se autenticaría (`AdIntegraSkillsWS-Authenticate`, `POST {host}/AdIntegraSkills.asmx/TOKEN`) y después, para cada empresa e intervalo de fechas de `AdIntegraSkillsWS-CompaniesAndDates-Get`, pondría en cola `AdIntegraSkillsWS-BillingClients`, `-Suppliers` y `-Services` como trabajo en segundo plano. Cada una de ellas consulta el endpoint correspondiente de AdIntegra (`POST {host}/AdIntegraSkills.asmx/CLIENTES` / `FORNECEDORES` / `PRODUTOS`), analiza la respuesta XML, resuelve cada registro en Skills Workflow (`AdIntegraSkillsWS-BillingClient-Get`, etc.) y lo crea o lo actualiza. `AdIntegraSkillsWS-BillingProducts` sigue el mismo patrón, pero en esta exportación no está conectada al programador en absoluto.
 
-**Envío de jobs y proyectos** (activo, disparado por webhook): cuando un Deliverable o un Project sale de "Rascunho", el webhook correspondiente dispara `Job-CreatePeca` o `Project-CreateCampanha` (confirmado por la coincidencia de los ids de automatización). Cada una se autentica, ejecuta su propia consulta `-Get` (`AdIntegraSkillsWS-Job-Get` / `-Project-Get`) para construir los datos de AdIntegra, los envía (`POST {host}/AdIntegraSkills.asmx/PECAS` / `CAMPANHAS`) y escribe de vuelta la referencia externa devuelta (`PUT /api/v3/documentUserFieldValues` para los jobs, `PATCH /api/v3/project-companies/{id}` para los proyectos).
+**Envío de jobs y proyectos** (activo, disparado por webhook): cuando un Deliverable o un Project sale de "Rascunho", el webhook correspondiente dispara `Job-CreatePeca` o `Project-CreateCampanha`. Cada una se autentica, ejecuta su propia consulta `-Get` (`AdIntegraSkillsWS-Job-Get` / `-Project-Get`) para construir los datos de AdIntegra, los envía (`POST {host}/AdIntegraSkills.asmx/PECAS` / `CAMPANHAS`) y escribe de vuelta la referencia externa devuelta (`PUT /api/v3/documentUserFieldValues` para los jobs, `PATCH /api/v3/project-companies/{id}` para los proyectos).
 
 #### Puntos de Contacto con el Sistema Externo {#external-system-contact-points}
 
@@ -113,9 +111,4 @@ Origen: archivos bajo `[AdSolutions] [Integrations] AdIntegraSkillsWS-...` en la
 
 #### Configuración {#configuration}
 
-- Parámetro de Sistema **`AdIntegraSkillsWS-Parameters`**: `usuario`, `senha` (acceso a AdIntegra), `departamentos` (departamentos incluidos en el alcance), `etapaClienteClaro` (el nombre de la etapa que significa "client is clear/confirmed"). Los valores están ocultos en la exportación.
-
-#### Preguntas Abiertas {#open-questions}
-
-- A partir de la exportación no se puede determinar si es intencionado que la sincronización de datos maestros no tenga disparador (por ejemplo, porque se ejecuta manualmente o porque la ha sustituido otra cosa).
-- `AdIntegraSkillsWS-ScheduleTask` no pone en cola `AdIntegraSkillsWS-BillingProducts` aunque se reactivara ese programador; no se puede determinar qué es lo que debería dispararla.
+- Parámetro de Sistema **`AdIntegraSkillsWS-Parameters`**: `usuario`, `senha` (acceso a AdIntegra), `departamentos` (departamentos incluidos en el alcance), `etapaClienteClaro` (el nombre de la etapa que significa "client is clear/confirmed"). La agencia proporciona los valores.

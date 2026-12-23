@@ -5,13 +5,11 @@ sidebar_label: Referencia Técnica
 sidebar_position: 2
 ---
 
-
 :::info Referencia técnica
 Esta página es la especificación de interfaz de la integración con Reach: formatos de archivo, convenciones de nomenclatura y mapeos campo a campo. Está dirigida al equipo que implementa el intercambio.
 
 Para saber qué hace esta integración y cómo se configura, consulte **[Reach](./)**.
 :::
-
 
 ### Descripción {#description}
 
@@ -23,8 +21,6 @@ Reach (SAP SuccessFactors) y Skills Workflow intercambian datos como se especifi
 | Nombre | Tipo | Versión | Estado | Función |
 | --- | --- | --- | --- | --- |
 | Reach users integration | Automatización | 1 | Activa | Job programado que lee el CSV AD_UserAccounts desde SFTP y da de alta, actualiza o desactiva usuarios |
-
-Origen: `[Reach] [Integrations] Users v1 (Automation) {Active}.json`.
 
 ---
 ### Tecnología de Transferencia de Archivos {#file-transfer-technology}
@@ -79,7 +75,6 @@ A continuación se muestran ejemplos de nombres de archivo. Los detalles de la p
 ### Plantillas CSV {#csv-templates}
 
 Esta sección describe las plantillas CSV de los procesos de intercambio conocidos actualmente. El consumidor de los archivos CSV eliminará el archivo del servidor SFTP cuando se haya procesado, sea cual sea el resultado del proceso: éxito, fallo u otro.
-
 
 #### User Accounts {#user-accounts}
 
@@ -201,10 +196,5 @@ La automatización solo envía notificaciones de error (al equipo de integracion
 
 ### Configuración {#configuration}
 
-- Clave de configuración **`SFTP-GSPSF`**: contiene `ftpHostIp`, `ftpUsername`, `ftpPassword`, `ftpPath`, `ftpToPathSuccess`, `ftpToPathFailure` y `fileNameContains`. Sus valores no forman parte de la exportación.
+- Clave de configuración **`SFTP-GSPSF`**: contiene `ftpHostIp`, `ftpUsername`, `ftpPassword`, `ftpPath`, `ftpToPathSuccess`, `ftpToPathFailure` y `fileNameContains`. La agencia proporciona los valores.
 - Programador: diario, a partir del 2023-11-16 04:00 UTC; las notificaciones de error se envían al equipo de integraciones de Skills Workflow.
-
-### Preguntas Abiertas {#open-questions}
-
-- La plantilla CSV anterior documenta `divisionid`, `administrativeResponsible`, `planningResponsible` y `leavesResponsible`, pero ninguno de estos campos se lee en ningún punto de la automatización exportada; a partir de la exportación no es posible determinar si Reach los sigue produciendo o si simplemente no se usan.
-- La regla exacta de emparejamiento que usa Skills Workflow para decidir entre crear y actualizar (más allá de la búsqueda por `externalId`) no se puede determinar a partir de la exportación.

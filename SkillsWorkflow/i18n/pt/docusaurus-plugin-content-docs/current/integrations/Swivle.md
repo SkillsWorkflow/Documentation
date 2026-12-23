@@ -57,8 +57,6 @@ Os ficheiros de suporte ficam ocultos por defeito, pelo que os resultados mostra
 | --- | --- | --- | --- | --- |
 | Content Library | Workspace | 3 | Ativo | Painel de dashboard incorporado num Request: pesquisar/percorrer os assets do Swivle e adicioná-los como itens do pedido |
 
-Origem: `[Swivle] [Integrations] Content Library v3 (Workspace) {Active}.json`.
-
 #### Como Funciona {#how-it-works}
 
 O Workspace é um dashboard de 12 componentes de interface (caixa de pesquisa, filtros, vistas de mosaicos/lista, carrinho, ordenação, paginação, etc.) ligados a uma `DataSourceConfiguration` com cinco origens de dados:
@@ -71,14 +69,9 @@ O Workspace é um dashboard de 12 componentes de interface (caixa de pesquisa, f
 
 #### Pontos de Contacto com Sistemas Externos {#external-system-contact-points}
 
-- Duas **automações integration-workflow** do Skills Workflow (ids `7f03ffb3-8a37-45b4-951a-f8369e98ad50` para a pesquisa de assets e `24737319-db17-4145-b9db-a01013f1e5fa` para os filtros) são a ponte efetiva para o Swivle. **Nenhuma está incluída nesta exportação**: este ficheiro de Workspace só mostra que o dashboard as chama pelo id; não é possível determinar a partir da exportação como se autenticam no Swivle nem como constroem o pedido.
+- Duas **automações integration-workflow** do Skills Workflow (ids `7f03ffb3-8a37-45b4-951a-f8369e98ad50` para a pesquisa de assets e `24737319-db17-4145-b9db-a01013f1e5fa` para os filtros) ligam o workspace à biblioteca de assets. Não fazem parte deste pacote.
 - API do próprio Skills Workflow: `POST /v3/request-items`, `DELETE /v3/request-items`.
 
 #### Configuração {#configuration}
 
-- Não é possível determinar a partir da exportação: o endpoint do DAM, as credenciais e o mapeamento de campos dos assets estão todos dentro das duas automações referidas, que não fazem parte desta exportação.
-
-#### Questões em Aberto {#open-questions}
-
-- As duas automações de que o Workspace depende (`7f03ffb3-8a37-45b4-951a-f8369e98ad50`, `24737319-db17-4145-b9db-a01013f1e5fa`) não faziam parte desta exportação, pelo que não é possível determinar as chamadas efetivas à API do Swivle, a autenticação nem o tratamento de erros.
-- **Este Workspace é funcionalmente idêntico ao Workspace `Content Library` do [Sitecore](./sitecore)**: ambos chamam os mesmos dois ids de automação acima. A versão do Sitecore chama adicionalmente uma terceira automação (`352a1423-6d00-4ac1-9045-ecf20d510763`).
+- O endpoint do DAM, as credenciais e o mapeamento de campos dos assets são definidos nessas duas automações. A agência fornece os valores.

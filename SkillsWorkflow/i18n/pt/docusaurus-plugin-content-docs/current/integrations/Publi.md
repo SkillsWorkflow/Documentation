@@ -63,8 +63,6 @@ Um orçamento que já foi enviado **não é enviado novamente** se mudar de etap
 | Publi-EstimateById | Query | 2 | Ativa | Constrói o payload completo de orçamento+faturas ("orçamento") enviado para o Publi |
 | Publi-EstimateDivisionExternalId | Query | 1 | Ativa | Procura o id externo da divisão, usado para iniciar sessão no Publi como a "empresa" certa |
 
-Origem: `[Publi] [Integrations] Publi-EstimateWithBills-Integrate v1 (Automation) {Active}.json`, `[Publi] [Integrations] Publi-Estimate-StageUpdated v1 (Webhook) {Active}.json`, `[Publi] [Integrations] Publi-EstimateById v2 (Query) {Active}.json`, `[Publi] [Integrations] Publi-EstimateDivisionExternalId v1 (Query) {Active}.json`.
-
 #### Como Funciona {#how-it-works}
 
 1. O webhook escuta `StageUpdated` em `Skill.Module.BusinessObjects.Estimate` em que `toWorkflowStageName` é igual a "Integrado", e dispara a `Publi-EstimateWithBills-Integrate` (id de automação correspondente `ff2184c4-f71b-4640-82ff-e13a0654885e`).
@@ -80,9 +78,4 @@ Origem: `[Publi] [Integrations] Publi-EstimateWithBills-Integrate v1 (Automation
 
 #### Configuração {#configuration}
 
-- Chave de configuração **`publi-integration`**: guarda o host do Publi (`host`), o login (`usuario`) e a password (`senha`). Os valores não fazem parte da exportação.
-
-#### Questões em Aberto {#open-questions}
-
-- Não é possível determinar por completo a forma exata e o mapeamento de campos do JSON do "orçamento" construído pela `Publi-EstimateById` (para além das tabelas que junta: faturas, itens de fatura, fornecedor, cliente, contrato, moeda) sem o texto SQL completo da query.
-- Não é possível determinar a partir da exportação o que significa "já integrado" (`operation` diferente de `INCLUSAO`) para uma mudança de etapa disparada de novo, nem se as atualizações são alguma vez reenviadas.
+- Chave de configuração **`publi-integration`**: guarda o host do Publi (`host`), o login (`usuario`) e a password (`senha`). A agência fornece os valores.

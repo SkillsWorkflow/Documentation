@@ -176,18 +176,18 @@ Para configurar esta acción, hay parámetros que se pueden establecer:
       "actionType": "SftpDownload",
       "name": "SftpDownload",
       "next": "ReadFileData",
-      "ftpHostIp": "sftp.skillsworkflow.com",
-      "ftpUsername": "*",
-      "ftpPassword": "",
-      "filePath": "/Users",
-      "fileName": "Users.csv",
-      "fileType": "Csv"
+      "ftpHostIp": "sftp.example.com",
+      "ftpUsername": "sftp-user",
+      "ftpPassword": "*",
+      "ftpPath": "/Users",
+      "fileName": "Users.csv"
     },
     {
       "actionType": "ReadFileData",
       "name": "ReadFileData",
       "next": "LoopFileData",
-      "fileName": "{{['SftpDownload']}}"
+      "fileName": "{{['SftpDownload']}}",
+      "hasHeaderRecord": true
     },
     {
       "actionType": "Loop",
@@ -200,14 +200,12 @@ Para configurar esta acción, hay parámetros que se pueden establecer:
       "actionType": "SftpMoveTo",
       "name": "MoveSftpFileSuccess",
       "next": "ExitSftpSucess",
-      "ftpHostIp": "sftp.skillsworkflow.com",
-      "ftpUsername": "",
+      "ftpHostIp": "sftp.example.com",
+      "ftpUsername": "sftp-user",
       "ftpPassword": "*",
-      "filePath": "/Users",
-      "toFilePath": "/Users/Success",
-      "fileName": "{{['#ImportFile']}}",
-      "fileType": "Csv",
-      "hasHeaderRecord": false
+      "ftpPath": "/Users",
+      "ftpToPath": "/Users/Success",
+      "fileName": "Users.csv"
     },
     {
       "actionType": "Result",
@@ -219,7 +217,7 @@ Para configurar esta acción, hay parámetros que se pueden establecer:
       }
     }
   ],
-  "subWorkflow": [
+  "subWorkflows": [
     {
       "name": "ImportFileData",
       "actions": [
@@ -231,15 +229,16 @@ Para configurar esta acción, hay parámetros que se pueden establecer:
         {
           "actionType": "Rest",
           "name": "ImportUser",
-          "next": "CheckUserCreated",
+          "next": "ExitUserImported",
           "Method": "Post",
           "url": "https://integration-api.example.com/api/users",
           "body": "{\"userName\":\"{{['#ImportFileData'].username}}\",\"name\":\"{{['#ImportFileData'].Name}}\",\"externalId\":\"{{['#ImportFileData'].externalId}}\",\"companyCode\":\"{{['#ImportFileData'].CompanyCode}}\",\"departmentExternalId\":\"{{['#ImportFileData'].departmentid}}\",\"mail\":\"{{['#ImportFileData'].email}}\",\"isActive\":true,\"hireDate\":\"{{['#ImportFileData'].hiredate}}\",\"ssoUserName\":\"{{['#ImportFileData'].ssoUsername}}\",\"ssoUserNameUpdatable\":true,\"expirationDate\":\"{{['#ImportFileData'].expirationDate}}\",\"requiredWeeklyHours\":\"{{['#ImportFileData'].weeklyRequiredHours}}\",\"externalNumberUpdatable\":true,\"externalNumber\":\"{{['#ImportFileData'].externalNumber}}\",\"phone\":\"{{['#ImportFileData'].workphone}}\",\"isActive\":\"{{['#ImportFileData'].isActive}}\"}",
-          "bodyMediaType": "Json"
+          "bodyMediaType": "Json",
+          "isApiCall": false
         },
         {
           "actionType": "Result",
-          "name": "ExitUserNotCreated",
+          "name": "ExitUserImported",
           "httpResponse": {
             "statusCode": 200,
             "headers": {},
@@ -270,9 +269,9 @@ Las operaciones admitidas son SUM, MIN, MAX, AVG o NONE (devuelve el primer valo
 Para configurar esta acción, es necesario establecer los parámetros siguientes:
 
 - data
-- GroupBy
-- Operation
-- OperationResult
+- groupBy
+- operation
+- operationResult
 
 ```json title='Template'
 {
@@ -280,13 +279,13 @@ Para configurar esta acción, es necesario establecer los parámetros siguientes
   "name": "SumGroupedBy",
   "next": "Exit",
   "data": "{{['smallDataSet']}}",
-  "GroupBy": [
+  "groupBy": [
     "prop1",
     "prop2"
   ],
-  "Operation": "SUM",
-  "OperationResult": "value",
-  "InnerArrayStrategy": "FIRST"
+  "operation": "SUM",
+  "operationResult": "value",
+  "innerArrayStrategy": "NONE"
 }
   ```
 
@@ -336,12 +335,10 @@ Para configurar esta acción, es necesario establecer los parámetros siguientes
     - AVG – el valor medio del grupo
     - NONE – el primer valor del grupo
 - operationResult - La propiedad de destino sobre la que se aplica la operación
-- innerArrayStrategy - La estrategia predeterminada que se usa cuando Data contiene matrices anidadas:
-    - NONE - la operación devuelve la matriz completa (predeterminado)
+- innerArrayStrategy - Opcional. Cómo se reduce una propiedad de groupBy cuyo valor es una matriz. Defínalo siempre que una propiedad de groupBy contenga una matriz:
+    - NONE - la operación devuelve la matriz completa
     - MIN - la operación devuelve el valor mínimo de la matriz
     - MAX - la operación devuelve el valor máximo de la matriz
-    - FIRST - la operación devuelve el primer valor de la matriz
-    - LAST - la operación devuelve el último valor de la matriz
 
 > Nota: Los valores `MIN` y `MAX` del parámetro InnerArrayStrategy solo tratan valores numéricos; ignoran los valores nulos o de otro tipo.
 
@@ -353,7 +350,7 @@ La acción **Await** permite que el workflow pause la ejecución durante un tiem
 
 Para configurar esta acción, hay un parámetro obligatorio que debe establecerse:
 
-* **duration** – El tiempo de espera. Formatos admitidos:
+* **value** – El tiempo de espera. Formatos admitidos:
     * **ms** → milisegundos (`500ms`)
     * **s** → segundos (`1s`, `30s`)
     * **m** → minutos (`1m`, `5m`)
@@ -363,7 +360,7 @@ Para configurar esta acción, hay un parámetro obligatorio que debe establecers
   "actionType": "Await",
   "name": "AwaitOneSecond",
   "next": "Exit",
-  "duration": "1s"
+  "value": "1s"
 }
 ```
 
@@ -371,7 +368,7 @@ Para configurar esta acción, hay un parámetro obligatorio que debe establecers
 - actionType – El tipo de acción es Await
 - name – El nombre de la acción es personalizado
 - next – La acción siguiente que se ejecutará después del periodo de espera
-- duration – El tiempo de espera antes de continuar (p. ej., 500ms, 1s, 1m)
+- value – El tiempo de espera antes de continuar (p. ej., 500ms, 1s, 1m)
 
 ### ExecuteSubWorkflow {#executesubworkflow}
 
@@ -382,7 +379,7 @@ Return.
 
 Para configurar esta acción, hay parámetros que se pueden establecer:
 
-* subWorkflows - El nombre del SubWorkflow que se quiere ejecutar
+* subWorkflow - El nombre del SubWorkflow que se quiere ejecutar
 * body(optional) - Este campo está a nivel de la acción y puede rellenarse con los datos que deben usarse en el subWorkflow
 
 ```json title="Template"
@@ -465,7 +462,7 @@ Para configurar esta acción, hay parámetros que se pueden establecer:
 
 #### Descripción de la plantilla {#template-description-8}
 
-* actionType - El tipo de acción es Enqueue
+* actionType - El tipo de acción es EnqueueBackgroundWork
 * name - El nombre de la acción es personalizado
 * next - La acción siguiente que se ejecutará después de que la ejecución del subWorkflow llegue a su acción Result
 * body - Los datos que estarán disponibles en la acción ExecuteSubWorkflow
@@ -525,12 +522,13 @@ Para configurar esta acción, los campos disponibles son:
 
 * actionType - Rest
 * Method - GET/POST/PUT/PATCH/DELETE
-* bodyMediaType - Json/Raw/UrlEncodedFormData/MultipartFormData/File
+* bodyMediaType - Json/Raw/UrlEncodedFormData/MultipartFormData/MultipartFormFile/File
+* fileName - El archivo que se envía. Obligatorio cuando bodyMediaType es MultipartFormFile
 * url
 * body
 * requestHeaders - Matriz de clave-valor - `[{"name": "","value": ""}]`
 * bodyFormData
-* IsApiCall - Predeterminado False
+* isApiCall - Predeterminado True
 * EnsureSuccessStatusCode - Predeterminado False
 * responseHeaders - Matriz - `["date","x-api-version"]`
 
@@ -540,7 +538,7 @@ Para configurar esta acción, los campos disponibles son:
   "name": "",
   "next": "",
   "Method": "GET/POST/PUT/PATCH/DELETE",
-  "bodyMediaType": "Json/Raw/UrlEncodedFormData/MultipartFormData/File",
+  "bodyMediaType": "Json/Raw/UrlEncodedFormData/MultipartFormData/MultipartFormFile/File",
   "url": "",
   "body": "",
   "isApiCall": true,
@@ -639,11 +637,11 @@ Al establecer el bodyMediaType como UrlEncodedFormData:
     },
     {
       "key": "client_id",
-      "value": "fb3ccf6c-b672-45af-8389-51bfba06"
+      "value": "<client-id>"
     },
     {
       "key": "client_secret",
-      "value": "5eKItuYeV3iZ1mxY8ktNWYY1bbKOgTO+POIR123/g="
+      "value": "<client-secret>"
     }
   ]
 },
@@ -656,7 +654,7 @@ Al establecer el bodyMediaType como File:
 
 * La acción de archivo le permite añadir al Content un StreamContent
 * El contenido del archivo se enviará como una secuencia de bytes
-* Body - El parámetro body debe contener el contenido del archivo
+* Body - El parámetro body debe contener el nombre del archivo que se envía, tal como lo devuelve la acción Download
 * Puede combinar la acción Download para obtener el contenido de un archivo desde cualquier URL
 
 ```json json title="File"
@@ -672,10 +670,11 @@ Al establecer el bodyMediaType como File:
     "name": "UploadFile",
     "next": "Exit",
     "Method": "Post",
-    "url": "https://skillsworkflow.com/sites/Coca-Cola/_api/UploadFile?name=Summer Campaign 2019",
+    "url": "https://files.example.com/sites/Marketing/_api/UploadFile?name=Summer Campaign 2019",
+    "isApiCall": false,
     "body": "{{['DownloadFile']$.Content}}",
     "bodyMediaType": "File",
-    "RequestHeaders": [
+    "requestHeaders": [
       {
         "name": "Accept",
         "value": "application/json; odata=verbose"
@@ -710,28 +709,24 @@ Hay configuraciones que es necesario aplicar en el automation workflow para real
 
 Consulte la descripción de la plantilla para saber qué parámetros deben enviarse en cada acción.
 
+Autentíquese con `ftpPassword` o con un archivo de clave privada en `ftpPrivateKey` (y `ftpPrivateKeyPassword` cuando la clave está protegida con contraseña). Uno de los dos es obligatorio.
+
 ```json title="Template"
 {
-  "actionType": "SftpListFiles"
-  or
-  "SftpDownload"
-  or
-  "SftpUpload"
-  or
-  "SftpMoveTo",
+  "actionType": "SftpListFiles",
   "name": "SftpListFiles",
   "next": "Exit",
-  "ftpHostIp": "sftp.skillsworkflow.com",
-  "ftpUsername": "SkillsWorkflow",
+  "ftpHostIp": "sftp.example.com",
+  "ftpUsername": "sftp-user",
   "ftpPassword": "*",
-  "ftpPrivateKeyFile": "PrivateKeyFile"
+  "ftpPrivateKey": "",
+  "ftpPrivateKeyPassword": "",
   "ftpPath": "",
   "ftpToPath": "",
   "filePath": "",
   "fileNameContains": "",
   "fileNameEndsWith": "",
-  "fileName": "",
-  "fileType": "Csv"
+  "fileName": ""
 },
 ```
 
@@ -755,10 +750,10 @@ label: 'Sftp List Files', value: 'sftplistfiles'},
   "actionType": "SftpListFiles",
   "name": "SftpListFiles",
   "next": "Loop",
-  "ftpHostIp": "sftp.skillsworkflow.com",
-  "ftpUsername": "SkillsWorkflow.Sftp.QA",
-  "ftpPassword": "",
-  "filePath": "/path",
+  "ftpHostIp": "sftp.example.com",
+  "ftpUsername": "sftp-user",
+  "ftpPassword": "*",
+  "ftpPath": "/path",
   "fileNameContains": "",
   "fileNameEndsWith": ""
 },
@@ -785,9 +780,9 @@ label: 'Sftp List Files', value: 'sftplistfiles'},
   "actionType": "SftpDownload",
   "name": "SftpDownload",
   "next": "ReadFileData",
-  "ftpHostIp": "sftp.skillsworkflow.com",
-  "ftpUsername": "SkillsWorkflow.Sftp.QA",
-  "ftpPassword": "",
+  "ftpHostIp": "sftp.example.com",
+  "ftpUsername": "sftp-user",
+  "ftpPassword": "*",
   "ftpPath": "/path",
   "fileName": "{{['#ImportFile']}}"
 },
@@ -811,11 +806,11 @@ label: 'Sftp List Files', value: 'sftplistfiles'},
   "actionType": "SftpUpload",
   "name": "SftpUpload",
   "next": "Exit",
-  "ftpHostIp": "sftp.skillsworkflow.com",
-  "ftpUsername": "SkillsWorkflow.Sftp.QA",
-  "ftpPassword": "",
+  "ftpHostIp": "sftp.example.com",
+  "ftpUsername": "sftp-user",
+  "ftpPassword": "*",
   "ftpPath": "/path",
-  "filePath": "C:\\TempFolder\test.png",
+  "filePath": "{{['DownloadFile']$.Content}}",
   "fileName": "NewFilename.csv"
 },
 ```
@@ -843,8 +838,8 @@ label: 'Sftp List Files', value: 'sftplistfiles'},
   "actionType": "SftpMoveTo",
   "name": "MoveSftpFileSuccess",
   "next": "Exit",
-  "ftpHostIp": "sftp.skillsworkflow.com",
-  "ftpUsername": "SkillsWorkflow.Sftp.QA",
+  "ftpHostIp": "sftp.example.com",
+  "ftpUsername": "sftp-user",
   "ftpPassword": "*",
   "ftpPath": "/path",
   "ftpToPath": "/toPath",
@@ -881,13 +876,12 @@ que debe mantenerse siempre seguro, y tendrá que almacenarlo en su cliente. </i
 
 Para configurar esta acción, hay un parámetro obligatorio que es necesario establecer:
 
-* OAuthClientId - Id de cliente
-* OAuthClientSecret - Contraseña del cliente
-* OAuthBaseUrl - Url del servidor de autorización
-* OAuthScope - Filtro de aplicación para limitar el acceso
-* OAuthCallbackUrl - Dirección de retorno definida por el proveedor en Authorized redirect URIs
-* OAuthUseStateVerification - Si se establece, activa la verificación de ataques CSRF - El valor predeterminado es `False`
-*
+* oauthClientId - Id de cliente
+* oauthClientSecret - Contraseña del cliente
+* oauthBaseUrl - Url del servidor de autorización
+* oauthScope - Filtro de aplicación para limitar el acceso
+* oauthCallbackUrl - Dirección de retorno definida por el proveedor en Authorized redirect URIs
+* oauthUseStateVerification - Si se establece, activa la verificación de ataques CSRF - El valor predeterminado es `False`
 
 ```json title="Template"
 {
@@ -896,10 +890,10 @@ Para configurar esta acción, hay un parámetro obligatorio que es necesario est
   "next": "Exit",
   "oauthClientId": "MyClientId",
   "oauthClientSecret": "MyClientSecret",
-  "oauthBaseUrl": "https://auth.Server/oauth",
+  "oauthBaseUrl": "https://auth.example.com/oauth",
   "oauthScope": "commercial",
-  "oauthCallbackUrl": "http://127.0.0.1:4080/oauth/callback",
-  "OauthUseStateVerification": true
+  "oauthCallbackUrl": "https://app.example.com/oauth/callback",
+  "oauthUseStateVerification": true
 },
 ```
 
@@ -913,17 +907,17 @@ Para configurar esta acción, hay un parámetro obligatorio que es necesario est
 * oauthBaseUrl - Url base del servidor de autenticación
 * oauthScope - Ámbito de autenticación
 * oauthCallbackUrl - Url de retorno
-* OauthUseStateVerification - Verificación de ataques CSRF
+* oauthUseStateVerification - Verificación de ataques CSRF
 
 #### Uso {#usage}
 
-El resultado será el parámetro value de las configuration Keys:
+El resultado es la respuesta con el token que devuelve el servidor de autorización:
 
 ```json title="Example Result"
 {
-  "access_token": "c11e9a70ecfc6b9e2197ed42c4a3a68cc8e676ace0d4e28ae9e222fccd32456e",
+  "access_token": "<access-token>",
   "expires_in": 14400,
-  "refresh_token": "1160745-2655f33f8219b5b9f5fa50cabea4bade08d956d1485db3247bb323ca9951ea35",
+  "refresh_token": "<refresh-token>",
   "token_type": "Bearer"
 }
 ```
@@ -935,7 +929,7 @@ para un Resource especificado usando credenciales.
 
 #### Configuración {#configuration-12}
 
-Los permisos de Azure Active Directory asignados al token se definen en la aplicación de Azure Active Diretory.
+Los permisos de Azure Active Directory asignados al token se definen en la aplicación de Azure Active Directory.
 
 Hay configuraciones que es necesario aplicar en el automation workflow para realizar las acciones correctamente.
 
@@ -970,7 +964,7 @@ para un Resource especificado usando un certificado.
 
 #### Configuración {#configuration-13}
 
-Los permisos de Azure Active Directory asignados al token se definen en la aplicación de Azure Active Diretory.
+Los permisos de Azure Active Directory asignados al token se definen en la aplicación de Azure Active Directory.
 
 Hay configuraciones que es necesario aplicar en el automation workflow para realizar las acciones correctamente.
 
@@ -978,26 +972,26 @@ Consulte la descripción de la plantilla para saber qué parámetros deben envia
 
 ```json title="Template"
 {
-  "actionType": "AzureAdAuthentication",
+  "actionType": "AzureAdCertificateAuthentication",
   "name": "GetAzureAdToken",
   "next": "Exit",
   "tenantId": "s*******-3***-4***-a***-8***********",
   "clientId": "3*******-1***-4***-8***-e***********",
-  "CertificatePfx": "file.pfx",
-  "CertificatePfxPassword": "MyfilePfxPassword",
+  "certificatePfx": "file.pfx",
+  "certificatePfxPassword": "*",
   "resource": "https://graph.microsoft.com"
 },
 ```
 
 #### Descripción de la plantilla {#template-description-14}
 
-* actionType – El tipo de acción es AzureAdAuthentication
+* actionType – El tipo de acción es AzureAdCertificateAuthentication
 * name - El nombre de la acción
 * next - La acción que se disparará después de que se complete la acción actual
 * tenantId - Id del tenant de Microsoft Active Directory
 * clientId - Id del App Registration de Microsoft en Azure AD
-* CertificatePfx - nombre del certificado pfx que se usa.
-* CertificatePfxPassword - contraseña del certificado pfx.
+* certificatePfx - nombre del certificado pfx que se usa.
+* certificatePfxPassword - contraseña del certificado pfx.
 * resource - El ámbito de la autorización. El valor predeterminado es Microsoft Graph
 
 ## Datos y mapeo {#data--mapping}
@@ -1051,7 +1045,7 @@ Para configurar esta acción, hay algunos parámetros obligatorios que es necesa
 
 #### Descripción de la plantilla {#template-description-15}
 
-* actionType - El tipo de acción es Enqueue
+* actionType - El tipo de acción es MapFromObject
 * name - El nombre de la acción es personalizado
 * next - La acción siguiente que se ejecutará después de que la ejecución del subWorkflow llegue a su acción Result
 * data - Los datos de plantilla a partir de los cuales se mapea el nombre de la propiedad
@@ -1101,7 +1095,7 @@ La acción XmlMap le permite analizar una cadena XML y convertirla en una lista 
 
 Para configurar esta acción, hay algunos parámetros obligatorios que es necesario establecer:
 
-* xmldata - Una cadena Xml que representa un documento Xml
+* xmlData - Una cadena Xml que representa un documento Xml
 * Values - Los valores mapeados estarán disponibles en el resultado de la acción Map (Content)
 
 ```json title="Template"
@@ -1109,7 +1103,7 @@ Para configurar esta acción, hay algunos parámetros obligatorios que es necesa
   "actionType": "XmlMap",
   "name": "XmlMap",
   "next": "Exit",
-  "xmldata": "",
+  "xmlData": "",
   "namespaces": {
     "cac": "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2",
     "cbc": "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2",
@@ -1130,7 +1124,7 @@ Para configurar esta acción, hay algunos parámetros obligatorios que es necesa
 
 #### Descripción de la plantilla {#template-description-16}
 
-* actionType - El tipo de acción es Enqueue
+* actionType - El tipo de acción es XmlMap
 * name - El nombre de la acción es personalizado
 * next - La acción siguiente que se ejecutará después de que la ejecución del subWorkflow llegue a su acción Result
 * namespaces - Espacios de nombres Xml usados en el documento Xml
@@ -1145,8 +1139,8 @@ Permite convertir JSON entre formatos. Convierte del formato "DataTable" al form
 
 Para configurar esta acción, hay un parámetro obligatorio que es necesario establecer:
 
-* columns - Matriz con la definición de columnas `[{"name":"Timestamp","type":"string"},{"name":"Timestamp","type":"datetime"}]`
-* rows - Matriz con los valores de las filas `["SkillsWorkflow","2023-05-02T00:00:00Z"]`
+* columns - Matriz con la definición de columnas `[{"name":"Tenant","type":"string"},{"name":"Timestamp","type":"datetime"}]`
+* rows - Matriz con los valores de las filas `[["SkillsWorkflow","2023-05-02T00:00:00Z"]]`
 
 ```json title="Template"
 {
@@ -1216,7 +1210,7 @@ El JSON original:
         [
           "2023-05-02T00:00:00Z",
           "2023-05-02_Zas_1fabe874-e561-4b9e-86a5-4183234e0af6",
-          "hogarth",
+          "Test",
           "1fabe874-e561-4b9e-86a5-4183234e0af6",
           9
         ]
@@ -1229,13 +1223,15 @@ El JSON original:
 El resultado será el JSON transformado:
 
 ```json title="Standard Json"
-{
-  "Timestamp": "2023-05-02T00: 00: 00+00: 00",
-  "Id": "2023-05-02_Zas_1fabe874-e561-4b9e-86a5-4183234e0af6",
-  "Tenant": "Test",
-  "WorkspaceId": "1fabe874-e561-4b9e-86a5-4183234e0af6",
-  "Count": 9
-}
+[
+  {
+    "Timestamp": "2023-05-02T00:00:00+00:00",
+    "Id": "2023-05-02_Zas_1fabe874-e561-4b9e-86a5-4183234e0af6",
+    "Tenant": "Test",
+    "WorkspaceId": "1fabe874-e561-4b9e-86a5-4183234e0af6",
+    "Count": 9
+  }
+]
 ```
 
 ### JsonValidation {#jsonvalidation}
@@ -1259,8 +1255,7 @@ Para configurar esta acción, hay parámetros obligatorios que es necesario esta
   "payload": "{{['Payload']}}",
   "requiredProperties": [
     "name",
-    "company",
-    ""
+    "company"
   ],
   "next": "Exit",
   "nextOnError": "ExitOnError"
@@ -1269,6 +1264,7 @@ Para configurar esta acción, hay parámetros obligatorios que es necesario esta
 
 #### Descripción de la plantilla {#template-description-18}
 
+* actionType - El tipo de acción es ValidateJson
 * payload - payload json que se verifica
 * requiredProperties - Lista de nombres de propiedad que se verifican
 * next - Acción siguiente en caso de que todo esté verificado
@@ -1277,7 +1273,7 @@ Para configurar esta acción, hay parámetros obligatorios que es necesario esta
 ### SetParameter {#setparameter}
 
 SetParameter crea un parámetro en el contexto con el valor como resultado (variable).
-Este parámetro se puede usar globalmente, ya que se almacena en el contexto padre.
+Un parámetro definido en el workflow principal también se puede leer desde sus subworkflows.
 
 #### Configuración {#configuration-20}
 
@@ -1293,7 +1289,7 @@ Este parámetro se puede usar globalmente, ya que se almacena en el contexto pad
 
 #### Descripción de la plantilla {#template-description-19}
 
-* actionType - El tipo de acción es Enqueue
+* actionType - El tipo de acción es SetParameter
 * name - El nombre de la acción es personalizado
 * next - La acción siguiente que se ejecutará después de que la ejecución del subWorkflow llegue a su acción Result
 * parameterName - El nombre del parámetro.
@@ -1301,7 +1297,7 @@ Este parámetro se puede usar globalmente, ya que se almacena en el contexto pad
 
 #### Uso {#usage-3}
 
-La lista se puede usar llamando al parámetro del contexto por su nombre: `{{['MyParameter']}}`
+El parámetro se puede usar llamando al parámetro del contexto por su nombre: `{{['MyParameter']}}`
 
 ### ConfigurationKeys {#configurationkeys}
 
@@ -1442,7 +1438,8 @@ Para configurar esta acción, hay parámetros que se pueden establecer:
     "name": "GetExpenseFileData",
     "next": "CreateCsv",
     "Method": "POST",
-    "url": "https://apiv2-demo-dev-we.skillsworkflow.com/api/analytics/globalQuery/Expense - Export/execute",
+    "url": "/api/analytics/globalQuery/Expense - Export/execute",
+    "isApiCall": true,
     "body": "{}",
     "bodyMediaType": "Json"
   },
@@ -1480,6 +1477,7 @@ Para configurar esta acción, hay parámetros que se pueden establecer:
     "next": "Exit",
     "Method": "Post",
     "url": "https://soap.example.com/WS_DataTransfer.asmx?wsdl",
+    "isApiCall": false,
     "body": "<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:tem=\"https://tempuri.org/\"><soap:Header/><soap:Body><tem:CreateNewTicket><!--Optional:--><tem:Params> {\"IdCompania\":\"4\", \"IDCategora\":\"6\", \"IDSubcategoria\":\"143\",\"Descripcion\":\"Skills Workflow test3\", \"solicitanteEmail\":\"user@example.com\"}</tem:Params><!--Optional:--><tem:adjuntos>[{\"nombre\":\"teste.xlsx\", \"contenido\":\"{{['CreateCsv']$|ToBase64}}\"}]</tem:adjuntos></tem:CreateNewTicket></soap:Body></soap:Envelope>",
     "bodyMediaType": "Raw",
     "requestHeaders": [
@@ -1532,7 +1530,7 @@ Para configurar esta acción, es necesario establecer los parámetros siguientes
 
 ```json title="Template"
 {
-  "actionType": "CSVMap",
+  "actionType": "CsvMap",
   "name": "MapCSV",
   "next": "Exit",
   "data": "{{['CSVData']}}",
@@ -1549,11 +1547,11 @@ Para configurar esta acción, es necesario establecer los parámetros siguientes
 
 #### Descripción de la plantilla {#template-description-24}
 
-* **actionType** - El tipo de acción es CSVMap
+* **actionType** - El tipo de acción es CsvMap
 * **name** - El nombre de la acción es personalizado
 * **next** - La acción siguiente que se ejecutará después de que termine el análisis del CSV
 * **data** - El contenido de la cadena CSV que se analiza (puede hacer referencia a resultados de acciones anteriores)
-* **namesInFirstRow** - Booleano (obligatorio). Si es true, la primera fila contiene las cabeceras de columna. Si es false, las columnas se nombran automáticamente como Field1, Field2, etc.
+* **namesInFirstRow** - Booleano. El valor predeterminado es false. Si es true, la primera fila contiene las cabeceras de columna. Si es false, las columnas se nombran automáticamente como Field1, Field2, etc.
 * **delimiter** - Opcional. El carácter delimitador para separar los valores (predeterminado: ","). Otros delimitadores habituales: "\t" (tabulador), ";" (punto y coma)
 * **selectColumns** - Opcional. Matriz de nombres de columna para filtrar e incluir en el resultado (solo disponible cuando namesInFirstRow es true). Coincidencia sin distinguir mayúsculas de minúsculas
 * **ignoreSaveToContext** - Opcional. Si es true, el resultado no se guarda en el contexto
@@ -1617,7 +1615,7 @@ Configuración:
 
 ```json title="Example"
 {
-  "actionType": "CSVMap",
+  "actionType": "CsvMap",
   "name": "ParseTimesheet",
   "next": "ProcessData",
   "data": "{{['DownloadFile']}}",
@@ -1657,7 +1655,7 @@ Si no se especifica `selectColumns`, se incluyen todas las columnas:
 
 ```json title="Example"
 {
-  "actionType": "CSVMap",
+  "actionType": "CsvMap",
   "name": "ParseAllColumns",
   "next": "ProcessData",
   "data": "Name,Email,Department\nJohn Doe,john@example.com,Engineering\nJane Smith,jane@example.com,Marketing",
@@ -1698,7 +1696,7 @@ Configuración:
 
 ```json title="Example"
 {
-  "actionType": "CSVMap",
+  "actionType": "CsvMap",
   "name": "ParseNoHeaders",
   "next": "ProcessData",
   "data": "{{['CSVData']}}",
@@ -1736,7 +1734,7 @@ La acción registra:
 
 ### CreatePdfFromDocument {#createpdffromdocument}
 
-La acción CreatPdfFromDocument le permite descargar un pdf de un documento existente usando un layout ya existente
+La acción CreatePdfFromDocument le permite descargar un pdf de un documento existente usando un layout ya existente
 
 #### Configuración {#configuration-25}
 
@@ -1773,14 +1771,14 @@ Cree y actualice listas guardadas en el contexto del workflow.
 ### CreateList {#createlist}
 
 La acción CreateList permite crear una lista (Array) de valores almacenada como un parámetro en el contexto.
-Este parámetro se puede usar globalmente, ya que se almacena en el contexto padre.
+Una lista creada en el workflow principal también se puede leer desde sus subworkflows.
 
 #### Configuración {#configuration-26}
 
 Para configurar esta acción, hay algunos parámetros obligatorios que es necesario establecer:
 
 * listName - El nombre de la lista.
-* listValues - Los valores mapeados estarán disponibles en el parámetro del contexto.
+* listValues - Opcional. Los valores que se guardan en la lista. Sin él, se crea una lista vacía.
 
 Parámetros opcionales:
 
@@ -1792,7 +1790,7 @@ Parámetros opcionales:
   "actionType": "CreateList",
   "name": "CreateList",
   "next": "UpdateList",
-  "listName": "Mylist",
+  "listName": "MyList",
   "listValues": [
     "{{['#HttpRequest'].Host}}",
     "{{['#HttpRequest'].Body}}",
@@ -1808,7 +1806,7 @@ Parámetros opcionales:
 
 #### Descripción de la plantilla {#template-description-26}
 
-* actionType - El tipo de acción es Enqueue
+* actionType - El tipo de acción es CreateList
 * name - El nombre de la acción es personalizado
 * next - La acción siguiente que se ejecutará después de que la ejecución del subWorkflow llegue a su acción Result
 
@@ -1827,7 +1825,7 @@ La acción AddToList permite actualizar una lista (Array) existente de valores a
   "actionType": "AddToList",
   "name": "UpdateList",
   "next": "RemoveFromList",
-  "listName": "Mylist",
+  "listName": "MyList",
   "listValues": [
     "{{['#HttpRequest'].Method}}",
     "",
@@ -1841,13 +1839,13 @@ La acción AddToList permite actualizar una lista (Array) existente de valores a
 
 #### Descripción de la plantilla {#template-description-27}
 
-* actionType - El tipo de acción es Enqueue.
+* actionType - El tipo de acción es AddToList.
 * name - El nombre de la acción es personalizado.
 * next - La acción siguiente que se ejecutará después de que la ejecución del subWorkflow llegue a su acción Result.
 * listName - El nombre de la lista.
 * listValues - Valores mapeados al resultado de la lista.
 * distinct - parámetro opcional para quitar los duplicados.
-* ignoreValues - parámetro opcional para quitar los valores vacíos.
+* ignoreEmpty - parámetro opcional para quitar los valores vacíos.
 
 ### RemoveFromList {#removefromlist}
 
@@ -1857,11 +1855,11 @@ La acción RemoveFromList permite quitar valores de una lista (Array) existente 
 
 ```json title="Template"
 {
-  "actionType": "removeFromList",
+  "actionType": "RemoveFromList",
   "name": "RemoveFromList",
   "next": "Exit",
-  "listName": "Mylist",
-  "RemoveValues": [
+  "listName": "MyList",
+  "removeValues": [
     "{{['#HttpRequest'].Method}}",
     "b",
     "e"
@@ -1871,7 +1869,7 @@ La acción RemoveFromList permite quitar valores de una lista (Array) existente 
 
 #### Descripción de la plantilla {#template-description-28}
 
-* actionType - El tipo de acción es Enqueue.
+* actionType - El tipo de acción es RemoveFromList.
 * name - El nombre de la acción es personalizado.
 * next - La acción siguiente que se ejecutará después de que la ejecución del subWorkflow llegue a su acción Result.
 * listName - El nombre de la lista.
@@ -1902,7 +1900,7 @@ Para ello, es obligatorio rellenar algunos parámetros:
   "body": "This body can also be HTML.",
   "subject": "This is the e-mail subject",
   "fromDisplayName": "Notification | Skills Workflow",
-  "toAddress": "user@skillsworkflow.com",
+  "toAddress": "user@example.com",
   "attachments": [
     "document.pdf"
   ]
@@ -1918,7 +1916,8 @@ Para ello, es obligatorio rellenar algunos parámetros:
 * subject - El asunto del correo electrónico
 * fromDisplayName - El nombre visible que aparecerá en el remitente
 * toAddress - La dirección de correo electrónico a la que debe enviarse el correo
-* attachment - Nombre del archivo que se adjunta en el correo electrónico
+* attachments - Opcional. Nombres de los archivos que se adjuntan al correo electrónico
+* attachmentList - Opcional. Una matriz JSON con los nombres de los archivos que se adjuntan, por ejemplo el resultado de una acción anterior
 
 ---
 
@@ -1928,8 +1927,8 @@ La acción `ApplyTemplate` genera texto o HTML dinámico usando el [lenguaje de 
 
 La acción recibe:
 
-- **body** – Un objeto JSON que contiene los valores disponibles para la plantilla Liquid.
-- **data** – La plantilla Liquid que se renderiza.
+- **body** – La plantilla Liquid que se renderiza.
+- **data** – Un objeto JSON que contiene los valores disponibles para la plantilla Liquid. Las expresiones como `{{['ActionName']}}` se resuelven aquí antes de renderizar.
 
 Liquid admite:
 
@@ -1944,8 +1943,8 @@ Liquid admite:
   "actionType": "ApplyTemplate",
   "name": "BuildDocumentTypeMessage",
   "next": "Exit",
-  "body": "{\"documentType\":\"Skill.Module.BusinessObjects.CommercialClient\"}",
-  "data": "<p>Document Type: {{ documentType }}</p>"
+  "body": "<p>Document Type: {{ documentType }}</p>",
+  "data": "{\"documentType\":\"Skill.Module.BusinessObjects.CommercialClient\"}"
 }
 ```
 
@@ -1964,8 +1963,8 @@ Use las etiquetas de Liquid para renderizar contenido de forma condicional.
   "actionType": "ApplyTemplate",
   "name": "BuildStatusMessage",
   "next": "Exit",
-  "body": "{\"documentName\":\"Campaign Brief\",\"approved\":true}",
-  "data": "{% if approved %}<p>{{ documentName }} was approved.</p>{% else %}<p>{{ documentName }} is awaiting approval.</p>{% endif %}"
+  "body": "{% if approved %}<p>{{ documentName }} was approved.</p>{% else %}<p>{{ documentName }} is awaiting approval.</p>{% endif %}",
+  "data": "{\"documentName\":\"Campaign Brief\",\"approved\":true}"
 }
 ```
 
@@ -1978,8 +1977,8 @@ Use la etiqueta `for` para recorrer matrices.
   "actionType": "ApplyTemplate",
   "name": "BuildUserList",
   "next": "Exit",
-  "body": "{\"users\":[{\"name\":\"Adam\"},{\"name\":\"Maria\"}]}",
-  "data": "<ul>{% for user in users %}<li>{{ user.name }}</li>{% endfor %}</ul>"
+  "body": "<ul>{% for user in users %}<li>{{ user.name }}</li>{% endfor %}</ul>",
+  "data": "{\"users\":[{\"name\":\"Adam\"},{\"name\":\"Maria\"}]}"
 }
 ```
 
@@ -2015,7 +2014,7 @@ Los filtros se pueden encadenar:
 | `actionType` | Debe ser `ApplyTemplate`. |
 | `name` | Nombre único de la acción. |
 | `next` | Acción siguiente que se ejecuta. |
-| `body` | Objeto JSON cuyas propiedades están disponibles dentro de la plantilla Liquid. |
-| `data` | La plantilla Liquid que se renderiza. |
+| `body` | La plantilla Liquid que se renderiza. |
+| `data` | Objeto JSON cuyas propiedades están disponibles dentro de la plantilla Liquid. |
 
 > **Nota:** Como `body` y `data` son cadenas JSON dentro de la definición de la automatización, recuerde escapar las comillas (`\"`) donde sea necesario.

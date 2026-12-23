@@ -4,6 +4,7 @@ title: Criar um orçamento
 description: "Os orçamentos podem estar vinculados a Fees ou ser criados diretamente em uma Empresa, em Leads ou em uma Atividade."
 sidebar_label: Criar um orçamento
 sidebar_position: 6
+unlisted: true
 ---
 
 Os orçamentos podem estar vinculados a Fees ou ser criados diretamente em uma Empresa, em Leads ou em uma Atividade.

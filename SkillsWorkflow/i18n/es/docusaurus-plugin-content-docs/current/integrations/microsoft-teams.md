@@ -141,7 +141,7 @@ from JobLookup d, brief b
 where d.Id = @Oid
 ```
 
-Devuelve `Number`, `Project`, `Title`, `CreatedOn` y `Description`, un conjunto más reducido que los campos Status/UpdatedBy/UpdatedOn/Link de la tarjeta de ejemplo anterior, por lo que el Template y el diseño de tarjeta emparejados con esta consulta concreta solo podrían mostrar estos cinco campos. El Automation Workflow, el Webhook, el Template y los System Parameters que usan esta consulta no se incluyeron en la exportación, por lo que no es posible determinar el resto de la configuración de esta instancia.
+Devuelve `Number`, `Project`, `Title`, `CreatedOn` y `Description`, un conjunto más reducido que los campos Status/UpdatedBy/UpdatedOn/Link de la tarjeta de ejemplo anterior, por lo que el Template y el diseño de tarjeta emparejados con esta consulta concreta solo podrían mostrar estos cinco campos.
 :::
 
 ---

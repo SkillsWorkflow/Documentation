@@ -6,7 +6,7 @@ sidebar_label: Cliente e Agências
 ---
 
 :::info Integração entre dois tenants
-Isto não é uma ligação a um produto externo: é uma ponte entre **dois tenants separados do Skills Workflow**, o tenant da agência e o tenant do seu cliente. A exportação do Marketplace entrega-a como dois pacotes, `Client and Agencies (Agency)` e `Client and Agencies (Client)`, um instalado em cada lado. As duas metades são documentadas em conjunto nesta página.
+Isto não é uma ligação a um produto externo: é uma ponte entre **dois tenants separados do Skills Workflow**, o tenant da agência e o tenant do seu cliente. É entregue como dois pacotes do Marketplace, `Client and Agencies (Agency)` e `Client and Agencies (Client)`, um instalado em cada lado. As duas metades são documentadas em conjunto nesta página.
 :::
 
 ### Descrição {#description}
@@ -100,8 +100,6 @@ Se chegar trabalho do cliente para uma empresa ou um registo de cliente que o am
 | CA-Client-Job-Get | Query | 2 | Ativa | Constrói o payload de saída que descreve um job para o tenant da agência |
 | CA-Client-JobUpdateFromRequest-Get | Query | 2 | Ativa | Resolve uma atualização recebida da agência face ao job/workflow do próprio cliente |
 
-Origem: `[Client and Agencies (Agency)] [Integrations] CA-Agency-HandleActivity v2 (Automation) {Active}.json`, `[Client and Agencies (Agency)] [Integrations] CA-Agency-JobUpdated v1 (Automation) {Active}.json`, `[Client and Agencies (Agency)] [Integrations] CA-Agency-Post-Created v1 (Webhook) {Active}.json`, `[Client and Agencies (Agency)] [Integrations] CA-Agency-Integration v1 (System Parameter) {Active}.json`, `[Client and Agencies (Agency)] [Integrations] CA-Agency-Project-Get v2 (Query) {Active}.json`, `[Client and Agencies (Agency)] [Integrations] CA-Agency-Job-Get v2 (Query) {Active}.json`, `[Client and Agencies (Agency)] [Integrations] CA-Agency-JobDetails-Get v1 (Query) {Active}.json`, `[Client and Agencies (Agency)] [Integrations] CA-Agency-ProjectAssignment-Get v2 (Query) {Active}.json`, `[Client and Agencies (Client)] [Integrations] CA-Client-Job-StageUpdated v3 (Automation) {Active}.json`, `[Client and Agencies (Client)] [Integrations] CA-Client-Job-StageUpdated v2 (Webhook) {Active}.json`, `[Client and Agencies (Client)] [Integrations] CA-Client-ReceivedActivity v1 (Automation) {Active}.json`, `[Client and Agencies (Client)] [Integrations] CA-Client-Integration v1 (System Parameter) {Active}.json`, `[Client and Agencies (Client)] [Integrations] CA-Client-Job-Get v2 (Query) {Active}.json`, `[Client and Agencies (Client)] [Integrations] CA-Client-JobUpdateFromRequest-Get v1 (Query) {Active} - Query.json`.
-
 #### Como Funciona {#how-it-works}
 
 **Cliente → Agência:**
@@ -129,9 +127,4 @@ Origem: `[Client and Agencies (Agency)] [Integrations] CA-Agency-HandleActivity 
 
 - Lado da agência, chave de configuração **`ca-agency-integration`**: `integrationSecret` (valida as chamadas de entrada do cliente), `client` (o nome do tenant/id da automação do cliente, usado nas chamadas de saída, `x-api-auth`) e `stages` (que etapas de workflow do lado da agência podem ser enviadas para o cliente).
 - Lado do cliente, chave de configuração **`ca-client-integration`**: `agency` (contexto do lado da agência), `webhook` (o id da automação da agência a chamar) e `integrationSecret`.
-- Os valores de ambas não fazem parte da exportação.
-
-#### Questões em Aberto {#open-questions}
-
-- O que significa "BB" no assunto do e-mail de erro do lado da agência não é indicado em nenhum ponto da exportação.
-- O conjunto exato de campos do payload de job/projeto trocado entre tenants depende do SQL completo da `CA-Agency-JobDetails-Get`, da `CA-Agency-Project-Get`, da `CA-Agency-Job-Get` e da `CA-Client-Job-Get`, que não foi totalmente explorado aqui.
+- A agência fornece os valores de ambas.

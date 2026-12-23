@@ -38,7 +38,7 @@ Aplicamos salvaguardas fortes para proteger todos os dados pessoais e críticos 
   Todos os dados são criptografados em trânsito usando TLS 1.2+ e em repouso com AES-256.
 
 - **Residência dos dados:**  
-  Todos os dados são hospedados em data centers seguros, de nível empresarial, em [European Union / United States].
+  Os dados são hospedados em data centers do Microsoft Azure. Os ambientes de produção rodam em três regiões do Azure: West Europe, East US e Brazil South.
 
 - **Privacidade:**  
   Cumprimos o GDPR e oferecemos aos usuários ferramentas completas de acesso, portabilidade e exclusão.  

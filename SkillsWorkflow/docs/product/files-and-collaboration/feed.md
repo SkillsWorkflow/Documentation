@@ -134,7 +134,7 @@ A workflow transition that carries the `CreateVersion` action creates a new vers
 
 A user is treated as a client when the `IsClient` flag is enabled. Whether a client can see a discussion is defined on its parent post through `IsVisibleToClient`; it is not configured separately on a comment or reply.
 
-The system determines a post's visibility automatically from the workflow: the `IsVisibleToClient` setting of the current stage or the destination stage determines whether the post is visible to clients. Comments and replies on a post that is not visible to clients are internal, because the client does not see that parent post in the normal Feed.
+When a post is created, the system sets its visibility automatically from the workflow: the `IsVisibleToClient` setting of the current stage or the destination stage determines whether the post is visible to clients. Comments and replies on a post that is not visible to clients are internal, because the client does not see that parent post in the normal Feed.
 
 ### Create an internal discussion
 
@@ -150,12 +150,12 @@ To keep a discussion internal:
 - Read the description and supporting information before posting, so the conversation stays aligned with the document context.
 - Keep related messages, decisions, and follow-up in the same post and its replies.
 - Use a workflow stage that is not visible to clients before starting an internal conversation.
-- Check a post as an internal user: a post visible to clients displays the **Client can see** indicator. If this indicator is absent, the post is not visible to clients.
+- Check a post as an internal user: a post visible to clients displays the **Can be seen by client** indicator. If this indicator is absent, the post is not visible to clients.
 
 ## Limitations and points of attention
 
 - A client can still see posts that they created. Do not use a post created by a client for an internal discussion.
-- In the current WebApp, there is no visible functional control to manually change the privacy of a post after it has been created. Set the document to the appropriate workflow stage before creating the post.
+- Only the author of a post can change its visibility after it is created, and only when the author is not a client user. Click **Edit** on the post, choose **Internal team only** or **Client and team** in the selector next to the save button, and click **Save**. Other users cannot change the visibility of that post.
 - The fields, actions, and options shown in the Feed can vary by document type, workflow configuration, and user permissions.
 
 ## Related articles

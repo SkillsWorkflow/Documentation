@@ -216,11 +216,11 @@ Payload:
 
 ## Marketplace Export Reference
 
-Two Postman collections are published in the Marketplace under `API`: `Client API` (v15) and `Integration API` (v2). Source: `[API] [Integrations] Client API v15 (Postman) {Active}.json`, `[API] [Integrations] Integration API v2 (Postman) {Active}.json`.
+Two Postman collections are published in the Marketplace under `API`: `Client API` (v15) and `Integration API` (v2).
 
 ### Integration API (v2)
 
-As exported, this collection has three requests — narrower than the Billing/Commercial Client and Supplier endpoints documented above, which are not part of this particular export (not determinable whether they've moved elsewhere or simply weren't included when this collection was exported):
+This collection has three requests:
 
 | Request | Method & Endpoint | Notes |
 | --- | --- | --- |
@@ -232,7 +232,7 @@ Host: `https://integration-api-{Environment}.skillsworkflow.com`.
 
 ### Client API (v15)
 
-A much larger collection covering the day-to-day object model (host `https://apiv2-{Tenant}.skillsworkflow.com`, one request per folder shown; some environment-specific examples use a fixed tenant):
+A much larger collection covering the day-to-day object model (host `https://apiv2-{Tenant}.skillsworkflow.com`, one request per folder shown):
 
 | Area | Endpoints |
 | --- | --- |
@@ -251,7 +251,3 @@ A much larger collection covering the day-to-day object model (host `https://api
 | Request | `POST /api/v3/requests`, `GET /api/v3/requests/{id}` |
 | User | `POST /api/v3/users` (create/duplicate), `PATCH /api/users/{id}`, `POST /api/v3/commercial-client-users` |
 | Workflow | `GET /api/v3/document-types/{id}/workflows?expandTransitions=true` |
-
-### Open Questions
-
-- The Integration API export (v2) has far fewer endpoints than this page already documented (Billing Client, Supplier, Commercial Client association) — not determinable from the export whether those moved to a different collection, a different version, or are simply outdated; they're left in place above since nothing here contradicts them.

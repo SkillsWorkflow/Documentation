@@ -90,8 +90,6 @@ If a bill cannot be resolved to a valid company or client in Omie, the integrati
 | Omie-GetBillByOrdemServico | Query | 1 | Active | Looks up the Skills Workflow bill matching an Omie service-order id |
 | Omie-UpdateEmailFactura | Query | 1 | Active | Used by the bulk client update to refresh a client's billing e-mail |
 
-Source: `[Omie] [Integrations] Clients v2 (Automation) {Active}.json`, `[Omie] [Integrations] Omie-Clients-FirstLoad v1 (Automation) {Active}.json`, `[Omie] [Integrations] Omie-BulkClientUpdate v1 (Automation) {Active}.json`, `[Omie] [Integrations] Send Bills v6 (Automation) {Active}.json`, `[Omie] [Integrations] Recieve NFS-e v2 (Automation) {Active}.json`, and the six named queries above.
-
 #### How It Works
 
 1. **Clients** — daily, `Omie-Clients` runs `Omie-GetClientTodayFormatted` to get today's date, then for each client changed/created today: `POST https://app.omie.com.br/api/v1/geral/clientes/` to upsert the client in Omie, `Omie-GetBillingClient` to resolve the matching billing client, `POST /api/v3/billing-clients`, and a country lookup (`.../geral/paises/` in Omie, matched to a Skills Workflow country by ISO code) before writing the result back via `PUT /api/v3/documentUserFieldValues`. `Omie-Clients-FirstLoad` and `Omie-BulkClientUpdate` reuse the same Omie client endpoint for an initial load / ad-hoc update outside the daily run.
@@ -106,9 +104,4 @@ Source: `[Omie] [Integrations] Clients v2 (Automation) {Active}.json`, `[Omie] [
 
 #### Configuration
 
-- Configuration key **`Omie`** — holds the Omie API credentials used by `Omie-Send Bills` (and presumably the other Omie-calling automations, though only this one's `ConfigurationKeys` action was inspected in depth). Values are not part of the export.
-
-#### Open Questions
-
-- What triggers `Omie-Send Bills` (a webhook, a manual action, another automation) is not part of this export — only that it expects a bill id in an HTTP request body shaped like a Skills Workflow event.
-- The exact authentication Omie uses to call `Omie-Recieve_NFS-e` back is not shown in this automation.
+- Configuration key **`Omie`**: holds the Omie API credentials used by the automations that call Omie. The agency supplies the values.

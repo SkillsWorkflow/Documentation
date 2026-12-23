@@ -41,6 +41,8 @@ Datos maestros
 - Condiciones de pago
 - Artículos
 - Motivos de anulación
+- Empleados
+- Tipos de ítem de gasto
 
 ---
 
@@ -48,21 +50,12 @@ Datos maestros
 
 Documentos financieros
 
-- Gastos
 - Facturas
-- Órdenes de compra
-
----
-
-### Intercambio de Datos (Hacia Skills Workflow) {#data-exchange-to-skills-workflow}
-
-Los datos se intercambian mediante vistas disponibles en el sistema.
-
-Documentos financieros
-
+- Notas de crédito de cliente
 - Gastos
-- Facturas
 - Órdenes de compra
+- Facturas de proveedor
+- Notas de proveedor
 
 ---
 
@@ -79,6 +72,7 @@ values={[
 {label: 'Moneda', value: 'currency'},
 {label: 'Empleado', value: 'employee'},
 {label: 'Tipo de ítem de gasto', value: 'expenseitemtype'},
+{label: 'Condición de pago', value: 'paymentcondition'},
 {label: 'Motivo de anulación', value: 'reversalreason'},
 {label: 'Proveedor', value: 'supplier'},
 {label: 'IVA', value: 'vat'}
@@ -86,13 +80,16 @@ values={[
 }>
 <TabItem value="articles">
 
-#### Skills Workflow recibe los artículos. {#articles-are-received-by-skills-workflow}
+#### Artículos {#articles}
+
+Skills Workflow recibe los artículos.
 
 - Los artículos nuevos creados en Primavera se crean automáticamente en Skills Workflow.
 - Cualquier cambio en los datos de los artículos también se sincroniza con Skills Workflow.
-  Datos de artículos intercambiados
 
-#### Los campos que se rellenan en Skills Workflow son: {#fields-that-are-populated-in-skills-workflow-are}
+#### Datos de artículos intercambiados {#articles-data-exchanged}
+
+Campos que se rellenan en Skills Workflow:
 
 - Id
 - Name
@@ -182,7 +179,7 @@ Skills Workflow recibe los gastos.
 
 #### Datos de Ítems de Gasto Intercambiados {#expense-items-data-exchanged}
 
-Los campos que se rellenarán en CETA:
+Los campos que se rellenarán en Skills Workflow:
 
 - Id
 - Company
@@ -193,25 +190,23 @@ Los campos que se rellenarán en CETA:
 - Action
 
 </TabItem>
-<TabItem value="expenseitemtype">
+<TabItem value="paymentcondition">
 
-#### Tipo de Ítem de Gasto {#expense-item-type-1}
+#### Condición de pago {#payment-condition}
 
-Skills Workflow recibe los gastos.
+Skills Workflow recibe las condiciones de pago.
 
-- Los ítems de gasto nuevos creados en Primavera se crean automáticamente en Skills Workflow.
-- Cualquier cambio en los datos de los ítems de gasto también se sincroniza con Skills Workflow.
+- Las condiciones de pago nuevas creadas en Primavera se crean automáticamente en Skills Workflow.
+- Cualquier cambio en los datos de las condiciones de pago también se sincroniza con Skills Workflow.
 
-#### Datos de Ítems de Gasto Intercambiados {#expense-items-data-exchanged-1}
+#### Datos de condiciones de pago intercambiados {#payment-conditions-data-exchanged}
 
-Los campos que se rellenarán en CETA:
+Los campos que se rellenarán en Skills Workflow:
 
 - Id
 - Company
 - Name
-- Value
-- Vat
-- VatDeductiblePercentage
+- Days
 - Action
 
 </TabItem>
@@ -287,7 +282,7 @@ Los campos que se rellenarán en Skills Workflow:
 
 ---
 
-### Intercambio de Datos (Hacia Skills Workflow) {#data-exchange-to-skills-workflow-1}
+### Intercambio de Datos (Desde Skills Workflow) {#data-exchange-from-skills-workflow}
 
 Los datos se intercambian mediante vistas disponibles en el sistema.
 
@@ -297,10 +292,10 @@ defaultValue="billitem"
 values={[
 {label: 'Ítem de factura', value: 'billitem'},
 {label: 'Ítem de nota de crédito de cliente', value: 'clientcreditnoteitem'},
-{label: 'Tipo de ítem de gasto', value: 'expenseitem'},
+{label: 'Ítem de gasto', value: 'expenseitem'},
 {label: 'Ítem de orden de compra', value: 'purchaseorderitem'},
 {label: 'Ítem de factura de proveedor', value: 'supplierinvoiceitem'},
-{label: 'Motivo de ítem de nota de proveedor', value: 'suppliernoteitem'}
+{label: 'Ítem de nota de proveedor', value: 'suppliernoteitem'}
 ]
 }>
 <TabItem value="billitem">

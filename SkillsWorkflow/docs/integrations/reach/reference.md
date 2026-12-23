@@ -5,13 +5,11 @@ sidebar_label: Technical Reference
 sidebar_position: 2
 ---
 
-
 :::info Technical reference
 This page is the interface specification for the Reach integration — file formats, naming conventions and field-by-field mappings. It is written for the team implementing the exchange.
 
 For what this integration does and how it is configured, see **[Reach](./)**.
 :::
-
 
 ### Description
 
@@ -23,8 +21,6 @@ Reach (SAP SuccessFactors) and Skills Workflow exchange data as specified below.
 | Name | Type | Version | Stage | Role |
 | --- | --- | --- | --- | --- |
 | Reach users integration | Automation | 1 | Active | Scheduled job that reads the AD_UserAccounts CSV from SFTP and provisions/updates/deactivates users |
-
-Source: `[Reach] [Integrations] Users v1 (Automation) {Active}.json`.
 
 ---
 ### File Transfer Technology
@@ -79,7 +75,6 @@ The following are examples of file names. The CSV template details will follow.
 ### CSV Templates
 
 This section will describe the CSV templates for the currently known exchange processes. The consumer of the CSV files will delete the file from the SFTP server when it has been processed regardless of the process results: success, failure or otherwise.
-
 
 #### User Accounts
 
@@ -201,10 +196,5 @@ The automation only sends error notifications (to the Skills Workflow integratio
 
 ### Configuration
 
-- Configuration key **`SFTP-GSPSF`** — holds `ftpHostIp`, `ftpUsername`, `ftpPassword`, `ftpPath`, `ftpToPathSuccess`, `ftpToPathFailure` and `fileNameContains`. Its values are not part of the export.
+- Configuration key **`SFTP-GSPSF`** — holds `ftpHostIp`, `ftpUsername`, `ftpPassword`, `ftpPath`, `ftpToPathSuccess`, `ftpToPathFailure` and `fileNameContains`. The agency supplies the values.
 - Scheduler — daily, starting 2023-11-16 04:00 UTC; error notifications go to the Skills Workflow integration team.
-
-### Open Questions
-
-- The CSV template above documents `divisionid`, `administrativeResponsible`, `planningResponsible` and `leavesResponsible`, but none of these fields are read anywhere in the exported automation — not determinable from the export whether they are still produced by Reach or simply unused.
-- The exact matching rule Skills Workflow uses to decide create vs. update (beyond the `externalId` lookup) is not determinable from the export.

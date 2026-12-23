@@ -46,4 +46,3 @@ It won't be necessary to save the changes made, as the system will automatically
 ## Related articles
 
 - [Create a commercial client](/docs/product/commercial/crm/create-commercial-client)
-- [Create lead](/docs/product/commercial/crm/create-lead)

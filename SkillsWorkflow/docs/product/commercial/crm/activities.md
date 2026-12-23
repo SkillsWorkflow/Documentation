@@ -4,6 +4,7 @@ title: Create an activity
 description: "To create a new Activity, navigate to the Lead."
 sidebar_label: Create an activity
 sidebar_position: 5
+unlisted: true
 ---
 
 1. To create a new Activity, navigate to the Lead.

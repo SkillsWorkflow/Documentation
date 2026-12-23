@@ -100,16 +100,14 @@ Um lançamento que o VBS rejeita é registrado com o motivo dado pelo VBS, e um 
 
 ---
 
-### Exportação do Marketplace: Workspace de Centros de Custo {#marketplace-export-cost-centre-workspace}
+### Workspace de Centros de Custo {#marketplace-export-cost-centre-workspace}
 
-Um componente separado do Marketplace, **`VBS Time Sheet Cost Centre`** (Workspace, v3, Active, `[VBS] [Integrations] VBS Time Sheet Cost Centre v3 (Workspace) {Active} - Workspace.json`), implementa um mecanismo diferente do envio conduzido por configurações descrito acima: uma view de query dentro do app que produz uma linha de exportação pronta para o VBS por lançamento de timesheet, aparentemente para uma entrega manual/baseada em Excel, e não para o envio automático pela API. A sua própria descrição (armazenada no componente, em português) o apresenta como "Business rules for the VBS Excel integration."
+Um componente separado do Marketplace, **`VBS Time Sheet Cost Centre`** (Workspace, v3), funciona de forma diferente do envio conduzido por configurações descrito acima. É uma view de query dentro do app que produz uma linha pronta para o VBS por lançamento de timesheet. O componente se descreve como "Business rules for the VBS Excel integration".
 
 - A query calcula, por lançamento de timesheet: os external ids do usuário e do cliente, os códigos de **Company** e **Division** de destino e um **CostCenter**, usando as tabelas de consulta `LineofBusiness` e `DestinationCostCenter`.
 - O roteamento de centros de custo segue a disciplina (tipo de departamento) e a linha de negócio do projeto, com exceções: as divisões sinalizadas com "Don't Use Line of Business" (por exemplo, uma divisão central de produção) e os clientes classificados como `InterCompany` usam, em vez disso, o centro de custo e a filial do próprio usuário; se um projeto não tiver linha de negócio, usa-se a do cliente.
 - Os usuários do tipo freelancer são excluídos.
 - Apenas as horas aprovadas (`Aprovado = 'S'`) são incluídas, e a linha leva os valores fixos `cod_system = '24'` e `TypeHour = 'D'`.
-
-Isso parece uma customização específica de um cliente, aplicada sobre a integração nativa VBS Timesheet descrita no restante desta página ou como alternativa a ela; não é possível determinar, a partir da exportação, como as duas se relacionam operacionalmente (por exemplo, se este Workspace é usado no lugar do envio pela API para este cliente, ou como uma view manual de conciliação/auditoria).
 
 ---
 

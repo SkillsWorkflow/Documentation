@@ -36,4 +36,3 @@ Once all fields are complete, you will be able to create Projects and Jobs for t
 
 - [Create a client contact](/docs/product/commercial/crm/create-client-contact)
 - [Create a commercial product](/docs/product/commercial/crm/create-commercial-product)
-- [Create lead](/docs/product/commercial/crm/create-lead)

@@ -1,8 +1,8 @@
 ---
 id: timesheet-approvals-dashboard
-title: Missing Time Hours and Approvals Workspace
+title: Missing Timesheet Hours and Approvals
 description: "This workspace provides real-time information on users blocked due to missing hours and/or missing timesheet approvals from their subordinates."
-sidebar_label: Missing Time Hours and Approvals Workspace
+sidebar_label: Missing Timesheet Hours and Approvals
 sidebar_position: 8
 ---
 
@@ -16,27 +16,31 @@ To access, select "Missing Timesheet Hours and Approvals" in the Timesheet menu.
 <figcaption>Missing Timesheet Hours and Approvals workspace with the charts and the Blocked and Delinquent Users list</figcaption>
 </figure>
 
-The workspace has 2 sections that show the following:
+The workspace has charts at the top and two lists below them.
 
-Graphics
+## Charts
 
-1. Blocked Users – A bar chart showing the number of users blocked by missing hours and missing approvals. Hovering over the bar will display the number of users.
-2. Blocked Users by Department - A pie chart showing the percentage breakdown by department in the number of blocked users. Hovering over the graph will display the number of blocked users in the department.
-3. Total Hours of Missing Time- A bar graph showing the number of hours in arrears for Missing Hours and Missing Approvals. Hovering over the bar will display the number of hours past due.
-4. Missing Hours by Department: A pie chart showing the percentage breakdown by department in the number of hours overdue. Hovering over the graph will display the number of hours delinquent in the department.
+1. **Delinquent Users** - A bar chart showing the number of users blocked by missing hours and missing approvals. Hovering over the bar displays the number of users.
+2. **Delinquent Users by Department** - A pie chart showing the percentage of those users in each department. Hovering over the chart displays the number of users in the department.
+3. **Total Hours** - A bar chart showing the number of hours in arrears for missing hours and missing approvals. Hovering over the bar displays the number of hours.
+4. **Total Hours by Department** - A pie chart showing the percentage of those hours in each department. Hovering over the chart displays the number of hours in the department.
 
-Blocked Users List and Missing Time Hours
+## Blocked and Delinquent Users
 
-A list showing blocked users in each department with the following columns:
+A list of the users, grouped by department, with the following columns:
 
-- Username –Skills User Blocked name
-- AD Username: Active Directory username of the blocked user
-- Timesheet Required – Checkbox to indicate if locked user with timesheets is required
-- Locked In System – Checkbox showing that the user is locked in Skills
-- AD Locked – Checkbox showing that the user's AD is locked
-- Reason for Blocking – Reason for Delinquency either Hours of time in lack and approvals
-- Missing Hours: Total hours in arrears to date
-- Days left: Click on the display bar and a window will pop up showing the days left
+- **User** - Name of the user.
+- **AD Username** - Active Directory user name of the user.
+- **Timesheet Required** - Checkbox showing whether the user is required to fill in timesheets.
+- **Blocked in SW** - Checkbox showing that the user is blocked in Skills Workflow.
+- **Blocked in AD** - Checkbox showing that the user is blocked in Active Directory.
+- **Blocking Reason** - Why the user is listed: missing hours or missing approvals.
+- **Missing Hours** - Total hours in arrears to date.
+- **Missing Days** - Click **View** to open a window showing the missing days.
+
+## Log of Blocking and Unblocking
+
+A list of the blocks and unblocks, with the columns **User**, **Type**, **Date**, **Time** and **Processed**.
 
 <figure>
 

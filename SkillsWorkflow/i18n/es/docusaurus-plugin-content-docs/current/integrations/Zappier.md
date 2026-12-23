@@ -73,9 +73,7 @@ Enviar el registro más completo solo en la primera entrada mantiene ligero el t
 | Visto-StageChanged (nombre del paquete `Zappier-OnJobStageUpdated`) | Webhook | 3 | Activo | Dispara la automatización con los cambios de etapa de Deliverable |
 | Visto-JobById-Get (nombre del paquete `Zappier-GetJobById`) | Consulta | 5 | Activa | Construye los datos completos del job, que se usan la primera vez que un job entra en el flujo |
 | Visto-JobStageUpdate-Get | Consulta | 2 | Activa | Construye unos datos de actualización de etapa más ligeros, que se usan en los cambios de etapa posteriores |
-| Visto-JobTransition-Get | Consulta | 2 | Activa | Está presente en este paquete, pero la automatización exportada no la llama |
-
-Origen: `[Zappier] [Integrations] Zappier-CreateJob v3 (Automation) {Active}.json`, `[Zappier] [Integrations] Zappier-OnJobStageUpdated v3 (Webhook) {Active}.json`, `[Zappier] [Integrations] Zappier-GetJobById v5 (Query) {Active}.json`, `[Zappier] [Integrations] Visto-JobStageUpdate-Get v2 (Query) {Active}.json`, `[Zappier] [Integrations] Visto-JobTransition-Get v2 (Query) {Active}.json`.
+| Visto-JobTransition-Get | Consulta | 2 | Activa | Está presente en este paquete, pero su automatización no la llama |
 
 #### Cómo Funciona {#how-it-works}
 
@@ -84,9 +82,7 @@ Origen: `[Zappier] [Integrations] Zappier-CreateJob v3 (Automation) {Active}.jso
    - "Enviado para Arizona" **y** el job venía **de** "Devolvido Arizona" → se trata como una actualización de etapa (`Visto-JobStageUpdate-Get`).
    - "Enviado para Arizona" desde cualquier otra etapa → se trata como un nuevo job que entra en el flujo (`Visto-JobById-Get`, los datos más completos).
    - "Em Ajuste Arizona", "Em aprovação Arizona" o "Aprovado Arizona" → siempre una actualización de etapa (`Visto-JobStageUpdate-Get`).
-3. En cualquier caso, los datos resultantes se envían con `POST`, como JSON, a una URL de "catch hook" de Zapier (`https://hooks.zapier.com/hooks/catch/<account>/<hook>/`); presumiblemente Zapier los retransmite después a Visto, aunque lo que Zapier hace con ellos no forma parte de esta exportación.
-
-Esto encaja con la consulta `Visto-JobStageUpdate-Get` documentada en la página [Visto](./visto) como "referenced but not exported": está exportada aquí, en este paquete con otro nombre, y resuelve la pregunta abierta de esa página sobre qué envía las actualizaciones de etapa a Visto.
+3. En cualquier caso, los datos resultantes se envían con `POST`, como JSON, a una URL de "catch hook" de Zapier (`https://hooks.zapier.com/hooks/catch/<account>/<hook>/`).
 
 #### Puntos de Contacto con el Sistema Externo {#external-system-contact-points}
 
@@ -95,9 +91,4 @@ Esto encaja con la consulta `Visto-JobStageUpdate-Get` documentada en la página
 
 #### Configuración {#configuration}
 
-- La URL del catch-hook de Zapier está escrita en el código de la automatización y no configurada mediante una clave de configuración.
-
-#### Preguntas Abiertas {#open-questions}
-
-- Lo que hace realmente con los datos el "Zap" de Zapier que hay detrás de esa URL de catch-hook (reenviarlos a Visto, transformarlos, etc.) queda completamente fuera de esta exportación.
-- Las versiones de las consultas de aquí (`Visto-JobStageUpdate-Get` v2, `Visto-JobTransition-Get` v2) son más antiguas que las versiones exportadas en el módulo `Visto` (v5, v3) con los mismos nombres; no se puede determinar si este paquete está ejecutando copias desactualizadas o si las dos deben ser distintas.
+- La URL del catch hook de Zapier se define en la automatización. La agencia la proporciona.

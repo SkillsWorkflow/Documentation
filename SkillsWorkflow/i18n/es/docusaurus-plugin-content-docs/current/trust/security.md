@@ -38,7 +38,7 @@ Aplicamos salvaguardas sólidas para proteger todos los datos personales y crít
   Todos los datos se cifran en tránsito con TLS 1.2+ y en reposo con AES-256.
 
 - **Residencia de los datos:**  
-  Todos los datos se alojan en centros de datos seguros de nivel empresarial dentro de [Unión Europea / Estados Unidos].
+  Los datos se alojan en centros de datos de Microsoft Azure. Los entornos de producción se ejecutan en tres regiones de Azure: West Europe, East US y Brazil South.
 
 - **Privacidad:**  
   Cumplimos con el RGPD y ofrecemos a los usuarios herramientas completas de acceso, portabilidad y eliminación.  

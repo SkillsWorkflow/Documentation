@@ -216,11 +216,11 @@ Payload:
 
 ## Referência da Exportação do Marketplace {#marketplace-export-reference}
 
-Duas coleções do Postman são publicadas no Marketplace em `API`: `Client API` (v15) e `Integration API` (v2). Origem: `[API] [Integrations] Client API v15 (Postman) {Active}.json`, `[API] [Integrations] Integration API v2 (Postman) {Active}.json`.
+Duas coleções do Postman são publicadas no Marketplace em `API`: `Client API` (v15) e `Integration API` (v2).
 
 ### Integration API (v2) {#integration-api-v2}
 
-Conforme exportada, esta coleção tem três requisições, um conjunto mais restrito do que os endpoints de Billing/Commercial Client e Supplier documentados acima, que não fazem parte desta exportação em particular (não é possível determinar se eles foram movidos para outro lugar ou se simplesmente não foram incluídos quando esta coleção foi exportada):
+Esta coleção tem três requisições:
 
 | Requisição | Método e Endpoint | Notas |
 | --- | --- | --- |
@@ -232,7 +232,7 @@ Host: `https://integration-api-{Environment}.skillsworkflow.com`.
 
 ### Client API (v15) {#client-api-v15}
 
-Uma coleção muito maior que cobre o modelo de objetos do dia a dia (host `https://apiv2-{Tenant}.skillsworkflow.com`, uma requisição por pasta mostrada; alguns exemplos específicos de ambiente usam um tenant fixo):
+Uma coleção muito maior que cobre o modelo de objetos do dia a dia (host `https://apiv2-{Tenant}.skillsworkflow.com`, uma requisição por pasta mostrada):
 
 | Área | Endpoints |
 | --- | --- |
@@ -251,7 +251,3 @@ Uma coleção muito maior que cobre o modelo de objetos do dia a dia (host `http
 | Request | `POST /api/v3/requests`, `GET /api/v3/requests/{id}` |
 | User | `POST /api/v3/users` (criar/duplicar), `PATCH /api/users/{id}`, `POST /api/v3/commercial-client-users` |
 | Workflow | `GET /api/v3/document-types/{id}/workflows?expandTransitions=true` |
-
-### Questões em Aberto {#open-questions}
-
-- A exportação da Integration API (v2) tem muito menos endpoints do que esta página já documentava (Billing Client, Supplier, associação de Commercial Client); não é possível determinar pela exportação se eles foram movidos para outra coleção, para outra versão, ou se estão simplesmente desatualizados; foram mantidos acima, já que nada aqui os contradiz.

@@ -134,7 +134,7 @@ Una transición de workflow con la acción `CreateVersion` crea una nueva versi�
 
 Un usuario se considera cliente cuando tiene activa la marca `IsClient`. La visibilidad de una conversación se define en la publicación principal mediante `IsVisibleToClient`; no se configura por separado en un comentario o una respuesta.
 
-El sistema determina automáticamente la visibilidad de la publicación a partir del workflow: la configuración `IsVisibleToClient` de la etapa actual o de la etapa de destino determina si la publicación es visible para los clientes. Los comentarios y las respuestas de una publicación que no es visible para clientes son internos, porque el cliente no ve esa publicación principal en el Feed normal.
+Cuando se crea una publicación, el sistema define automáticamente su visibilidad a partir del workflow: la configuración `IsVisibleToClient` de la etapa actual o de la etapa de destino determina si la publicación es visible para los clientes. Los comentarios y las respuestas de una publicación que no es visible para clientes son internos, porque el cliente no ve esa publicación principal en el Feed normal.
 
 ### Crear una conversación interna
 
@@ -150,12 +150,12 @@ Para mantener una conversación interna:
 - Consulte la descripción y la información de apoyo antes de publicar, para mantener la conversación alineada con el contexto del documento.
 - Mantenga los mensajes, decisiones y seguimientos relacionados en la misma publicación y sus respuestas.
 - Use una etapa del workflow que no sea visible para los clientes antes de iniciar una conversación interna.
-- Valide una publicación como usuario interno: una publicación visible para los clientes muestra el indicador **Cliente puede ver**. Si el indicador no aparece, la publicación no es visible para los clientes.
+- Valide una publicación como usuario interno: una publicación visible para los clientes muestra el indicador **Está visible al cliente**. Si el indicador no aparece, la publicación no es visible para los clientes.
 
 ## Limitaciones y aspectos a tener en cuenta
 
 - Un cliente sigue viendo las publicaciones que ha creado. No use una publicación creada por un cliente para una conversación interna.
-- En la WebApp actual, no hay un control funcional visible para cambiar manualmente la privacidad de una publicación después de crearla. Sitúe el documento en la etapa adecuada del workflow antes de crear la publicación.
+- Solo el autor de una publicación puede cambiar su visibilidad después de crearla, y solo si el autor no es un usuario cliente. Haga clic en **Editar** en la publicación, elija **Solo equipo interno** o **Cliente y equipo** en el selector situado junto al botón de guardar y haga clic en **Guardar**. Los demás usuarios no pueden cambiar la visibilidad de esa publicación.
 - Los campos, las acciones y las opciones que se muestran en el Feed pueden variar según el tipo de documento, la configuración del workflow y los permisos del usuario.
 
 ## Artículos relacionados

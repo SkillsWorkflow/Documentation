@@ -90,8 +90,6 @@ Em cada caso acontecem duas coisas: é enviada uma **notificação por e-mail** 
 | Workday-CCWAbsence-Validate-Get | Query | 3 | Ativa | A mesma validação para os registos de períodos de ausência (CCW) |
 | Workday-Companies-Get | Query | 2 | Ativa | Lista as empresas (por um filtro de nome de empresa, excluindo algumas) a que esta integração se aplica |
 
-Origem: `[Workday Informatica] [Integrations] Workday - Absence v3 (Automation) {Active}.json`, `[Workday Informatica] [Integrations] Workday - CCW v2 (Automation) {Active}.json`, `[Workday Informatica] [Integrations] Workday-Absence-Validate-Get v3 (Query) {Active}.json`, `[Workday Informatica] [Integrations] Workday-CCWAbsence-Validate-Get v3 (Query) {Active}.json`, `[Workday Informatica] [Integrations] Workday-Companies-Get v2 (Query) {Active}.json`.
-
 #### Como Funciona {#how-it-works}
 
 As duas automações seguem a mesma forma, chamando os endpoints de integração do Workday alojados no Informatica:
@@ -117,11 +115,6 @@ A `Workday-Companies-Get` restringe a integração às empresas cujo nome corres
 
 #### Configuração {#configuration}
 
-- Chave de configuração **`workday-informatica`**: guarda `AuthUrl`, `AuthorizationHeader` (credenciais da autenticação Basic) e `BaseUrl`. Os valores não fazem parte da exportação.
+- Chave de configuração **`workday-informatica`**: guarda `AuthUrl`, `AuthorizationHeader` (credenciais da autenticação Basic) e `BaseUrl`. A agência fornece os valores.
 - Agendador: a Absence corre diariamente; a CCW corre de 6 em 6 horas.
-- Os destinatários dos erros/notificações estão fixos no corpo das automações (a equipa de integrações do Skills Workflow e uma caixa de correio do cliente) em vez de configurados.
-
-#### Questões em Aberto {#open-questions}
-
-- "CCW" não é explicado em nenhum ponto da exportação; não é possível determinar o seu significado exato (uma categoria de período de ausência do Workday).
-- As regras de validação precisas dentro da `Workday-Absence-Validate-Get` / `Workday-CCWAbsence-Validate-Get` (como são desencadeados os erros `vacationType`, `year` e `delete-missing`) dependem do seu SQL completo, que junta várias tabelas internas de férias/tipologias não totalmente exploradas aqui.
+- Os destinatários de erros e notificações são definidos nas automações.

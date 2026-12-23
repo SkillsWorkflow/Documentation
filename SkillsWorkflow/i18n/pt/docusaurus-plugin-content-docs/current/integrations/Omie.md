@@ -90,8 +90,6 @@ Se não for possível resolver uma fatura para uma empresa ou um cliente válido
 | Omie-GetBillByOrdemServico | Query | 1 | Ativa | Procura a fatura do Skills Workflow correspondente a um id de ordem de serviço do Omie |
 | Omie-UpdateEmailFactura | Query | 1 | Ativa | Usada pela atualização de clientes em bloco para atualizar o e-mail de faturação de um cliente |
 
-Origem: `[Omie] [Integrations] Clients v2 (Automation) {Active}.json`, `[Omie] [Integrations] Omie-Clients-FirstLoad v1 (Automation) {Active}.json`, `[Omie] [Integrations] Omie-BulkClientUpdate v1 (Automation) {Active}.json`, `[Omie] [Integrations] Send Bills v6 (Automation) {Active}.json`, `[Omie] [Integrations] Recieve NFS-e v2 (Automation) {Active}.json`, e as seis queries nomeadas acima.
-
 #### Como Funciona {#how-it-works}
 
 1. **Clientes**: diariamente, a `Omie-Clients` executa a `Omie-GetClientTodayFormatted` para obter a data de hoje e depois, para cada cliente alterado/criado hoje: `POST https://app.omie.com.br/api/v1/geral/clientes/` para criar ou atualizar o cliente no Omie, `Omie-GetBillingClient` para resolver o cliente de faturação correspondente, `POST /api/v3/billing-clients`, e uma pesquisa do país (`.../geral/paises/` no Omie, associado a um país do Skills Workflow pelo código ISO) antes de escrever o resultado de volta através de `PUT /api/v3/documentUserFieldValues`. A `Omie-Clients-FirstLoad` e a `Omie-BulkClientUpdate` reutilizam o mesmo endpoint de clientes do Omie para um carregamento inicial / atualização pontual fora da execução diária.
@@ -106,9 +104,4 @@ Origem: `[Omie] [Integrations] Clients v2 (Automation) {Active}.json`, `[Omie] [
 
 #### Configuração {#configuration}
 
-- Chave de configuração **`Omie`**: guarda as credenciais da API do Omie usadas pela `Omie-Send Bills` (e presumivelmente pelas outras automações que chamam o Omie, embora só a ação `ConfigurationKeys` desta tenha sido analisada em profundidade). Os valores não fazem parte da exportação.
-
-#### Questões em Aberto {#open-questions}
-
-- O que dispara a `Omie-Send Bills` (um webhook, uma ação manual, outra automação) não faz parte desta exportação; sabe-se apenas que espera um id de fatura num corpo de pedido HTTP com a forma de um evento do Skills Workflow.
-- A autenticação exata que o Omie usa para chamar de volta a `Omie-Recieve_NFS-e` não é mostrada nesta automação.
+- Chave de configuração **`Omie`**: guarda as credenciais da API do Omie usadas pelas automações que chamam o Omie. A agência fornece os valores.

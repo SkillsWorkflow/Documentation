@@ -71,8 +71,6 @@ El control **Submit** solo está habilitado cuando hay algo nuevo que enviar: co
 | Assets & Orders | Workspace | 43 | Activo | Panel de selección del tipo de pedido y de envío del briefing de un Request, basado por completo en la base de datos propia de Skills Workflow |
 | Content Library | Workspace | 2 | Activo | Panel de búsqueda, exploración y carrito de recursos integrado en un Request |
 
-Origen: `[Sitecore] [Integrations] Assets & Orders v43 (Workspace) {Active}.json`, `[Sitecore] [Integrations] Content Library v2 (Workspace) {Active}.json`.
-
 #### Cómo Funciona {#how-it-works}
 
 **Assets & Orders**: todas las fuentes de datos son SQL directo sobre las tablas propias de Skills Workflow, sin llamadas externas:
@@ -81,24 +79,20 @@ Origen: `[Sitecore] [Integrations] Assets & Orders v43 (Workspace) {Active}.json
 - `publication-data` / `section-data`: los datos de entrega de la publicación y las especificaciones de la sección (tamaños de sangrado y de seguridad, tamaño del anuncio) que se usan para componer el pedido.
 - `deliverable-userfields`: los valores de "Media Type" permitidos para un Deliverable.
 
-**Content Library**: un dashboard de 12 componentes de interfaz (búsqueda, filtros, vistas de mosaico y de lista, carrito) cuyas fuentes de datos `assets`, `filters` y `users` son JavaScript en línea que llama por id a tres automatizaciones integration-workflow de Skills Workflow (ninguna incluida en esta exportación):
+**Content Library**: un dashboard de 12 componentes de interfaz (búsqueda, filtros, vistas de mosaico y de lista, carrito) cuyas fuentes de datos `assets`, `filters` y `users` son JavaScript en línea que llama por id a tres automatizaciones integration-workflow de Skills Workflow:
 - `integration-workflows/7f03ffb3-8a37-45b4-951a-f8369e98ad50/execute`: búsqueda de recursos.
 - `integration-workflows/24737319-db17-4145-b9db-a01013f1e5fa/execute`: lista de filtros.
-- `integration-workflows/352a1423-6d00-4ac1-9045-ecf20d510763/execute`: lista de usuarios; su JavaScript llama `zonzaResult` a la variable de la respuesta.
+- `integration-workflows/352a1423-6d00-4ac1-9045-ecf20d510763/execute`: lista de usuarios.
 
 Añadir y quitar líneas usa la API propia de Skills Workflow (`POST`/`DELETE v3/request-items`), el mismo patrón que la Content Library de [Swivle](./swivle).
 
 #### Puntos de Contacto con el Sistema Externo {#external-system-contact-points}
 
-- Tres automatizaciones integration-workflow de Skills Workflow (los ids anteriores) son el puente real con la biblioteca de recursos externa. **Ninguna está incluida en esta exportación.**
+- Tres automatizaciones integration-workflow de Skills Workflow (ids indicados arriba) conectan el workspace con la biblioteca de recursos externa. No forman parte de este paquete.
 - API propia de Skills Workflow: `POST /v3/request-items`, `DELETE /v3/request-items`.
 
 #### Configuración {#configuration}
 
-- No se puede determinar a partir de la exportación: el endpoint, las credenciales y la correspondencia de campos de la biblioteca de recursos están dentro de las tres automatizaciones referenciadas, ninguna de las cuales forma parte de esta exportación.
-
-#### Preguntas Abiertas {#open-questions}
-
-- **Este Workspace es funcionalmente idéntico al Workspace `Content Library` de [Swivle](./swivle)**: ambos llaman a los mismos ids de automatización `7f03ffb3-8a37-45b4-951a-f8369e98ad50` y `24737319-db17-4145-b9db-a01013f1e5fa`, y esta versión llama además a `352a1423-6d00-4ac1-9045-ecf20d510763` para obtener una lista de usuarios.
-- Nada en ninguno de los dos archivos exportados hace referencia al producto CMS Sitecore (ninguna URL del dominio `sitecore`, ninguna API ni ningún campo). Lo más probable es que "Sitecore" sea aquí el nombre de un cliente o de un tenant y no el producto CMS; no se puede determinar a partir de la exportación.
-- Las tres automatizaciones integration-workflow que hacen el trabajo real no forman parte de esta exportación, por lo que no se pueden determinar su autenticación ni el sistema o los sistemas externos a los que llaman.
+- El endpoint, las credenciales y la correspondencia de campos de la biblioteca de recursos se definen en esas tres automatizaciones. La agencia proporciona los valores.
+- Parámetros del workspace `excludeSupportingFiles` y `useSitecore`, ambos entregados como `true`.
+- Cada recurso de la **Content Library** tiene una acción **View in Sitecore** que lo abre en la biblioteca de recursos.

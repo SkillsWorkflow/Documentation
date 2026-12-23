@@ -4,10 +4,6 @@ description: "TOConline es la plataforma online certificada de contabilidad y fa
 sidebar_label: TOConline
 ---
 
-:::caution Alcance corregido a partir de la exportación del Marketplace
-Esta página describía antes un único flujo de bill a factura. El paquete exportado (Module `TOC Online`, 32 archivos / 30 componentes distintos) es considerablemente mayor: también emite **notas de crédito de cliente** y **facturas de proveedor** en TOConline, y ejecuta una **sincronización diaria de datos maestros** de clientes, proveedores, servicios e impuestos. El flujo de bills que aparece más abajo es correcto y no ha cambiado; «Contenido del Paquete» y dos secciones nuevas cubren el resto.
-:::
-
 ### Descripción {#description}
 
 TOConline es la plataforma online certificada de contabilidad y facturación que usan muchas agencias en Portugal. Esta integración cierra el último paso manual del ciclo de facturación: una vez aprobado un bill en Skills Workflow, se emite automáticamente como factura en TOConline, y el número de factura vuelve directamente al bill.
@@ -32,9 +28,9 @@ La integración se dispara con una única condición, deliberadamente estrecha: 
 
 | De la etapa | A la etapa |
 | --- | --- |
-| Under Approval | Integrated |
+| New | Integrated |
 
-Cualquier otro cambio de etapa en un bill se ignora. Esto significa que un bill solo se emite una vez superada la aprobación, y que mover un bill entre otras etapas nunca lo facturará por accidente.
+Cualquier otro cambio de etapa en un bill se ignora.
 
 ---
 
@@ -91,13 +87,13 @@ El paso 6 es lo que hace auditable la integración: desde el bill en Skills Work
 
 Estos campos son el vínculo entre los dos sistemas. Un bill de un cliente sin `TocOnlineClientCode`, o que contenga un artículo sin `TocOnlineServiceCode`, no se puede emitir. Es la causa más habitual de fallos en esta integración, y conviene comprobar que ambos están rellenados antes de la puesta en producción.
 
-**Dos etapas de workflow en el tipo de documento Bill**, llamadas **Under Approval** e **Integrated**, ya que el disparador se basa en esas etapas.
+**Dos etapas de workflow en el tipo de documento Bill**, llamadas **New** e **Integrated**, ya que el disparador se basa en esas etapas.
 
 ---
 
 ### Contenido del Paquete {#package-contents}
 
-Instale el paquete desde el Marketplace. Tal como se exportó, contiene tres flujos de documentos financieros (Bill, Client Credit Note, Supplier Invoice), una sincronización diaria de datos maestros y 21 consultas con nombre de apoyo, no solo el flujo de bills.
+Instale el paquete desde el Marketplace. Contiene tres flujos de documentos financieros (Bill, Client Credit Note, Supplier Invoice), una sincronización diaria de datos maestros y 20 consultas con nombre de apoyo.
 
 | Flujo | Webhook | Automatización | Consultas clave |
 | --- | --- | --- | --- |
@@ -108,7 +104,7 @@ Instale el paquete desde el Marketplace. Tal como se exportó, contiene tres flu
 | Impuestos (bajo demanda) | — | TocOnline - Taxes (v3) | TocOnline-GetTaxByExternalIdAndCompany, -GetCompanyByCode |
 | Tipos de ítem de gasto (bajo demanda) | — | TocOnline - Expense Item Types (v2) | TocOnline-GetExpenseItemType, -GetLastTocOnlineExpenseItemCode |
 
-Además, la clave de configuración que contiene las credenciales de TOConline (con el alias `Config` en las automatizaciones, y que contiene al menos una URL base `api`).
+Además, la clave de configuración **`toc-online`**, que contiene las credenciales de TOConline y la URL base `api`.
 
 ---
 
@@ -119,15 +115,15 @@ El mismo patrón «aprobar → integrar» que se usa para los bills se aplica a 
 - **Notas de crédito de cliente**: `Toc Online - On Client Credit Note Stage Changed` se dispara con la misma transición New → Integrated que los bills. `TocOnline- Integrate Credit Note` construye la nota de crédito y sus líneas (`TocOnline-GetClientCreditNoteById`, `-ItemsById`) y las envía a TOConline (`POST {api}/api/commercial_sales_documents`, y después `POST {api}/api/commercial_sales_document_lines` para las líneas, con una variante `PATCH` también presente para las actualizaciones), y escribe el resultado de vuelta (`PATCH /api/client-credit-notes/{id}`).
 - **Facturas de proveedor**: `Toconline - Integrate Supplier Invoice` construye la factura (`TocOnline-GetSupplierInvoiceById`, `-ItemsById`) y la envía al endpoint de compras de TOConline (`POST {api}/api/v1/commercial_purchases_documents`, y después la vuelve a obtener por id), y escribe el resultado de vuelta (`PATCH /api/supplier-invoices/{id}`).
 
-:::caution El filtro del webhook de Supplier Invoice parece estar roto
-Las dos condiciones del filtro de `Toc Online - On Supplier Invoice Stage Changed` comprueban **ambas** `fromWorkflowStageName` (una contra `"Novo"`, otra contra `"Integrado"`), unidas con `AND`. Un mismo evento no puede tener su `fromWorkflowStageName` igual a dos valores distintos a la vez, de modo que, tal como está escrito, este filtro nunca puede coincidir con nada. Lo más probable es que la segunda condición debiera comprobar `toWorkflowStageName`. Hasta que eso se corrija, es probable que este webhook no se dispare nunca.
+:::caution El webhook de facturas de proveedor no se dispara tal como se entrega
+Las dos condiciones de filtro de `Toc Online - On Supplier Invoice Stage Changed` comprueban la etapa de la que sale la factura (`fromWorkflowStageName`), una con `"Novo"` y otra con `"Integrado"`, unidas con `AND`. Ningún cambio de etapa cumple las dos. Cambie la segunda condición para que compruebe la etapa en la que entra la factura (`toWorkflowStageName`) antes de usar este flujo.
 :::
 
 ### Sincronización de Datos Maestros {#master-data-sync}
 
 `TocOnline - Clients`, `- Suppliers` y `- Services` obtienen cada una su lista respectiva de TOConline (`GET {api}/api/customers`, `/api/suppliers`, `/api/services`), resuelven cada registro contra Skills Workflow (asignando el siguiente `TocOnlineClientCode` / `TocOnlineSupplierCode` / `TocOnlineServiceCode` mediante la consulta `GetLastTocOnline...Code` correspondiente cuando crean uno) y crean o actualizan el billing client, el commercial client, el supplier o el service correspondiente, escribiendo el código asignado de vuelta mediante `PUT /api/v3/documentUserFieldValues`.
 
-`TocOnline - Scheduler` se ejecuta a diario y pone en cola `Clients`, `Suppliers` y `Services` como trabajo en segundo plano (confirmado por la coincidencia de los ids de las automatizaciones). Además, `Clients` se exporta con su propio programador diario activo, por lo que actualmente se ejecuta tanto con su propia programación como a través del orquestador; probablemente es redundante más que perjudicial, ya que busca los registros existentes antes de crear.
+`TocOnline - Scheduler` se ejecuta a diario y pone en cola `Clients`, `Suppliers` y `Services` como trabajo en segundo plano. `Clients` tiene además su propia programación diaria, que está activa.
 
 `TocOnline - Taxes` (obtiene `GET {api}/api/taxes`, empareja por id externo y empresa, crea o actualiza `/api/v3/vats`) y `TocOnline - Expense Item Types` (obtiene `GET {api}/api/expense_categories`) son bajo demanda y no forman parte de la cadena del programador diario.
 
@@ -145,5 +141,4 @@ Si TOConline rechaza la factura, el bill conserva su etapa y no se escribe ning�
 
 - **La fecha de la factura es la fecha en que se integra el bill**, no la fecha propia del bill. Aprobar un bill tarde significa que la factura lleva la fecha posterior.
 - **Cada línea se emite como un servicio.** Si la agencia factura bienes además de servicios, estos llegarán igualmente a TOConline como líneas de servicio.
-- **Solo se emiten facturas.** Las notas de crédito y los documentos de proveedor no están cubiertos por este paquete.
 - La integración es unidireccional. Cambiar una factura en TOConline no actualiza el bill en Skills Workflow, y volver a aprobar un bill no lo vuelve a emitir.

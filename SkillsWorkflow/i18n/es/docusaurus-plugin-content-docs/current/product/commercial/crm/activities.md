@@ -4,6 +4,7 @@ title: Crear una actividad
 description: "Para crear una nueva Actividad, navegue hasta el módulo."
 sidebar_label: Crear una actividad
 sidebar_position: 5
+unlisted: true
 ---
 
 1. Para crear una nueva Actividad, navegue hasta el módulo.

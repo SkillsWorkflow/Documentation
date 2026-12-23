@@ -16,7 +16,7 @@ Para saber o que esta integração faz e como ela é configurada, consulte **[Sa
 
 ### Descrição {#description}
 
-Esta é a Documentação de como a Integração entre o Sage e o `Skills Workflow`. Esta documentação se refere ao Skills Workflow localizado na Nuvem.
+Esta página documenta a integração entre o Sage e o Skills Workflow hospedado na nuvem.
 
 ---
 
@@ -30,7 +30,8 @@ O escopo dos dados trocados nesta integração inclui:
 
 #### Do SAGE para o Skills Workflow {#from-sage-to-skills-workflow}
 
-- Dados mestres
+Dados mestres:
+
 - Clients
 - Suppliers
 - VAT
@@ -38,13 +39,19 @@ O escopo dos dados trocados nesta integração inclui:
 - Payment Conditions
 - Articles
 - Reversal Reasons
+- Employees
+- Expense Item Types
 
 #### Do Skills Workflow para o SAGE {#from-skills-workflow-to-sage}
 
-- Documentos Financeiros
+Documentos financeiros:
+
+- Bills
+- Client Credit Notes
 - Expenses
-- Invoices/Bills
-- Purchases Orders
+- Purchase Orders
+- Supplier Invoices
+- Supplier Notes
 
 ---
 
@@ -177,7 +184,7 @@ Os Expense são recebidos pelo Skills Workflow.
 
 #### Dados de Expense Items Trocados {#expense-items-data-exchanged}
 
-Os campos que serão preenchidos no CETA:
+Os campos que serão preenchidos no Skills Workflow:
 
 - Id
 - Company
@@ -305,7 +312,7 @@ values={[
 {label: 'Item de Despesa', value: 'expenseitem'},
 {label: 'Item de Ordem de Compra', value: 'purchaseorderitem'},
 {label: 'Item de Fatura de Fornecedor', value: 'supplierinvoiceitem'},
-{label: 'Motivo de Item de Nota de Fornecedor', value: 'suppliernoteitem'}
+{label: 'Item de Nota de Fornecedor', value: 'suppliernoteitem'}
 ]
 }>
 

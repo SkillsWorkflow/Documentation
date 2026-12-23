@@ -82,8 +82,6 @@ No se crea nada a menos que toda la solicitud tenga éxito, por lo que una llama
 | --- | --- | --- | --- | --- |
 | Generic - Create Project | Automatización | 1 | Activa | Endpoint HTTP de entrada que autentica una solicitud y crea un proyecto de Skills Workflow |
 
-Origen: `[Automations] [Integrations] Generic - Create Project v1 (Automation) {Active}.json`.
-
 #### Cómo Funciona {#how-it-works}
 
 La automatización se expone como un endpoint HTTP (`isApiCall: true` en todas las acciones, sin programador definido: se ejecuta bajo demanda cuando se la llama, no con un temporizador).
@@ -97,15 +95,10 @@ La automatización se expone como un endpoint HTTP (`isApiCall: true` en todas l
 
 #### Puntos de Contacto con el Sistema Externo {#external-system-contact-points}
 
-- Entrada: un endpoint HTTP de esta automatización (la URL no está presente en la exportación; las automatizaciones se invocan mediante su propia URL de ejecución, identificada por el id de la automatización).
+- Entrada: un endpoint HTTP de esta automatización. Las automatizaciones se invocan mediante su propia URL de ejecución, identificada por el id de la automatización.
 - Salida (interna): llama a la API propia de Skills Workflow: `POST /api/v3/projects`, `GET /api/workflowStateTransitions`, `POST /api/posts`.
 - Autenticación: par de cabeceras personalizadas `X-AppId` / `X-AppSecret`, validado con la clave de configuración `Generic-Authentication`.
 
 #### Configuración {#configuration}
 
-- Clave de configuración **`Generic-Authentication`**: contiene los valores de `x-appId` y `x-appSecret` aceptados. Su contenido no forma parte de la exportación.
-
-#### Preguntas Abiertas {#open-questions}
-
-- A partir de la exportación no se puede determinar qué sistema o sistemas externos llaman realmente a este endpoint: el componente es genérico por diseño y no está limitado a un tercero concreto.
-- La URL del endpoint y los sistemas concretos autorizados mediante `Generic-Authentication` no se pueden determinar a partir de la exportación.
+- Clave de configuración **`Generic-Authentication`**: contiene los valores de `x-appId` y `x-appSecret` aceptados. La agencia proporciona los valores.

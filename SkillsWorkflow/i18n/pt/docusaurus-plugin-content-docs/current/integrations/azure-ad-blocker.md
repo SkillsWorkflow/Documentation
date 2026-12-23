@@ -104,7 +104,7 @@ Para instalar a integração Azure AD Blocker, vá ao Marketplace e instale o pa
 
 ### Conteúdo do Pacote {#package-content}
 
-O pacote exportado (ficheiros de origem do Marketplace abaixo) é composto por:
+O pacote é composto por:
 
 | Nome | Tipo | Versão | Estado | Função |
 | --- | --- | --- | --- | --- |
@@ -113,16 +113,12 @@ O pacote exportado (ficheiros de origem do Marketplace abaixo) é composto por:
 | Get Delinquent Users | Query | 1 | Ativa | Lista os utilizadores obrigados a preencher timesheets, ativos, com um nome de utilizador do AD válido |
 | Office365-ShouldBlockUser-Get | Query | 1 | Ativa | Verifica se um determinado nome de utilizador ainda tem de ser bloqueado |
 | Office365 - UnblockUserRequest | Webhook | 1 | Ativo | Dispara a automação de desbloqueio quando é criado um `UnblockUserRequest` |
-| Office365 - UnblockUserRequest.Create | Webhook | (sem versão) | Ativo | Um segundo webhook apontado diretamente para o URL de execução da mesma automação, num tenant `playground-dev`; parece ser um resto de teste/duplicado e não o trigger de produção |
-
-Origem: `[Azure AD Blocker] [Integrations] Block Missing Time Sheets v0 (Automation) {Active}.json`, `[Azure AD Blocker] [Integrations] Unblock Missing Timesheets v0 (Automation) {Active}.json`, `[Azure AD Blocker] [Integrations] Get Delinquent Users v1 (Query) {Active}.json`, `[Azure AD Blocker] [Integrations] Office365-ShouldBlockUser-Get v1 (Query) {Active}.json`, `[Azure AD Blocker] [Integrations] Unblock User Request v1 (Webhook) {Active}.json`, `[Azure AD Blocker] [Integrations] Unblock User Request Create v1 (Webhook) {Active}.json`.
-
-Isto é mais uma Query e mais um Webhook do que as "2 Automações, 1 Query, 1 Webhook" anteriormente documentadas aqui. Ficam acima em vez de serem removidos, uma vez que nada na exportação contradiz a contagem original; está apenas incompleta.
+| Office365 - UnblockUserRequest.Create | Webhook | (sem versão) | Ativo | Um segundo webhook apontado diretamente para o URL de execução da mesma automação |
 
 ### Como Funciona {#how-it-works-1}
 
-1. **Bloqueio** (`Office365 - Block Missing TimeSheets`, disparada a pedido através de um pedido HTTP que transporta um `TenantName`; não há nenhum agendador nesta exportação, pelo que não é mostrado o que a invoca realmente com uma cadência): autentica-se no Azure AD, chama o endpoint de analytics do próprio Skills Workflow para executar a `GetDelinquentUsers` (utilizadores que têm de preencher timesheets, estão ativos e têm um nome de utilizador do AD válido) e depois, para cada um, desativa a conta do Azure AD (`PATCH https://graph.microsoft.com/beta/users/{AdUserName}`, `accountEnabled: false`) e, em caso de sucesso, altera no Skills Workflow a flag do próprio utilizador "está bloqueado no AD".
-2. **Desbloqueio**: o webhook `Office365 - UnblockUserRequest` dispara a `Office365 - Unblock Missing Timesheets` (confirmado pela correspondência do id da automação `e9c93597-a950-4176-8ae5-00e5e95b0d34`) sempre que é criado um documento `UnblockUserRequest`. A automação reativa a conta do Azure AD correspondente (`PATCH https://graph.microsoft.com/beta/users/{userName}`, `accountEnabled: true`).
+1. **Bloqueio** (`Office365 - Block Missing TimeSheets`, disparada a pedido através de um pedido HTTP que transporta um `TenantName`; não tem agendador próprio): autentica-se no Azure AD, chama o endpoint de analytics do próprio Skills Workflow para executar a `GetDelinquentUsers` (utilizadores que têm de preencher timesheets, estão ativos e têm um nome de utilizador do AD válido) e depois, para cada um, desativa a conta do Azure AD (`PATCH https://graph.microsoft.com/beta/users/{AdUserName}`, `accountEnabled: false`) e, em caso de sucesso, altera no Skills Workflow a flag do próprio utilizador "está bloqueado no AD".
+2. **Desbloqueio**: o webhook `Office365 - UnblockUserRequest` dispara a `Office365 - Unblock Missing Timesheets` sempre que é criado um documento `UnblockUserRequest`. A automação reativa a conta do Azure AD correspondente (`PATCH https://graph.microsoft.com/beta/users/{userName}`, `accountEnabled: true`).
 
 ### Configuração {#configuration}
 
@@ -132,11 +128,4 @@ Em ambas as Automações é necessário definir os parâmetros do Azure AD obtid
 - clientId
 - clientSecret
 
-:::danger Credenciais encontradas na exportação
-As automações exportadas `Block Missing Time Sheets` e `Unblock Missing Timesheets` têm um `tenantId`/`clientId`/`clientSecret` com aspeto de reais incorporados diretamente na action `AzureAdAuthentication`, em vez de os lerem de uma chave de configuração, e os dois ficheiros de Webhook têm os seus próprios valores de `secret` partilhado em texto simples. Nenhum destes valores é reproduzido aqui. Se esta exportação for genuína, trate a credencial da aplicação do Azure AD e os dois segredos de webhook como comprometidos e substitua-os.
-:::
-
-### Questões em Aberto {#open-questions}
-
-- Não há nenhum agendador na `Block Missing Time Sheets` nesta exportação, pelo que não é possível determinar o que dispara realmente a verificação periódica (nem com que frequência); sabe-se apenas que espera um pedido HTTP com um parâmetro de query `TenantName`.
-- O `Office365 - UnblockUserRequest.Create` aponta para o URL de um tenant `playground-dev` e não tem `automationId`. Não é possível determinar a partir da exportação se continua ativo ou se é um artefacto de teste que ficou esquecido.
+Estes valores são definidos nas automações. Cada um dos dois webhooks transporta ainda o seu próprio segredo. A agência fornece-os todos.

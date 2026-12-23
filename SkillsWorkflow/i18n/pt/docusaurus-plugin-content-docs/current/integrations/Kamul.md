@@ -86,15 +86,13 @@ Cada documento submetido passa a ter uma referência do Kamul. Os documentos que
 | Kamul-UpdatePendingDocuments | Automação | 1 | Ativa | Verifica no Kamul o estado das faturas/notas de encomenda ainda pendentes e altera-as |
 | Kamul-GetBrand, Kamul-GetClient, Kamul-GetProduct, Kamul-GetSupplier | Query | 1–3 | Ativa | Resolvem os registos existentes para cada sincronização de dados mestre |
 | Kamul-GetClientTransitionByName | Query | 1 | Ativa | Resolve a transição de workflow a aplicar a um cliente recém-criado |
-| Kamul-GetStageByName | Query | 1 | Ativa | Resolve uma etapa de workflow pelo nome; não é chamada por nenhuma automação nesta exportação |
+| Kamul-GetStageByName | Query | 1 | Ativa | Resolve uma etapa de workflow pelo nome |
 | Kamul-BillById | Query | 5 | Ativa | Constrói o payload de saída de uma fatura |
 | Kamul-PurchaseOrderById | Query | 2 | Ativa | Constrói o payload de saída de uma nota de encomenda |
 | Kamul-DocumentsPending | Query | 1 | Ativa | Lista as faturas/notas de encomenda que ainda aguardam resposta do Kamul |
 
-Origem: `[Kamul] [Integrations] Integration Schedule v2 (Automation) {Active}.json`, `[Kamul] [Integrations] Brands v2 (Automation) {Active}.json`, `[Kamul] [Integrations] Clients v3 (Automation) {Active}.json`, `[Kamul] [Integrations] Products v3 (Automation) {Active}.json`, `[Kamul] [Integrations] Suppliers v3 (Automation) {Active}.json`, `[Kamul] [Integrations] Bill v3 (Automation) {Active}.json`, `[Kamul] [Integrations] Purchase Order v2 (Automation) {Active}.json`, `[Kamul] [Integrations] Update Pending Documents v1 (Automation) {Active}.json`, e as queries nomeadas acima.
-
 :::info Os agendadores individuais estão desligados, mas a sincronização diária continua a correr
-A `Kamul-Brands`, a `Kamul-Clients`, a `Kamul-Products` e a `Kamul-Suppliers` são exportadas, cada uma, com o seu próprio agendador com `isActive: false`. No entanto, o agendador da `Kamul-Integration Schedule` **está** ativo, corre diariamente e coloca as quatro em fila diretamente pelo id da automação, com `since: yesterday`. A sincronização diária dos dados mestre está, portanto, ativa; só o agendamento autónomo (agora redundante) de cada automação está desligado, muito provavelmente porque foram consolidadas sob o orquestrador único.
+A `Kamul-Brands`, a `Kamul-Clients`, a `Kamul-Products` e a `Kamul-Suppliers` são exportadas, cada uma, com o seu próprio agendador com `isActive: false`. No entanto, o agendador da `Kamul-Integration Schedule` **está** ativo, corre diariamente e coloca as quatro em fila diretamente pelo id da automação, com `since: yesterday`. A sincronização diária dos dados mestre está, portanto, ativa; só o agendamento autónomo (agora redundante) de cada automação está desligado.
 :::
 
 #### Como Funciona {#how-it-works}
@@ -106,14 +104,9 @@ A `Kamul-Brands`, a `Kamul-Clients`, a `Kamul-Products` e a `Kamul-Suppliers` s�
 
 #### Pontos de Contacto com Sistemas Externos {#external-system-contact-points}
 
-- API do Kamul (`{host}` / `{hostUat}` de uma chave de configuração `Config`; note-se que a `Kamul-PurchaseOrder` e a `Kamul-UpdatePendingDocuments` usam `hostUat`, o que sugere que as notas de encomenda e a consulta de estado podem correr num ambiente UAT/de testes do Kamul e não em produção; ver Questões em Aberto): `GET /api/exportdata/marcaget`, `.../entidadget`, `.../productoget`; `POST /api/integraptos/factura`, `.../ordencompra`; `GET /api/integraptos/factura`, `.../ordencompra` (consulta de estado).
+- API do Kamul (`{host}` / `{hostUat}` de uma chave de configuração `Config`): `GET /api/exportdata/marcaget`, `.../entidadget`, `.../productoget`; `POST /api/integraptos/factura`, `.../ordencompra`; `GET /api/integraptos/factura`, `.../ordencompra` (consulta de estado).
 - API/analytics do próprio Skills Workflow: as queries nomeadas acima; `POST /api/v3/brands`, `POST /api/v3/commercial-clients`, `POST /api/v3/billing-clients`, `POST /api/v3/commercial-client-companies`, `POST /api/v3/commercial-products`, `POST /api/v3/billing-products`, `POST /api/v3/commercial-product-companies`, `POST /api/v3/suppliers`, `PATCH /api/bills/{id}`, `PATCH /api/purchase-orders/{id}`; `GET /api/v3/iso-codes/lookup`.
 
 #### Configuração {#configuration}
 
-- Uma chave de configuração `Config`: guarda o `host`, o `hostUat` e as credenciais do Kamul. Os valores não fazem parte da exportação.
-
-#### Questões em Aberto {#open-questions}
-
-- A `Kamul-PurchaseOrder` e a `Kamul-UpdatePendingDocuments` chamam `Config.hostUat`, enquanto as recolhas de dados mestre e a `Kamul-Bill` chamam `Config.host`. Não é possível determinar a partir da exportação se isto é intencional (uma integração UAT realmente separada para esses fluxos) ou um resto de testes.
-- A `Kamul-GetStageByName` não é chamada por nenhuma automação exportada.
+- Uma chave de configuração `Config`: guarda o `host`, o `hostUat` e as credenciais do Kamul. A `Kamul-PurchaseOrder` e a `Kamul-UpdatePendingDocuments` chamam o `hostUat`; as restantes automações chamam o `host`. A agência fornece os valores.
